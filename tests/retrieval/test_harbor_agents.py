@@ -174,12 +174,13 @@ def test_allowlist_per_agent():
 
 
 def test_defaults_fit_daytona_quota_one_at_a_time():
-    """10 vCPU / 10 GiB / 30 GiB quota: at the default concurrency every task's own ask must fit."""
+    """10 vCPU / 10 GiB / 30 GiB quota, 10 GB disk per sandbox: every task's CPU/RAM ask fits; disk is capped."""
     import tomllib
 
-    cfg = make_arm_configs.build(_args("codex", n_concurrent=1, memory_mb=0, storage_mb=0, agent_timeout=900), "a1")
+    cfg = make_arm_configs.build(_args("codex", n_concurrent=1, memory_mb=0, storage_mb=10240, agent_timeout=900), "a1")
     assert cfg["n_concurrent_trials"] == 1
-    assert "override_memory_mb" not in cfg["environment"] and "override_storage_mb" not in cfg["environment"]
+    assert "override_memory_mb" not in cfg["environment"]
+    assert cfg["environment"]["override_storage_mb"] == 10240
     assert cfg["agents"][0]["override_timeout_sec"] == 900
     root = REPO / "datasets/frontiermemory/tasks"
     if not root.is_dir():
@@ -187,7 +188,7 @@ def test_defaults_fit_daytona_quota_one_at_a_time():
     for task in root.glob("*/task.toml"):
         env = tomllib.loads(task.read_text()).get("environment", {})
         assert env.get("cpus", 1) <= 10 and env.get("memory_mb", 0) <= 10 * 1024
-        assert env.get("storage_mb", 0) <= 30 * 1024, task
+        assert env.get("storage_mb", 0) <= 30 * 1024, task  # capped to 10 GB by override_storage_mb
 
 
 def test_terminus_skips_mcp_tool_tasks():

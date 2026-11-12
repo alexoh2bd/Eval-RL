@@ -12,6 +12,7 @@ retry:
 environment:
   type: daytona
   delete: true
+  override_storage_mb: 10240
 agents:
 - import_path: retrieval.harbor_agents:RetrievalCodex
   model_name: openai/gpt-6-luna

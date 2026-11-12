@@ -12,6 +12,7 @@ retry:
 environment:
   type: daytona
   delete: true
+  override_storage_mb: 10240
 agents:
 - import_path: retrieval.harbor_agents:RetrievalTerminus2
   model_name: anthropic/claude-sonnet-5-5

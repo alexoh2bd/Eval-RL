@@ -21,10 +21,11 @@ host is allowed (a2). On tasks whose agent phase is already public, the list is 
 no-op. FrontierMemory's network-restricted tasks are all single-container, where
 Daytona's hostname allowlist works.
 
-Sandbox size: the Daytona quota is 10 vCPU / 10 GiB RAM / 30 GiB disk. Trials run
-one at a time (``--n-concurrent 1``) so every task gets the resources it asks
-for (the largest ask is 2 vCPU / 8 GiB / 20 GiB). ``--memory-mb``/``--storage-mb``
-can still cap sandboxes if concurrency is raised.
+Sandbox size: the Daytona quota is 10 vCPU / 10 GiB RAM / 30 GiB disk in total,
+and at most 10 GB disk per sandbox. Trials run one at a time (``--n-concurrent 1``)
+so every task gets its own CPU/RAM ask (largest: 2 vCPU / 8 GiB); disk is capped at
+10240 MB (``--storage-mb``) because several tasks ask for 20 GiB, which Daytona
+rejects at sandbox creation.
 
 Agent budget: ``--agent-timeout`` (default 900 s = 15 min) for both harnesses;
 terminus-2 also has ``--max-turns``. Codex has no turn option.
@@ -180,7 +181,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--n-attempts", type=int, default=3)
     p.add_argument("--n-concurrent", type=int, default=1)
     p.add_argument("--memory-mb", type=int, default=0, help="per-sandbox RAM override (0 = task's own)")
-    p.add_argument("--storage-mb", type=int, default=0, help="per-sandbox disk override (0 = task's own)")
+    p.add_argument("--storage-mb", type=int, default=10240, help="per-sandbox disk override; Daytona max is 10 GB (0 = task's own)")
     p.add_argument("--env", default="daytona")
     p.add_argument("--arms", nargs="*", default=None, help="default: every arm the agent supports")
     p.add_argument("--out-dir", type=Path, default=None)
