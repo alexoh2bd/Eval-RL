@@ -3,21 +3,31 @@
 Use via ``import_path`` (needs the repo root on PYTHONPATH):
 
     agents:
-      - import_path: retrieval.harbor_agents:RetrievalClaudeCode
-        kwargs: {arm: a1, corpus_dir: /abs/path/to/corpus}
+      - import_path: retrieval.harbor_agents:RetrievalCodex
+        kwargs: {arm: a1, corpus_dir: datasets/frontiermemory/corpus}
 
-Arms (one kwarg, ``arm``, selects the arm; everything else stays the same):
+The study uses two harnesses: Codex (runs inside the sandbox, native MCP client,
+native memories) and terminus-2 (runs on the host, drives a tmux shell, no MCP
+client). One kwarg, ``arm``, selects the arm; everything else stays the same.
 
-- ``a0``: nothing added.
+- ``a0``: nothing added (floor).
 - ``a1``: ``corpus_dir`` (host path) is uploaded read-only to ``corpus_target``
-  (default ``/corpus``) during agent setup. Uses ``environment.upload_dir``,
-  which works on Daytona (Harbor's ``environment.mounts`` do not: Daytona
-  rewrites bind mounts to self-binds on the VM, so host data never arrives).
-- ``a2``/``a3``: claude-code gets the server from the job's ``mcp_servers``
-  (native MCP client). terminus-2 has no MCP client (Harbor only appends the
-  server's URL to the prompt), so for ``a2`` it gets the ``search_corpus`` CLI
-  installed in the sandbox, pointed at the host-side retrieval server
-  (``retrieval_url`` + ``$RETRIEVAL_PROXY_TOKEN``).
+  (default ``/corpus``) during agent setup and searched with shell tools. Uses
+  ``environment.upload_dir``, which works on Daytona (Harbor's
+  ``environment.mounts`` do not: Daytona rewrites bind mounts to self-binds on
+  the VM, so host data never arrives).
+- ``a2``: embedding search. Codex gets the host-side server as an MCP server
+  from the job's ``mcp_servers``. terminus-2 gets the ``search_corpus`` CLI
+  installed in the sandbox, pointed at the same server (``retrieval_url`` +
+  ``$RETRIEVAL_PROXY_TOKEN``).
+- ``a3``: Pinecone Nexus over MCP. Codex only (terminus-2 cannot call MCP tools).
+- ``a4``: a FrontierMemory memory folder (``memory_dir``, host path). Codex
+  loads it natively as Codex memories (vendored ``MemoryCodex``); terminus-2 has
+  no memory feature, so the folder is uploaded read-only to ``/memory`` and the
+  arm prompt points at it.
+
+Codex always runs with the ``memories`` feature on (also with no memory), as in
+FrontierMemory, so the memory is the only difference between a0 and a4.
 
 Every arm sets ``RETRIEVAL_TRIAL_ID`` (the trial dir name) in the agent env so MCP
 configs can send it as the ``X-Retrieval-Trial`` header, which the server logs;
@@ -38,14 +48,17 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from harbor.agents.installed.claude_code import ClaudeCode
 from harbor.agents.terminus_2.terminus_2 import Terminus2
 from harbor.environments.base import BaseEnvironment
 
-ARMS = ("a0", "a1", "a2", "a3")
+from retrieval.vendor.frontier_memory.codex import MemoryCodex
+from retrieval.vendor.frontier_memory.memory import check_memory
+
+ARMS = ("a0", "a1", "a2", "a3", "a4")
 CLI_SOURCE = Path(__file__).with_name("search_corpus_cli.py")
 REMOTE_TOOL_DIR = "/opt/retrieval"
-# MCP server name per arm; claude-code exposes tools as mcp__<server>__<tool>.
+REMOTE_MEMORY_DIR = "/memory"
+# MCP server name per arm; tools appear in trajectories as mcp__<server>__<tool>.
 RETRIEVAL_SERVERS = {"a2": "corpus-search", "a3": "nexus"}
 
 
@@ -53,20 +66,36 @@ class _RetrievalArm:
     """Mixin: parses the arm kwargs and does the sandbox-side setup."""
 
     _NATIVE_MCP = False
+    _NATIVE_MEMORY = False
+    _SUPPORTED_ARMS = ARMS
 
     def _init_arm(self, logs_dir: Path, kwargs: dict[str, Any]) -> None:
         arm = str(kwargs.pop("arm", "a0")).lower()
-        if arm not in ARMS:
-            raise ValueError(f"arm must be one of {ARMS}, got {arm!r}")
+        if arm not in self._SUPPORTED_ARMS:
+            raise ValueError(f"{type(self).__name__}: arm must be one of {self._SUPPORTED_ARMS}, got {arm!r}")
         self.arm = arm
+
         corpus_dir = kwargs.pop("corpus_dir", None)
         self.corpus_dir = Path(corpus_dir).expanduser().resolve() if corpus_dir else None
         self.corpus_target = str(kwargs.pop("corpus_target", "/corpus"))
-        self.retrieval_url = kwargs.pop("retrieval_url", None) or os.environ.get("RETRIEVAL_URL")
         if arm == "a1" and (self.corpus_dir is None or not self.corpus_dir.is_dir()):
             raise ValueError(f"arm a1 needs corpus_dir pointing at a directory, got {corpus_dir!r}")
         if arm != "a1" and self.corpus_dir is not None:
             raise ValueError("corpus_dir is only allowed for arm a1 (other arms must not see the corpus)")
+
+        # Codex consumes memory_dir itself (MemoryCodex option); terminus-2 gets an upload.
+        memory_dir = kwargs.get("memory_dir") if self._NATIVE_MEMORY else kwargs.pop("memory_dir", None)
+        if arm == "a4" and not memory_dir:
+            raise ValueError("arm a4 needs memory_dir (a FrontierMemory memory folder)")
+        if arm != "a4" and memory_dir:
+            raise ValueError("memory_dir is only allowed for arm a4")
+        self.memory_dir = Path(memory_dir).expanduser().resolve() if memory_dir else None
+        if self.memory_dir is not None and not self._NATIVE_MEMORY:
+            report = check_memory(self.memory_dir)
+            if not report["ok"]:
+                raise ValueError(f"invalid memory {self.memory_dir}: {report['errors']}")
+
+        self.retrieval_url = kwargs.pop("retrieval_url", None) or os.environ.get("RETRIEVAL_URL")
         # Trial dir is logs_dir.parent (Harbor passes trial_paths.agent_dir).
         self.trial_tag = logs_dir.parent.name or uuid.uuid4().hex[:12]
 
@@ -81,13 +110,20 @@ class _RetrievalArm:
 
     async def _setup_arm(self, environment: BaseEnvironment) -> None:
         if self.arm == "a1":
-            target = shlex.quote(self.corpus_target)
-            await environment.exec(f"rm -rf {target} && mkdir -p {target}", user="root", timeout_sec=60)
-            await environment.upload_dir(self.corpus_dir, self.corpus_target)
-            # read-only for everyone: the agent searches it, it must not edit it
-            await environment.exec(f"chmod -R a+rX,a-w {target}", user="root", timeout_sec=300)
+            await self._upload_read_only(environment, self.corpus_dir, self.corpus_target)
         if self.arm == "a2" and not self._NATIVE_MCP:
             await self._install_cli(environment)
+        if self.arm == "a4" and not self._NATIVE_MEMORY:
+            await self._upload_read_only(environment, self.memory_dir, REMOTE_MEMORY_DIR)
+
+    @staticmethod
+    async def _upload_read_only(environment: BaseEnvironment, src: Path | None, target: str) -> None:
+        assert src is not None
+        quoted = shlex.quote(target)
+        await environment.exec(f"rm -rf {quoted} && mkdir -p {quoted}", user="root", timeout_sec=60)
+        await environment.upload_dir(src, target)
+        # read-only for everyone: the agent reads it, it must not edit it
+        await environment.exec(f"chmod -R a+rX,a-w {quoted}", user="root", timeout_sec=300)
 
     async def _install_cli(self, environment: BaseEnvironment) -> None:
         token = os.environ.get("RETRIEVAL_PROXY_TOKEN")
@@ -116,21 +152,22 @@ class _RetrievalArm:
             raise RuntimeError("terminus-2 arm a2: task image has no python3 for the search_corpus CLI")
 
 
-class RetrievalClaudeCode(_RetrievalArm, ClaudeCode):
-    """Harbor's claude-code plus one retrieval arm. Web tools are off by default."""
+class RetrievalCodex(_RetrievalArm, MemoryCodex):
+    """Codex (FrontierMemory's MemoryCodex: memories feature on, web search off) plus one retrieval arm."""
 
     _NATIVE_MCP = True
+    _NATIVE_MEMORY = True
 
     def __init__(self, logs_dir: Path, *args: Any, **kwargs: Any) -> None:
         self._init_arm(logs_dir, kwargs)
-        kwargs.setdefault("disable_web_search", True)
         super().__init__(logs_dir, *args, **kwargs)
+        # Must be set before mcp_header_env (a cached property) is first read.
         self._extra_env.setdefault("RETRIEVAL_TRIAL_ID", self.trial_tag)
         self._check_mcp()
 
     @staticmethod
     def name() -> str:
-        return "retrieval-claude-code"
+        return "retrieval-codex"
 
     async def setup(self, environment: BaseEnvironment) -> None:
         await super().setup(environment)
@@ -138,12 +175,12 @@ class RetrievalClaudeCode(_RetrievalArm, ClaudeCode):
 
 
 class RetrievalTerminus2(_RetrievalArm, Terminus2):
-    """Harbor's terminus-2 plus one retrieval arm (a0, a1, a2 via the CLI shim)."""
+    """Harbor's terminus-2 plus one retrieval arm (a0, a1, a2 via the CLI shim, a4 via /memory)."""
+
+    _SUPPORTED_ARMS = ("a0", "a1", "a2", "a4")
 
     def __init__(self, logs_dir: Path, *args: Any, **kwargs: Any) -> None:
         self._init_arm(logs_dir, kwargs)
-        if self.arm == "a3":
-            raise ValueError("terminus-2 has no MCP client; run a3 (Nexus) with RetrievalClaudeCode")
         super().__init__(logs_dir, *args, **kwargs)
         self._check_mcp()
 
