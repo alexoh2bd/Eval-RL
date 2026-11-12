@@ -68,6 +68,21 @@ class _RetrievalArm:
     _NATIVE_MCP = False
     _NATIVE_MEMORY = False
     _SUPPORTED_ARMS = ARMS
+    _ARM_KWARGS = ("arm", "corpus_dir", "corpus_target", "retrieval_url", "memory_dir")
+
+    @classmethod
+    def parse_options(cls, kwargs=None, env=None):
+        """Drop the study's own kwargs before Harbor validates the rest.
+
+        ``harbor run`` preflights raw config kwargs through this before any
+        ``__init__`` pops them; the base model forbids unknown keys.
+        """
+        raw = dict(kwargs or {})
+        for key in cls._ARM_KWARGS:
+            if key == "memory_dir" and cls._NATIVE_MEMORY:
+                continue  # MemoryCodex declares memory_dir itself
+            raw.pop(key, None)
+        return super().parse_options(raw, env)
 
     def _init_arm(self, logs_dir: Path, kwargs: dict[str, Any]) -> None:
         arm = str(kwargs.pop("arm", "a0")).lower()

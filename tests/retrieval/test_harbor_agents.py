@@ -222,5 +222,8 @@ def test_generated_configs_instantiate_via_harbor_factory(tmp_path, monkeypatch)
         cfg = JobConfig.model_validate(raw).agents[0]
         # as Trial._init_agent does: job-level MCP servers are passed in explicitly
         extra = {"mcp_servers": cfg.mcp_servers} if cfg.mcp_servers else {}
+        # as `harbor run` does before queueing trials: raw kwargs through preflight
+        agent_cls = type(AgentFactory.create_agent_from_config(cfg, logs_dir=logs_dir(tmp_path), **extra))
+        agent_cls.preflight(dict(kw))
         agent = AgentFactory.create_agent_from_config(cfg, logs_dir=logs_dir(tmp_path), **extra)
         assert agent.arm == kw["arm"], path
