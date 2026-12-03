@@ -15,7 +15,6 @@ reached the deliverable.
     matter show --min-salience 2            # compact view to reload before drafting
     matter link L-003 L-017 --note "FEIS 60 vs BiOp ITS 50"
     matter audit /app/memo.docx             # which important entries are missing
-    matter stats
 
 Entry fields: id, kind, claim, values, src {doc, loc, quote}, topics, salience
 (1-3; 3 = must appear in the deliverable), vs (linked ids), status, note.
@@ -24,6 +23,8 @@ Entry fields: id, kind, claim, values, src {doc, loc, quote}, topics, salience
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fcntl
 import json
 import os
 import re
@@ -75,6 +76,16 @@ def save(path: Path, entries: list[dict]) -> None:
         for e in entries:
             fh.write(json.dumps(e, ensure_ascii=False) + "\n")
     os.replace(tmp, path)
+
+
+@contextlib.contextmanager
+def locked():
+    """Serialize read-modify-write of the ledger: the agent may run `matter add` calls in parallel."""
+    d = ledger_dir()
+    d.mkdir(parents=True, exist_ok=True)
+    with open(d / ".lock", "a") as fh:
+        fcntl.flock(fh, fcntl.LOCK_EX)
+        yield
 
 
 def next_id(entries: list[dict]) -> str:
@@ -190,9 +201,8 @@ def make_entry(raw: dict, entries: list[dict]) -> dict:
     claim = str(raw.get("claim", "")).strip()
     if not claim:
         raise ValueError("claim is required")
-    values = [str(v) for v in (raw.get("values") or raw.get("value") or []) if str(v).strip()]
-    if isinstance(raw.get("values"), str):
-        values = [raw["values"]]
+    vals = raw.get("values", raw.get("value")) or []
+    values = [str(v) for v in ([vals] if isinstance(vals, (str, int, float)) else vals) if str(v).strip()]
     if not values and kind != "rule":
         values = auto_values(claim)
     src = raw.get("src") or {}
@@ -223,24 +233,25 @@ def make_entry(raw: dict, entries: list[dict]) -> dict:
 
 def dedupe_key(e: dict) -> tuple:
     return (e["kind"], (e.get("src") or {}).get("doc", ""), (e.get("src") or {}).get("loc", ""),
-            tuple(sorted(str(classify_value(v)[1]) for v in e.get("values", []))), e["claim"].lower() if not e.get("values") else "")
+            tuple(sorted(str(classify_value(v)[1]) for v in e.get("values", []))), e["claim"].lower())
 
 
 def add_entries(raws: list[dict]) -> list[tuple[str, bool]]:
     path = ledger_dir() / LEDGER_NAME
-    entries = load(path)
-    keys = {dedupe_key(e): e["id"] for e in entries}
-    results = []
-    for raw in raws:
-        e = make_entry(raw, entries)
-        k = dedupe_key(e)
-        if k in keys:
-            results.append((keys[k], False))
-            continue
-        entries.append(e)
-        keys[k] = e["id"]
-        results.append((e["id"], True))
-    save(path, entries)
+    with locked():
+        entries = load(path)
+        keys = {dedupe_key(e): e["id"] for e in entries}
+        results = []
+        for raw in raws:
+            e = make_entry(raw, entries)
+            k = dedupe_key(e)
+            if k in keys:
+                results.append((keys[k], False))
+                continue
+            entries.append(e)
+            keys[k] = e["id"]
+            results.append((e["id"], True))
+        save(path, entries)
     return results
 
 
@@ -353,8 +364,6 @@ def main(argv: list[str] | None = None) -> int:
     au.add_argument("--json", action="store_true")
     au.add_argument("--max-show", type=int, default=40)
 
-    sub.add_parser("stats", help="counts by kind, topic and salience")
-
     args = p.parse_args(argv)
     path = ledger_dir() / LEDGER_NAME
     try:
@@ -376,16 +385,17 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 print("\n".join(fmt(e) for e in sel) or "(no entries)")
         elif args.cmd == "link":
-            entries = load(path)
-            by = {e["id"]: e for e in entries}
-            if args.a not in by or args.b not in by:
-                raise ValueError("unknown id")
-            for x, y in ((args.a, args.b), (args.b, args.a)):
-                if y not in by[x]["vs"]:
-                    by[x]["vs"].append(y)
-            if args.note:
-                by[args.a]["note"] = args.note
-            save(path, entries)
+            with locked():
+                entries = load(path)
+                by = {e["id"]: e for e in entries}
+                if args.a not in by or args.b not in by:
+                    raise ValueError("unknown id")
+                for x, y in ((args.a, args.b), (args.b, args.a)):
+                    if y not in by[x]["vs"]:
+                        by[x]["vs"].append(y)
+                if args.note:
+                    by[args.a]["note"] = args.note
+                save(path, entries)
             print(f"linked {args.a} <-> {args.b}")
         elif args.cmd == "audit":
             rep = audit([Path(d) for d in args.deliverables], args.min_salience)
@@ -406,16 +416,6 @@ def main(argv: list[str] | None = None) -> int:
                     print("RULES to confirm by reading the draft:")
                     for r in rep["rules_checklist"]:
                         print(f"  {r['id']} {r['claim']}")
-        elif args.cmd == "stats":
-            entries = load(path)
-            by_kind: dict[str, int] = {}
-            by_topic: dict[str, int] = {}
-            for e in entries:
-                by_kind[e["kind"]] = by_kind.get(e["kind"], 0) + 1
-                for t in e.get("topics", []):
-                    by_topic[t] = by_topic.get(t, 0) + 1
-            print(json.dumps({"n": len(entries), "by_kind": by_kind, "by_salience": {
-                s: sum(e["salience"] == s for e in entries) for s in (1, 2, 3)}, "by_topic": by_topic}, indent=1))
     except (ValueError, json.JSONDecodeError, OSError, KeyError, zipfile.BadZipFile) as exc:
         print(f"matter: error: {exc}", file=sys.stderr)
         return 2

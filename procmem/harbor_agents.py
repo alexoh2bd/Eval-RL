@@ -31,7 +31,6 @@ Kwargs (all optional):
   gate_deadline_sec   float; no new gate round starts after this many seconds of
                       run() (default 1500, i.e. 25 of the 30 min agent budget)
   compaction          default | preserve_specifics | ledger_aware (default: default)
-  auto_compact_token_limit  int, sets ``model_auto_compact_token_limit``
 
 Sub-arms (configs/procmem/): M1a ledger + advise, M1b ledger + block,
 M1c no ledger + preserve_specifics (does better compaction alone close the gap?).
@@ -63,7 +62,7 @@ AUDIT_GATES = ("none", "advise", "block")
 COMPACTIONS = ("default", "preserve_specifics", "ledger_aware")
 OWN_KWARGS = (
     "ledger", "audit_gate", "coverage_threshold", "max_gate_rounds", "gate_min_salience",
-    "gate_deadline_sec", "compaction", "auto_compact_token_limit",
+    "gate_deadline_sec", "compaction",
 )
 
 PRESERVE_SPECIFICS_PROMPT = """\
@@ -103,7 +102,7 @@ def gate_message(report: dict, round_no: int, max_rounds: int, max_items: int = 
     """Continuation prompt for a resumed Codex session after a failed audit."""
     lines = [
         f"Harness audit (round {round_no} of {max_rounds}): your deliverable is missing items you "
-        f"recorded in the matter ledger. Coverage is {report.get('coverage', 0):.0%} of entries with "
+        f"recorded in the matter ledger. Coverage is {(report.get('coverage') or 0):.0%} of entries with "
         f"salience >= {report.get('min_salience')}.",
         "",
         "For each item below, either work it into the deliverable where it belongs (with its specific "
@@ -155,8 +154,6 @@ class LedgerCodex(Codex):
             raise ValueError(f"compaction must be one of {COMPACTIONS}, got {self.compaction!r}")
         if self.compaction == "ledger_aware" and not self.ledger:
             raise ValueError("compaction=ledger_aware needs ledger=true")
-        limit = own.get("auto_compact_token_limit")
-        self.auto_compact_token_limit = int(limit) if limit is not None else None
         super().__init__(logs_dir, *args, **kwargs)
 
     @staticmethod
@@ -177,8 +174,6 @@ class LedgerCodex(Codex):
         prompt = self.compact_prompt()
         if prompt is not None:
             config["compact_prompt"] = prompt
-        if self.auto_compact_token_limit is not None:
-            config["model_auto_compact_token_limit"] = self.auto_compact_token_limit
         return config
 
     # ------------------------------------------------------------------ setup

@@ -26,15 +26,18 @@ def test_add_assigns_ids_and_dedupes(ledger, capsys):
     code, out, _ = run("add", "--kind", "figure", "--claim", "FEIS estimates 60 tortoises taken",
                        "--value", "60", "--src", "feis.docx:4.3", "--salience", "3", capsys=capsys)
     assert code == 0 and out.strip() == "L-001"
-    code, out, _ = run("add", "--kind", "figure", "--claim", "FEIS says sixty tortoises",
+    code, out, _ = run("add", "--kind", "figure", "--claim", "FEIS estimates 60 tortoises TAKEN",
                        "--value", "60", "--src", "feis.docx:4.3", capsys=capsys)
     assert "duplicate" in out
+    code, out, _ = run("add", "--kind", "figure", "--claim", "FEIS assumes 60 acres of habitat",
+                       "--value", "60", "--src", "feis.docx:4.3", capsys=capsys)
+    assert out.strip() == "L-002"  # same value and source, different fact: kept
     code, out, _ = run("add", "--kind", "figure", "--claim", "BiOp ITS authorizes 50", "--value", "50",
                        "--src", "biop.docx:ITS", "--vs", "L-001", capsys=capsys)
-    assert out.strip() == "L-002"
+    assert out.strip() == "L-003"
     e = entries(ledger)
-    assert [x["id"] for x in e] == ["L-001", "L-002"]
-    assert e[0]["src"] == {"doc": "feis.docx", "loc": "4.3"} and e[1]["vs"] == ["L-001"]
+    assert [x["id"] for x in e] == ["L-001", "L-002", "L-003"]
+    assert e[0]["src"] == {"doc": "feis.docx", "loc": "4.3"} and e[2]["vs"] == ["L-001"]
 
 
 def test_auto_values_and_validation(ledger, capsys):
@@ -61,6 +64,16 @@ def test_batch_show_filters_and_link(ledger, capsys, tmp_path):
     run("link", "L-001", "L-003", capsys=capsys)
     e = {x["id"]: x for x in entries(ledger)}
     assert e["L-001"]["vs"] == ["L-003"] and e["L-003"]["vs"] == ["L-001"]
+
+
+@pytest.mark.parametrize("raw,values", [
+    ({"value": "4,200 acres"}, ["4,200 acres"]),
+    ({"values": "5:1"}, ["5:1"]),
+    ({"values": 60}, ["60"]),
+    ({"value": ["60", "DTPA"]}, ["60", "DTPA"]),
+])
+def test_value_shapes(raw, values):
+    assert mc.make_entry({"kind": "figure", "claim": "c", **raw}, [])["values"] == values
 
 
 @pytest.mark.parametrize("value,kind,norm", [
