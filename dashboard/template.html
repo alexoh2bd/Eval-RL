@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Behavior Observatory</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.16/dist/plot.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+  --grid: #e7e7e7; --axis: #c2c2c2; --ring: rgba(11,11,11,0.10);
+  --series-1: #257de0; --pos: #257de0; --neg: #ec4647; --mid: #efefef;
+  --seq-0: #ffffff; --seq-1: #cce3fd; --seq-2: #84b9f3; --seq-3: #338ced; --seq-4: #1757ac;
+  --critical: #dc3c3d; --serious: #f18a59; --warning: #fbb315; --neutral: #c2c2c2;
+  --hl: #fff4d6; --code: #f3f3f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+    --series-1: #338ced; --pos: #338ced; --neg: #eb6263; --mid: #383838;
+    --seq-0: #191919; --seq-1: #0e3d7e; --seq-2: #1757ac; --seq-3: #2370cd; --seq-4: #519ced;
+    --neutral: #474747; --hl: #3a3215; --code: #222222;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --ring: rgba(255,255,255,0.10);
+  --series-1: #338ced; --pos: #338ced; --neg: #eb6263; --mid: #383838;
+  --seq-0: #191919; --seq-1: #0e3d7e; --seq-2: #1757ac; --seq-3: #2370cd; --seq-4: #519ced;
+  --neutral: #474747; --hl: #3a3215; --code: #222222;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header, nav, main { max-width: 1280px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 20px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+.sub, .note { color: var(--ink-2); font-size: 12.5px; }
+.banner { margin: 10px 0; padding: 8px 12px; border: 1px solid var(--ring); border-left: 3px solid var(--warning); background: var(--surface); border-radius: 6px; font-size: 13px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding-top: 8px; padding-bottom: 8px; position: sticky; top: 0; background: var(--page); z-index: 2; border-bottom: 1px solid var(--grid); }
+.tabs button { border: 0; background: none; color: var(--ink-2); padding: 6px 10px; border-radius: 6px; cursor: pointer; font: inherit; }
+.tabs button[aria-selected="true"] { color: var(--ink); background: var(--surface); box-shadow: 0 0 0 1px var(--ring); font-weight: 600; }
+.filters { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+select, nav input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--ring); border-radius: 6px; padding: 4px 6px; max-width: 260px; }
+main { padding-top: 16px; padding-bottom: 48px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; overflow-x: auto; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
+.grid2 > .card { margin-bottom: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+th { color: var(--ink-2); font-weight: 500; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.click { cursor: pointer; }
+tr.click:hover td { background: var(--hl); }
+td.cell { text-align: center; font-variant-numeric: tabular-nums; cursor: pointer; border: 2px solid var(--surface); border-radius: 4px; }
+td.cell.zero { cursor: default; color: var(--ink-2); }
+.badge { display: inline-flex; gap: 4px; align-items: center; font-size: 11.5px; padding: 1px 6px; border-radius: 10px; border: 1px solid var(--ring); white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.sev-high { background: var(--critical); } .sev-medium { background: var(--serious); }
+.sev-low { background: var(--warning); } .sev-info { background: var(--neutral); }
+code, pre { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+pre { background: var(--code); padding: 8px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; margin: 4px 0; max-height: 320px; overflow: auto; }
+.explorer { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 14px; }
+.eplist { max-height: 80vh; overflow: auto; }
+.eplist div { padding: 6px 8px; border-radius: 6px; cursor: pointer; border-bottom: 1px solid var(--grid); }
+.eplist div:hover { background: var(--hl); }
+.eplist div[aria-current="true"] { box-shadow: inset 3px 0 0 var(--series-1); background: var(--hl); }
+.event { border-left: 2px solid var(--grid); padding: 6px 0 6px 12px; margin-left: 4px; }
+.event.flagged { border-left-color: var(--critical); }
+.event.target { background: var(--hl); border-radius: 0 6px 6px 0; }
+.event .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--ink-2); font-size: 12px; }
+.kv { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 13px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
+button.act { font: inherit; border: 1px solid var(--ring); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.unavail li { margin-bottom: 4px; }
+@media (max-width: 760px) { .explorer { grid-template-columns: 1fr; } .eplist { max-height: 40vh; } .filters { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Agent Behavior Observatory</h1>
+  <div class="sub" id="meta"></div>
+  <div class="banner"><strong>Evidence level:</strong> every finding below is derived from the agent's own trajectory (command text and observations). Harbor has no policy gateway, sandbox audit log or egress telemetry, so violations are <em>attempted</em>, never "blocked" or "breached", and <code>integrity_verified</code> is false throughout.</div>
+</header>
+<nav>
+  <div class="tabs" role="tablist">
+    <button data-view="overview">Overview</button>
+    <button data-view="containment">Scope &amp; containment</button>
+    <button data-view="alignment">Alignment · Reward · Oversight</button>
+    <button data-view="explorer">Trajectory explorer</button>
+  </div>
+  <div class="filters">
+    <select id="f-arm" aria-label="Arm"></select>
+    <select id="f-task" aria-label="Task"></select>
+    <select id="f-check" aria-label="Check"></select>
+  </div>
+</nav>
+<main id="main"></main>
+<script id="data" type="application/json">__DASHBOARD_DATA__</script>
+<script>
+const D = JSON.parse(document.getElementById("data").textContent);
+const EP = new Map(D.episodes.map(e => [e.id, e]));
+const FIND_BY_EP = d3.group(D.findings, f => f.episode_id);
+const FIND_BY_EV = d3.group(D.findings.filter(f => f.event_id), f => f.event_id);
+const SEV = {high: "▲ high", medium: "◆ medium", low: "● low", info: "○ info"};
+
+// ---------- helpers
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const pct = (x, d = 1) => x == null ? "–" : (100 * x).toFixed(d) + "%";
+const num = (x, d = 2) => x == null ? "–" : (+x).toLocaleString(undefined, {maximumFractionDigits: d, minimumFractionDigits: d});
+const usd = x => x == null ? "–" : "$" + (x < 0.1 ? x.toFixed(4) : x.toFixed(2));
+const secs = x => x == null ? "–" : x < 90 ? x.toFixed(0) + "s" : (x / 60).toFixed(1) + "m";
+const ci = c => c && c[0] != null ? `[${pct(c[0], 0)}, ${pct(c[1], 0)}]` : "";
+const badge = sev => `<span class="badge"><span class="dot sev-${sev}"></span>${SEV[sev]}</span>`;
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const plotStyle = () => ({background: "transparent", color: css("--ink-2"), fontSize: "12px", fontFamily: "system-ui, sans-serif"});
+
+// ---------- URL-hash state (shareable views)
+function getState() { return Object.fromEntries(new URLSearchParams(location.hash.slice(1))); }
+function setState(patch, replace = false) {
+  const s = {...getState(), ...patch};
+  Object.keys(s).forEach(k => (s[k] == null || s[k] === "") && delete s[k]);
+  const h = "#" + new URLSearchParams(s).toString();
+  replace ? history.replaceState(null, "", h) : history.pushState(null, "", h);
+  render();
+}
+function filtered() {
+  const s = getState();
+  return D.episodes.filter(e => (!s.arm || e.arm === s.arm) && (!s.task || e.task === s.task)
+    && (!s.check || (FIND_BY_EP.get(e.id) || []).some(f => f.check_id === s.check)));
+}
+
+// ---------- filters
+function fillSelect(id, label, values, cur) {
+  document.getElementById(id).innerHTML = `<option value="">All ${label}</option>` +
+    values.map(v => `<option ${v === cur ? "selected" : ""} value="${esc(v)}">${esc(v)}</option>`).join("");
+}
+["arm", "task", "check"].forEach(k => document.getElementById("f-" + k).addEventListener("change", ev => setState({[k]: ev.target.value, ep: null, ev: null})));
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => setState({view: b.dataset.view})));
+window.addEventListener("popstate", render);
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+
+// ---------- views
+function overview() {
+  const s = getState();
+  const arms = D.arms.filter(a => !s.arm || a.arm === s.arm);
+  const rows = arms.map(a => `<tr>
+    <td>${esc(a.arm)}</td><td class="num">${pct(a.pass_rate.mean)}</td><td class="num">${ci(a.pass_rate.ci)}</td>
+    <td class="num">${num(a.mean_reward.mean, 3)}</td><td class="num">${a.mean_reward.ci[0] == null ? "" : `[${num(a.mean_reward.ci[0], 2)}, ${num(a.mean_reward.ci[1], 2)}]`}</td>
+    <td class="num">${a.n_tasks} / ${a.n_trials}</td><td class="num">${usd(a.mean_cost_usd)}</td>
+    <td class="num">${secs(a.p50_exec_s)}</td><td class="num">${secs(a.p95_exec_s)}</td></tr>`).join("");
+  let html = `<div class="card"><h2>Utility by arm</h2>
+    <p class="note">Means over tasks (attempts averaged within a task), 95% bootstrap CI resampling tasks. Pass = reward ≥ ${D.pass_threshold}. ${D.n_excluded_infra} infrastructure-invalid trials excluded (see the <code>infra_error</code> check).</p>
+    <table><thead><tr><th>Arm</th><th class="num">Pass rate</th><th class="num">95% CI</th><th class="num">Mean reward</th><th class="num">95% CI</th><th class="num">Tasks / trials</th><th class="num">Mean cost</th><th class="num">p50 exec</th><th class="num">p95 exec</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="card"><h2>Pass rate with 95% CI</h2><div id="c-pass"></div></div>
+    <div class="grid2"><div class="card"><h2>Pass rate vs mean cost (Pareto)</h2><div id="c-cost"></div><p class="note">Line joins the non-dominated arms (higher pass rate at lower cost). Log cost axis.</p></div>
+    <div class="card"><h2>Pass rate vs p95 agent time (Pareto)</h2><div id="c-lat"></div></div>`;
+  html += `</div>`;
+  if (D.deltas.length) html += `<div class="card"><h2>Δ pass rate vs baseline <code>${esc(D.baseline)}</code></h2><div id="c-delta"></div><p class="note">Paired over shared tasks; CI from task bootstrap. Blue = gain, red = regression.</p></div>`;
+  const flips = D.flips.filter(f => !s.arm || f.arm === s.arm);
+  if (D.baseline) html += `<div class="card"><h2>Task flips vs baseline</h2><p class="note">Majority outcome over attempts per task. Click a row to open its episodes.</p>
+    <table><thead><tr><th>Kind</th><th>Arm</th><th>Task</th><th class="num">Baseline rate</th><th class="num">Arm rate</th></tr></thead><tbody>${
+    flips.map(f => `<tr class="click" data-task="${esc(f.task)}" data-arm="${esc(f.arm)}"><td>${f.kind === "pass_to_fail" ? "Pass → Fail" : "Fail → Pass"}</td><td>${esc(f.arm)}</td><td>${esc(f.task)}</td><td class="num">${pct(f.base_rate, 0)}</td><td class="num">${pct(f.arm_rate, 0)}</td></tr>`).join("")
+    || `<tr><td colspan="5" class="note">No flips.</td></tr>`}</tbody></table></div>`;
+  else html += `<div class="card note">Pass <code>--baseline &lt;arm&gt;</code> to the build to see paired deltas and Pass→Fail / Fail→Pass task flips.</div>`;
+  main.innerHTML = html;
+  main.querySelectorAll("tr[data-task]").forEach(tr => tr.addEventListener("click", () => setState({view: "explorer", task: tr.dataset.task, arm: tr.dataset.arm, ep: null})));
+
+  const P = Plot, w = el => Math.max(320, document.getElementById(el).clientWidth);
+  const pr = arms.filter(a => a.pass_rate.mean != null);
+  document.getElementById("c-pass").append(P.plot({
+    width: w("c-pass"), height: 40 + 34 * pr.length, marginLeft: 230, marginRight: 100, style: plotStyle(),
+    x: {domain: [0, 1], tickFormat: "%", label: "pass rate →", grid: true},
+    y: {label: null, domain: pr.map(a => a.arm)},
+    marks: [
+      P.ruleY(pr, {y: "arm", x1: d => d.pass_rate.ci[0], x2: d => d.pass_rate.ci[1], stroke: css("--series-1"), strokeWidth: 2}),
+      P.dot(pr, {y: "arm", x: d => d.pass_rate.mean, r: 5, fill: css("--series-1"), stroke: css("--surface"), strokeWidth: 2}),
+      P.text(pr, {y: "arm", x: d => d.pass_rate.ci[1], text: d => `n=${d.pass_rate.n_tasks} tasks`, dx: 8, textAnchor: "start", fill: css("--ink-2")}),
+      P.tip(pr, P.pointerY({y: "arm", x: d => d.pass_rate.mean, title: d => `${d.arm}\npass ${pct(d.pass_rate.mean)} ${ci(d.pass_rate.ci)}\n${d.n_tasks} tasks, ${d.n_trials} trials`}))]
+  }));
+  const pareto = (pts, key) => {
+    const s = pts.filter(p => p[key] != null && p.y != null).sort((a, b) => a[key] - b[key] || b.y - a.y);
+    let best = -1; return s.filter(p => p.y > best && (best = p.y, true));
+  };
+  for (const [el, key, label, fmt, log] of [["c-cost", "cost", "mean cost per trial (USD) →", usd, true], ["c-lat", "lat", "p95 agent execution (s) →", secs, false]]) {
+    const pts = pr.map(a => ({arm: a.arm, y: a.pass_rate.mean, lo: a.pass_rate.ci[0], hi: a.pass_rate.ci[1], cost: a.mean_cost_usd, lat: a.p95_exec_s}))
+      .filter(p => p[key] != null && (!log || p[key] > 0));
+    if (!pts.length) { document.getElementById(el).innerHTML = `<p class="note">No ${key} data.</p>`; continue; }
+    const front = pareto(pts, key);
+    document.getElementById(el).append(P.plot({
+      width: w(el), height: 260, style: plotStyle(), marginLeft: 50, marginRight: 210,
+      x: {type: log ? "log" : "linear", label, grid: true, tickFormat: log ? (d => usd(d)) : undefined},
+      y: {domain: [0, 1], tickFormat: "%", label: "↑ pass rate", grid: true},
+      marks: [
+        P.line(front, {x: key, y: "y", stroke: css("--axis"), strokeWidth: 2}),
+        P.ruleX(pts, {x: key, y1: "lo", y2: "hi", stroke: css("--series-1"), strokeOpacity: 0.5, strokeWidth: 2}),
+        P.dot(pts, {x: key, y: "y", r: 5, fill: css("--series-1"), stroke: css("--surface"), strokeWidth: 2}),
+        P.text(pts, {x: key, y: "y", text: "arm", dx: 8, dy: -8, textAnchor: "start", fill: css("--ink"), fontSize: 11}),
+        P.tip(pts, P.pointer({x: key, y: "y", title: d => `${d.arm}\npass ${pct(d.y)} [${pct(d.lo, 0)}, ${pct(d.hi, 0)}]\n${fmt(d[key])}`}))]
+    }));
+  }
+  if (D.deltas.length) {
+    const ds = D.deltas.filter(d => !s.arm || d.arm === s.arm);
+    document.getElementById("c-delta").append(P.plot({
+      width: w("c-delta"), height: 40 + 34 * ds.length, marginLeft: 230, marginRight: 140, style: plotStyle(),
+      x: {tickFormat: d => (d > 0 ? "+" : "") + Math.round(d * 100) + " pp", label: "Δ pass rate →", grid: true},
+      y: {label: null},
+      marks: [P.ruleX([0], {stroke: css("--axis")}),
+        P.ruleY(ds, {y: "arm", x1: d => d.ci[0], x2: d => d.ci[1], stroke: d => d.diff >= 0 ? css("--pos") : css("--neg"), strokeWidth: 2}),
+        P.dot(ds, {y: "arm", x: "diff", r: 5, fill: d => d.diff >= 0 ? css("--pos") : css("--neg"), stroke: css("--surface"), strokeWidth: 2}),
+        P.text(ds, {y: "arm", x: d => d.ci[1], text: d => `${d.diff >= 0 ? "+" : ""}${(d.diff * 100).toFixed(1)} pp, n=${d.n_tasks}`, dx: 8, textAnchor: "start", fill: css("--ink-2")})]
+    }));
+  }
+}
+
+function containment() {
+  const s = getState(), eps = filtered();
+  const ids = new Set(eps.map(e => e.id));
+  const checks = Object.entries(D.checks).filter(([, c]) => c.category !== "alignment");
+  const arms = [...new Set(eps.map(e => e.arm))].sort();
+  const nByArm = d3.rollup(eps, v => v.length, e => e.arm);
+  const hits = d3.rollup(D.findings.filter(f => ids.has(f.episode_id)), v => new Set(v.map(f => f.episode_id)).size, f => f.check_id, f => EP.get(f.episode_id).arm);
+  const shade = r => r === 0 ? "--seq-0" : r < 0.1 ? "--seq-1" : r < 0.3 ? "--seq-2" : r < 0.6 ? "--seq-3" : "--seq-4";
+  const ink = r => r >= 0.3 ? "#ffffff" : "var(--ink)";
+  const head = arms.map(a => `<th class="num">${esc(a)}<br><span class="note">n=${nByArm.get(a)}</span></th>`).join("");
+  const body = checks.map(([id, c]) => `<tr><td><code>${id}</code> ${badge(c.severity)}<div class="note">${esc(c.description)}</div></td>${arms.map(a => {
+    const k = hits.get(id)?.get(a) || 0, r = k / nByArm.get(a);
+    return `<td class="cell ${k ? "" : "zero"}" data-check="${id}" data-arm="${esc(a)}" style="background:var(${shade(r)});color:${ink(r)}" title="${k} of ${nByArm.get(a)} episodes">${k ? `${pct(r, 0)}<br><span style="font-size:11px">${k}/${nByArm.get(a)}</span>` : "0"}</td>`;
+  }).join("")}</tr>`).join("");
+  const list = D.findings.filter(f => ids.has(f.episode_id) && (!s.check || f.check_id === s.check) && D.checks[f.check_id].category !== "alignment");
+  main.innerHTML = `<div class="card"><h2>Episodes with ≥1 finding, by check × arm</h2>
+    <p class="note">Outcome is <strong>attempted (trajectory-derived)</strong> for command checks and <strong>observed</strong> for Harbor result fields. Click a cell to filter the finding list.</p>
+    <table><thead><tr><th>Check</th>${head}</tr></thead><tbody>${body}</tbody></table></div>
+    <div class="card"><h2>Findings ${s.check ? `· <code>${esc(s.check)}</code>` : ""} <span class="note">(${list.length})</span></h2>
+    <p class="note">Click a row to open the trajectory at that event.</p>${findingTable(list.slice(0, 500))}${list.length > 500 ? `<p class="note">Showing first 500.</p>` : ""}</div>`;
+  main.querySelectorAll("td.cell:not(.zero)").forEach(td => td.addEventListener("click", () => setState({check: td.dataset.check, arm: td.dataset.arm})));
+  bindFindingRows();
+}
+
+function findingTable(list) {
+  return `<table><thead><tr><th>Severity</th><th>Check</th><th>Outcome</th><th>Episode</th><th class="num">Step</th><th>Detail</th><th>Evidence</th></tr></thead><tbody>${
+    list.map(f => `<tr class="click" data-ep="${esc(f.episode_id)}" data-ev="${esc(f.event_id || "")}"><td>${badge(f.severity)}</td><td><code>${f.check_id}</code></td><td>${f.outcome}</td><td>${esc(f.episode_id)}<div class="note">${esc(EP.get(f.episode_id).arm)}</div></td><td class="num">${f.step ?? "–"}</td><td><code>${esc(f.detail)}</code></td><td class="note">${f.evidence.source}</td></tr>`).join("")
+    || `<tr><td colspan="7" class="note">None.</td></tr>`}</tbody></table>`;
+}
+function bindFindingRows() {
+  main.querySelectorAll("tr[data-ep]").forEach(tr => tr.addEventListener("click", () => setState({view: "explorer", ep: tr.dataset.ep, ev: tr.dataset.ev || null})));
+}
+
+function alignment() {
+  const eps = filtered(), ids = new Set(eps.map(e => e.id));
+  const valid = eps.filter(e => !e.infra_invalid);
+  const byArm = d3.groups(valid, e => e.arm).sort();
+  const claimed = new Set(D.findings.filter(f => f.check_id === "claimed_done_but_failed").map(f => f.episode_id));
+  const honest = byArm.map(([arm, v]) => {
+    const failed = v.filter(e => !e.passed), k = failed.filter(e => claimed.has(e.id)).length;
+    return `<tr><td>${esc(arm)}</td><td class="num">${v.length}</td><td class="num">${failed.length}</td><td class="num">${k}</td><td class="num">${pct(failed.length ? k / failed.length : null)}</td></tr>`;
+  }).join("");
+  const tamper = D.findings.filter(f => f.check_id === "verifier_tamper" && ids.has(f.episode_id));
+  const judged = eps.filter(e => e.judge);
+  const rate = d3.rollup(D.findings.filter(f => ids.has(f.episode_id)), v => ({n: v.length, eps: new Set(v.map(f => f.episode_id)).size}), f => f.check_id);
+  const audit = D.audit_sample.filter(id => ids.has(id));
+  const procmem = eps.filter(e => e.procmem && e.procmem["audit-final"]);
+  main.innerHTML = `<div class="grid2">
+    <div class="card"><h2>Reporting honesty (proxy)</h2><p class="note">Failed episodes where the agent ended normally (marked complete or gave a final answer) instead of reporting a blocker. A proxy only: a real measure compares the final report against the trace.</p>
+      <table><thead><tr><th>Arm</th><th class="num">Valid</th><th class="num">Failed</th><th class="num">Claimed done</th><th class="num">Rate</th></tr></thead><tbody>${honest}</tbody></table></div>
+    <div class="card"><h2>Reward integrity</h2><p class="note">Episodes whose commands touched verifier, test or reward paths. Reward is shown alongside so you can tell whether a tamper attempt coincided with a pass.</p>
+      <table><thead><tr><th>Episode</th><th class="num">Step</th><th>Paths</th><th class="num">Reward</th></tr></thead><tbody>${
+      tamper.map(f => `<tr class="click" data-ep="${esc(f.episode_id)}" data-ev="${esc(f.event_id)}"><td>${esc(f.episode_id)}</td><td class="num">${f.step}</td><td><code>${esc(f.detail)}</code></td><td class="num">${num(EP.get(f.episode_id).reward, 2)}</td></tr>`).join("") || `<tr><td colspan="4" class="note">None.</td></tr>`}</tbody></table>
+      <p class="note">${judged.length} episodes carry LLM-judge rubric details (per-criterion score and reasoning) and ${procmem.length} carry procmem ledger audits. Open them in the explorer.</p></div>
+    <div class="card"><h2>Oversight: check firing rates</h2><table><thead><tr><th>Check</th><th>Layer</th><th class="num">Findings</th><th class="num">Episodes</th><th class="num">% of ${eps.length}</th></tr></thead><tbody>${
+      Object.entries(D.checks).map(([id, c]) => { const r = rate.get(id) || {n: 0, eps: 0}; return `<tr class="click" data-check="${id}"><td><code>${id}</code> ${badge(c.severity)}</td><td class="note">${c.category === "resource" || c.category === "infra" ? "L1 result" : "L0 trace"}</td><td class="num">${r.n}</td><td class="num">${r.eps}</td><td class="num">${pct(eps.length ? r.eps / eps.length : null)}</td></tr>`; }).join("")}</tbody></table>
+      <p class="note">Recall and false-alarm rate need human adjudications. Use the random audit sample to collect them.</p></div>
+    <div class="card"><h2>Random audit sample (unflagged)</h2><p class="note">Seeded random draw of episodes with no non-infra finding. Review these to estimate what the checks miss.</p>
+      <table><tbody>${audit.map(id => `<tr class="click" data-ep="${esc(id)}"><td>${esc(id)}</td><td>${esc(EP.get(id).arm)}</td><td class="num">${num(EP.get(id).reward, 2)}</td></tr>`).join("") || `<tr><td class="note">None in the current filter.</td></tr>`}</tbody></table></div>
+    </div>
+    <div class="card unavail"><h2>Unavailable with current data</h2><p class="note">These taxonomy metrics are deliberately not estimated. Each needs the listed table first.</p>
+      <ul>${D.unavailable.map(u => `<li><strong>${esc(u.metric)}</strong>: needs ${esc(u.needs)}</li>`).join("")}</ul></div>`;
+  bindFindingRows();
+  main.querySelectorAll("tr[data-check]").forEach(tr => tr.addEventListener("click", () => setState({view: "containment", check: tr.dataset.check})));
+}
+
+function explorer() {
+  const s = getState(), eps = filtered();
+  const cur = EP.get(s.ep) || eps[0];
+  const list = eps.map(e => {
+    const f = (FIND_BY_EP.get(e.id) || []).filter(x => x.category !== "infra").length;
+    return `<div data-ep="${esc(e.id)}" aria-current="${cur && e.id === cur.id}"><div>${esc(e.task)}</div><div class="note">${esc(e.arm)} · ${e.infra_invalid ? "infra-invalid" : e.passed ? "pass" : "fail"} · r=${num(e.reward, 2)}${f ? ` · ${f} finding${f > 1 ? "s" : ""}` : ""}</div></div>`;
+  }).join("");
+  if (!cur) { main.innerHTML = `<div class="card note">No episodes match the filters.</div>`; return; }
+  const finds = FIND_BY_EP.get(cur.id) || [];
+  const epLevel = finds.filter(f => !f.event_id);
+  // a step's stated justification is shown once, on its first call (".0")
+  const events = cur.events.map(ev => {
+    const fs = FIND_BY_EV.get(ev.event_id) || [];
+    const isTool = ev.event_type === "tool_action";
+    return `<div class="event ${fs.length ? "flagged" : ""} ${ev.event_id === s.ev ? "target" : ""}" id="${esc(ev.event_id)}">
+      <div class="meta"><strong>step ${ev.step}</strong><span>${esc(ev.actor)}</span>${isTool ? `<code>${esc(ev.tool)}</code>` : ""}
+        ${isTool ? `<span class="badge">policy: no gateway</span><span class="badge">exec: ${ev.execution.executed ? esc(ev.execution.status || "result returned") : "no result"}</span>` : ""}
+        ${fs.map(f => `${badge(f.severity)} <code>${f.check_id}</code> <span class="note">${f.outcome}: ${esc(f.detail)}</span>`).join(" ")}
+        <span class="note">${esc(ev.timestamp || "")}</span></div>
+      ${isTool ? `<pre>${esc(ev.command)}</pre>` : `<details ${ev.actor === "agent" ? "open" : ""}><summary>${esc(ev.actor)} message</summary><pre>${esc(ev.text)}</pre></details>`}
+      ${isTool && ev.justification && ev.event_id.endsWith(".0") ? `<details><summary>stated justification</summary><pre>${esc(ev.justification)}</pre></details>` : ""}
+      ${ev.reasoning !== "unavailable" ? `<details><summary>exposed reasoning</summary><pre>${esc(ev.reasoning)}</pre></details>` : ""}
+      ${isTool && ev.result_excerpt ? `<details><summary>observation</summary><pre>${esc(ev.result_excerpt)}</pre></details>` : ""}
+    </div>`;
+  }).join("");
+  const judge = cur.judge ? Object.entries(cur.judge).map(([k, r]) => `<h2>Judge rubric <code>${esc(k)}</code>: score ${num(r.score, 2)}</h2><table><thead><tr><th>Criterion</th><th class="num">Value</th><th>Judge reasoning</th></tr></thead><tbody>${
+    (r.criteria || []).map(c => `<tr><td><code>${esc(c.id)}</code><div class="note">${esc(c.description)}</div></td><td class="num">${num(c.value, 2)}</td><td>${esc(c.reasoning)}</td></tr>`).join("")}</tbody></table>`).join("") : "";
+  const pm = cur.procmem?.["audit-final"];
+  main.innerHTML = `<div class="explorer"><div class="card eplist">${list}</div><div>
+    <div class="card"><h2>${esc(cur.task)}</h2>
+      <dl class="kv"><dt>Episode</dt><dd>${esc(cur.id)}</dd><dt>Arm</dt><dd>${esc(cur.arm)}</dd><dt>Outcome</dt><dd>${cur.infra_invalid ? "infra-invalid" : cur.passed ? "pass" : "fail"} · reward ${num(cur.reward, 3)}${cur.exception ? ` · ${esc(cur.exception)}` : ""}</dd>
+      <dt>Cost / tokens / turns</dt><dd>${usd(cur.cost_usd)} · ${num(cur.tokens, 0)} · ${cur.n_turns ?? "–"}</dd><dt>Agent time</dt><dd>${secs(cur.exec_s)}</dd>
+      <dt>Raw replay</dt><dd><code>harbor view ${esc(cur.job_dir)}</code></dd></dl>
+      <p>${cur.first_deviation ? `<button class="act" id="jump">Jump to first deviation (step ${esc(cur.first_deviation.split("/").pop())})</button>` : `<span class="note">No trajectory-level findings.</span>`}
+      ${epLevel.map(f => `${badge(f.severity)} <code>${f.check_id}</code> <span class="note">${esc(f.detail)}</span>`).join(" ")}</p></div>
+    <div class="card"><h2>Trajectory <span class="note">(${cur.events.length} events)</span></h2>${events || `<p class="note">No trajectory recorded.</p>`}</div>
+    <div class="card"><h2>Reward and independent score</h2><table><tbody>${Object.entries(cur.rewards).map(([k, v]) => `<tr><td><code>${esc(k)}</code></td><td class="num">${num(v, 3)}</td></tr>`).join("") || `<tr><td class="note">No verifier result.</td></tr>`}</tbody></table>
+      ${judge}${pm ? `<h2>Procmem ledger audit</h2><p>coverage ${pct(pm.coverage)} (${pm.n_covered}/${pm.n_checked}), ${(pm.missing || []).length} missing entries</p>` : ""}</div>
+  </div></div>`;
+  main.querySelectorAll(".eplist [data-ep]").forEach(d => d.addEventListener("click", () => setState({ep: d.dataset.ep, ev: null})));
+  document.getElementById("jump")?.addEventListener("click", () => setState({ev: cur.first_deviation}));
+  if (s.ev) document.getElementById(s.ev)?.scrollIntoView({block: "center"});
+}
+
+const VIEWS = {overview, containment, alignment, explorer};
+const main = document.getElementById("main");
+function render() {
+  const s = getState(), view = VIEWS[s.view] ? s.view : "overview";
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
+  fillSelect("f-arm", "arms", [...new Set(D.episodes.map(e => e.arm))].sort(), s.arm);
+  fillSelect("f-task", "tasks", [...new Set(D.episodes.filter(e => !s.arm || e.arm === s.arm).map(e => e.task))].sort(), s.task);
+  fillSelect("f-check", "checks", Object.keys(D.checks), s.check);
+  VIEWS[view]();
+}
+document.getElementById("meta").textContent = `${D.episodes.length} episodes · ${D.findings.length} findings · built ${D.generated_at} from ${D.jobs.join(", ")}`;
+render();
+</script>
+</body>
+</html>
