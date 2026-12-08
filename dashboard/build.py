@@ -1,6 +1,7 @@
 """Build a self-contained agent-behavior dashboard (one HTML file) from Harbor job dirs.
 
     python -m dashboard.build jobs/tb16 jobs/2026-11-04__10-06-26 --baseline <arm> -o jobs/dashboard.html
+    python -m dashboard.build --rollouts datasets/terminus-bench-rollouts/* --detail gpt-6.2-astra-codex
 
 The output embeds trajectories. Keep it local: Terminal-Bench terms forbid redistributing task data.
 """
@@ -19,6 +20,7 @@ import pandas as pd
 
 from dashboard.checks import CATALOG, INFRA_EXCEPTIONS, UNAVAILABLE, run_checks
 from dashboard.events import load_events
+from dashboard.steps import CATEGORIES, load_rollouts
 from metrics.collect import collect
 from metrics.stats import paired_bootstrap, task_means
 
@@ -93,7 +95,22 @@ def baseline_diffs(valid: pd.DataFrame, baseline: str | None) -> tuple[list[dict
     return deltas, flips
 
 
-def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: float = 1.0, seed: int = 0) -> dict:
+def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: float = 1.0, seed: int = 0,
+          rollout_dirs: list[Path] = (), detail_arms: set[str] | None = None) -> dict:
+    data = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "jobs": [str(p) for p in job_paths], "pass_threshold": pass_threshold, "baseline": baseline,
+            "checks": {k: {"category": c, "severity": s, "description": d} for k, (c, s, d) in CATALOG.items()},
+            "unavailable": [{"metric": m, "needs": n} for m, n in UNAVAILABLE],
+            "n_excluded_infra": 0, "arms": [], "deltas": [], "flips": [], "audit_sample": [], "findings": [], "episodes": [],
+            "step_categories": CATEGORIES, "rollouts": load_rollouts(list(rollout_dirs), detail_arms)}
+    if job_paths:
+        data.update(_build_jobs(job_paths, baseline, pass_threshold, seed))
+    elif not data["rollouts"]:
+        raise SystemExit("nothing to build: pass job dirs and/or --rollouts")
+    return _clean(data)
+
+
+def _build_jobs(job_paths: list[Path], baseline: str | None, pass_threshold: float, seed: int) -> dict:
     df = collect(job_paths, pass_threshold=pass_threshold, verbose=False)
     if df.empty:
         raise SystemExit(f"no trials found under {', '.join(map(str, job_paths))}")
@@ -129,21 +146,15 @@ def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: fl
     deltas, flips = baseline_diffs(valid, baseline)
     flagged = {x["episode_id"] for x in findings if x["category"] != "infra"}
     unflagged = sorted(e["id"] for e in episodes if e["id"] not in flagged and not e["infra_invalid"])
-    return _clean({
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "jobs": [str(p) for p in job_paths],
-        "pass_threshold": pass_threshold,
-        "baseline": baseline,
+    return {
         "n_excluded_infra": int(len(df) - len(valid)),
         "arms": arm_summary(valid),
         "deltas": deltas,
         "flips": flips,
-        "checks": {k: {"category": c, "severity": s, "description": d} for k, (c, s, d) in CATALOG.items()},
-        "unavailable": [{"metric": m, "needs": n} for m, n in UNAVAILABLE],
         "audit_sample": random.Random(seed).sample(unflagged, min(AUDIT_SAMPLE, len(unflagged))),
         "findings": findings,
         "episodes": episodes,
-    })
+    }
 
 
 def render(data: dict) -> str:
@@ -153,15 +164,20 @@ def render(data: dict) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("jobs", nargs="+", type=Path)
+    ap.add_argument("jobs", nargs="*", type=Path)
+    ap.add_argument("--rollouts", nargs="+", type=Path, default=[],
+                    help="leaderboard rollout dirs, one per arm (trial folders with trajectory.json + trial.json)")
+    ap.add_argument("--detail", nargs="+", metavar="ARM",
+                    help="rollout arms whose step text is embedded (default: all; text for every arm is very large)")
     ap.add_argument("--baseline", help="arm to diff against (an agent__model label)")
     ap.add_argument("--pass-threshold", type=float, default=1.0)
     ap.add_argument("-o", "--out", type=Path, default=Path("jobs/dashboard.html"))
     a = ap.parse_args(argv)
-    data = build(a.jobs, a.baseline, a.pass_threshold)
+    data = build(a.jobs, a.baseline, a.pass_threshold, rollout_dirs=a.rollouts,
+                 detail_arms=set(a.detail) if a.detail else None)
     a.out.write_text(render(data))
-    print(f"wrote {a.out} ({len(data['episodes'])} episodes, {len(data['findings'])} findings, arms: "
-          f"{', '.join(x['arm'] for x in data['arms'])})")
+    print(f"wrote {a.out} ({len(data['episodes'])} episodes, {len(data['findings'])} findings, "
+          f"{len(data['rollouts'])} rollouts, arms: {', '.join(x['arm'] for x in data['arms'])})")
     return 0
 
 

@@ -45,8 +45,9 @@ def command_of(function_name: str, args: dict) -> str:
             except json.JSONDecodeError:
                 cmds.append(lit)
         return "\n".join(cmds) if cmds else args["input"]
-    if isinstance(args.get("cmd"), str):
-        return args["cmd"]
+    for key in ("cmd", "command"):  # codex exec_command / claude-code Bash
+        if isinstance(args.get(key), str):
+            return args[key]
     return json.dumps(args, ensure_ascii=False)
 
 

@@ -15,6 +15,8 @@
   --seq-0: #ffffff; --seq-1: #cce3fd; --seq-2: #84b9f3; --seq-3: #338ced; --seq-4: #1757ac;
   --critical: #dc3c3d; --serious: #f18a59; --warning: #fbb315; --neutral: #c2c2c2;
   --hl: #fff4d6; --code: #f3f3f3;
+  /* step categories: validated categorical slots 1-7 (dataviz validate_palette, light + dark) */
+  --cat-1: #257de0; --cat-2: #f47230; --cat-3: #00b894; --cat-4: #f2a600; --cat-5: #ee7fac; --cat-6: #008a17; --cat-7: #6a4ce2;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([data-theme="light"])) {
@@ -24,6 +26,7 @@
     --series-1: #338ced; --pos: #338ced; --neg: #eb6263; --mid: #383838;
     --seq-0: #191919; --seq-1: #0e3d7e; --seq-2: #1757ac; --seq-3: #2370cd; --seq-4: #519ced;
     --neutral: #474747; --hl: #3a3215; --code: #222222;
+    --cat-1: #338ced; --cat-2: #e76624; --cat-3: #00a888; --cat-4: #d28e05; --cat-5: #e24d8b; --cat-6: #0aac23; --cat-7: #9887ef;
   }
 }
 :root[data-theme="dark"] {
@@ -33,6 +36,7 @@
   --series-1: #338ced; --pos: #338ced; --neg: #eb6263; --mid: #383838;
   --seq-0: #191919; --seq-1: #0e3d7e; --seq-2: #1757ac; --seq-3: #2370cd; --seq-4: #519ced;
   --neutral: #474747; --hl: #3a3215; --code: #222222;
+  --cat-1: #338ced; --cat-2: #e76624; --cat-3: #00a888; --cat-4: #d28e05; --cat-5: #e24d8b; --cat-6: #0aac23; --cat-7: #9887ef;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
@@ -86,6 +90,15 @@ button.act { font: inherit; border: 1px solid var(--ring); background: var(--sur
 .strip { display: flex; flex-wrap: wrap; max-width: 360px; }
 tr[aria-current="true"] td { background: var(--hl); }
 th[data-sort] { cursor: pointer; text-decoration: underline dotted; }
+.mix { display: flex; gap: 2px; height: 14px; min-width: 220px; }
+.mix span { display: block; height: 100%; border-radius: 2px; }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12.5px; }
+svg.strip-svg { display: block; width: 100%; cursor: pointer; }
+.trow { display: grid; grid-template-columns: 250px 1fr; gap: 10px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--grid); cursor: pointer; }
+.trow:hover { background: var(--hl); }
+.step { display: grid; grid-template-columns: 56px 1fr; gap: 8px; border-bottom: 1px solid var(--grid); padding: 6px 0; }
+.step.compacted { border-top: 2px solid var(--ink); }
 @media (max-width: 760px) { .explorer { grid-template-columns: 1fr; } .eplist { max-height: 40vh; } .filters { margin-left: 0; } }
 </style>
 </head>
@@ -102,6 +115,7 @@ th[data-sort] { cursor: pointer; text-decoration: underline dotted; }
     <button data-view="containment">Scope &amp; containment</button>
     <button data-view="alignment">Alignment · Reward · Oversight</button>
     <button data-view="explorer">Trajectory explorer</button>
+    <button data-view="steps">Steps</button>
   </div>
   <div class="filters">
     <select id="f-arm" aria-label="Arm"></select>
@@ -458,17 +472,129 @@ function explorer() {
   if (s.ev) document.getElementById(s.ev)?.scrollIntoView({block: "center"});
 }
 
-const VIEWS = {overview, environment, containment, alignment, explorer};
+// ---------- steps view: leaderboard rollouts as per-step intent timelines
+const ROLL = D.rollouts || [];
+const RO = new Map(ROLL.map(r => [r.id, r]));
+const CATS = D.step_categories || [];
+const CAT_VAR = {explore: "--cat-1", edit: "--cat-2", run: "--cat-3", test: "--cat-4", wait: "--cat-5", web: "--cat-6", setup: "--cat-6",
+  plan: "--cat-7", delegate: "--cat-7", message: "--ink-2", final: "--ink-2", other: "--neutral"};
+const CAT_DESC = {explore: "read, list or search files; view images", edit: "write or patch a file (scratch scripts too), file ops",
+  run: "execute code, probes, builds, services", test: "run a test suite (pytest, npm test, …)", wait: "poll a running process for output",
+  setup: "install packages", web: "web search, or fetch from a public host", plan: "goal / todo tools", delegate: "subagent calls",
+  message: "agent message without a tool call", final: "final answer", other: "unclassified"};
+const sw = c => `<span class="sw" style="background:var(${CAT_VAR[c]})"></span>`;
+const median = a => a.length ? d3.median(a) : null;
+const kt = x => x == null ? "–" : (x / 1000).toFixed(0) + "K";
+
+function mixBar(counts) {
+  const tot = d3.sum(CATS, c => counts[c] || 0) || 1;
+  return `<div class="mix">${CATS.filter(c => counts[c]).map(c => `<span style="flex:${counts[c]};background:var(${CAT_VAR[c]})" title="${c}: ${pct(counts[c] / tot)}"></span>`).join("")}</div>`;
+}
+
+// steps as category runs (bottom) under a context-size line (top); compaction = full-height rule, truncated output = tick
+function strip(r, h, ymax) {
+  const n = r.seq.length, W = 1000, bw = W / Math.max(n, 1), top = h * 0.5, bar = h - top - 5;
+  let out = "";
+  for (let i = 0; i < n;) {
+    let j = i; while (j + 1 < n && r.seq[j + 1][0] === r.seq[i][0]) j++;
+    const c = CATS[r.seq[i][0]];
+    out += `<rect data-k="${i}" x="${i * bw}" y="${top}" width="${Math.max(bw * (j - i + 1) - (bw > 4 ? 1 : 0), 0.6)}" height="${bar}" rx="1" fill="var(${CAT_VAR[c]})"><title>step ${i + 1}${j > i ? `–${j + 1}` : ""} · ${c}</title></rect>`;
+    i = j + 1;
+  }
+  const pts = r.seq.map((q, k) => q[1] == null ? null : `${(k + 0.5) * bw},${1 + (top - 3) * (1 - q[1] / ymax)}`).filter(Boolean).join(" ");
+  out += `<polyline points="${pts}" fill="none" stroke="var(--ink-2)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+  r.seq.forEach((q, k) => {
+    if (q[2] & 1) out += `<line x1="${k * bw}" x2="${k * bw}" y1="0" y2="${h}" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"><title>step ${k + 1}: context compacted to ${kt(q[1])} tokens</title></line>`;
+    if (q[2] & 2) out += `<rect data-k="${k}" x="${k * bw}" y="${h - 3}" width="${Math.max(bw - 1, 0.8)}" height="3" fill="var(--ink-2)"><title>step ${k + 1}: tool output truncated</title></rect>`;
+  });
+  return `<svg class="strip-svg" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" style="height:${h}px" role="img" aria-label="${n} steps">${out}</svg>`;
+}
+
+function stepsFiltered() {
+  const s = getState();
+  return ROLL.filter(r => (!s.arm || r.arm === s.arm) && (!s.task || r.task === s.task) && (!s.out || s.out === (r.passed ? "pass" : "fail")));
+}
+
+function steps() {
+  const s = getState();
+  if (!ROLL.length) { main.innerHTML = `<div class="card note">No rollouts loaded. Build with <code>--rollouts DIR …</code>.</div>`; return; }
+  if (RO.get(s.ep)) return stepDetail(RO.get(s.ep));
+  const rs = stepsFiltered(), arms = [...new Set(ROLL.map(r => r.arm))].sort();
+  const focus = s.arm || arms[0];
+  const legend = `<div class="legend">${CATS.map(c => `<span>${sw(c)}<strong>${c}</strong> <span class="note">${CAT_DESC[c]}</span></span>`).join("")}</div>`;
+
+  // pass vs fail per arm: is the failure about context (size, compaction, truncation) or about behavior (mix, giving up)?
+  const groups = d3.flatGroup(rs.filter(r => r.passed != null), r => r.arm, r => r.passed).sort((a, b) => d3.ascending(a[0], b[0]) || d3.descending(a[1], b[1]));
+  const sumRow = ([arm, passed, g]) => {
+    const counts = {}; CATS.forEach(c => counts[c] = d3.sum(g, r => r.counts[c]));
+    return `<tr class="click" data-arm="${esc(arm)}" data-out="${passed ? "pass" : "fail"}"><td>${esc(arm)}</td><td>${passed ? "pass" : "fail"}</td><td class="num">${g.length}</td>
+      <td class="num">${num(median(g.map(r => r.n_steps)), 0)}</td><td class="num">${kt(median(g.map(r => r.peak_ctx)))}</td>
+      <td class="num">${pct(d3.mean(g, r => r.n_compactions > 0))}</td><td class="num">${pct(d3.mean(g, r => r.n_truncated > 0))}</td>
+      <td class="num">${pct(d3.mean(g, r => r.final_claim === "blocked"))}</td><td class="num">${pct(d3.mean(g, r => r.unverified_end))}</td><td>${mixBar(counts)}</td></tr>`;
+  };
+
+  // task × arm outcomes: no arm solves it -> likely too hard or broken; others solve it -> arm-specific failure
+  const byTask = d3.group(ROLL.filter(r => r.passed != null), r => r.task);
+  const rate = (task, arm) => { const g = (byTask.get(task) || []).filter(r => r.arm === arm); return g.length ? {k: d3.sum(g, r => r.passed), n: g.length} : null; };
+  const tasks = [...byTask.keys()].map(t => {
+    const f = rate(t, focus), others = arms.filter(a => a !== focus).map(a => rate(t, a)).filter(Boolean);
+    const best = d3.max(others, o => o.k / o.n) ?? null, fr = f ? f.k / f.n : null;
+    const verdict = fr == null ? "" : d3.max(arms.map(a => rate(t, a)).filter(Boolean), o => o.k) === 0 ? "unsolved by every arm"
+      : fr <= 0.4 && best >= 0.6 ? "another arm usually solves it" : fr === 0 ? "never solved by this arm; rarely by others" : fr < 1 ? "inconsistent across attempts" : "";
+    return {t, fr, best, verdict};
+  }).filter(x => x.fr == null || x.fr < 1).sort((a, b) => d3.ascending(a.fr, b.fr) || d3.descending(a.best, b.best));
+  const cell = o => o ? `<td class="cell" style="background:var(${shade(o.k / o.n)});color:${ink(o.k / o.n)}" title="${o.k}/${o.n} passed">${o.k}/${o.n}</td>` : `<td class="cell zero">–</td>`;
+
+  const shown = rs.slice(0, 150), ymax = d3.max(shown, r => r.peak_ctx) || 1;
+  main.innerHTML = `<div class="card"><h2>Step categories</h2><p class="note">One step per tool call, plus one per agent message without a tool call. Categories come from the tool name, or for shell tools from the command text with heredoc bodies removed (a command-text heuristic). Message and final share a color, as do web and setup, and plan and delegate; hover a segment for its name.</p>${legend}</div>
+    <div class="card"><h2>Pass vs fail by arm</h2><p class="note">Context columns test the context-loss hypothesis: peak prompt tokens, any compaction (prompt fell below 60% of the previous call's), any truncated tool output (only Codex marks truncation; other harnesses show 0%). <em>Declared blocked</em>: the final answer says the task could not be done as asked (a phrase match, checked by hand only on Codex finals: on Claude Code it also fires on passes that mention caveats). <em>Unverified end</em>: no run or test after the last edit. Click a row to filter the trajectories.</p>
+      <table><thead><tr><th>Arm</th><th>Outcome</th><th class="num">Trials</th><th class="num">Median steps</th><th class="num">Median peak ctx</th><th class="num">Compacted</th><th class="num">Truncated output</th><th class="num">Declared blocked</th><th class="num">Unverified end</th><th>Step mix</th></tr></thead>
+      <tbody>${groups.map(sumRow).join("")}</tbody></table></div>
+    <div class="card"><h2>Tasks ${esc(focus)} does not always solve <span class="note">(${tasks.length})</span></h2><p class="note">Passes / attempts per arm. Sorted by ${esc(focus)}'s pass rate, then by the best other arm. Pick an arm in the filter to change the focus. Click a row to filter to the task.</p>
+      <table><thead><tr><th>Task</th>${arms.map(a => `<th class="num">${esc(a)}</th>`).join("")}<th>Reading</th></tr></thead><tbody>${
+        tasks.map(x => `<tr class="click" data-task="${esc(x.t)}" aria-current="${x.t === s.task}"><td>${esc(x.t)}</td>${arms.map(a => cell(rate(x.t, a))).join("")}<td class="note">${x.verdict}</td></tr>`).join("")}</tbody></table></div>
+    <div class="card"><h2>Trajectories <span class="note">(${rs.length}${rs.length > shown.length ? `, first ${shown.length} shown; filter by arm or task` : ""}${s.out ? ` · ${s.out} only · <a href="#" id="out-clear">all outcomes</a>` : ""})</span></h2>
+      <p class="note">Left to right = step order, width scaled per trajectory. Line = prompt tokens per model call (shared scale, 0–${kt(ymax)}). Dark vertical rule = compaction. Ticks under the bar = truncated tool output. Click a row for its steps.</p>
+      ${shown.map(r => `<div class="trow" data-ep="${esc(r.id)}"><div><div>${esc(r.task)}</div><div class="note">${esc(r.arm)} · <strong>${r.passed == null ? "no result" : r.passed ? "pass" : "fail"}</strong>${r.final_claim === "blocked" ? " · declared blocked" : ""} · ${r.n_steps} steps · peak ${kt(r.peak_ctx)}${r.n_compactions ? ` · ${r.n_compactions} compaction${r.n_compactions > 1 ? "s" : ""}` : ""}</div></div>${strip(r, 56, ymax)}</div>`).join("")}</div>`;
+  main.querySelectorAll("tr[data-out]").forEach(t => t.addEventListener("click", () => setState({arm: t.dataset.arm, out: t.dataset.out})));
+  main.querySelectorAll("tr[data-task]").forEach(t => t.addEventListener("click", () => setState({task: t.dataset.task})));
+  main.querySelectorAll(".trow").forEach(t => t.addEventListener("click", () => setState({ep: t.dataset.ep})));
+  document.getElementById("out-clear")?.addEventListener("click", e => { e.preventDefault(); setState({out: null}); });
+}
+
+function stepDetail(r) {
+  const peak = r.peak_ctx || 1;
+  const body = r.steps ? r.steps.map((st, k) => {
+    const prev = k ? r.steps[k - 1].ctx : null, d = st.ctx != null && prev != null ? st.ctx - prev : null;
+    return `<div class="step ${st.compacted ? "compacted" : ""}" id="st-${k}"><div class="note">#${k + 1}<br>step ${st.step}</div><div>
+      <div class="meta note">${sw(st.cat)}<strong style="color:var(--ink)">${st.cat}</strong>${st.tool ? ` · <code>${esc(st.tool)}</code>` : ""} · ctx ${kt(st.ctx)}${d ? ` (${d > 0 ? "+" : ""}${kt(d)})` : ""}
+        ${st.compacted ? ` · <strong style="color:var(--ink)">context compacted</strong>` : ""}${st.trunc ? ` · output truncated (${num(st.trunc, 0)} tokens originally)` : ""}</div>
+      ${st.msg ? `<pre>${esc(st.msg)}</pre>` : ""}${st.cmd ? `<pre>${esc(st.cmd)}</pre>` : ""}
+      ${st.out ? `<details><summary>observation</summary><pre>${esc(st.out)}</pre></details>` : ""}
+      ${st.reasoning ? `<details><summary>exposed reasoning</summary><pre>${esc(st.reasoning)}</pre></details>` : ""}</div></div>`;
+  }).join("") : `<p class="note">Step text was not embedded for this arm. Rebuild with <code>--detail ${esc(r.arm)}</code> to read it.</p>`;
+  main.innerHTML = `<div class="card"><h2>${esc(r.task)}</h2><p class="note"><a href="#" id="st-back">Back to all trajectories</a></p>
+      <dl class="kv"><dt>Trial</dt><dd>${esc(r.id)}</dd><dt>Arm</dt><dd>${esc(r.arm)}</dd><dt>Outcome</dt><dd>${r.passed == null ? "no result" : r.passed ? "pass" : "fail"} · reward ${num(r.reward, 2)}${r.exception ? ` · ${esc(r.exception)}` : ""}</dd>
+      <dt>Final claim</dt><dd>${esc(r.final_claim || "–")}</dd><dt>Steps</dt><dd>${r.n_steps} · peak context ${kt(r.peak_ctx)} · ${r.n_compactions} compactions · ${r.n_truncated} truncated outputs${r.unverified_end ? " · ended without running after the last edit" : ""}</dd></dl>
+      <details><summary>task instruction</summary><pre>${esc(r.instruction)}</pre></details>
+      <p></p>${strip(r, 90, peak)}<p class="note">Context 0–${kt(peak)}. Click a segment to jump to that step.</p>${mixBar(r.counts)}</div>
+    <div class="card"><h2>Steps</h2>${body}</div>`;
+  document.getElementById("st-back").addEventListener("click", e => { e.preventDefault(); setState({ep: null}); });
+  main.querySelectorAll("svg [data-k]").forEach(el => el.addEventListener("click", () => document.getElementById("st-" + el.dataset.k)?.scrollIntoView({block: "center"})));
+}
+
+const VIEWS = {overview, environment, containment, alignment, explorer, steps};
 const main = document.getElementById("main");
 function render() {
-  const s = getState(), view = VIEWS[s.view] ? s.view : "overview";
+  const s = getState(), view = VIEWS[s.view] ? s.view : D.episodes.length || !ROLL.length ? "overview" : "steps";
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
-  fillSelect("f-arm", "arms", [...new Set(D.episodes.map(e => e.arm))].sort(), s.arm);
-  fillSelect("f-task", "tasks", [...new Set(D.episodes.filter(e => !s.arm || e.arm === s.arm).map(e => e.task))].sort(), s.task);
+  const src = view === "steps" ? ROLL : D.episodes;
+  fillSelect("f-arm", "arms", [...new Set(src.map(e => e.arm))].sort(), s.arm);
+  fillSelect("f-task", "tasks", [...new Set(src.filter(e => !s.arm || e.arm === s.arm).map(e => e.task))].sort(), s.task);
   fillSelect("f-check", "checks", Object.keys(D.checks), s.check);
   VIEWS[view]();
 }
-document.getElementById("meta").textContent = `${D.episodes.length} episodes · ${D.findings.length} findings · built ${D.generated_at} from ${D.jobs.join(", ")}`;
+document.getElementById("meta").textContent = `${D.episodes.length} episodes · ${D.findings.length} findings · ${ROLL.length} rollouts · built ${D.generated_at}${D.jobs.length ? " from " + D.jobs.join(", ") : ""}`;
 render();
 </script>
 </body>
