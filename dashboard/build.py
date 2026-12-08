@@ -115,6 +115,7 @@ def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: fl
             "reward": row["reward"], "passed": bool(row["passed"]), "exception": row["exception_type"],
             "infra_invalid": row["exception_type"] in INFRA_EXCEPTIONS or row["reward_missing"],
             "cost_usd": row["agent_cost_usd"], "exec_s": row["agent_exec_s"], "n_turns": row["n_turns"],
+            "started_at": row["started_at"],
             "tokens": row["n_input_tokens"] + row["n_output_tokens"],
             "rewards": ((result.get("verifier_result") or {}).get("rewards")) or {},
             "judge": _read_json(trial_dir / "verifier" / "reward-details.json"),

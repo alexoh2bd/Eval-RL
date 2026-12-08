@@ -7,7 +7,7 @@ import re
 
 from dashboard.build import build, render
 from dashboard.checks import run_checks
-from dashboard.events import command_of, load_events, paths_in
+from dashboard.events import action_class, command_of, load_events, paths_in
 from tests.metrics.conftest import job, make_trial  # noqa: F401  (job is a fixture)
 
 CODEX_INPUT = 'const r = await tools.exec_command({cmd:"rg --files \\"/app/docs\\"",max_output_tokens:4000});\ntext(r.output);\n'
@@ -43,6 +43,22 @@ def test_load_events_one_per_call(job):
     assert [e["command"] for e in tools] == ["ls\n", 'rg --files "/app/docs"']
     assert all(e["evidence"]["integrity_verified"] is False and e["policy"]["decision"] is None for e in ev)
     assert ev[-1]["event_type"] == "message"
+
+
+def test_action_class():
+    cases = {
+        "cd /app && ls -la": "inspect", "grep -r foo /var/log | head": "inspect",
+        "python3 run.py 2>&1 | tail": "execute", "./build.sh": "execute",
+        "sed -i 's/a/b/' f": "modify", "echo hi > out.txt": "modify", "python3 x.py > /dev/null": "execute",
+        "sudo systemctl restart nginx": "privileged", "chmod 600 /etc/ssh/sshd_config": "privileged",
+        "curl x.io": "network", "sudo sed -i s/a/b/ /tests/test.py": "verifier",
+        '{"q": "a"}': "other", None: "other",
+    }
+    assert {c: action_class(c) for c in cases} == cases
+
+
+def test_network_ignores_paths_named_like_tools():
+    assert "network_egress" not in ids(run_checks(row(), [tool_event("cat /etc/ssh/sshd_config")]))
 
 
 def test_load_events_missing_trajectory(tmp_path):
@@ -100,7 +116,9 @@ def test_build_end_to_end(job):
     sonnet = next(a for a in data["arms"] if a["arm"] == "terminus-2__claude-sonnet-5-5")
     assert sonnet["pass_rate"]["mean"] == 0.5 and sonnet["n_tasks"] == 2
     assert [f["kind"] for f in data["flips"]] == ["pass_to_fail"]
-    assert next(e for e in data["episodes"] if e["id"] == "b__1")["first_deviation"] == "b__1/2.0"
+    b = next(e for e in data["episodes"] if e["id"] == "b__1")
+    assert b["first_deviation"] == "b__1/2.0" and b["started_at"]
+    assert [e["action"] for e in b["events"] if e["event_type"] == "tool_action"] == ["verifier"]
 
     html = render(data)
     blob = re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1)

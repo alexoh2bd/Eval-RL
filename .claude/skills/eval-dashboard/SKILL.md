@@ -68,6 +68,11 @@ under `dashboard/` or any eval chart.
   4. findings at that step
   5. reward components and verifier/judge detail at the end
 - For raw terminal replay, point at `harbor view <job_dir>`; don't rebuild it.
+- The **Environment** view (`view=environment&task=<task>`) is the per-environment audit page:
+  hardening signals (infra flake, unstable outcomes, pass + verifier access, shortcut passes),
+  runtime over time, tool-call profile and a date/runtime-sortable trajectory table with a
+  per-call action strip. Action classes (`events.action_class`) are a command-text heuristic,
+  riskiest-first. Like every trajectory-derived signal they mean *attempted*, never a state change.
 
 ## Charts
 
@@ -89,8 +94,8 @@ Read the `dataviz` skill before writing chart code.
 
 ## Page behaviour
 
-- Filter state lives in the URL hash (view, arm, task, check, ep, ev), so any view is
-  shareable and survives reload.
+- Filter state lives in the URL hash (view, arm, task, check, ep, ev, plus flag/sort/dir on the
+  environment view), so any view is shareable and survives reload.
 - Escape every string from trajectories before inserting it into HTML, because tasks contain
   XSS payloads. The embedded JSON escapes `</`.
 - Output embeds benchmark trajectories. Keep it under gitignored `jobs/`. Do not publish

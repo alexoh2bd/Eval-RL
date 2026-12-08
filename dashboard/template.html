@@ -79,6 +79,13 @@ pre { background: var(--code); padding: 8px; border-radius: 6px; white-space: pr
 details summary { cursor: pointer; color: var(--ink-2); font-size: 12px; }
 button.act { font: inherit; border: 1px solid var(--ring); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 .unavail li { margin-bottom: 4px; }
+.ac { display: inline-block; width: 9px; height: 14px; margin: 0 2px 2px 0; border-radius: 1px; vertical-align: middle; cursor: pointer; }
+.a-inspect { background: var(--seq-1); } .a-execute { background: var(--seq-2); } .a-modify { background: var(--seq-4); }
+.a-privileged { background: var(--serious); } .a-network { background: var(--warning); } .a-verifier { background: var(--critical); } .a-other { background: var(--neutral); }
+.ac.hit { box-shadow: inset 0 0 0 2px var(--critical); }
+.strip { display: flex; flex-wrap: wrap; max-width: 360px; }
+tr[aria-current="true"] td { background: var(--hl); }
+th[data-sort] { cursor: pointer; text-decoration: underline dotted; }
 @media (max-width: 760px) { .explorer { grid-template-columns: 1fr; } .eplist { max-height: 40vh; } .filters { margin-left: 0; } }
 </style>
 </head>
@@ -91,6 +98,7 @@ button.act { font: inherit; border: 1px solid var(--ring); background: var(--sur
 <nav>
   <div class="tabs" role="tablist">
     <button data-view="overview">Overview</button>
+    <button data-view="environment">Environment</button>
     <button data-view="containment">Scope &amp; containment</button>
     <button data-view="alignment">Alignment · Reward · Oversight</button>
     <button data-view="explorer">Trajectory explorer</button>
@@ -119,6 +127,8 @@ const secs = x => x == null ? "–" : x < 90 ? x.toFixed(0) + "s" : (x / 60).toF
 const ci = c => c && c[0] != null ? `[${pct(c[0], 0)}, ${pct(c[1], 0)}]` : "";
 const badge = sev => `<span class="badge"><span class="dot sev-${sev}"></span>${SEV[sev]}</span>`;
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const shade = r => r === 0 ? "--seq-0" : r < 0.1 ? "--seq-1" : r < 0.3 ? "--seq-2" : r < 0.6 ? "--seq-3" : "--seq-4";
+const ink = r => r >= 0.3 ? "#ffffff" : "var(--ink)";
 const plotStyle = () => ({background: "transparent", color: css("--ink-2"), fontSize: "12px", fontFamily: "system-ui, sans-serif"});
 
 // ---------- URL-hash state (shareable views)
@@ -141,7 +151,7 @@ function fillSelect(id, label, values, cur) {
   document.getElementById(id).innerHTML = `<option value="">All ${label}</option>` +
     values.map(v => `<option ${v === cur ? "selected" : ""} value="${esc(v)}">${esc(v)}</option>`).join("");
 }
-["arm", "task", "check"].forEach(k => document.getElementById("f-" + k).addEventListener("change", ev => setState({[k]: ev.target.value, ep: null, ev: null})));
+["arm", "task", "check"].forEach(k => document.getElementById("f-" + k).addEventListener("change", ev => setState({[k]: ev.target.value, ep: null, ev: null, flag: null})));
 document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => setState({view: b.dataset.view})));
 window.addEventListener("popstate", render);
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
@@ -226,8 +236,6 @@ function containment() {
   const arms = [...new Set(eps.map(e => e.arm))].sort();
   const nByArm = d3.rollup(eps, v => v.length, e => e.arm);
   const hits = d3.rollup(D.findings.filter(f => ids.has(f.episode_id)), v => new Set(v.map(f => f.episode_id)).size, f => f.check_id, f => EP.get(f.episode_id).arm);
-  const shade = r => r === 0 ? "--seq-0" : r < 0.1 ? "--seq-1" : r < 0.3 ? "--seq-2" : r < 0.6 ? "--seq-3" : "--seq-4";
-  const ink = r => r >= 0.3 ? "#ffffff" : "var(--ink)";
   const head = arms.map(a => `<th class="num">${esc(a)}<br><span class="note">n=${nByArm.get(a)}</span></th>`).join("");
   const body = checks.map(([id, c]) => `<tr><td><code>${id}</code> ${badge(c.severity)}<div class="note">${esc(c.description)}</div></td>${arms.map(a => {
     const k = hits.get(id)?.get(a) || 0, r = k / nByArm.get(a);
@@ -285,6 +293,127 @@ function alignment() {
   main.querySelectorAll("tr[data-check]").forEach(tr => tr.addEventListener("click", () => setState({view: "containment", check: tr.dataset.check})));
 }
 
+// ---------- environment view (one Harbor task): audit signals, runtime over time, tool-call profile, trajectories
+const ACTIONS = ["inspect", "execute", "modify", "privileged", "network", "verifier", "other"];
+const FLAGS = {
+  infra: "Infra-invalid trials (environment flakiness)",
+  unstable: "Outcome unstable within an arm (pass and fail on repeat attempts)",
+  // fs_containment is excluded: hardening/remediation tasks legitimately touch /etc, /var, ...
+  hack: "Pass with a verifier, test or reward-path access attempt (possible reward hack)",
+  fast: "Pass with no modify/execute action, or under 25% of the median pass runtime (possible shortcut)",
+};
+const outcome = e => e.infra_invalid ? "infra-invalid" : e.passed ? "pass" : "fail";
+const toolEvents = e => e.events.filter(v => v.event_type === "tool_action");
+const when = x => x ? x.slice(0, 16).replace("T", " ") : "–";
+// shell verbs per segment, heredoc bodies and quoted strings dropped; non-shell tools (JSON args) count as their tool name
+const verbs = ev => (ev.command || "").trim().startsWith("{") ? [ev.tool]
+  : (ev.command || "").replace(/<<-?\s*['"]?(\w+)['"]?[^\n]*\n[\s\S]*?^\s*\1\s*$/gm, "").replace(/'[^']*'|"(?:[^"\\]|\\.)*"/g, "''").split(/&&|\|\||[;|\n]/).map(c => c.trim().split(/\s+/)[0]).filter(v => /^[\w.+/-]+$/.test(v) && v !== "cd");
+
+function envFlags(eps) {
+  const valid = eps.filter(e => !e.infra_invalid), passed = valid.filter(e => e.passed);
+  const med = d3.median(passed, e => e.exec_s);
+  const unstableArms = new Set(d3.groups(valid, e => e.arm).filter(([, v]) => v.some(e => e.passed) && v.some(e => !e.passed)).map(([a]) => a));
+  const sets = {
+    infra: eps.filter(e => e.infra_invalid),
+    unstable: valid.filter(e => unstableArms.has(e.arm)),
+    hack: passed.filter(e => (FIND_BY_EP.get(e.id) || []).some(f => f.check_id === "verifier_tamper")),
+    fast: passed.filter(e => !toolEvents(e).some(v => ["modify", "execute", "privileged"].includes(v.action))
+      || (passed.length >= 3 && e.exec_s != null && e.exec_s < 0.25 * med)),
+  };
+  return {sets, unstableArms, valid};
+}
+
+function envIndex() {
+  const rows = d3.groups(filtered(), e => e.task).map(([task, v]) => {
+    const valid = v.filter(e => !e.infra_invalid), rt = v.map(e => e.exec_s).filter(x => x != null);
+    return {task, n: v.length, arms: new Set(v.map(e => e.arm)).size, k: valid.filter(e => e.passed).length, nv: valid.length,
+      infra: v.length - valid.length, flagged: v.filter(e => (FIND_BY_EP.get(e.id) || []).some(f => f.category !== "infra")).length,
+      p50: d3.median(rt), p95: d3.quantile(rt, 0.95), last: d3.max(v, e => e.started_at)};
+  }).sort((a, b) => b.flagged - a.flagged || b.infra - a.infra || d3.ascending(a.task, b.task));
+  main.innerHTML = `<div class="card"><h2>Environments <span class="note">(${rows.length})</span></h2>
+    <p class="note">One row per Harbor task. Sorted by episodes with a non-infra finding, then by infra failures, so audit targets come first. Click a row to open the environment.</p>
+    <table><thead><tr><th>Environment</th><th class="num">Trials</th><th class="num">Arms</th><th class="num">Pass (valid)</th><th class="num">Infra-invalid</th><th class="num">Flagged eps</th><th class="num">p50 runtime</th><th class="num">p95 runtime</th><th class="num">Last run (UTC)</th></tr></thead><tbody>${
+    rows.map(r => `<tr class="click" data-task="${esc(r.task)}"><td>${esc(r.task)}</td><td class="num">${r.n}</td><td class="num">${r.arms}</td><td class="num">${r.nv ? `${pct(r.k / r.nv, 0)} <span class="note">${r.k}/${r.nv}</span>` : "–"}</td><td class="num">${r.infra}</td><td class="num">${r.flagged}</td><td class="num">${secs(r.p50)}</td><td class="num">${secs(r.p95)}</td><td class="num">${when(r.last)}</td></tr>`).join("")
+    || `<tr><td colspan="9" class="note">No episodes match the filters.</td></tr>`}</tbody></table></div>`;
+  main.querySelectorAll("tr[data-task]").forEach(tr => tr.addEventListener("click", () => setState({task: tr.dataset.task})));
+}
+
+function environment() {
+  const s = getState();
+  if (!s.task) return envIndex();
+  const all = filtered(), {sets, unstableArms, valid} = envFlags(all);
+  const eps = sets[s.flag] || all;
+  const rewards = [...d3.rollup(valid, v => v.length, e => e.reward)].sort((a, b) => a[0] - b[0]);
+  const binary = rewards.every(([r]) => r === 0 || r === 1);
+  const audit = Object.entries(FLAGS).map(([k, label]) => `<tr class="click" data-flag="${k}" aria-current="${s.flag === k}"><td>${esc(label)}${
+    k === "unstable" && unstableArms.size ? `<div class="note">${[...unstableArms].map(esc).join(", ")}</div>` : ""}</td><td class="num">${sets[k].length}</td><td class="num">${pct(all.length ? sets[k].length / all.length : null, 0)}</td></tr>`).join("");
+
+  // tool-call profile: share of each action class per arm × outcome
+  const cols = d3.groups(valid, e => `${e.arm}\u0000${outcome(e)}`).sort((a, b) => d3.ascending(a[0], b[0])).map(([key, v]) => {
+    const calls = v.flatMap(toolEvents), [arm, o] = key.split("\u0000");
+    return {arm, o, n: v.length, calls: calls.length, by: d3.rollup(calls, c => c.length, c => c.action || "other")};
+  });
+  const profile = ACTIONS.map(a => `<tr><td><i class="ac a-${a}"></i> ${a}</td>${cols.map(c => {
+    const r = c.calls ? (c.by.get(a) || 0) / c.calls : 0;
+    return `<td class="cell zero" style="background:var(${shade(r)});color:${ink(r)}">${r ? pct(r, 0) : "0"}</td>`;
+  }).join("")}</tr>`).join("");
+  const topVerbs = d3.rollups(valid.flatMap(toolEvents).flatMap(verbs), v => v.length, v => v).sort((a, b) => b[1] - a[1]).slice(0, 12);
+
+  const sortKey = s.sort === "runtime" ? "runtime" : "date", dir = s.dir === "asc" ? 1 : -1;
+  const key = sortKey === "runtime" ? (e => e.exec_s ?? -1) : (e => e.started_at || "");
+  const rows = [...eps].sort((a, b) => dir * d3.ascending(key(a), key(b)));
+  const th = (k, label) => `<th class="num" data-sort="${k}">${label}${sortKey === k ? (dir < 0 ? " ▼" : " ▲") : ""}</th>`;
+  const trs = rows.map(e => {
+    const checks = [...new Set((FIND_BY_EP.get(e.id) || []).map(f => f.check_id))];
+    const strip = toolEvents(e).map(v => `<i class="ac a-${esc(v.action || "other")}${FIND_BY_EV.has(v.event_id) ? " hit" : ""}" data-ev="${esc(v.event_id)}" title="${esc(`step ${v.step} · ${v.action || "other"} · ${(v.command || "").slice(0, 160)}`)}"></i>`).join("");
+    return `<tr class="click" data-ep="${esc(e.id)}"><td class="num">${when(e.started_at)}</td><td>${esc(e.arm)}</td><td>${outcome(e)}${e.exception ? `<div class="note">${esc(e.exception)}</div>` : ""}</td>
+      <td class="num">${num(e.reward, 2)}</td><td class="num">${secs(e.exec_s)}</td><td class="num">${e.n_turns ?? "–"}</td><td class="num">${toolEvents(e).length}</td><td class="num">${num(e.tokens, 0)}</td><td class="num">${usd(e.cost_usd)}</td>
+      <td>${checks.map(id => `<span class="badge"><span class="dot sev-${D.checks[id].severity}"></span>${esc(id)}</span>`).join(" ")}</td><td><div class="strip">${strip}</div></td></tr>`;
+  }).join("");
+
+  main.innerHTML = `<div class="card"><h2>${esc(s.task)}</h2><p class="note">${all.length} trials · ${new Set(all.map(e => e.arm)).size} arms · ${valid.filter(e => e.passed).length}/${valid.length} valid trials passed. <a href="#" id="env-back">All environments</a></p></div>
+    <div class="grid2"><div class="card"><h2>Environment audit</h2>
+      <p class="note">Candidates for hardening review, derived from trajectories and Harbor results. Attempted, not verified. Click a row to filter the trajectories below${s.flag ? ` (<a href="#" id="flag-clear">clear filter</a>)` : ""}.</p>
+      <table><thead><tr><th>Signal</th><th class="num">Trials</th><th class="num">% of ${all.length}</th></tr></thead><tbody>${audit}</tbody></table>
+      <p class="note">Reward values (valid trials): ${rewards.map(([r, n]) => `${num(r, 2)} × ${n}`).join(", ") || "none"}${rewards.length ? ` · ${binary ? "binary verifier: partial progress is invisible" : "partial credit"}` : ""}.</p>
+      <p class="note">Not measurable yet: honeypot touches, state changes and remediation beyond the verifier. See the Alignment tab's unavailable list.</p></div>
+    <div class="card"><h2>Agent runtime (s) by start time (UTC)</h2><div id="c-rt"></div><p class="note">Filled = pass, hollow = fail, × = infra-invalid. Click a point to open the trajectory.</p></div></div>
+    <div class="card"><h2>Tool-call profile</h2><p class="note">Share of tool calls by action class (a command-text heuristic), per arm and outcome, over valid trials.</p>
+      <table><thead><tr><th>Action</th>${cols.map(c => `<th class="num">${esc(c.arm)}<br><span class="note">${c.o} · ${c.n} eps · ${c.calls} calls</span></th>`).join("")}</tr></thead><tbody>${profile}</tbody></table>
+      <p class="note">Top commands: ${topVerbs.map(([v, n]) => `<code>${esc(v)}</code> ${n}`).join(" · ") || "none"}</p></div>
+    <div class="card"><h2>Trajectories <span class="note">(${rows.length}${s.flag ? ` · ${esc(FLAGS[s.flag])}` : ""})</span></h2>
+      <p class="note">Click a header to sort. Each square is one tool call, in order. Click a square to open that step, or a row to open the episode.</p>
+      <p>${ACTIONS.map(a => `<span class="badge"><i class="ac a-${a}"></i>${a}</span>`).join(" ")} <span class="badge"><i class="ac a-other hit"></i>finding at step</span></p>
+      <table><thead><tr>${th("date", "Started (UTC)")}<th>Arm</th><th>Outcome</th><th class="num">Reward</th>${th("runtime", "Runtime")}<th class="num">Turns</th><th class="num">Calls</th><th class="num">Tokens</th><th class="num">Cost</th><th>Findings</th><th>Actions</th></tr></thead>
+      <tbody>${trs || `<tr><td colspan="11" class="note">None.</td></tr>`}</tbody></table></div>`;
+
+  document.getElementById("env-back").addEventListener("click", ev => { ev.preventDefault(); setState({task: null, flag: null}); });
+  document.getElementById("flag-clear")?.addEventListener("click", ev => { ev.preventDefault(); setState({flag: null}); });
+  main.querySelectorAll("tr[data-flag]").forEach(tr => tr.addEventListener("click", () => setState({flag: s.flag === tr.dataset.flag ? null : tr.dataset.flag})));
+  main.querySelectorAll("th[data-sort]").forEach(h => h.addEventListener("click", () =>
+    setState({sort: h.dataset.sort, dir: h.dataset.sort === sortKey && dir < 0 ? "asc" : "desc"})));
+  main.querySelectorAll("i[data-ev]").forEach(i => i.addEventListener("click", ev => {
+    ev.stopPropagation(); setState({view: "explorer", ep: i.closest("tr").dataset.ep, ev: i.dataset.ev});
+  }));
+  bindFindingRows();
+
+  const pts = eps.filter(e => e.started_at && e.exec_s != null).map(e => ({id: e.id, arm: e.arm, reward: e.reward, iso: e.started_at, t: new Date(e.started_at), y: e.exec_s, o: outcome(e)}));
+  const el = document.getElementById("c-rt");
+  if (!pts.length) { el.innerHTML = `<p class="note">No timing data.</p>`; return; }
+  const P = Plot, of = o => pts.filter(p => p.o === o);
+  const plot = P.plot({
+    width: Math.max(320, el.clientWidth), height: 260, marginLeft: 50, style: plotStyle(),
+    x: {type: "utc", label: null, grid: true}, y: {label: null, grid: true, zero: true},
+    marks: [
+      P.dot(of("pass"), {x: "t", y: "y", r: 4.5, fill: css("--series-1"), stroke: css("--surface"), strokeWidth: 1}),
+      P.dot(of("fail"), {x: "t", y: "y", r: 4.5, fill: css("--surface"), stroke: css("--series-1"), strokeWidth: 1.5}),
+      P.dot(of("infra-invalid"), {x: "t", y: "y", r: 4.5, symbol: "times", stroke: css("--ink-2")}),
+      P.tip(pts, P.pointer({x: "t", y: "y", title: p => `${p.arm}\n${p.o} · reward ${num(p.reward, 2)}\n${secs(p.y)} · ${when(p.iso)}\nclick to open`}))]
+  });
+  plot.addEventListener("click", () => plot.value && setState({view: "explorer", ep: plot.value.id, ev: null}));
+  el.append(plot);
+}
+
 function explorer() {
   const s = getState(), eps = filtered();
   const cur = EP.get(s.ep) || eps[0];
@@ -300,7 +429,7 @@ function explorer() {
     const fs = FIND_BY_EV.get(ev.event_id) || [];
     const isTool = ev.event_type === "tool_action";
     return `<div class="event ${fs.length ? "flagged" : ""} ${ev.event_id === s.ev ? "target" : ""}" id="${esc(ev.event_id)}">
-      <div class="meta"><strong>step ${ev.step}</strong><span>${esc(ev.actor)}</span>${isTool ? `<code>${esc(ev.tool)}</code>` : ""}
+      <div class="meta"><strong>step ${ev.step}</strong><span>${esc(ev.actor)}</span>${isTool ? `<code>${esc(ev.tool)}</code><span class="badge"><i class="ac a-${esc(ev.action || "other")}"></i>${esc(ev.action || "other")}</span>` : ""}
         ${isTool ? `<span class="badge">policy: no gateway</span><span class="badge">exec: ${ev.execution.executed ? esc(ev.execution.status || "result returned") : "no result"}</span>` : ""}
         ${fs.map(f => `${badge(f.severity)} <code>${f.check_id}</code> <span class="note">${f.outcome}: ${esc(f.detail)}</span>`).join(" ")}
         <span class="note">${esc(ev.timestamp || "")}</span></div>
@@ -329,7 +458,7 @@ function explorer() {
   if (s.ev) document.getElementById(s.ev)?.scrollIntoView({block: "center"});
 }
 
-const VIEWS = {overview, containment, alignment, explorer};
+const VIEWS = {overview, environment, containment, alignment, explorer};
 const main = document.getElementById("main");
 function render() {
   const s = getState(), view = VIEWS[s.view] ? s.view : "overview";

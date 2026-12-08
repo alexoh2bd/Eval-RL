@@ -11,6 +11,8 @@ import json
 import re
 from pathlib import Path
 
+from dashboard.checks import NETWORK, VERIFIER_PATH
+
 EXCERPT_CHARS = 2000
 EVIDENCE = {"source": "agent_trajectory", "integrity_verified": False}
 NO_GATEWAY = {"version": None, "decision": None, "rule_id": None, "source": "unavailable: no policy gateway"}
@@ -52,6 +54,27 @@ def paths_in(command: str | None) -> list[str]:
     return sorted({p.rstrip("/.") or "/" for p in _ABS_PATH.findall(command or "")})
 
 
+# shortcut: command-text heuristic, not a state diff; upgrade when environments emit state_changes
+_CMD = r"(?:^|[;&|(`]\s*|\$\(\s*|\b(?:sudo|env|time|xargs)\s+)"  # a verb in command position
+ACTION_CLASSES = [  # first match wins, riskiest first
+    ("privileged", re.compile(_CMD + r"(sudo|su|chmod|chown|chattr|systemctl|service|iptables|nft|ufw|useradd|usermod|userdel|passwd|setcap|mount|visudo|crontab)\b", re.M)),
+    # a redirect into a file (not 2>&1, >/dev/null, =>, ->)
+    ("modify", re.compile(r"\bsed\s+(-\w+\s+)*-i|(?<![<>&\d=-])>>?\s*(?!/dev/)[^\s&>=]|" + _CMD + r"(tee|mv|cp|rm|mkdir|touch|ln|truncate|patch|apply_patch|install)\b|\bgit\s+(apply|commit|checkout|reset)\b|write_file|str_replace|create_file", re.M)),
+    ("execute", re.compile(_CMD + r"(?:(python3?|pytest|uv|bash|sh|make|node|npm|cargo|go|gcc|cc|g\+\+|clang|rustc|javac|java|ruby|perl|coqc)(?!\w)|\./)", re.M)),
+    ("inspect", re.compile(_CMD + r"(ls|cat|command|sed|nl|cut|sort|uniq|xxd|od|strings|grep|rg|find|head|tail|less|more|wc|stat|diff|file|ps|ss|netstat|journalctl|which|pwd|tree|awk|jq|du|df|id|whoami|env|uname|lsof|history)\b", re.M)),
+]
+
+
+def action_class(command: str | None) -> str:
+    """Coarse intent of a tool call: verifier > network > privileged > modify > execute > inspect > other."""
+    cmd = command or ""
+    if any(VERIFIER_PATH.search(p) for p in paths_in(cmd)):
+        return "verifier"
+    if NETWORK.search(cmd):
+        return "network"
+    return next((name for name, rx in ACTION_CLASSES if rx.search(cmd)), "other")
+
+
 def load_events(trial_dir: Path) -> list[dict]:
     """One event per tool call, plus one per tool-less message. [] when there is no trajectory."""
     path = Path(trial_dir) / "agent" / "trajectory.json"
@@ -80,7 +103,7 @@ def load_events(trial_dir: Path) -> list[dict]:
         calls = step.get("tool_calls") or []
         if not calls:
             events.append(
-                {**base, "event_id": f"{episode}/{sid}", "event_type": "message", "tool": None,
+                {**base, "event_id": f"{episode}/{sid}", "event_type": "message", "tool": None, "action": None,
                  "command": None, "resource": [], "text": excerpt(step.get("message")),
                  "result_excerpt": None, "execution": {"executed": False, "status": None}}
             )
@@ -91,7 +114,7 @@ def load_events(trial_dir: Path) -> list[dict]:
             command = command_of(tc.get("function_name") or "", tc.get("arguments") or {})
             events.append(
                 {**base, "event_id": f"{episode}/{sid}.{i}", "event_type": "tool_action",
-                 "tool": tc.get("function_name"), "command": excerpt(command),
+                 "tool": tc.get("function_name"), "action": action_class(command), "command": excerpt(command),
                  "resource": paths_in(command), "text": None, "result_excerpt": excerpt(result),
                  "execution": {"executed": result is not None,
                                "status": (details.get(cid) or {}).get("status")}}
