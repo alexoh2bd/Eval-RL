@@ -73,3 +73,12 @@ def test_build_rollouts_only(tmp_path):
     _trial(tmp_path, [agent(2, 1000, msg="Done.")], reward=1.0)
     data = build([], rollout_dirs=[tmp_path / "arm-a"])
     assert data["episodes"] == [] and len(data["rollouts"]) == 1 and data["rollouts"][0]["passed"] is True
+
+
+def test_build_writes_steps_for_non_embedded_arms(tmp_path):
+    _trial(tmp_path, [agent(2, 1000, [("a", "ls /app")]), agent(3, 1200, msg="Done.")], reward=1.0)
+    out = tmp_path / "dash-steps"
+    data = build([], rollout_dirs=[tmp_path / "arm-a"], detail_arms={"other"}, steps_dir=out)
+    r = data["rollouts"][0]
+    assert r["steps"] is None and data["steps_dir"] == "dash-steps"
+    assert [s["cat"] for s in json.loads((out / "arm-a" / f"{r['id']}.json").read_text())] == ["explore", "final"]

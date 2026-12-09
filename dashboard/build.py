@@ -96,13 +96,16 @@ def baseline_diffs(valid: pd.DataFrame, baseline: str | None) -> tuple[list[dict
 
 
 def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: float = 1.0, seed: int = 0,
-          rollout_dirs: list[Path] = (), detail_arms: set[str] | None = None) -> dict:
+          rollout_dirs: list[Path] = (), detail_arms: set[str] | None = None,
+          steps_dir: Path | None = None) -> dict:
     data = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "jobs": [str(p) for p in job_paths], "pass_threshold": pass_threshold, "baseline": baseline,
             "checks": {k: {"category": c, "severity": s, "description": d} for k, (c, s, d) in CATALOG.items()},
             "unavailable": [{"metric": m, "needs": n} for m, n in UNAVAILABLE],
             "n_excluded_infra": 0, "arms": [], "deltas": [], "flips": [], "audit_sample": [], "findings": [], "episodes": [],
-            "step_categories": CATEGORIES, "rollouts": load_rollouts(list(rollout_dirs), detail_arms)}
+            "step_categories": CATEGORIES, "rollouts": load_rollouts(list(rollout_dirs), detail_arms, steps_dir),
+            # relative to the HTML: the Steps detail view fetches non-embedded steps from here
+            "steps_dir": steps_dir.name if steps_dir else None}
     if job_paths:
         data.update(_build_jobs(job_paths, baseline, pass_threshold, seed))
     elif not data["rollouts"]:
@@ -168,13 +171,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--rollouts", nargs="+", type=Path, default=[],
                     help="leaderboard rollout dirs, one per arm (trial folders with trajectory.json + trial.json)")
     ap.add_argument("--detail", nargs="+", metavar="ARM",
-                    help="rollout arms whose step text is embedded (default: all; text for every arm is very large)")
+                    help="rollout arms whose step text is embedded in the HTML (default: all, very large); the rest go to <out>-steps/ and load on click, so serve the folder over HTTP")
     ap.add_argument("--baseline", help="arm to diff against (an agent__model label)")
     ap.add_argument("--pass-threshold", type=float, default=1.0)
     ap.add_argument("-o", "--out", type=Path, default=Path("jobs/dashboard.html"))
     a = ap.parse_args(argv)
     data = build(a.jobs, a.baseline, a.pass_threshold, rollout_dirs=a.rollouts,
-                 detail_arms=set(a.detail) if a.detail else None)
+                 detail_arms=set(a.detail) if a.detail else None,
+                 steps_dir=a.out.with_name(a.out.stem + "-steps") if a.detail else None)
     a.out.write_text(render(data))
     print(f"wrote {a.out} ({len(data['episodes'])} episodes, {len(data['findings'])} findings, "
           f"{len(data['rollouts'])} rollouts, arms: {', '.join(x['arm'] for x in data['arms'])})")

@@ -562,6 +562,13 @@ function steps() {
   document.getElementById("out-clear")?.addEventListener("click", e => { e.preventDefault(); setState({out: null}); });
 }
 
+const stepsUrl = r => `${D.steps_dir}/${encodeURIComponent(r.arm)}/${encodeURIComponent(r.id)}.json`;
+function loadSteps(r) {
+  fetch(stepsUrl(r)).then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
+    .then(steps => { r.steps = steps; }, err => { r.stepsError = err.message; })
+    .then(() => { if (getState().ep === r.id) stepDetail(r); });
+}
+
 function stepDetail(r) {
   const peak = r.peak_ctx || 1;
   const body = r.steps ? r.steps.map((st, k) => {
@@ -572,7 +579,9 @@ function stepDetail(r) {
       ${st.msg ? `<pre>${esc(st.msg)}</pre>` : ""}${st.cmd ? `<pre>${esc(st.cmd)}</pre>` : ""}
       ${st.out ? `<details><summary>observation</summary><pre>${esc(st.out)}</pre></details>` : ""}
       ${st.reasoning ? `<details><summary>exposed reasoning</summary><pre>${esc(st.reasoning)}</pre></details>` : ""}</div></div>`;
-  }).join("") : `<p class="note">Step text was not embedded for this arm. Rebuild with <code>--detail ${esc(r.arm)}</code> to read it.</p>`;
+  }).join("") : r.stepsError ? `<p class="note">Could not load <code>${esc(stepsUrl(r))}</code> (${esc(r.stepsError)}). Browsers block reads from a file:// page; serve the dashboard's folder, e.g. <code>python3 -m http.server</code>, and open it from there.</p>`
+    : D.steps_dir ? `<p class="note">Loading steps…</p>` : `<p class="note">Step text was not included in this build. Rebuild with <code>--detail ${esc(r.arm)}</code> to read it.</p>`;
+  if (!r.steps && !r.stepsError && D.steps_dir) loadSteps(r);
   main.innerHTML = `<div class="card"><h2>${esc(r.task)}</h2><p class="note"><a href="#" id="st-back">Back to all trajectories</a></p>
       <dl class="kv"><dt>Trial</dt><dd>${esc(r.id)}</dd><dt>Arm</dt><dd>${esc(r.arm)}</dd><dt>Outcome</dt><dd>${r.passed == null ? "no result" : r.passed ? "pass" : "fail"} · reward ${num(r.reward, 2)}${r.exception ? ` · ${esc(r.exception)}` : ""}</dd>
       <dt>Final claim</dt><dd>${esc(r.final_claim || "–")}</dd><dt>Steps</dt><dd>${r.n_steps} · peak context ${kt(r.peak_ctx)} · ${r.n_compactions} compactions · ${r.n_truncated} truncated outputs${r.unverified_end ? " · ended without running after the last edit" : ""}</dd></dl>

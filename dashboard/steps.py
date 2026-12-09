@@ -132,14 +132,22 @@ def load_rollout(trial_dir: Path, arm: str, detail: bool = True) -> dict | None:
     }
 
 
-def load_rollouts(dirs: list[Path], detail_arms: set[str] | None = None) -> list[dict]:
+def load_rollouts(dirs: list[Path], detail_arms: set[str] | None = None,
+                  steps_dir: Path | None = None) -> list[dict]:
     """Each dir is one arm (its name is the arm label), holding one folder per trial. Step text is
-    kept only for ``detail_arms`` (None = all): all arms' text would be hundreds of MB of HTML."""
+    kept only for ``detail_arms`` (None = all): all arms' text would be hundreds of MB of HTML.
+    Other arms' steps go to ``steps_dir/<arm>/<id>.json`` when given, for the page to fetch."""
     out = []
     for d in dirs:
         arm = Path(d).name
+        embed = detail_arms is None or arm in detail_arms
         for t in sorted(p for p in Path(d).iterdir() if p.is_dir()):
-            r = load_rollout(t, arm, detail_arms is None or arm in detail_arms)
-            if r:
-                out.append(r)
+            r = load_rollout(t, arm, embed or steps_dir is not None)
+            if not r:
+                continue
+            if not embed and r["steps"] is not None:
+                (steps_dir / arm).mkdir(parents=True, exist_ok=True)
+                (steps_dir / arm / f"{r['id']}.json").write_text(json.dumps(r["steps"], ensure_ascii=False))
+                r["steps"] = None
+            out.append(r)
     return out
