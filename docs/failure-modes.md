@@ -121,6 +121,31 @@ What the gold set already shows:
 
   `estimate` replaces the input side with a measured count, and the pilot's actual usage replaces the output guess before the full run.
 
-## 5. Results
+## 5. Dashboard
+
+```
+python -m dashboard.build --rollouts datasets/terminus-bench-rollouts/* --detail gpt-6.2-astra-codex \
+  --failmodes jobs/failmodes/labels.jsonl -o jobs/rollouts-dashboard.html
+cd jobs && python3 -m http.server    # then open rollouts-dashboard.html, Steps tab
+```
+
+**Steps tab:**
+- a **Failure modes** card: labeled failures by mode and arm. Click a mode to list its trajectories.
+- trajectory rows show each failure's title.
+
+**A labeled failed trial opens with a "Why this trial failed" card:**
+- the failure title
+- tags: mode, awareness, the agent's own check, fit, confidence
+- the description
+- decision points, each linking to its step
+- the threshold, when one was missed
+- each failing check explained
+
+**Below the card:**
+- the primary decision step is outlined in red and contributing decisions in orange.
+- ignored evidence gets a dashed yellow outline, and steps quoted as evidence a grey rule with the quote.
+- the same colors mark those steps on the context strip.
+
+## 6. Results
 
 In progress. A Claude subagent running on Sonnet labels cases into `jobs/failmodes/labels.jsonl` with the judge's prompt and schema (`python -m failmodes.judge show` / `validate`), starting with the 48 pilot cases and checking them with `score`. It is not shown this document or the gold file.

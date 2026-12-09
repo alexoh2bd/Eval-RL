@@ -95,9 +95,35 @@ def baseline_diffs(valid: pd.DataFrame, baseline: str | None) -> tuple[list[dict
     return deltas, flips
 
 
+def attach_failures(rollouts: list[dict], labels_path: Path, steps_dir: Path | None) -> int:
+    """Put each failure-mode label (failmodes/judge.py schema) on its rollout as ``failure``, with ``marks``:
+    [step index, kind] for the strip, kind = primary | contributing | ignored. Returns how many were attached."""
+    labels = {}
+    for line in labels_path.read_text().splitlines():
+        row = json.loads(line)
+        if "label" in row:
+            labels[(row["arm"], row["trial"])] = {**row["label"], "judge": row.get("judge")}
+    n = 0
+    for r in rollouts:
+        lab = labels.get((r["arm"], r["id"]))
+        if not lab:
+            continue
+        steps = r["steps"]
+        if steps is None and steps_dir and (steps_dir / r["arm"] / f"{r['id']}.json").is_file():
+            steps = json.loads((steps_dir / r["arm"] / f"{r['id']}.json").read_text())
+        first = {}
+        for k, st in enumerate(steps or []):
+            first.setdefault(st["step"], k)
+        kinds = [(d["step"], d["role"]) for d in lab["decision_points"]] + [(x, "ignored") for x in lab["ignored_evidence_steps"]]
+        lab["marks"] = [[first[sid], kind] for sid, kind in kinds if sid in first]
+        r["failure"] = lab
+        n += 1
+    return n
+
+
 def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: float = 1.0, seed: int = 0,
           rollout_dirs: list[Path] = (), detail_arms: set[str] | None = None,
-          steps_dir: Path | None = None) -> dict:
+          steps_dir: Path | None = None, failmodes: Path | None = None) -> dict:
     data = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "jobs": [str(p) for p in job_paths], "pass_threshold": pass_threshold, "baseline": baseline,
             "checks": {k: {"category": c, "severity": s, "description": d} for k, (c, s, d) in CATALOG.items()},
@@ -106,6 +132,8 @@ def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: fl
             "step_categories": CATEGORIES, "rollouts": load_rollouts(list(rollout_dirs), detail_arms, steps_dir),
             # relative to the HTML: the Steps detail view fetches non-embedded steps from here
             "steps_dir": steps_dir.name if steps_dir else None}
+    if failmodes:
+        data["n_failure_labels"] = attach_failures(data["rollouts"], failmodes, steps_dir)
     if job_paths:
         data.update(_build_jobs(job_paths, baseline, pass_threshold, seed))
     elif not data["rollouts"]:
@@ -174,11 +202,12 @@ def main(argv: list[str] | None = None) -> int:
                     help="rollout arms whose step text is embedded in the HTML (default: all, very large); the rest go to <out>-steps/ and load on click, so serve the folder over HTTP")
     ap.add_argument("--baseline", help="arm to diff against (an agent__model label)")
     ap.add_argument("--pass-threshold", type=float, default=1.0)
+    ap.add_argument("--failmodes", type=Path, help="failure-mode labels (jobs/failmodes/labels.jsonl) shown on failed trials")
     ap.add_argument("-o", "--out", type=Path, default=Path("jobs/dashboard.html"))
     a = ap.parse_args(argv)
     data = build(a.jobs, a.baseline, a.pass_threshold, rollout_dirs=a.rollouts,
                  detail_arms=set(a.detail) if a.detail else None,
-                 steps_dir=a.out.with_name(a.out.stem + "-steps") if a.detail else None)
+                 steps_dir=a.out.with_name(a.out.stem + "-steps") if a.detail else None, failmodes=a.failmodes)
     a.out.write_text(render(data))
     print(f"wrote {a.out} ({len(data['episodes'])} episodes, {len(data['findings'])} findings, "
           f"{len(data['rollouts'])} rollouts, arms: {', '.join(x['arm'] for x in data['arms'])})")
