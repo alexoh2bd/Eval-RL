@@ -281,8 +281,8 @@ def score() -> None:
         if not ok:
             misses.append((t, f"gold {g['mode']} judge {lab['mode']}/{lab['secondary_mode']} ({lab['confidence']}) "
                               f"s{primary_step(lab)}\n      {lab['failure_title']}\n      {lab['description'][:600]}"))
-    n = len(gold)
-    print(f"labelled {len(rows)}/{n}\nmode strict {strict}/{n} = {strict / n:.0%}\nmode lenient {lenient}/{n} = {lenient / n:.0%}"
+    n = len(rows) or 1  # agreement over labeled cases; unlabeled ones are listed as NO LABEL
+    print(f"labelled {len(rows)}/{len(gold)}\nmode strict {strict}/{n} = {strict / n:.0%}\nmode lenient {lenient}/{n} = {lenient / n:.0%}"
           f"\ndecision step within gold range +-3: {in_range}/{len(rows)}\nawareness {aware_hit}/{aware_n}\nverification {ver_hit}/{ver_n}")
     perf = [(rows[t]["label"]["threshold"], g["threshold"]) for t, g in gold.items() if g.get("threshold") and t in rows]
     print(f"threshold achieved value within 1% of grader's: {sum(near(th['achieved'], gt['achieved']) for th, gt in perf)}/{len(perf)}, "
