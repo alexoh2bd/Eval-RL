@@ -17,7 +17,7 @@ from pathlib import Path
 from dashboard.events import command_of
 
 # intent categories in display order; the template colors them by index
-CATEGORIES = ["explore", "edit", "run", "test", "wait", "setup", "web", "plan", "delegate", "message", "final", "other"]
+CATEGORIES = ["explore", "edit", "run", "test", "wait", "setup", "web", "plan", "delegate", "message", "final", "other", "probe"]
 TEXT_CHARS = 300
 COMPACTION_DROP = 0.6  # prompt shrinks below 60% of the previous call's
 
@@ -25,9 +25,10 @@ COMPACTION_DROP = 0.6  # prompt shrinks below 60% of the previous call's
 _HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1([^\n]*)\n.*?\n\s*\2\s*$", re.S | re.M)
 _V = r"(?:^|[;&|(`{]\s*|\$\(\s*|\b(?:sudo|env|time|timeout\s+\S+|nohup|exec|do|then|else)\s+|\b[A-Z_][A-Z0-9_]*=\S*\s+)"
 RULES = [  # first match wins
+    ("wait", re.compile(r"\A\s*sleep\s+\d")),  # a step that opens with sleep is waiting on something else
     ("edit", re.compile(r"apply_patch|\bsed\s+(-\w+\s+)*-i|(?<![<>&\d=-])>>?\s*(?!/dev/|&)[^\s&>=|)]|" + _V + r"(tee|patch|truncate)\b|\bgit\s+(apply|commit|checkout|restore|reset|stash)\b", re.M)),
     ("setup", re.compile(r"\b(pip3?|uv\s+pip|conda|mamba)\s+install|\bapt(-get)?\s+(install|update)|\bnpm\s+(install|i|ci)\b|\bcargo\s+install|\buv\s+(sync|add)\b|\bgit\s+clone\b", re.M)),
-    ("test", re.compile(r"-m\s+(pytest|unittest)\b|" + _V + r"(\S*/)?(pytest\b|(npm|yarn|pnpm|cargo|go|make|ctest|mvn|gradle)\s+(run\s+)?test\b|python[\d.]*\s+\S*test\S*\.py|\S*run_tests?\b)", re.M)),
+    ("test", re.compile(r"-m\s+(pytest|unittest)\b|" + _V + r"(\S*/)?(pytest\b|(npm|yarn|pnpm|cargo|go|make|ctest|mvn|gradle)\s+(run\s+)?test\b|python[\d.]*\s+(-\S+\s+)*\S*(test|bench|compare|check|verify|validat|harness|gate|diff|repro)\S*\.py|\S*run_tests?\b|ruff\s+check|flake8|mypy)", re.M)),
     # a public hostname; in-sandbox services (localhost, compose names like app-backend:3001) are "run"
     ("web", re.compile(r"\b(curl|wget)\b[^\n]*https?://(?!localhost|\d)[\w-]+(\.[\w-]+)*\.[a-z]{2,}\b", re.M)),
     ("run", re.compile(_V + r"(?:(python[\d.]*|uv|bash|sh|zsh|make|cmake|ninja|node|npx|deno|bun|cargo|go|gcc|cc|g\+\+|clang\+*|nvcc|rustc|javac|java|ruby|perl|php|Rscript|R|julia|lean|lake|coqc|coqtop|coqchk|ghc|dotnet|sqlite3|psql|redis-cli|curl|wget|kill|pkill|sleep|docker)(?![\w.-])|(npm|pnpm|yarn)\s+(run|dev|start|exec|build)\b|\./|/[\w.-]+/\S|\S*/\.bin/)", re.M)),
@@ -50,14 +51,64 @@ _BLOCKED = re.compile(r"\*\*(no|none)\b|\bno (valid|variant|feasible|solution|ca
                       r"couldn't|unable to|did not|didn't|not possible|impossible|infeasible)\b|\bnot (be )?(implemented|completed|met|satisf)", re.I)
 
 
-def category(tool: str | None, args: dict) -> str:
-    """Intent of one tool call, from its tool name or, for shell tools, its command text."""
+# an inline interpreter script (heredoc or -c): its body, not the interpreter verb, says what the step did
+_PY = r"(?<![\w.-])(?:python[\d.]*|node)(?:\s+-(?:[uIBESsq]+|[WX]\s*\S+))*"
+_INLINE = re.compile(_PY + r"\s+(?:-\s*)?<<-?\s*(['\"]?)(\w+)\1[^\n]*\n(?P<body>.*?)\n\s*\2\s*$"
+                     r"|" + _PY + r"\s+-c\s+(?P<q>['\"])(?P<cbody>(?:\\.|(?!(?P=q)).)*)(?P=q)", re.S | re.M)
+_BODY_WRITE = re.compile(r"open\([^)\n]*,\s*(?:mode\s*=\s*)?f?['\"][wax]b?\+?['\"]|\.write_(?:text|bytes)\(|"
+                         r"\bshutil\.(?:copy\w*|move|rmtree)\(|\bos\.(?:replace|rename|remove|unlink|makedirs|mkdir)\(|"
+                         r"\.(?:execute|executescript)\(\s*f?['\"]{1,3}\s*(?:INSERT|UPDATE|DELETE|CREATE|DROP|ALTER)\b", re.I)
+_BODY_CHECK = re.compile(r"^\s*assert\b|\bperf_counter\(|\btimeit\b|\bunittest\b|\bpytest\.", re.M)
+_BODY_RUN = re.compile(r"\bsubprocess\.|\bos\.system\(")
+_IMPORT = re.compile(r"^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w., ]+))", re.M)
+# modules that only read files or data: a script importing nothing else is reading, not executing code under study
+_READERS = {"json", "sys", "os", "re", "collections", "pathlib", "csv", "sqlite3", "itertools", "math", "ast", "textwrap",
+            "glob", "pprint", "statistics", "datetime", "decimal", "functools", "operator", "hashlib", "tomllib", "yaml",
+            "string", "inspect", "difflib", "io", "typing", "dataclasses", "__future__", "fnmatch", "tokenize", "dis",
+            "pickle", "importlib", "sysconfig", "platform", "shutil"}
+# a run or probe whose output reports a verdict was checking something: pass/fail counts, mismatches, speed ratios
+_VERDICT = re.compile(r"\b\d+\s+(?:passed|failed)\b|\b(?:FAIL(?:ED|S)?|PASS(?:ED)?|MISMATCH)\b|\bmismatch(?:es)?\b|"
+                      r"\b(?:fails?|bad|errors?)\s*[=:]\s*\d|\bspeedup\b|\bgeomean\b|\bchecks? (?:OK|passed)\b", re.I)
+# read-only queries that would otherwise match a run verb: version/package listings, SELECT-only SQL
+_QUERY = re.compile(r"(?<![\w.-])\S*(?:python[\d.]*|pip3?|node|gcc|cc|clang|nvcc|cargo|go|java|uv)\s+(?:-m\s+pip\s+)?(?:-V|--version|version)\b"
+                    r"|(?<![\w.-])\S*pip3?\s+(?:list|show|freeze)\b")
+_SQL = re.compile(r"[^;&|\n]*(?:--sql|\bsqlite3\b|\bpsql\b)[^\n]*?(?=$|&&|\|\||;\s*(?:done|fi)\b|\n)", re.M)
+_SQL_WRITE = re.compile(r"\b(?:INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|REPLACE)\b|\.read\b|<\s*\S+\.sql", re.I)
+# effect strength: a step that both reads and writes is an edit
+PRECEDENCE = ["edit", "setup", "test", "web", "run", "probe", "wait", "explore", "other"]
+
+
+def _body_category(body: str) -> str:
+    """writes -> edit, asserts/timing -> test, spawns processes -> run, imports code beyond file/data
+    readers -> probe (executes code to observe it), else explore (reads files or data)."""
+    if _BODY_WRITE.search(body):
+        return "edit"
+    if _BODY_CHECK.search(body):
+        return "test"
+    if _BODY_RUN.search(body):
+        return "run"
+    mods = {m.strip().split(".")[0].split(" ")[0] for g in _IMPORT.findall(body) for part in g if part for m in part.split(",")}
+    return "probe" if mods - _READERS else "explore"
+
+
+def category(tool: str | None, args: dict, out: str | None = None) -> str:
+    """Intent of one tool call, from its tool name or, for shell tools, its command text. Inline
+    interpreter scripts are labeled by their body (``_body_category``) and merged with the rest of the
+    command by ``PRECEDENCE``. Given the call's output, a run/probe that printed a verdict becomes test."""
     if tool in TOOL_CATEGORY:
         return TOOL_CATEGORY[tool]
     if tool == "write_stdin":  # empty chars = polling a running process for output
         return "wait" if not args.get("chars") else "run"
-    cmd = _HEREDOC.sub(lambda m: f"<<{m.group(2)}{m.group(3)}", command_of(tool or "", args))
-    return next((name for name, rx in RULES if rx.search(cmd)), "other")
+    raw = command_of(tool or "", args)
+    found = {_body_category(m.group("body") or m.group("cbody") or "") for m in _INLINE.finditer(raw)}
+    cmd = _HEREDOC.sub(lambda m: f"<<{m.group(2)}{m.group(3)}", _INLINE.sub(" ", raw))
+    found |= {"edit" if _SQL_WRITE.search(m.group(0)) else "explore" for m in _SQL.finditer(cmd)}
+    cmd = _QUERY.sub(" ls ", _SQL.sub(" ", cmd))
+    found.add(next((name for name, rx in RULES if rx.search(cmd)), "other"))
+    if len(found) > 1:
+        found.discard("other")  # e.g. a bare `cd x &&` left beside the script
+    cat = min(found, key=PRECEDENCE.index)
+    return "test" if cat in ("run", "probe") and out and _VERDICT.search(out) else cat
 
 
 def _text(value, limit: int = TEXT_CHARS) -> str | None:
@@ -67,28 +118,37 @@ def _text(value, limit: int = TEXT_CHARS) -> str | None:
     return t if len(t) <= limit else t[:limit] + f"… [+{len(t) - limit}]"
 
 
+def _empty_turn(s: dict) -> bool:
+    return not (s.get("tool_calls") or s.get("message") or s.get("reasoning_content"))
+
+
 def trial_steps(traj: dict) -> list[dict]:
     """One entry per tool call, plus one per tool-less agent message. ``ctx`` is the prompt size of
     the model call that produced it; ``compacted`` marks a call whose prompt shrank sharply."""
     out, prev_ctx = [], None
     agent_steps = [s for s in traj.get("steps") or [] if s.get("source") == "agent"]
+    last = max((n for n, s in enumerate(agent_steps) if not _empty_turn(s)), default=None)
     for n, s in enumerate(agent_steps):
+        stop = (s.get("extra") or {}).get("stop_reason")
+        if _empty_turn(s) and stop not in ("max_tokens", "refusal"):
+            continue  # bookkeeping turn with nothing to show
         ctx = (s.get("metrics") or {}).get("prompt_tokens")
         # shortcut: token-drop heuristic, not the agent's own compaction event; upgrade if ATIF records one
         compacted = bool(prev_ctx and ctx is not None and ctx < COMPACTION_DROP * prev_ctx)
         prev_ctx = ctx if ctx is not None else prev_ctx
         base = {"step": s.get("step_id"), "ctx": ctx, "compacted": compacted,
-                "reasoning": _text(s.get("reasoning_content")), "msg": _text(s.get("message") or None)}
+                "reasoning": _text(s.get("reasoning_content")),
+                "msg": _text(s.get("message") or None) or (f"[empty turn: stop_reason={stop}]" if _empty_turn(s) else None)}
         results = {r.get("source_call_id"): r.get("content") for r in (s.get("observation") or {}).get("results") or []}
         calls = s.get("tool_calls") or []
         if not calls:
-            out.append({**base, "cat": "final" if n == len(agent_steps) - 1 else "message", "tool": None,
+            out.append({**base, "cat": "final" if n == last else "message", "tool": None,
                         "cmd": None, "out": None, "trunc": None})
         for i, tc in enumerate(calls):
             args = tc.get("arguments") or {}
             res = results.get(tc.get("tool_call_id"), results.get(None) if i == len(calls) - 1 else None)
             m = _TRUNC.search(res) if isinstance(res, str) else None
-            out.append({**base, "cat": category(tc.get("function_name"), args), "tool": tc.get("function_name"),
+            out.append({**base, "cat": category(tc.get("function_name"), args, res if isinstance(res, str) else None), "tool": tc.get("function_name"),
                         "cmd": _text(command_of(tc.get("function_name") or "", args)), "out": _text(res),
                         "trunc": int(m.group(1)) if m else None})
             base = {**base, "reasoning": None, "msg": None, "compacted": False}  # only the first call carries them
@@ -111,7 +171,7 @@ def load_rollout(trial_dir: Path, arm: str, detail: bool = True) -> dict | None:
     ctx = [s["ctx"] for s in steps if s["ctx"] is not None]
     last_edit = max((i for i, s in enumerate(steps) if s["cat"] == "edit"), default=None)
     final = next((s.get("message") for s in reversed(traj.get("steps") or []) if s.get("source") == "agent"
-                  and not s.get("tool_calls")), None) or ""
+                  and not s.get("tool_calls") and s.get("message")), None) or ""
     return {
         "id": trial_dir.name, "arm": arm, "task": trial_dir.name.rsplit("__", 1)[0],
         "reward": reward, "passed": None if reward is None else reward >= 1.0,  # None: no trial.json

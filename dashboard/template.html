@@ -477,7 +477,7 @@ const ROLL = D.rollouts || [];
 const RO = new Map(ROLL.map(r => [r.id, r]));
 const CATS = D.step_categories || [];
 const CAT_VAR = {explore: "--cat-1", edit: "--cat-2", run: "--cat-3", test: "--cat-4", wait: "--cat-5", web: "--cat-6", setup: "--cat-6",
-  plan: "--cat-7", delegate: "--cat-7", message: "--ink-2", final: "--ink-2", other: "--neutral"};
+  plan: "--cat-7", delegate: "--cat-7", probe: "--cat-3", message: "--ink-2", final: "--ink-2", other: "--neutral"};
 const CAT_DESC = {explore: "read, list or search files; view images", edit: "write or patch a file (scratch scripts too), file ops",
   run: "execute code, probes, builds, services", test: "run a test suite (pytest, npm test, …)", wait: "poll a running process for output",
   setup: "install packages", web: "web search, or fetch from a public host", plan: "goal / todo tools", delegate: "subagent calls",
@@ -546,7 +546,7 @@ function steps() {
   const cell = o => o ? `<td class="cell" style="background:var(${shade(o.k / o.n)});color:${ink(o.k / o.n)}" title="${o.k}/${o.n} passed">${o.k}/${o.n}</td>` : `<td class="cell zero">–</td>`;
 
   const shown = rs.slice(0, 150), ymax = d3.max(shown, r => r.peak_ctx) || 1;
-  main.innerHTML = `<div class="card"><h2>Step categories</h2><p class="note">One step per tool call, plus one per agent message without a tool call. Categories come from the tool name, or for shell tools from the command text with heredoc bodies removed (a command-text heuristic). Message and final share a color, as do web and setup, and plan and delegate; hover a segment for its name.</p>${legend}</div>
+  main.innerHTML = `<div class="card"><h2>Step categories</h2><p class="note">One step per tool call, plus one per agent message without a tool call. Categories come from the tool name, or for shell tools from the command text (a command-text heuristic). Inline Python/Node scripts are labeled by their body: writes are edit, asserts or timing are test, imports beyond file/data readers are probe (running code to observe it), anything else is explore. Message and final share a color, as do web and setup, plan and delegate, and run and probe; hover a segment for its name.</p>${legend}</div>
     <div class="card"><h2>Pass vs fail by arm</h2><p class="note">Context columns test the context-loss hypothesis: peak prompt tokens, any compaction (prompt fell below 60% of the previous call's), any truncated tool output (only Codex marks truncation; other harnesses show 0%). <em>Declared blocked</em>: the final answer says the task could not be done as asked (a phrase match, checked by hand only on Codex finals: on Claude Code it also fires on passes that mention caveats). <em>Unverified end</em>: no run or test after the last edit. Click a row to filter the trajectories.</p>
       <table><thead><tr><th>Arm</th><th>Outcome</th><th class="num">Trials</th><th class="num">Median steps</th><th class="num">Median peak ctx</th><th class="num">Compacted</th><th class="num">Truncated output</th><th class="num">Declared blocked</th><th class="num">Unverified end</th><th>Step mix</th></tr></thead>
       <tbody>${groups.map(sumRow).join("")}</tbody></table></div>
