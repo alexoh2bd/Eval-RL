@@ -129,9 +129,7 @@ def test_build_end_to_end(job):
 def test_attach_failures_marks_decision_steps(tmp_path):
     import json as _json
     from dashboard.build import attach_failures
-    label = {"failure_title": "t", "description": "d", "mode": "spec_interpretation",
-             "decision_points": [{"step": 7, "role": "primary", "what": "w"}, {"step": 99, "role": "contributing", "what": "x"}],
-             "ignored_evidence_steps": [9]}
+    label = {"failure": "f", "description": "d", "key_steps": [7, 99, 9]}
     p = tmp_path / "labels.jsonl"
     p.write_text(_json.dumps({"arm": "a", "trial": "t1", "judge": "j", "label": label}) + "\n"
                  + _json.dumps({"arm": "a", "trial": "t2", "error": "refusal"}) + "\n")
@@ -139,5 +137,5 @@ def test_attach_failures_marks_decision_steps(tmp_path):
     embedded = {"arm": "a", "id": "t1", "steps": [{"step": 5}, {"step": 7}, {"step": 7}, {"step": 9}]}
     on_disk = {"arm": "a", "id": "t2", "steps": None}
     assert attach_failures([embedded, on_disk], p, None) == 1
-    assert embedded["failure"]["marks"] == [[1, "primary"], [3, "ignored"]] and embedded["failure"]["judge"] == "j"
+    assert embedded["failure"]["marks"] == [[1, "primary"], [3, "contributing"]] and embedded["failure"]["judge"] == "j"
     assert "failure" not in on_disk

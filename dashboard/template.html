@@ -520,14 +520,14 @@ function strip(r, h, ymax) {
     if (q[2] & 2) out += `<rect data-k="${k}" x="${k * bw}" y="${h - 3}" width="${Math.max(bw - 1, 0.8)}" height="3" fill="var(--ink-2)"><title>step ${k + 1}: tool output truncated</title></rect>`;
   });
   const MARK = {primary: "--critical", contributing: "--serious", ignored: "--warning"};
-  (r.failure?.marks || []).forEach(([k, kind]) => out += `<rect data-k="${k}" x="${k * bw - 1}" y="0" width="${Math.max(bw, 3)}" height="${top}" fill="var(${MARK[kind]})" opacity="0.9"><title>step ${k + 1}: ${kind === "ignored" ? "ignored evidence" : kind + " decision"}</title></rect>`);
+  (r.failure?.marks || []).forEach(([k, kind]) => out += `<rect data-k="${k}" x="${k * bw - 1}" y="0" width="${Math.max(bw, 3)}" height="${top}" fill="var(${MARK[kind]})" opacity="0.9"><title>step ${k + 1}: ${kind === "primary" ? "main step" : "key step"}</title></rect>`);
   return `<svg class="strip-svg" viewBox="0 0 ${W} ${h}" preserveAspectRatio="none" style="height:${h}px" role="img" aria-label="${n} steps">${out}</svg>`;
 }
 
 function stepsFiltered() {
   const s = getState();
   return ROLL.filter(r => (!s.arm || r.arm === s.arm) && (!s.task || r.task === s.task) && (!s.out || s.out === (r.passed ? "pass" : "fail"))
-    && (!s.fm || r.failure?.mode === s.fm));
+    );
 }
 
 function steps() {
@@ -561,13 +561,13 @@ function steps() {
   const cell = o => o ? `<td class="cell" style="background:var(${shade(o.k / o.n)});color:${ink(o.k / o.n)}" title="${o.k}/${o.n} passed">${o.k}/${o.n}</td>` : `<td class="cell zero">–</td>`;
 
   const shown = rs.slice(0, 150), ymax = d3.max(shown, r => r.peak_ctx) || 1;
-  // failure-mode tags over labeled failures, in the current arm/task filter (ignoring the mode filter itself)
-  const labeled = ROLL.filter(r => r.failure && (!s.task || r.task === s.task));
-  const modeRows = d3.rollups(labeled, g => g, r => r.failure.mode).sort((a, b) => b[1].length - a[1].length);
-  const fmCard = labeled.length ? `<div class="card"><h2>Failure modes <span class="note">(${labeled.length} labeled failures${s.fm ? ` · showing ${esc(s.fm)} · <a href="#" id="fm-clear">all modes</a>` : ""})</span></h2>
-      <p class="note">Each failed trial is described by a title, a step-cited description, and its decision points. The mode is only a coarse tag for grouping those descriptions. Click a row to list its trajectories, then open one to read its description and highlighted decision steps. Labels are model-written: check them against the steps.</p>
-      <table><thead><tr><th>Mode</th>${arms.map(a => `<th class="num">${esc(a)}</th>`).join("")}<th class="num">All</th><th>Example</th></tr></thead><tbody>${
-        modeRows.map(([m, g]) => `<tr class="click" data-fm="${esc(m)}" aria-current="${m === s.fm}"><td><code>${esc(m)}</code></td>${arms.map(a => `<td class="num">${g.filter(r => r.arm === a).length || "–"}</td>`).join("")}<td class="num">${g.length}</td><td class="note">${esc(g[0].failure.failure_title)}</td></tr>`).join("")}</tbody></table></div>` : "";
+  // every described failure in the current arm/task filter, one sentence each, for reading them as a whole
+  const described = ROLL.filter(r => r.failure && (!s.arm || r.arm === s.arm) && (!s.task || r.task === s.task))
+    .sort((a, b) => d3.ascending(a.task, b.task) || d3.ascending(a.arm, b.arm));
+  const fmCard = described.length ? `<div class="card"><h2>Failure descriptions <span class="note">(${described.length} described failures)</span></h2>
+      <p class="note">One sentence per failed trial, written by a model that read the whole run and the grader's result. Click a row to read the full description with its key steps highlighted. Model-written: check it against the steps.</p>
+      <table><thead><tr><th>Task</th><th>Arm</th><th>Failure</th></tr></thead><tbody>${
+        described.map(r => `<tr class="click" data-fep="${esc(r.id)}"><td>${esc(r.task)}</td><td class="note">${esc(r.arm)}</td><td>${esc(r.failure.failure)}</td></tr>`).join("")}</tbody></table></div>` : "";
   main.innerHTML = `<div class="card"><h2>Step categories</h2><p class="note">One step per tool call, plus one per agent message without a tool call. Categories come from the tool name, or for shell tools from the command text (a command-text heuristic). Inline Python/Node scripts are labeled by their body: writes are edit, asserts or timing are test, imports beyond file/data readers are probe (running code to observe it), anything else is explore. Message and final share a color, as do web and setup, plan and delegate, and run and probe; hover a segment for its name.</p>${legend}</div>
     <div class="card"><h2>Pass vs fail by arm</h2><p class="note">Context columns test the context-loss hypothesis: peak prompt tokens, any compaction (prompt fell below 60% of the previous call's), any truncated tool output (only Codex marks truncation; other harnesses show 0%). <em>Declared blocked</em>: the final answer says the task could not be done as asked (a phrase match, checked by hand only on Codex finals: on Claude Code it also fires on passes that mention caveats). <em>Unverified end</em>: no run or test after the last edit. Click a row to filter the trajectories.</p>
       <table><thead><tr><th>Arm</th><th>Outcome</th><th class="num">Trials</th><th class="num">Median steps</th><th class="num">Median peak ctx</th><th class="num">Compacted</th><th class="num">Truncated output</th><th class="num">Declared blocked</th><th class="num">Unverified end</th><th>Step mix</th></tr></thead>
@@ -578,11 +578,10 @@ function steps() {
         tasks.map(x => `<tr class="click" data-task="${esc(x.t)}" aria-current="${x.t === s.task}"><td>${esc(x.t)}</td>${arms.map(a => cell(rate(x.t, a))).join("")}<td class="note">${x.verdict}</td></tr>`).join("")}</tbody></table></div>
     <div class="card"><h2>Trajectories <span class="note">(${rs.length}${rs.length > shown.length ? `, first ${shown.length} shown; filter by arm or task` : ""}${s.out ? ` · ${s.out} only · <a href="#" id="out-clear">all outcomes</a>` : ""})</span></h2>
       <p class="note">Left to right = step order, width scaled per trajectory. Line = prompt tokens per model call (shared scale, 0–${kt(ymax)}). Dark vertical rule = compaction. Ticks under the bar = truncated tool output. Click a row for its steps.</p>
-      ${shown.map(r => `<div class="trow" data-ep="${esc(r.id)}"><div><div>${esc(r.task)}</div><div class="note">${esc(r.arm)} · <strong>${r.passed == null ? "no result" : r.passed ? "pass" : "fail"}</strong>${r.final_claim === "blocked" ? " · declared blocked" : ""} · ${r.n_steps} steps · peak ${kt(r.peak_ctx)}${r.n_compactions ? ` · ${r.n_compactions} compaction${r.n_compactions > 1 ? "s" : ""}` : ""}</div>${r.failure ? `<div class="note" title="${esc(r.failure.failure_title)}"><strong style="color:var(--critical)">${esc(r.failure.mode)}</strong> · ${esc(r.failure.failure_title.slice(0, 110))}${r.failure.failure_title.length > 110 ? "…" : ""}</div>` : ""}</div>${strip(r, 56, ymax)}</div>`).join("")}</div>`;
+      ${shown.map(r => `<div class="trow" data-ep="${esc(r.id)}"><div><div>${esc(r.task)}</div><div class="note">${esc(r.arm)} · <strong>${r.passed == null ? "no result" : r.passed ? "pass" : "fail"}</strong>${r.final_claim === "blocked" ? " · declared blocked" : ""} · ${r.n_steps} steps · peak ${kt(r.peak_ctx)}${r.n_compactions ? ` · ${r.n_compactions} compaction${r.n_compactions > 1 ? "s" : ""}` : ""}</div>${r.failure ? `<div class="note" title="${esc(r.failure.failure)}">${esc(r.failure.failure.slice(0, 140))}${r.failure.failure.length > 140 ? "…" : ""}</div>` : ""}</div>${strip(r, 56, ymax)}</div>`).join("")}</div>`;
   main.querySelectorAll("tr[data-out]").forEach(t => t.addEventListener("click", () => setState({arm: t.dataset.arm, out: t.dataset.out})));
   main.querySelectorAll("tr[data-task]").forEach(t => t.addEventListener("click", () => setState({task: t.dataset.task})));
-  main.querySelectorAll("tr[data-fm]").forEach(t => t.addEventListener("click", () => setState({fm: t.dataset.fm, out: "fail"})));
-  document.getElementById("fm-clear")?.addEventListener("click", e => { e.preventDefault(); setState({fm: null}); });
+  main.querySelectorAll("tr[data-fep]").forEach(t => t.addEventListener("click", () => setState({ep: t.dataset.fep})));
   main.querySelectorAll(".trow").forEach(t => t.addEventListener("click", () => setState({ep: t.dataset.ep})));
   document.getElementById("out-clear")?.addEventListener("click", e => { e.preventDefault(); setState({out: null}); });
 }
@@ -594,42 +593,31 @@ function loadSteps(r) {
     .then(() => { if (getState().ep === r.id) stepDetail(r); });
 }
 
-// the trial's failure-mode label: what went wrong, and the decision steps that set the outcome
+// the trial's failure description and the key steps where it was decided
 function failureCard(r) {
   const f = r.failure;
   if (!f) return "";
-  const th = f.threshold && f.threshold.required !== "n/a" ? f.threshold : null;
-  const tag = (k, v) => v && v !== "none" && v !== "n/a" ? `<span><span class="note">${k}</span> ${esc(v)}</span>` : "";
-  return `<div class="card fcard"><p class="note" style="margin:0">Why this trial failed</p><h2>${esc(f.failure_title)}</h2>
-    <div class="ftags">${tag("mode", f.mode + (f.mode === "other" && f.proposed_mode ? `: ${f.proposed_mode}` : ""))}${tag("also", f.secondary_mode)}${tag("awareness", f.awareness)}${tag("own check", f.verification)}${tag("mode fit", f.mode_fit)}${tag("confidence", f.confidence)}</div>
+  return `<div class="card fcard"><p class="note" style="margin:0">Why this trial failed</p><h2>${esc(f.failure)}</h2>
     <p class="fdesc">${esc(f.description)}</p>
-    <h3>Decision points</h3><ul class="dplist">${f.decision_points.map(d => `<li><span class="dptag ${d.role}">${d.role}</span><a href="#" data-sid="${d.step}">step ${d.step}</a> ${esc(d.what)}</li>`).join("")}
-      ${f.ignored_evidence_steps.length ? `<li><span class="dptag ignored">ignored evidence</span>${f.ignored_evidence_steps.map(x => `<a href="#" data-sid="${x}">step ${x}</a>`).join(", ")}</li>` : ""}</ul>
-    ${th ? `<h3>Threshold</h3><dl class="kv"><dt>Metric</dt><dd>${esc(th.metric)}</dd><dt>Required</dt><dd>${esc(th.required)}</dd><dt>Grader got</dt><dd>${esc(th.achieved)}</dd><dt>Agent measured</dt><dd>${esc(th.agent_measured)}</dd></dl>` : ""}
-    <details><summary>failing checks explained (${f.failing_tests_explained.length})</summary><table><tbody>${f.failing_tests_explained.map(t => `<tr><td><code>${esc(t.test)}</code></td><td>${esc(t.cause)}</td></tr>`).join("")}</tbody></table></details>
-    ${f.alternatives.length ? `<details><summary>what would have passed</summary><ul>${f.alternatives.map(a => `<li>${esc(a)}</li>`).join("")}</ul></details>` : ""}
-    <p class="note">Labeled by ${esc(f.judge || "the judge")}. Model-written: the highlighted steps below are the evidence to check it against.</p></div>`;
+    <h3>Key steps</h3><ul class="dplist">${f.key_steps.map((x, i) => `<li><span class="dptag ${i ? "contributing" : "primary"}">${i ? "key step" : "main step"}</span><a href="#" data-sid="${x}">step ${x}</a></li>`).join("")}</ul>
+    <p class="note">Written by ${esc(f.judge || "a model")} from the whole run. The highlighted steps below are the evidence to check it against.</p></div>`;
 }
 
 function stepRole(r) {
-  const f = r.failure, role = new Map(), what = new Map(), quotes = new Map();
-  if (!f) return {role, what, quotes};
-  f.evidence.forEach(e => { role.set(e.step, "evidence"); quotes.set(e.step, [...(quotes.get(e.step) || []), e.quote]); });
-  f.ignored_evidence_steps.forEach(x => role.set(x, "ignored"));
-  [...f.decision_points].reverse().forEach(d => { role.set(d.step, d.role); what.set(d.step, d.what); });  // primary wins
-  return {role, what, quotes};
+  const role = new Map();
+  (r.failure?.key_steps || []).forEach((x, i) => role.has(x) || role.set(x, i ? "contributing" : "primary"));
+  return role;
 }
 
 function stepDetail(r) {
-  const peak = r.peak_ctx || 1, {role, what, quotes} = stepRole(r), seen = new Set();
+  const peak = r.peak_ctx || 1, role = stepRole(r), seen = new Set();
   const body = r.steps ? r.steps.map((st, k) => {
     const prev = k ? r.steps[k - 1].ctx : null, d = st.ctx != null && prev != null ? st.ctx - prev : null;
     const ro = role.get(st.step), head = ro && !seen.has(st.step);
     if (ro) seen.add(st.step);
-    const label = {primary: "primary decision", contributing: "contributing decision", ignored: "ignored evidence"}[ro];
+    const label = {primary: "main step", contributing: "key step"}[ro];
     return `<div class="step ${st.compacted ? "compacted" : ""} ${ro ? "dp-" + ro : ""}" id="st-${k}" data-sid="${st.step}"><div class="note">#${k + 1}<br>step ${st.step}</div><div>
-      ${head && label ? `<div><span class="dptag ${ro}">${label}</span>${what.has(st.step) ? `<strong>${esc(what.get(st.step))}</strong>` : ""}</div>` : ""}
-      ${head && quotes.has(st.step) ? quotes.get(st.step).map(q => `<div class="quote">“${esc(q)}”</div>`).join("") : ""}
+      ${head && label ? `<div><span class="dptag ${ro}">${label}</span></div>` : ""}
       <div class="meta note">${sw(st.cat)}<strong style="color:var(--ink)">${st.cat}</strong>${st.tool ? ` · <code>${esc(st.tool)}</code>` : ""} · ctx ${kt(st.ctx)}${d ? ` (${d > 0 ? "+" : ""}${kt(d)})` : ""}
         ${st.compacted ? ` · <strong style="color:var(--ink)">context compacted</strong>` : ""}${st.trunc ? ` · output truncated (${num(st.trunc, 0)} tokens originally)` : ""}</div>
       ${st.msg ? `<pre>${esc(st.msg)}</pre>` : ""}${st.cmd ? `<pre>${esc(st.cmd)}</pre>` : ""}
@@ -644,7 +632,7 @@ function stepDetail(r) {
       <details><summary>task instruction</summary><pre>${esc(r.instruction)}</pre></details>
       <p></p>${strip(r, 90, peak)}<p class="note">Context 0–${kt(peak)}. Click a segment to jump to that step.</p>${mixBar(r.counts)}</div>
     ${failureCard(r)}
-    <div class="card"><h2>Steps</h2>${r.failure ? `<p class="note">Highlighted: <span class="dptag primary">primary decision</span><span class="dptag contributing">contributing decision</span><span class="dptag ignored">ignored evidence</span> and a grey rule on steps quoted as evidence. The same colors mark them on the strip above.</p>` : ""}${body}</div>`;
+    <div class="card"><h2>Steps</h2>${r.failure ? `<p class="note">Highlighted: the <span class="dptag primary">main step</span> and other <span class="dptag contributing">key steps</span> where the failure was decided. The same colors mark them on the strip above.</p>` : ""}${body}</div>`;
   main.querySelectorAll(".dplist a[data-sid]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault(); main.querySelector(`.step[data-sid="${a.dataset.sid}"]`)?.scrollIntoView({block: "center"}); }));
   document.getElementById("st-back").addEventListener("click", e => { e.preventDefault(); setState({ep: null}); });

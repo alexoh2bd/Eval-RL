@@ -96,8 +96,8 @@ def baseline_diffs(valid: pd.DataFrame, baseline: str | None) -> tuple[list[dict
 
 
 def attach_failures(rollouts: list[dict], labels_path: Path, steps_dir: Path | None) -> int:
-    """Put each failure-mode label (failmodes/judge.py schema) on its rollout as ``failure``, with ``marks``:
-    [step index, kind] for the strip, kind = primary | contributing | ignored. Returns how many were attached."""
+    """Put each failure description (failmodes/describe.py: failure, description, key_steps) on its rollout as
+    ``failure``, with ``marks``: [step index, primary|contributing] for the strip. Returns how many were attached."""
     labels = {}
     for line in labels_path.read_text().splitlines():
         row = json.loads(line)
@@ -114,8 +114,7 @@ def attach_failures(rollouts: list[dict], labels_path: Path, steps_dir: Path | N
         first = {}
         for k, st in enumerate(steps or []):
             first.setdefault(st["step"], k)
-        kinds = [(d["step"], d["role"]) for d in lab["decision_points"]] + [(x, "ignored") for x in lab["ignored_evidence_steps"]]
-        lab["marks"] = [[first[sid], kind] for sid, kind in kinds if sid in first]
+        lab["marks"] = [[first[sid], "contributing" if i else "primary"] for i, sid in enumerate(lab["key_steps"]) if sid in first]
         r["failure"] = lab
         n += 1
     return n
@@ -202,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
                     help="rollout arms whose step text is embedded in the HTML (default: all, very large); the rest go to <out>-steps/ and load on click, so serve the folder over HTTP")
     ap.add_argument("--baseline", help="arm to diff against (an agent__model label)")
     ap.add_argument("--pass-threshold", type=float, default=1.0)
-    ap.add_argument("--failmodes", type=Path, help="failure-mode labels (jobs/failmodes/labels.jsonl) shown on failed trials")
+    ap.add_argument("--failmodes", type=Path, help="failure descriptions (jobs/failmodes/descriptions.jsonl) shown on failed trials")
     ap.add_argument("-o", "--out", type=Path, default=Path("jobs/dashboard.html"))
     a = ap.parse_args(argv)
     data = build(a.jobs, a.baseline, a.pass_threshold, rollout_dirs=a.rollouts,
