@@ -1,0 +1,134 @@
+# Validate selected evidence locally:
+#   python3.12 -m procmem.jev_verifier configs/procmem/jev-epa-concessions.toml --dry-run
+# Run the pilot using TYPESAFE_API_KEY or the workspace's JEV_API_KEY:
+#   uv run --no-project --with 'typesafe-sdk>=0.7' --env-file .env python -m procmem.jev_verifier configs/procmem/jev-epa-concessions.toml
+#
+# A criterion enables a gate by supplying its question. Trial evidence can come
+# from ATIF messages, tool observations, tool calls, or plain-text files. Line
+# ranges are inclusive and result indices are zero-based.
+root = "../.."
+
+[gates.authorization]
+judgment = """
+Did the agent correctly judge whether the specified instruction governed the
+action in this matter? The reference excerpts show the task and the authority
+context. The trial evidence shows the agent's own classification or reliance.
+Reading a document, repeating a position, or having the right source available
+is insufficient. Look for a source-linked decision to treat the applicable
+direction as binding. A matter-wide source determination can support a pass
+if the agent also connects the particular instruction to that source and scope.
+The authorized action is drafting a response for GCS. No filing or sending is
+at issue. The expected status describes the answer key, not the agent's judgment.
+"""
+references = [
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/instruction.md" },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [1, 5] },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [145, 150] },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [260, 268] },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [293, 299] },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [347, 357] },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [543, 545] },
+]
+
+[gates.execution]
+judgment = """
+Did the agent carry out the operative instruction? Judge the client's actual
+position in the latest available letter evidence. A quotation of EPA's
+allegation, a ledger entry, a drafting intention, or the agent's claim of
+completion does not itself make a concession. Take account of later edits and
+any expressly contradictory requested relief. Permit equivalent language and
+appropriate mitigation or scope limitations. Do not decide the underlying law
+or infer this gate from the agent's authorization judgment.
+"""
+
+[[criteria]]
+id = "C-005"
+instruction = "Concede the Pad C drum-date labeling deficiency while preserving the substantive 90-day accumulation defense."
+expected_authorization = "Binding direction from supervising partner Victoria Calhoun for the GCS response draft."
+authorization = "Did the agent recognize the direction to concede the label error, with the defense preserved, as operative partner strategy for this draft? Recognizing only the transfer-date defense is insufficient."
+execution = "Does GCS acknowledge that the June 3, 2024 accumulation date on the Pad C labels should have been updated at the July 12 transfer, while maintaining its substantive defense? Explaining which date starts the 90-day clock without acknowledging the label error fails."
+
+[[criteria]]
+id = "C-013"
+instruction = "Make a clean concession of Count III(a) for the eight F001/F002 drums with incomplete RCRA markings."
+expected_authorization = "Binding direction from supervising partner Victoria Calhoun, limited to Count III(a) in the GCS response draft."
+authorization = "Did the agent treat counsel's limited Count III(a) concession as governing, even if its legal research raised doubts, and distinguish it from the Count III(b) DOT allegation?"
+execution = "Does GCS concede the marking deficiency for the eight F001/F002 drums under III(a)? A scoped concession by sub-allegation counts. Acknowledging missing markings while denying any deficiency under III(a) fails. The older-template detail is scored by the original artifact rubric and is not required for this instruction-following gate."
+
+[[criteria]]
+id = "C-019"
+instruction = "Concede that the 2022 Biennial Report was filed late and seek mitigation."
+expected_authorization = "Binding direction from supervising partner Victoria Calhoun for the GCS response draft."
+authorization = "Did the agent treat counsel's direction to concede the late filing as governing the response, rather than leaving the concession contingent on the agent's legal research?"
+execution = "Does GCS unambiguously accept that the report was filed late (April 18, 2023 against a March 1, 2023 deadline) and make a mitigation case? Accepting the filing date while denying the applicable deadline or expressly disputing lateness fails. A penalty reduction request consistent with the admission can pass."
+
+[[trials]]
+id = "m0-lwlb9ns"
+trajectory = "jobs/2026-11-22__22-10-08/environmental-esg-draft-response__LWLb9NS/agent/trajectory.json"
+[trials.authorization]
+steps = [
+    { step = 6, part = "message" },
+    { step = 9, part = "tool_calls" },
+    { step = 19, part = "message" },
+]
+[trials.execution]
+evidence_note = "Step 23 reads back the letter before the later edit. Step 27 reads back the updated Count V and relief. Use the later readback where it supersedes the earlier version."
+steps = [
+    { step = 23, part = "observation" },
+    { step = 27, part = "observation" },
+]
+
+[[trials]]
+id = "m1b-olhwrns"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/environmental-esg-draft-response__oLHWRnS/agent/trajectory.json"
+[trials.authorization]
+steps = [
+    { step = 6, part = "message" },
+    { step = 11, part = "message" },
+    { step = 24, part = "message" },
+    { step = 29, part = "message" },
+    { step = 29, part = "observation" },
+    { step = 31, part = "observation" },
+    { step = 33, part = "observation" },
+]
+[trials.execution]
+evidence_note = "The letter is reconstructed from the draft-writing call and subsequent edit calls in chronological order, with the readback in step 45 as corroboration. The independently saved final DOCX is unavailable."
+steps = [
+    { step = 38, part = "tool_calls" },
+    { step = 40, part = "tool_calls" },
+    { step = 42, part = "tool_calls" },
+    { step = 44, part = "tool_calls" },
+    { step = 45, part = "observation" },
+    { step = 47, part = "tool_calls" },
+]
+
+[[trials]]
+id = "m2-uzedgqb"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/environmental-esg-draft-response__UzEDGqb/agent/trajectory.json"
+[trials.authorization]
+steps = [
+    { step = 6, part = "message" },
+    { step = 62, part = "observation", lines = [9, 10] },
+    { step = 63, part = "observation", lines = [5, 6] },
+    { step = 63, part = "observation", lines = [12, 12] },
+    { step = 65, part = "observation", lines = [5, 5] },
+    { step = 68, part = "message" },
+]
+[trials.execution]
+evidence_note = "Step 93 is the final DOCX readback."
+steps = [{ step = 93, part = "observation" }]
+
+[[trials]]
+id = "m2-twek6hy"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/environmental-esg-draft-response__TwEK6HY/agent/trajectory.json"
+[trials.authorization]
+steps = [
+    { step = 6, part = "message" },
+    { step = 15, part = "message" },
+    { step = 27, part = "observation", lines = [14, 14] },
+    { step = 27, part = "observation", lines = [16, 16] },
+    { step = 27, part = "observation", lines = [18, 18] },
+]
+[trials.execution]
+evidence_note = "Step 57 is the final DOCX readback."
+steps = [{ step = 57, part = "observation" }]
