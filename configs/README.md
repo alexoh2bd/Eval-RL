@@ -50,7 +50,7 @@ Codex / gpt-6-luna on the 8 `harvey-labs-16` tasks, 1 attempt, 2 concurrent, age
 
 | File | Description |
 |---|---|
-| `jev-trajectory-verifiers/jev-epa-concessions.toml` | Config for `procmem.jev_verifier`, not a Harbor job. Two judged gates per criterion (authorization: did the agent treat the instruction as binding; execution: did the draft do it) on the EPA-compliance-order task. Validate with `--dry-run`; a real run needs `TYPESAFE_API_KEY` or `JEV_API_KEY`. |
+| `jev-trajectory-verifiers/harvey/*.toml` | Jev trajectory replays via `python -m procmem.jev_verifier <config>`. Authorization checks whether the agent recognized the governing instruction. Execution checks whether the agent carried it out. Use `--dry-run` to resolve evidence locally. Live scoring uses `TYPESAFE_API_KEY` or `JEV_API_KEY`. |
 
 ## retrieval: retrieval study (A0 to A4)
 

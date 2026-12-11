@@ -3,11 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import os
+import re
 import sys
 import tomllib
+from datetime import datetime, timezone
 from pathlib import Path
+
+from procmem.matter_cli import deliverable_text
 
 GATES = ("authorization", "execution")
 EVIDENCE_RULE = (
@@ -25,6 +30,10 @@ def excerpt(text: str, selection: dict, location: str) -> tuple[str, str]:
             raise ValueError(f"{location}: invalid line range {start}–{end} (has {len(lines)} lines)")
         text = "\n".join(lines[start - 1 : end])
         location += f":{start}-{end}"
+    if "match" in selection:
+        pattern = re.compile(selection["match"], re.IGNORECASE)
+        text = "\n".join(line for line in text.splitlines() if pattern.search(line))
+        location += f" matching /{pattern.pattern}/"
     if not text.strip():
         raise ValueError(f"{location}: empty evidence")
     return location, text
@@ -32,7 +41,21 @@ def excerpt(text: str, selection: dict, location: str) -> tuple[str, str]:
 
 def file_evidence(root: Path, selection: dict) -> tuple[str, str]:
     path = selection["file"]
-    return excerpt((root / path).read_text(), selection, path)
+    return excerpt(deliverable_text(root / path), selection, path)
+
+
+def observation_text(content: str | list[dict]) -> str:
+    # Older Codex trajectories serialized tool content blocks as a Python repr.
+    if isinstance(content, str) and content.startswith("[{"):
+        try:
+            blocks = ast.literal_eval(content)
+        except (SyntaxError, ValueError):
+            blocks = None
+        if isinstance(blocks, list) and all(isinstance(block, dict) and "type" in block for block in blocks):
+            content = blocks
+    if isinstance(content, str):
+        return content
+    return "\n".join(block["text"] for block in content if "text" in block)
 
 
 def step_evidence(steps: dict, selection: dict) -> tuple[str, str]:
@@ -47,13 +70,23 @@ def step_evidence(steps: dict, selection: dict) -> tuple[str, str]:
         index = selection.get("index", 0)
         if not 0 <= index < len(results):
             raise ValueError(f"{location}: invalid result index {index}")
-        content = results[index]["content"]
-        text = content if isinstance(content, str) else "\n".join(
-            block["text"] for block in content if "text" in block
-        )
+        text = observation_text(results[index]["content"])
         location += f" result {index}"
     elif part == "tool_calls":
         text = json.dumps(step["tool_calls"], ensure_ascii=False)
+    elif part == "tool_input":
+        index = selection.get("index", 0)
+        calls = step["tool_calls"]
+        if not 0 <= index < len(calls):
+            raise ValueError(f"{location}: invalid call index {index}")
+        call = calls[index]
+        arguments = call["arguments"]
+        text = arguments.get("input", arguments.get("cmd"))
+        if not isinstance(text, str):
+            raise ValueError(f"{location}: expected textual tool input")
+        # Render captured JS/shell line breaks for evidence selection. Never run them.
+        text = re.sub(r"\\{1,2}n", "\n", text)
+        location += f" call {index}"
     else:
         raise ValueError(f"{location}: unknown evidence part")
     return excerpt(text, selection, location)
@@ -113,8 +146,32 @@ def prepare(config: dict, root: Path, selected: list[str]) -> list[dict]:
                 "references": [location for location, _ in reference],
                 "trial_evidence": [location for location, _ in observations],
             }
-        prepared.append({"id": trial_id, "trajectory": trajectory, "gates": gates})
+        prepared.append({
+            "id": trial_id, "trajectory": trajectory, "gates": gates,
+            "baseline": baseline(trial, criteria, root),
+        })
     return prepared
+
+
+def baseline(trial: dict, criteria: dict, root: Path) -> dict:
+    human = trial.get("human_labels", {})
+    for key, labels in human.items():
+        for gate in GATES:
+            if criteria[key].get(gate) and labels.get(gate) not in {"passed", "failed"}:
+                raise ValueError(f"{trial['id']}/{key}: expected a human binary label for {gate}")
+    report_path = trial.get("rubric_report")
+    rubric = {}
+    if report_path:
+        dimensions = json.loads((root / report_path).read_text())
+        for dimension in dimensions.values():
+            for grade in dimension.get("criteria", []):
+                key = grade.get("id")
+                if key in criteria:
+                    value = grade["value"]
+                    if key in rubric or value not in (0, 1):
+                        raise ValueError(f"{report_path}: expected one binary rubric grade for {key}")
+                    rubric[key] = "passed" if value == 1 else "failed"
+    return {"human": human, "rubric": rubric, "rubric_report": report_path}
 
 
 def label(probability: float) -> dict:
@@ -133,20 +190,39 @@ def assess(prepared: list[dict], ask) -> list[dict]:
     for trial in prepared:
         criteria = {}
         models = {}
+        requests = {}
         for gate, batch in trial["gates"].items():
             response = ask(batch["state"], batch["questions"])
             models[gate] = response.model
+            usage = getattr(response, "usage", None)
+            requests[gate] = {
+                "completed_at_utc": datetime.now(timezone.utc).isoformat(),
+                "input_tokens": getattr(usage, "input_tokens", None),
+                "output_tokens": getattr(usage, "output_tokens", None),
+            }
+            http = getattr(response, "raw_http_response", None)
+            if http is not None:
+                requests[gate].update({
+                    "api_host": http.request.url.host,
+                    "http_status": http.status_code,
+                    "request_id": http.headers.get("x-request-id") or http.headers.get("request-id"),
+                })
             for key in batch["questions"]:
                 answer = response.answers.get(key)
                 if answer is None or getattr(answer, "type", None) != "noul":
                     raise ValueError(f"{trial['id']}/{gate}/{key}: missing Jev binary answer")
-                criteria.setdefault(key, {})[gate] = label(answer.noul)
+                result = label(answer.noul)
+                human = trial.get("baseline", {}).get("human", {}).get(key, {}).get(gate)
+                if human is not None:
+                    result["agrees_with_human"] = result["label"] == human
+                criteria.setdefault(key, {})[gate] = result
         for gates in criteria.values():
             passed = all(result["label"] == "passed" for result in gates.values())
             gates["overall"] = "passed" if passed else "failed"
         results.append({
             "id": trial["id"],
             "models": models,
+            "requests": requests,
             "criteria": [{"id": key, **gates} for key, gates in criteria.items()],
         })
     return results
@@ -174,6 +250,7 @@ def main() -> int:
                 {
                     "id": trial["id"],
                     "trajectory": trial["trajectory"],
+                    **({"baseline": trial["baseline"]} if trial["baseline"]["human"] or trial["baseline"]["rubric_report"] else {}),
                     "gates": {
                         gate: {
                             "references": batch["references"],
@@ -192,9 +269,11 @@ def main() -> int:
                 from typesafe_sdk import Noul, TypeSafeClient, TypeSafeError
             except ImportError as exc:
                 raise ValueError("Install typesafe-sdk>=0.7 to run the live judge") from exc
-            api_key = os.environ.get("TYPESAFE_API_KEY") or os.environ.get("JEV_API_KEY")
+            credential_env = "TYPESAFE_API_KEY" if os.environ.get("TYPESAFE_API_KEY") else "JEV_API_KEY"
+            api_key = os.environ.get(credential_env)
             if not api_key:
                 raise ValueError("Set TYPESAFE_API_KEY or JEV_API_KEY for the live judge")
+            report["credential_env"] = credential_env
             try:
                 with TypeSafeClient(api_key=api_key) as client:
                     def ask(state, questions):
@@ -211,7 +290,7 @@ def main() -> int:
             args.output.write_text(serialized)
         else:
             sys.stdout.write(serialized)
-    except (KeyError, IndexError, OSError, TypeError, ValueError) as exc:
+    except (KeyError, IndexError, OSError, TypeError, ValueError, re.error) as exc:
         print(f"jev-verifier: {exc}", file=sys.stderr)
         return 1
     return 0

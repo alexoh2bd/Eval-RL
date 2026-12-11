@@ -1,12 +1,12 @@
 # Validate selected evidence locally:
-#   python3.12 -m procmem.jev_verifier configs/procmem/jev-epa-concessions.toml --dry-run
+#   python3.12 -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey/jev-epa-concessions.toml --dry-run
 # Run the pilot using TYPESAFE_API_KEY or the workspace's JEV_API_KEY:
-#   uv run --no-project --with 'typesafe-sdk>=0.7' --env-file .env python -m procmem.jev_verifier configs/procmem/jev-epa-concessions.toml
+#   uv run --no-project --with 'typesafe-sdk>=0.7' --env-file .env python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey/jev-epa-concessions.toml
 #
 # A criterion enables a gate by supplying its question. Trial evidence can come
 # from ATIF messages, tool observations, tool calls, or plain-text files. Line
 # ranges are inclusive and result indices are zero-based.
-root = "../.."
+root = "../../.."
 
 [gates.authorization]
 judgment = """
