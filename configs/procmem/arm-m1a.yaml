@@ -1,0 +1,36 @@
+# Procedural-memory study, arm M1A: ledger + advisory audit (agent decides when to audit)
+# Agent codex / openai/gpt-6-luna on the 8 harvey-labs-16 eval tasks. The control (M0) is the
+# plain-codex run jobs/2026-11-22__22-10-08 (same tasks, -n 2, agent timeout x0.5 = 30 min).
+# Run from the repo root:
+#   PYTHONPATH=$PWD harbor run -c configs/procmem/arm-m1a.yaml --env-file .env
+
+jobs_dir: jobs/procmem/m1a
+n_attempts: 1
+n_concurrent_trials: 2
+agent_timeout_multiplier: 0.5
+retry:
+  max_retries: 2
+  include_exceptions:
+  - EnvironmentStartTimeoutError
+environment:
+  type: daytona
+agents:
+- import_path: procmem.harbor_agents:LedgerCodex
+  model_name: openai/gpt-6-luna
+  kwargs:
+    ledger: true
+    audit_gate: advise
+    compaction: ledger_aware
+datasets:
+- path: datasets/harvey-labs-16
+  task_names:
+  - banking-finance-draft-markup-of-term-sheet
+  - contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review
+  - contracts-healthcare-payer-managed-care-contract-first-turn-redline
+  - corporate-ma-analyze-transition-services-agreement-markup
+  - environmental-esg-draft-response-to-epa-compliance-order
+  - environmental-esg-identify-issues-in-environmental-impact-statement
+  - trusts-estates-private-client-draft-last-will-and-testament
+  - white-collar-defense-investigations-compare-federal-grand-jury-subpoena-scope-against-corporate-document-retention-policy
+extra_instruction_paths:
+- procmem/prompts/arm-m1.md

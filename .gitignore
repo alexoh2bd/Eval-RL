@@ -1,4 +1,7 @@
 datasets/
 docs/.obsidian/
+docs/papers/
 jobs/
 .env
+
+*__pycache__/

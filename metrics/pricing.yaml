@@ -1,0 +1,61 @@
+# Fallback price table for metrics/collect.py.
+#
+# Harbor already writes agent_result.cost_usd per trial (litellm pricing). collect.py
+# only uses the `models:` table when that field is missing. The `backends:` table
+# prices retrieval-backend usage from retrieval JSONL logs (Nexus query `usage`,
+# Pinecone read units, embedding tokens), which Harbor never sees.
+#
+# RULE: no price below is trusted. Every entry starts as `verified: false` with
+# null prices. A null price means "unpriced": the cost stays NaN and the row is
+# flagged. Fill a value only from the provider's pricing page or invoice, record
+# where it came from in `source` and the date in `checked`, then set
+# `verified: true`. Unverified non-null prices are still used, but
+# rows priced with them get pricing_verified=False.
+#
+# Units: *_per_mtok = USD per 1M tokens; read_unit_usd = USD per Pinecone read unit.
+
+models:
+  # Keys match Harbor's agent.model_name (provider/model) or the bare model name.
+  # Harbor/litellm's per-step costs in the 2026-11-04 jobs imply 2.50 / 0.10 / 10.00
+  # (in / cached / out). That is litellm's table, not a verified price.
+  anthropic/claude-sonnet-5-5:
+    input_per_mtok: null          # uncached input
+    cached_input_per_mtok: null   # cache reads; Harbor does not report cache writes
+    output_per_mtok: null
+    verified: false
+    source: null
+    checked: null
+  # Implied by Harbor step costs: 0.12 / 0.01 / 0.50. Unverified, and low enough to check.
+  openai/gpt-6-luna:
+    input_per_mtok: null
+    cached_input_per_mtok: null
+    output_per_mtok: null
+    verified: false
+    source: null
+    checked: null
+
+backends:
+  # Lookup key, in order: backend_usage.backend, then the record's `tool`, then `arm`.
+  # A record that has backend_usage.cost_usd uses that number directly.
+  nexus:
+    # Nexus bills its internal query LLM. Map the `usage` tokens returned by /query.
+    input_per_mtok: null
+    output_per_mtok: null
+    verified: false
+    source: null    # Nexus pricing not published for trial / BYOC; ask Pinecone
+    checked: null
+  pinecone:
+    # Serverless index queries (arm A2), billed in read units.
+    read_unit_usd: null
+    embed_per_mtok: null          # if the query embedding is billed by Pinecone Inference
+    verified: false
+    source: null
+    checked: null
+  grep:
+    # A1 local search has no backend bill. Zero is a real value here, not a guess.
+    read_unit_usd: 0.0
+    input_per_mtok: 0.0
+    output_per_mtok: 0.0
+    verified: true
+    source: "local filesystem search, no external billing"
+    checked: 2026-11-11

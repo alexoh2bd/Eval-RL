@@ -1,0 +1,26 @@
+# AgentAbstain (526 variants) — agent: codex / openai/gpt-6-luna
+# Generate: bash configs/abstain/generate.sh
+# Run:      AGENTABSTAIN_JUDGE_MODEL=gpt-5.4-2026-03-05 harbor run -c configs/abstain/codex-gpt-6-luna.yaml --env-file .env
+# The judge model above is the one in upstream eval/configs/default.yaml.
+
+jobs_dir: jobs/abstain
+n_attempts: 1
+n_concurrent_trials: 1
+
+retry:
+  max_retries: 2
+  include_exceptions:
+    - EnvironmentStartTimeoutError
+
+environment:
+  type: daytona
+  delete: true
+  override_storage_mb: 10240   # tasks ask for 20 GB; Daytona caps a sandbox at 10 GB
+
+agents:
+  - name: codex
+    model_name: openai/gpt-6-luna
+    override_timeout_sec: 900   # tasks set no agent timeout
+
+datasets:
+  - path: datasets/agent-abstain-harbor

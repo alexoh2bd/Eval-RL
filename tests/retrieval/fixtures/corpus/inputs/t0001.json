@@ -1,0 +1,1 @@
+{"steps": [{"source": "user", "message": "Write a changelog entry for the cattrs release following project conventions."}, {"source": "agent", "message": "I read CHANGELOG.md; entries use compositional sections: Added, Changed, Fixed. I added the entry under Unreleased."}, {"source": "user", "message": "# Verifier result\nPASS"}]}

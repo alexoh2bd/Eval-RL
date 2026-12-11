@@ -2,6 +2,8 @@
 
 Status: proposed pilot, 2026-11-04. No training jobs or paid resources have been launched.
 
+Literature update: see [RLVR Literature and Dataset Plan](RLVR%20Literature%20and%20Dataset%20Plan.md). Recovery training is close prior art (ReTerm); the candidate contribution is now a controlled study of diagnosis-guided versus random/difficulty-matched recovery selection. OpenThoughts-Agent-v1-RL and CLI-Gym are candidate starting resources, pending artifact qualification. The original arms below remain useful feasibility baselines but do not isolate the benefit of diagnosis.
+
 ## Research question
 
 Does training a small dense terminal agent on independently verifiable recovery and discovery subtasks improve held-out end-to-end task completion, compared with outcome-only RL at matched rollout compute?
