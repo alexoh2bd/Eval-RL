@@ -102,7 +102,7 @@ def gate_message(report: dict, round_no: int, max_rounds: int, max_items: int = 
     """Continuation prompt for a resumed Codex session after a failed audit."""
     lines = [
         f"Harness audit (round {round_no} of {max_rounds}): your deliverable is missing items you "
-        f"recorded in the matter ledger. Coverage is {(report.get('coverage') or 0):.0%} of entries with "
+        f"recorded in the matter ledger, or breaks a recorded obligation. Coverage is {(report.get('coverage') or 0):.0%} of entries with "
         f"salience >= {report.get('min_salience')}.",
         "",
         "For each item below, either work it into the deliverable where it belongs (with its specific "
@@ -112,7 +112,7 @@ def gate_message(report: dict, round_no: int, max_rounds: int, max_items: int = 
         "",
     ]
     for f in report.get("missing_files", []):
-        lines.append(f"- MISSING FILE {f}: produce it.")
+        lines.append(f"- MISSING FILE {f}: " + ("rebuild it until `pandoc <file> -t plain` succeeds." if "unreadable" in f else "produce it."))
     for m in report.get("missing", [])[:max_items]:
         src = m.get("src") or {}
         where = ":".join(x for x in (src.get("doc", ""), src.get("loc", "")) if x)
@@ -121,6 +121,15 @@ def gate_message(report: dict, round_no: int, max_rounds: int, max_items: int = 
     extra = len(report.get("missing", [])) - max_items
     if extra > 0:
         lines.append(f"- ... and {extra} more: run `matter audit` to see them.")
+    if report.get("violations"):
+        lines += ["", "These binding prohibitions are violated; remove the forbidden text (or, if the obligation "
+                  "was logged wrongly, correct its status with a note):"]
+        lines += [f"- {v['id']} {v['claim']} (present: {'; '.join(v['forbidden_present'])})" for v in report["violations"]]
+    if report.get("distractor_hits"):
+        lines += ["", "The draft carries values from requirements you marked as not in force. Check that you "
+                  "followed the governing source:"]
+        lines += [f"- {d['id']} ({d['status']}) {d['claim']} (present: {'; '.join(d['values_present'])})"
+                  for d in report["distractor_hits"]]
     if report.get("rules_checklist"):
         lines += ["", "Also confirm the draft follows these recorded rules:"]
         lines += [f"- {r['id']} {r['claim']}" for r in report["rules_checklist"][:20]]
@@ -248,11 +257,16 @@ class LedgerCodex(Codex):
                 break
             entry.update(coverage=report["coverage"], n_checked=report["n_checked"],
                          n_missing=len(report["missing"]), missing_files=report["missing_files"])
-            if report["n_checked"] == 0 and not report["missing_files"]:
+            violations = report.get("violations") or []
+            missing_obligations = [m for m in report["missing"] if m.get("kind") == "obligation"]
+            entry.update(n_violations=len(violations), n_missing_obligations=len(missing_obligations))
+            if report["n_checked"] == 0 and not report["missing_files"] and not violations:
                 entry["action"] = "skip: ledger has no checkable entries"
                 rounds.append(entry)
                 break
-            if not report["missing_files"] and (report["coverage"] or 0) >= self.coverage_threshold:
+            # binding obligations block on any miss; ordinary facts only on the coverage threshold
+            if (not report["missing_files"] and not violations and not missing_obligations
+                    and (report["coverage"] or 0) >= self.coverage_threshold):
                 entry["action"] = "pass"
                 rounds.append(entry)
                 break
@@ -274,7 +288,8 @@ class LedgerCodex(Codex):
         """Copy the ledger and a final audit into the downloaded logs (never fails the trial)."""
         try:
             await environment.exec(
-                f"mkdir -p {LOG_DIR} && cp {LEDGER_DIR}/ledger.jsonl {LOG_DIR}/ledger.jsonl 2>/dev/null || true",
+                f"mkdir -p {LOG_DIR} && cp {LEDGER_DIR}/ledger.jsonl {LOG_DIR}/ledger.jsonl 2>/dev/null; "
+                f"cp {LEDGER_DIR}/SKILL.md {LOG_DIR}/SKILL.md 2>/dev/null || true",
                 timeout_sec=60)
             final = await self._audit(environment, deliverables_from_instruction(instruction))
             if final is not None:
