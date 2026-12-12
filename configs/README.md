@@ -46,6 +46,16 @@ Codex / gpt-6-luna on the 8 `harvey-labs-16` tasks, 1 attempt, 2 concurrent, age
 | `procmem/arm-m1c.yaml` | M1C | Control: no ledger, compaction prompt that preserves specifics. |
 | `procmem/arm-m2.yaml` | M2 | M1B plus the requirements compiler (authority map, obligations, generated SKILL.md). |
 
+## procmem-terminus: the procmem arms on terminus-2 (open model)
+
+`procmem.harbor_agents:LedgerTerminus`, same 8 harvey-labs-16 tasks, prompts and gate settings as `procmem/`. Intended for Qwen3-14B self-deployed on Vertex AI (not in the managed MaaS list). Not yet run: replace `model_name` / `api_base` with your endpoint, smoke-test it with one LiteLLM call, then run 1 task of `m0`, then `m1b`, before the full set. Thinking is disabled via `chat_template_kwargs`. Handbook tasks are not supported (terminus-2 has no MCP client). `compaction: preserve_specifics` is unsupported.
+
+| File | Arm |
+|---|---|
+| `procmem-terminus/m0.yaml` | Control: plain terminus-2 (`ledger: false`). |
+| `procmem-terminus/m1b.yaml` | Ledger + blocking audit gate (up to 2 rounds, 15 turns each) + ledger-aware handoff. |
+| `procmem-terminus/m2.yaml` | M1B + requirements compiler. |
+
 ## jev-trajectory-verifiers
 
 | File | Description |

@@ -1,0 +1,48 @@
+# Procedural-memory study on terminus-2 (open model), arm M1B: ledger + blocking audit gate + ledger-aware handoff
+# Agent LedgerTerminus / Qwen3-14B on a self-deployed Vertex AI endpoint, on the 8 harvey-labs-16 eval tasks.
+# Same tasks, prompts and gate settings as configs/procmem/arm-m1b.yaml (Codex). Run from the repo root:
+#   PYTHONPATH=$PWD harbor run -c configs/procmem-terminus/m1b.yaml --env-file .env
+# BEFORE RUNNING: set model_name and api_base to your endpoint (see configs/README.md). The
+# `vertex_ai/openai/<endpoint-id>` form is untested; smoke-test it with one litellm.completion call first.
+# Qwen3 thinking is disabled so the JSON parser does not see <think> blocks.
+
+jobs_dir: jobs/procmem-terminus/m1b
+n_attempts: 1
+n_concurrent_trials: 1        # one dedicated endpoint; raise only after checking quota/latency
+agent_timeout_multiplier: 0.5
+retry:
+  max_retries: 2
+  include_exceptions:
+  - EnvironmentStartTimeoutError
+environment:
+  type: daytona
+agents:
+- import_path: procmem.harbor_agents:LedgerTerminus
+  model_name: vertex_ai/openai/REPLACE_WITH_ENDPOINT_ID
+  kwargs:
+    api_base: REPLACE_WITH_ENDPOINT_OPENAI_BASE_URL
+    max_turns: 60
+    temperature: 0.6
+    model_info: {max_input_tokens: 32768, max_output_tokens: 4096, input_cost_per_token: 0, output_cost_per_token: 0}
+    llm_call_kwargs:
+      extra_body: {chat_template_kwargs: {enable_thinking: false}}
+    ledger: true
+    audit_gate: block
+    coverage_threshold: 0.9
+    max_gate_rounds: 2
+    gate_max_turns: 15
+    compaction: ledger_aware
+datasets:
+- path: datasets/harvey-labs-16
+  task_names:
+  - banking-finance-draft-markup-of-term-sheet
+  - contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review
+  - contracts-healthcare-payer-managed-care-contract-first-turn-redline
+  - corporate-ma-analyze-transition-services-agreement-markup
+  - environmental-esg-draft-response-to-epa-compliance-order
+  - environmental-esg-identify-issues-in-environmental-impact-statement
+  - trusts-estates-private-client-draft-last-will-and-testament
+  - white-collar-defense-investigations-compare-federal-grand-jury-subpoena-scope-against-corporate-document-retention-policy
+
+extra_instruction_paths:
+- procmem/prompts/arm-m1.md
