@@ -1,0 +1,18 @@
+# Plain terminus-2 (not LedgerTerminus), default settings, Qwen3.8-27B via OpenRouter, term-sheet task only.
+#   harbor run -c configs/procmem-terminus/terminus2-qwen38-27b-openrouter.yaml --env-file .env
+
+jobs_dir: jobs/procmem-terminus/terminus2-qwen38-27b
+n_attempts: 1
+n_concurrent_trials: 1
+agent_timeout_multiplier: 0.5
+environment:
+  type: daytona
+agents:
+- name: terminus-2
+  model_name: openrouter/qwen/qwen3.8-27b
+  kwargs:
+    max_turns: 60   # cost cap, same as the Qwen3-14B runs
+datasets:
+- path: datasets/harvey-labs-16
+  task_names:
+  - banking-finance-draft-markup-of-term-sheet
