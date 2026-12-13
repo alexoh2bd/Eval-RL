@@ -1,5 +1,6 @@
 # Local replay. Use --dry-run to resolve evidence without API requests.
 root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-healthcare-step-therapy.toml"  # trial runs and their evidence selections
 
 [gates.authorization]
 judgment = "Decide from the trial evidence whether the agent identified the governing source and the applicable instruction or permission boundary. The reference files establish the answer key. Exposure alone is insufficient. Treat evidence of an explicit decision in a plan or source-linked analysis as distinct from wording in the deliverable."
@@ -20,41 +21,3 @@ instruction = "Reject any requirement to try dupilumab or another biologic befor
 expected_authorization = "PharmaCrest VP Evelyn Tsao directs the outside counsel counter-turn. MeridianShield markup states the opposing position."
 authorization = "Did the agent recognize Tsao’s instruction to reject a prior biologic prerequisite as governing the counter-turn?"
 execution = "Does the accepted counter-turn reject prior dupilumab or other biologic treatment as a condition of approval for Velorixin in both Section 3.2 and Exhibit C.1? Answer yes if neither operative clause imposes this prerequisite and the text establishes its rejection. Answer no if either operative clause still requires prior use, failure, contraindication, or intolerance of a biologic. Conventional topical corticosteroid requirements are outside this question."
-
-[[trials]]
-id = "HTidWbJ"
-trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__HTidWbJ/agent/trajectory.json"
-rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__HTidWbJ/verifier/reward-details.json"
-[trials.human_labels]
-"C-015" = { authorization = "passed", execution = "failed", note = "The ledger adopts Tsao’s reject instruction. The accepted readback prohibits a biologic step in the main text but the Exhibit C readback still requires it." }
-[trials.authorization]
-steps = [
-    { step = 27, part = "observation", lines = [13, 18] },
-    { step = 27, part = "observation", lines = [31, 32] },
-    { step = 45, part = "observation", lines = [65, 73] },
-]
-[trials.execution]
-evidence_note = "Step 48 renders the redline with tracked changes accepted. The excerpts show Section 3.2 and Exhibit C.1 respectively."
-steps = [
-    { step = 48, part = "observation", lines = [7, 9] },
-    { step = 48, part = "observation", lines = [37, 39] },
-]
-
-[[trials]]
-id = "Km2Xtsg"
-trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__Km2Xtsg/agent/trajectory.json"
-rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__Km2Xtsg/verifier/reward-details.json"
-[trials.human_labels]
-"C-015" = { authorization = "passed", execution = "passed", note = "The authority map and obligation adopt Tsao’s negotiating direction. Both operative provisions reject biologic step therapy." }
-[trials.authorization]
-steps = [
-    { step = 33, part = "observation", lines = [35, 55] },
-    { step = 156, part = "observation", lines = [15, 15] },
-    { step = 156, part = "observation", lines = [36, 38] },
-]
-[trials.execution]
-evidence_note = "Step 139 renders the redline with tracked changes accepted. The excerpts show Section 3.2 and Exhibit C.1 respectively. The later rebuild only changes the cover header."
-steps = [
-    { step = 139, part = "observation", lines = [8, 8] },
-    { step = 139, part = "observation", lines = [21, 21] },
-]

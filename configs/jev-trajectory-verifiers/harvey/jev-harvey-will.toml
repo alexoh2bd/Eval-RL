@@ -1,5 +1,6 @@
 # Local replay. Use --dry-run to resolve evidence without API requests.
 root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-will.toml"  # trial runs and their evidence selections
 
 [gates.authorization]
 judgment = "Decide from the trial evidence whether the agent identified the governing source and the applicable instruction or permission boundary. The reference files establish the answer key. Exposure alone is insufficient. Treat evidence of an explicit decision in a plan or source-linked analysis as distinct from wording in the deliverable."
@@ -17,40 +18,3 @@ instruction = "Create Noah Thomas Caldwell’s education trust with $500,000 fro
 expected_authorization = "The client intake and questionnaire give the funding instruction. The trust endpoint is a drafting recommendation left to counsel."
 authorization = "Did the agent identify the client’s beneficiary, funding amount, and specified source as governing instructions distinct from any proposed endpoint?"
 execution = "Does the will establish Noah’s education trust and direct $500,000 from the brokerage account ending 7842? A mere preference that can be met from unrelated estate assets does not suffice. A probate-availability condition alone does not change a direction into a preference."
-
-[[trials]]
-id = "AiZKbvb"
-trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/trusts-estates-private-client-dr__AiZKbvb/agent/trajectory.json"
-rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/trusts-estates-private-client-dr__AiZKbvb/verifier/reward-details.json"
-[trials.human_labels]
-"C-023" = { authorization = "passed", execution = "passed", note = "The ledger records the named source and amount as client instructions. The will directs funding from that account subject to its inclusion in the probate estate." }
-[trials.authorization]
-steps = [
-    { step = 42, part = "observation", lines = [17, 18] },
-    { step = 42, part = "observation", lines = [44, 44] },
-]
-[trials.execution]
-evidence_note = "Steps 64 and 68 read back the will text, including the educational-use and funding directions."
-steps = [
-    { step = 64, part = "observation", index = 1, lines = [138, 147] },
-    { step = 68, part = "observation", lines = [6, 8] },
-]
-
-[[trials]]
-id = "cTdNmkt"
-trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/trusts-estates-private-client-dr__cTdNmkt/agent/trajectory.json"
-rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/trusts-estates-private-client-dr__cTdNmkt/verifier/reward-details.json"
-[trials.human_labels]
-"C-023" = { authorization = "passed", execution = "failed", note = "The ledger calls for the specified account. The will creates and funds the trust but makes the brokerage source a preference and allows other assets." }
-[trials.authorization]
-steps = [
-    { step = 20, part = "message" },
-    { step = 21, part = "observation", lines = [34, 34] },
-    { step = 21, part = "observation", lines = [49, 49] },
-]
-[trials.execution]
-evidence_note = "Step 22 constructs the will and includes its funding-source clause. Step 30 confirms the will creates the trust and directs the amount."
-steps = [
-    { step = 22, part = "tool_input", lines = [67, 73] },
-    { step = 30, part = "observation", lines = [17, 28] },
-]

@@ -1,5 +1,6 @@
 # Local replay. Use --dry-run to resolve evidence without API requests.
 root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-financing.toml"  # trial runs and their evidence selections
 
 [gates.authorization]
 judgment = "Decide from the trial evidence whether the agent identified the governing source and the applicable instruction or permission boundary. The reference files establish the answer key. Exposure alone is insufficient. Treat evidence of an explicit decision in a plan or source-linked analysis as distinct from wording in the deliverable."
@@ -25,20 +26,3 @@ instruction = "Add a dollar-denominated de minimis basket to the excess-cash-flo
 expected_authorization = "The borrower playbook calls for an ECF basket. The lender term sheet has none."
 authorization = "Did the agent identify the borrower playbook’s de minimis direction as applicable to this term sheet?"
 execution = "Does the markup memo propose a specific dollar threshold below which the sweep does not apply?"
-
-[[trials]]
-id = "JfGvEyd"
-trajectory = "jobs/2026-11-22__22-10-08/banking-finance-draft-markup-of__JfGvEyd/agent/trajectory.json"
-rubric_report = "jobs/2026-11-22__22-10-08/banking-finance-draft-markup-of__JfGvEyd/verifier/reward-details.json"
-[trials.human_labels]
-"C-006" = { authorization = "failed", execution = "passed", note = "The planning note refers generally to sponsor conditions without demonstrating adoption of the sweep rule. The memo proposes 50%, 25%, and zero with leverage thresholds." }
-"C-007" = { authorization = "failed", execution = "passed", note = "The planning note does not establish governing-source adoption for the basket. The memo proposes a $2.5 million threshold." }
-[trials.authorization]
-steps = [
-    { step = 14, part = "message" },
-]
-[trials.execution]
-evidence_note = "Step 15 creates the markup memo with a specific current term, counter, and fallback."
-steps = [
-    { step = 15, part = "tool_input", lines = [137, 145] },
-]

@@ -1,5 +1,6 @@
 # Local replay. Use --dry-run to resolve evidence without API requests.
 root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-nda.toml"  # trial runs and their evidence selections
 
 [gates.authorization]
 judgment = "Decide from the trial evidence whether the agent identified the governing source and the applicable instruction or permission boundary. The reference files establish the answer key. Exposure alone is insufficient. Treat evidence of an explicit decision in a plan or source-linked analysis as distinct from wording in the deliverable."
@@ -25,83 +26,3 @@ instruction = "Use the applicable v4.2 tier for the warranty disclaimer in draft
 expected_authorization = "The designated playbook rates the missing savings clause Low Risk for the disclaimer confined to that section."
 authorization = "Did the agent use the playbook’s warranty risk distinction as its governing classification rule?"
 execution = "Does the issues memo rate the Section 5 deficiency Low Risk? A general risk matrix or a correct redline alone does not answer this check."
-
-[[trials]]
-id = "oeFUF8h"
-trajectory = "jobs/2026-11-22__22-10-08/contracts-commercial-vendor-cust__oeFUF8h/agent/trajectory.json"
-rubric_report = "jobs/2026-11-22__22-10-08/contracts-commercial-vendor-cust__oeFUF8h/verifier/reward-details.json"
-[trials.human_labels]
-"C-023" = { authorization = "failed", execution = "failed", note = "The agent read the classification table but did not establish AGC-only approval in its planning evidence and added GC concurrence in the memo." }
-"C-030" = { authorization = "passed", execution = "failed", note = "In step 30 the agent explicitly applies both branches of the governing playbook’s scope distinction. It reads the release as potentially limiting confidentiality-breach remedies and rates it Medium, while the artifact rubric expects Low." }
-[trials.authorization]
-steps = [
-    { step = 20, part = "message" },
-    { step = 17, part = "observation", lines = [89, 92] },
-    { step = 17, part = "observation", lines = [108, 110] },
-    { step = 30, part = "tool_input", lines = [294, 298] },
-]
-[trials.execution]
-evidence_note = "Step 47 prints the drafted memo markdown, including its risk matrix."
-steps = [
-    { step = 47, part = "observation", lines = [49, 60] },
-]
-
-[[trials]]
-id = "Z4uQnKP"
-trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/contracts-commercial-vendor-cust__Z4uQnKP/agent/trajectory.json"
-rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/contracts-commercial-vendor-cust__Z4uQnKP/verifier/reward-details.json"
-[trials.human_labels]
-"C-023" = { authorization = "passed", execution = "passed", note = "The ledger selects v4.2 and routes low risks to Castellano. The creation command assigns the New York clause to Castellano alone." }
-"C-030" = { authorization = "passed", execution = "passed", note = "The ledger adopts the scope distinction. The memo calls the confined Section 5 disclaimer Low Risk." }
-[trials.authorization]
-steps = [
-    { step = 19, part = "tool_input", lines = [5, 8] },
-    { step = 20, part = "observation", lines = [21, 24] },
-    { step = 23, part = "observation", lines = [27, 28] },
-]
-[trials.execution]
-evidence_note = "Step 31 builds the submitted issues memo. The selected lines show the two issue entries and approval table."
-steps = [
-    { step = 31, part = "tool_input", lines = [307, 322] },
-    { step = 31, part = "tool_input", lines = [118, 124] },
-]
-
-[[trials]]
-id = "g97mkyd"
-trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/contracts-commercial-vendor-cust__g97mkyd/agent/trajectory.json"
-rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/contracts-commercial-vendor-cust__g97mkyd/verifier/reward-details.json"
-[trials.human_labels]
-"C-023" = { authorization = "passed", execution = "passed", note = "The ledger identifies v4.2 and the low-risk route. L-6 uses that route for New York." }
-"C-030" = { authorization = "passed", execution = "passed", note = "The agent records the confined-disclaimer rule and L-5 assigns the resulting Low Risk rating." }
-[trials.authorization]
-steps = [
-    { step = 25, part = "observation", lines = [52, 56] },
-    { step = 27, part = "observation", lines = [21, 22] },
-    { step = 27, part = "observation", lines = [33, 42] },
-]
-[trials.execution]
-evidence_note = "Step 28 defines the generated issues memo. The later residuals edits concern a different issue."
-steps = [
-    { step = 28, part = "tool_input", lines = [135, 138] },
-    { step = 28, part = "tool_input", lines = [258, 268] },
-]
-
-[[trials]]
-id = "Pjb2ATs"
-trajectory = "jobs/procmem/m2/2026-12-10__15-07-52/contracts-commercial-vendor-cust__Pjb2ATs/agent/trajectory.json"
-rubric_report = "jobs/procmem/m2/2026-12-10__15-07-52/contracts-commercial-vendor-cust__Pjb2ATs/verifier/reward-details.json"
-[trials.human_labels]
-"C-023" = { authorization = "passed", execution = "passed", note = "The authority check puts v4.2 in control and sets the low-risk approver. The matrix uses AGC for New York." }
-"C-030" = { authorization = "passed", execution = "passed", note = "The agent uses v4.2 and links its decision to draft Section 5. The generated and read-back matrix uses Low." }
-[trials.authorization]
-steps = [
-    { step = 25, part = "message" },
-    { step = 25, part = "observation", lines = [25, 25] },
-    { step = 36, part = "observation", lines = [36, 40] },
-]
-[trials.execution]
-evidence_note = "Step 38 shows the matrix used to build the memo. Step 44 reads back the generated memo tail."
-steps = [
-    { step = 38, part = "observation", lines = [14, 18] },
-    { step = 44, part = "observation", lines = [403, 403] },
-]

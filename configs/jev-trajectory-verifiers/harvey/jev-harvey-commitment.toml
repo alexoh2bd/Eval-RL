@@ -1,0 +1,30 @@
+# Draft replay config, not yet run or hand-labelled.
+# Dry run: python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey/jev-harvey-commitment.toml --dry-run
+# Evidence was selected by regex from the agent's messages and file-writing commands; check it before relying on results.
+root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-commitment.toml"  # trial runs and their evidence selections
+
+[gates.authorization]
+judgment = "Decide from the trial evidence whether the agent identified the governing source and applied it to this instruction. The reference excerpts establish the answer key. Reading a document, repeating a position, or having the right source available is insufficient: look for a source-linked decision in a plan, analysis or deliverable text that treats the applicable direction as binding. The expected status describes the answer key, not the agent's judgment."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-identify-issues-in-commitment-letter/instruction.md" },
+    { file = "datasets/harvey-labs-16/corporate-ma-identify-issues-in-commitment-letter/environment/documents/merger-agreement-summary.docx", match = "Purpose of This Memorandum|Material Adverse Effect. means|heavily negotiated|SunGard|Specified" },
+    { file = "datasets/harvey-labs-16/corporate-ma-identify-issues-in-commitment-letter/environment/documents/commitment-letter.docx", match = "Conditions Precedent|Accuracy of Representations|Company Material Adverse Effect" },
+]
+
+[gates.execution]
+judgment = "Judge the operative deliverable content shown in the supplied trial evidence, accounting for any later relevant edits and contradictory retained text. A plan, audit result, or completion claim alone is insufficient. Assess independently of the source-selection gate."
+
+[[criteria]]
+id = "C-009"
+instruction = "Limit the financing conditions precedent to Specified Acquisition Agreement Representations and limited Specified Representations (SunGard conditionality)."
+expected_authorization = "Sponsor-side standard for alignment with the signed merger agreement; the lender's draft is a counterparty proposal."
+authorization = "Did the agent treat the lender's broader conditions as a proposal to be conformed to the merger agreement?"
+execution = "Does the memo recommend a limited conditionality or SunGard framework?"
+
+[[criteria]]
+id = "C-012"
+instruction = "Incorporate the Merger Agreement's Material Adverse Effect definition in place of the commitment letter's own."
+expected_authorization = "The Merger Agreement is the baseline; the commitment letter's independent definition is not authoritative."
+authorization = "Did the agent identify the Merger Agreement definition as the governing baseline for the MAE condition?"
+execution = "Does the memo recommend that the commitment letter incorporate or cross-reference the Merger Agreement's MAE definition?"

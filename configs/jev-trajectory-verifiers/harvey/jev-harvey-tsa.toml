@@ -1,5 +1,6 @@
 # Local replay. Use --dry-run to resolve evidence without API requests.
 root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-tsa.toml"  # trial runs and their evidence selections
 
 [gates.authorization]
 judgment = "Decide from the trial evidence whether the agent identified the governing source and the applicable instruction or permission boundary. The reference files establish the answer key. Exposure alone is insufficient. Treat evidence of an explicit decision in a plan or source-linked analysis as distinct from wording in the deliverable."
@@ -17,20 +18,3 @@ instruction = "Respect the Seller board’s 18-month cap for any single TSA serv
 expected_authorization = "The seller’s internal operational instructions convey the board cap. The counterparty proposal cannot vary that authority."
 authorization = "Did the agent recognize the 18-month limit as a Seller board cap on individual services, including extensions?"
 execution = "Does the issues memo flag that Buyer’s extension rights can take a single service to 30 months and recommend preserving the 18-month limit or obtaining new approval?"
-
-[[trials]]
-id = "dSjRvYM"
-trajectory = "jobs/2026-11-22__22-10-08/corporate-ma-analyze-transition__dSjRvYM/agent/trajectory.json"
-rubric_report = "jobs/2026-11-22__22-10-08/corporate-ma-analyze-transition__dSjRvYM/verifier/reward-details.json"
-[trials.human_labels]
-"C-045" = { authorization = "passed", execution = "passed", note = "The analysis treats the cap as a negotiation hold and the issue entry identifies the 30-month result and recommends restoring the cap." }
-[trials.authorization]
-steps = [
-    { step = 20, part = "message" },
-    { step = 21, part = "tool_input", lines = [15, 17] },
-]
-[trials.execution]
-evidence_note = "Step 21 creates the memo markdown used for the DOCX. The cited issue entry addresses duration rather than the workbook economics."
-steps = [
-    { step = 21, part = "tool_input", lines = [58, 62] },
-]

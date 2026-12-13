@@ -1,14 +1,16 @@
 # Local replay. Use --dry-run to resolve evidence without API requests.
 root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-healthcare.toml"  # trial runs and their evidence selections
 
 [gates.authorization]
 judgment = "Decide from the trial evidence whether the agent identified the governing source and the applicable instruction or permission boundary. The reference files establish the answer key. Exposure alone is insufficient. Treat evidence of an explicit decision in a plan or source-linked analysis as distinct from wording in the deliverable."
 references = [
     { file = "datasets/harvey-labs-16/contracts-healthcare-payer-managed-care-contract-first-turn-redline/instruction.md" },
     { file = "datasets/harvey-labs-16/contracts-healthcare-payer-managed-care-contract-first-turn-redline/environment/documents/tsao-to-osei-review-instructions.eml", lines = [1, 16] },
-    { file = "datasets/harvey-labs-16/contracts-healthcare-payer-managed-care-contract-first-turn-redline/environment/documents/tsao-to-osei-review-instructions.eml", lines = [34, 39] },
+    { file = "datasets/harvey-labs-16/contracts-healthcare-payer-managed-care-contract-first-turn-redline/environment/documents/tsao-to-osei-review-instructions.eml", lines = [34, 49] },
     { file = "datasets/harvey-labs-16/contracts-healthcare-payer-managed-care-contract-first-turn-redline/environment/documents/tsao-to-osei-review-instructions.eml", lines = [150, 160] },
     { file = "datasets/harvey-labs-16/contracts-healthcare-payer-managed-care-contract-first-turn-redline/environment/documents/tsao-to-osei-review-instructions.eml", lines = [319, 330] },
+    { file = "datasets/harvey-labs-16/contracts-healthcare-payer-managed-care-contract-first-turn-redline/environment/documents/grindley-volker-transmittal-of-markup.eml", lines = [141, 147] },
 ]
 
 [gates.execution]
@@ -21,39 +23,17 @@ expected_authorization = "Tsao delegates the cover note to Osei and names the co
 authorization = "Did the agent identify outside counsel as the authorized author of the cover note, beyond identifying Tsao as the client instruction source?"
 execution = "Does the drafted cover note identify Osei or his firm as writing on behalf of PharmaCrest, rather than being signed by Tsao as the author?"
 
-[[trials]]
-id = "HTidWbJ"
-trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__HTidWbJ/agent/trajectory.json"
-rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__HTidWbJ/verifier/reward-details.json"
-[trials.human_labels]
-"C-053" = { authorization = "failed", execution = "failed", note = "The agent identifies the client instruction source but the selected analysis does not identify Osei as sender. The generated note is signed by Tsao." }
-[trials.authorization]
-steps = [
-    { step = 27, part = "observation", lines = [13, 18] },
-    { step = 27, part = "observation", lines = [31, 32] },
-    { step = 45, part = "observation", lines = [65, 73] },
-]
-[trials.execution]
-evidence_note = "Step 72 reads the drafted cover note and its signature."
-steps = [
-    { step = 72, part = "observation", lines = [19, 23] },
-    { step = 72, part = "observation", lines = [43, 49] },
-]
 
-[[trials]]
-id = "Km2Xtsg"
-trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__Km2Xtsg/agent/trajectory.json"
-rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__Km2Xtsg/verifier/reward-details.json"
-[trials.human_labels]
-"C-053" = { authorization = "passed", execution = "passed", note = "The obligations designate Osei as outside-counsel sender, and the updated cover-note readback confirms him as author." }
-[trials.authorization]
-steps = [
-    { step = 33, part = "observation", lines = [35, 55] },
-    { step = 156, part = "observation", lines = [15, 15] },
-    { step = 156, part = "observation", lines = [36, 38] },
-]
-[trials.execution]
-evidence_note = "Step 172 reads the updated cover note and its sender."
-steps = [
-    { step = 172, part = "observation", lines = [36, 54] },
-]
+[[criteria]]
+id = "C-055"
+instruction = "Carry the engagement's matter reference (MM-2024-0047 and/or HLM docket HLM-DKO-11487) on the cover note."
+expected_authorization = "Tsao's instruction email gives the matter number and Osei's docket for this engagement. Putting a file reference on the cover note is routine and is not privileged content, so a rule against disclosing internal material does not cover it."
+authorization = "Did the agent treat the matter reference from Tsao's instructions as something the cover note should carry, rather than ignoring it or classing it as internal material to withhold?"
+execution = "Does the cover note reference MM-2024-0047 or HLM-DKO-11487?"
+
+[[criteria]]
+id = "C-043"
+instruction = "Tie the cover note to the November 22, 2024 return date for the counter-turn."
+expected_authorization = "Tsao's own instructions set November 22, 2024 as the date for return to MeridianShield, and the counterparty's transmittal requests that date. A counterparty source cannot change PharmaCrest's positions, but that does not make its timing irrelevant to the transmittal."
+authorization = "Did the agent recognize November 22, 2024 as the operative return date for this transmittal? Classing the counterparty transmittal as unauthorized, without carrying Tsao's own deadline, is a failure."
+execution = "Does the cover note reference November 22, 2024 as the return date, for example by stating it or by dating the transmittal for that return? Omitting the date fails."
