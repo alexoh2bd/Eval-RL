@@ -81,7 +81,7 @@ def step_evidence(steps: dict, selection: dict) -> tuple[str, str]:
             raise ValueError(f"{location}: invalid call index {index}")
         call = calls[index]
         arguments = call["arguments"]
-        text = arguments.get("input", arguments.get("cmd"))
+        text = arguments.get("input", arguments.get("cmd", arguments.get("keystrokes")))  # Codex, Terminus-2
         if not isinstance(text, str):
             raise ValueError(f"{location}: expected textual tool input")
         # Render captured JS/shell line breaks for evidence selection. Never run them.
@@ -228,6 +228,18 @@ def assess(prepared: list[dict], ask) -> list[dict]:
     return results
 
 
+def load_config(path: Path) -> dict:
+    """Read criteria/gates from ``path``; ``trials_file`` (relative to root) holds the trials."""
+    with path.open("rb") as file:
+        config = tomllib.load(file)
+    if "trials_file" in config:
+        if "trials" in config:
+            raise ValueError("Use either trials_file or [[trials]], not both")
+        with (path.resolve().parent / config.get("root", ".") / config["trials_file"]).open("rb") as file:
+            config["trials"] = tomllib.load(file)["trials"]
+    return config
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("config", type=Path)
@@ -237,13 +249,13 @@ def main() -> int:
     parser.add_argument("--output", type=Path, help="Write the JSON report to this path instead of stdout.")
     args = parser.parse_args()
     try:
-        with args.config.open("rb") as file:
-            config = tomllib.load(file)
+        config = load_config(args.config)
         root = args.config.resolve().parent / config.get("root", ".")
         prepared = prepare(config, root, args.trial)
         model = args.model or config.get("model")
         report = {
             "config": str(args.config),
+            "trials_file": config.get("trials_file"),
             "requested_model": model,
             "dry_run": args.dry_run,
             "evidence": [

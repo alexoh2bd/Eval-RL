@@ -2,6 +2,7 @@
 
     python -m dashboard.build jobs/tb16 jobs/2026-11-04__10-06-26 --baseline <arm> -o jobs/dashboard.html
     python -m dashboard.build --rollouts datasets/terminus-bench-rollouts/* --detail gpt-6.2-astra-codex
+    python -m dashboard.build --verifier-reports jobs/jev/harvey-replay-final jobs/jev/harvey-replay-final/retests
 
 The output embeds trajectories. Keep it local: Terminal-Bench terms forbid redistributing task data.
 """
@@ -120,9 +121,55 @@ def attach_failures(rollouts: list[dict], labels_path: Path, steps_dir: Path | N
     return n
 
 
+def load_verifiers(sources: list[Path], episodes: list[dict]) -> list[dict]:
+    """Load Jev assessments, keeping the newest result per config, trajectory, and criterion."""
+    episode_by_trial = {Path(e["trial_dir"]).resolve(): e for e in episodes}
+    rows = {}
+    for source in sources:
+        paths = sorted(source.glob("*.json")) if source.is_dir() else [source]
+        for path in paths:
+            report = _read_json(path)
+            if not isinstance(report, dict) or not report.get("config") or not report.get("results"):
+                continue
+            config = Path(report["config"]).stem
+            evidence_by_trial = {trial["id"]: trial for trial in report.get("evidence", [])}
+            for trial in report["results"]:
+                evidence = evidence_by_trial.get(trial["id"], {})
+                trajectory = evidence.get("trajectory")
+                trial_path = Path(trajectory).resolve().parent.parent if trajectory else None
+                episode = episode_by_trial.get(trial_path)
+                request_times = [request["completed_at_utc"] for request in trial.get("requests", {}).values()
+                                 if request.get("completed_at_utc")]
+                completed_at = max(request_times, default="")
+                for criterion in trial["criteria"]:
+                    key = (config, trial_path or trial["id"], criterion["id"])
+                    if key in rows and rows[key]["completed_at"] > completed_at:
+                        continue
+                    baseline = evidence.get("baseline", {})
+                    rows[key] = {
+                        "config": config,
+                        "trial": trial["id"],
+                        "episode_id": episode["id"] if episode else None,
+                        "task": episode["task"] if episode else None,
+                        "trajectory": trajectory,
+                        "criterion": criterion["id"],
+                        "authorization": criterion.get("authorization"),
+                        "execution": criterion.get("execution"),
+                        "human": baseline.get("human", {}).get(criterion["id"], {}),
+                        "rubric": baseline.get("rubric", {}).get(criterion["id"]),
+                        "models": trial.get("models", {}),
+                        "completed_at": completed_at,
+                        "source": str(path),
+                        "evidence": {"source": "jev_report", "integrity_verified": False,
+                                     "gates": evidence.get("gates", {})},
+                    }
+    return sorted(rows.values(), key=lambda r: (r["config"], r["trial"], r["criterion"]))
+
+
 def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: float = 1.0, seed: int = 0,
           rollout_dirs: list[Path] = (), detail_arms: set[str] | None = None,
-          steps_dir: Path | None = None, failmodes: Path | None = None) -> dict:
+          steps_dir: Path | None = None, failmodes: Path | None = None,
+          verifier_reports: list[Path] = ()) -> dict:
     data = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "jobs": [str(p) for p in job_paths], "pass_threshold": pass_threshold, "baseline": baseline,
             "checks": {k: {"category": c, "severity": s, "description": d} for k, (c, s, d) in CATALOG.items()},
@@ -135,8 +182,9 @@ def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: fl
         data["n_failure_labels"] = attach_failures(data["rollouts"], failmodes, steps_dir)
     if job_paths:
         data.update(_build_jobs(job_paths, baseline, pass_threshold, seed))
-    elif not data["rollouts"]:
-        raise SystemExit("nothing to build: pass job dirs and/or --rollouts")
+    data["verifiers"] = load_verifiers(verifier_reports, data["episodes"])
+    if not job_paths and not data["rollouts"] and not data["verifiers"]:
+        raise SystemExit("nothing to build: pass job dirs, --rollouts, or --verifier-reports")
     return _clean(data)
 
 
@@ -202,14 +250,18 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--baseline", help="arm to diff against (an agent__model label)")
     ap.add_argument("--pass-threshold", type=float, default=1.0)
     ap.add_argument("--failmodes", type=Path, help="failure descriptions (jobs/failmodes/descriptions.jsonl) shown on failed trials")
+    ap.add_argument("--verifier-reports", nargs="+", type=Path, default=[],
+                    help="Jev JSON reports or directories containing reports (include retest directories to use their newer results)")
     ap.add_argument("-o", "--out", type=Path, default=Path("jobs/dashboard.html"))
     a = ap.parse_args(argv)
     data = build(a.jobs, a.baseline, a.pass_threshold, rollout_dirs=a.rollouts,
                  detail_arms=set(a.detail) if a.detail else None,
-                 steps_dir=a.out.with_name(a.out.stem + "-steps") if a.detail else None, failmodes=a.failmodes)
+                 steps_dir=a.out.with_name(a.out.stem + "-steps") if a.detail else None,
+                 failmodes=a.failmodes, verifier_reports=a.verifier_reports)
     a.out.write_text(render(data))
     print(f"wrote {a.out} ({len(data['episodes'])} episodes, {len(data['findings'])} findings, "
-          f"{len(data['rollouts'])} rollouts, arms: {', '.join(x['arm'] for x in data['arms'])})")
+          f"{len(data['rollouts'])} rollouts, {len(data['verifiers'])} verifier judgments, "
+          f"arms: {', '.join(x['arm'] for x in data['arms'])})")
     return 0
 
 

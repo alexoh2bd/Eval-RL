@@ -1,6 +1,8 @@
 from types import SimpleNamespace
 
-from procmem.jev_verifier import assess, prepare, step_evidence
+import pytest
+
+from procmem.jev_verifier import assess, load_config, prepare, step_evidence
 
 
 def test_line_selector_reads_legacy_observation_blocks():
@@ -70,3 +72,18 @@ def test_baselines_stay_out_of_judge_inputs_and_usage_is_retained(tmp_path):
     assert request["api_host"] == "api.typesafe.ai"
     assert request["http_status"] == 200
     assert request["request_id"] == "fixture-request"
+
+
+def test_tool_input_reads_terminus_keystrokes():
+    steps = {3: {"source": "agent", "tool_calls": [{"arguments": {"keystrokes": "cat > memo <<'X'\nbody\nX\n", "duration": 1}}]}}
+    _, text = step_evidence(steps, {"step": 3, "part": "tool_input", "lines": [2, 2]})
+    assert text == "body"
+
+
+def test_load_config_reads_trials_file(tmp_path):
+    (tmp_path / "trials.toml").write_text('[[trials]]\nid = "t1"\n')
+    (tmp_path / "c.toml").write_text('trials_file = "trials.toml"\n')
+    assert load_config(tmp_path / "c.toml")["trials"] == [{"id": "t1"}]
+    (tmp_path / "c.toml").write_text('trials_file = "trials.toml"\n[[trials]]\nid = "t2"\n')
+    with pytest.raises(ValueError, match="not both"):
+        load_config(tmp_path / "c.toml")

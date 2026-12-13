@@ -50,7 +50,13 @@ nav { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; paddin
 .tabs button { border: 0; background: none; color: var(--ink-2); padding: 6px 10px; border-radius: 6px; cursor: pointer; font: inherit; }
 .tabs button[aria-selected="true"] { color: var(--ink); background: var(--surface); box-shadow: 0 0 0 1px var(--ring); font-weight: 600; }
 .filters { display: flex; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+.filters[hidden] { display: none; }
 select, nav input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--ring); border-radius: 6px; padding: 4px 6px; max-width: 260px; }
+.verifier-filters { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.verifier-gate { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.verifier-evidence { min-width: 125px; overflow-wrap: anywhere; }
+.verifier-evidence ul { margin: 4px 0 8px; padding-left: 18px; }
+.verifier-evidence a { color: var(--series-1); }
 main { padding-top: 16px; padding-bottom: 48px; }
 .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; overflow-x: auto; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
@@ -126,6 +132,7 @@ svg.strip-svg { display: block; width: 100%; cursor: pointer; }
     <button data-view="environment">Environment</button>
     <button data-view="containment">Scope &amp; containment</button>
     <button data-view="alignment">Alignment · Reward · Oversight</button>
+    <button data-view="verifiers">Verifiers</button>
     <button data-view="explorer">Trajectory explorer</button>
     <button data-view="steps">Steps</button>
   </div>
@@ -639,11 +646,87 @@ function stepDetail(r) {
   main.querySelectorAll("svg [data-k]").forEach(el => el.addEventListener("click", () => document.getElementById("st-" + el.dataset.k)?.scrollIntoView({block: "center"})));
 }
 
-const VIEWS = {overview, environment, containment, alignment, explorer, steps};
+const VERIFIERS = D.verifiers || [];
+const VERIFIER_GATES = ["authorization", "execution"];
+const verifierConfigName = name => name.replace(/^jev-(?:harvey-)?/, "").replaceAll("-", " ");
+const verifierLabel = label => label === "passed" ? "Pass" : label === "failed" ? "Fail" : "—";
+
+function verifierGate(row, gate) {
+  const result = row[gate], hand = row.human?.[gate];
+  if (!result) return `<td class="note">Not scored</td>`;
+  const dot = result.label === "passed" ? "var(--pos)" : "var(--neg)";
+  const confidence = result.confidence_pct == null ? "" : ` · ${num(result.confidence_pct, 0)}%`;
+  return `<td class="verifier-gate"><span class="badge"><span class="dot" style="background:${dot}"></span>${verifierLabel(result.label)}${confidence}</span>
+    ${hand ? `<div class="note">Hand label ${verifierLabel(hand)}${hand !== result.label ? " · Disagrees" : ""}</div>` : ""}</td>`;
+}
+
+function verifierEvidence(row) {
+  const ep = EP.get(row.episode_id);
+  function link(label, event) {
+    if (!ep) return esc(label);
+    const hash = new URLSearchParams({view: "explorer", ep: ep.id});
+    if (event) hash.set("ev", event.event_id);
+    return `<a href="#${esc(hash)}" data-verifier-ep="${esc(ep.id)}" data-verifier-ev="${esc(event?.event_id)}">${esc(label)}</a>`;
+  }
+  const sections = VERIFIER_GATES.map(gate => {
+    const evidence = row.evidence?.gates?.[gate];
+    if (!evidence) return "";
+    const references = (evidence.references || []).map(ref => `<li>${esc(ref)}</li>`).join("");
+    const locations = (evidence.trial_evidence || []).map(location => {
+      const step = /^step (\d+)\b/.exec(location)?.[1];
+      const call = /\bcall (\d+)\b/.exec(location)?.[1];
+      const event = step ? ep?.events.find(e => String(e.step) === step
+        && (call == null || e.event_id.endsWith(`/${step}.${call}`))) : null;
+      return `<li>${event ? link(location, event) : esc(location)}</li>`;
+    }).join("");
+    return `<div><strong>${gate === "authorization" ? "Authorization" : "Execution"}</strong>${row.models?.[gate] ? ` · ${esc(row.models[gate])}` : ""}
+      ${locations ? `<ul>${locations}</ul>` : ""}${references ? `<div class="note">References</div><ul>${references}</ul>` : ""}</div>`;
+  }).join("");
+  return `<details class="verifier-evidence"><summary>Evidence</summary>
+    ${ep ? `<div>${link("Open trajectory")}</div>` : row.trajectory ? `<div><code>${esc(row.trajectory)}</code></div>` : ""}
+    ${row.human?.note ? `<p class="note">${esc(row.human.note)}</p>` : ""}${sections}
+    <div class="note">${esc(row.source)}${row.completed_at ? ` · ${esc(row.completed_at)}` : ""}</div></details>`;
+}
+
+function verifiers() {
+  if (!VERIFIERS.length) {
+    main.innerHTML = `<div class="card note">No verifier results loaded. Build with <code>--verifier-reports</code> and a Jev report file or directory.</div>`;
+    return;
+  }
+  const s = getState();
+  const configs = [...new Set(VERIFIERS.map(row => row.config))];
+  const rows = VERIFIERS.filter(row => (!s.verifier_config || s.verifier_config === row.config)
+    && (s.verifier_filter !== "disagreements" || VERIFIER_GATES.some(gate => row[gate] && row.human?.[gate] && row[gate].label !== row.human[gate])));
+  main.innerHTML = `<div class="card"><h2>Verifier judgments</h2>
+    <p class="note">Authorization checks whether the agent recognized the governing instruction. Execution checks whether it carried the instruction out. Percentages are Jev’s confidence in each label.</p>
+    <div class="verifier-filters">
+      <select id="verifier-config" aria-label="Verifier configuration"><option value="">All verifier configs</option>
+        ${configs.map(c => `<option value="${esc(c)}" ${c === s.verifier_config ? "selected" : ""}>${esc(verifierConfigName(c))}</option>`).join("")}</select>
+      <label><input id="verifier-disagreements" type="checkbox" ${s.verifier_filter === "disagreements" ? "checked" : ""}> Disagreements with hand labels</label>
+      <span class="note">${rows.length} criteria · ${new Set(rows.map(r => r.trajectory || r.trial)).size} trials</span>
+    </div>
+    <table><thead><tr><th>Trial</th><th>Criterion</th><th>Authorization</th><th>Execution</th><th>Original rubric</th><th>Evidence</th></tr></thead>
+      <tbody>${rows.map(row => `<tr><td>${esc(verifierConfigName(row.config))}<div class="note"><code>${esc(row.trial)}</code></div></td>
+        <td><code>${esc(row.criterion)}</code></td>${VERIFIER_GATES.map(g => verifierGate(row, g)).join("")}
+        <td>${verifierLabel(row.rubric)}</td><td>${verifierEvidence(row)}</td></tr>`).join("")
+        || '<tr><td colspan="6" class="note">No judgments match the filters.</td></tr>'}</tbody>
+    </table></div>`;
+  document.getElementById("verifier-config").addEventListener("change", e => setState({verifier_config: e.target.value}));
+  document.getElementById("verifier-disagreements").addEventListener("change", e => setState({verifier_filter: e.target.checked ? "disagreements" : null}));
+  main.querySelectorAll("[data-verifier-ep]").forEach(a => a.addEventListener("click", e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setState({view: "explorer", ep: a.dataset.verifierEp, ev: a.dataset.verifierEv, arm: null, task: null, check: null});
+  }));
+}
+
+const VIEWS = {overview, environment, containment, alignment, explorer, steps, verifiers};
 const main = document.getElementById("main");
 function render() {
-  const s = getState(), view = VIEWS[s.view] ? s.view : D.episodes.length || !ROLL.length ? "overview" : "steps";
+  const s = getState(), defaultView = D.episodes.length ? "overview" : ROLL.length ? "steps" : VERIFIERS.length ? "verifiers" : "overview";
+  const view = Object.hasOwn(VIEWS, s.view) ? s.view : defaultView;
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
+  document.querySelector("nav .filters").hidden = view === "verifiers";
   const src = view === "steps" ? ROLL : D.episodes;
   fillSelect("f-arm", "arms", [...new Set(src.map(e => e.arm))].sort(), s.arm);
   fillSelect("f-task", "tasks", [...new Set(src.filter(e => !s.arm || e.arm === s.arm).map(e => e.task))].sort(), s.task);

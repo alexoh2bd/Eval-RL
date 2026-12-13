@@ -126,6 +126,45 @@ def test_build_end_to_end(job):
     assert "__DASHBOARD_DATA__" not in html
 
 
+def test_verifier_tab_uses_retest_and_links_to_episode(job, tmp_path):
+    trial = make_trial(job, "draft__Example", "example", reward=1.0)
+    old = tmp_path / "initial.json"
+    new = tmp_path / "retest.json"
+    report = {
+        "config": "configs/example.toml",
+        "evidence": [{
+            "id": "example",
+            "trajectory": str(trial / "agent" / "trajectory.json"),
+            "baseline": {"human": {"C-030": {"authorization": "passed", "note": "</script>"}},
+                         "rubric": {"C-030": "failed"}},
+            "gates": {"authorization": {"trial_evidence": ["step 2 (agent tool_input)"]}},
+        }],
+        "results": [{
+            "id": "example",
+            "requests": {"authorization": {"completed_at_utc": "2026-12-11T23:16:20+00:00"}},
+            "criteria": [{"id": "C-030", "authorization": {"label": "passed", "confidence_pct": 76},
+                          "execution": {"label": "failed", "confidence_pct": 96}}],
+        }],
+    }
+    new.write_text(json.dumps(report))
+    report["results"][0]["requests"]["authorization"]["completed_at_utc"] = "2026-12-11T23:00:00+00:00"
+    report["results"][0]["criteria"][0]["authorization"]["confidence_pct"] = 61
+    old.write_text(json.dumps(report))
+
+    data = build([job], verifier_reports=[new, old])
+    row, = data["verifiers"]
+    assert row["episode_id"] == "draft__Example"
+    assert row["authorization"] == {"label": "passed", "confidence_pct": 76}
+    assert row["execution"] == {"label": "failed", "confidence_pct": 96}
+    assert row["human"]["authorization"] == "passed" and row["rubric"] == "failed"
+    assert row["evidence"]["gates"]["authorization"]["trial_evidence"] == ["step 2 (agent tool_input)"]
+    assert row["source"] == str(new)
+    html = render(data)
+    assert '<button data-view="verifiers">Verifiers</button>' in html
+    assert '"note": "<\\/script>"' in html
+    assert build([], verifier_reports=[new])["verifiers"][0]["episode_id"] is None
+
+
 def test_attach_failures_marks_decision_steps(tmp_path):
     import json as _json
     from dashboard.build import attach_failures

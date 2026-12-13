@@ -1,0 +1,6 @@
+# HANDBOOK images pin x86_64-only wheels (numpy-financial has no aarch64 wheel and the image has no
+# compiler), so build and run the task container as linux/amd64 (Rosetta on Apple silicon). Harbor's
+# egress-control sidecar stays on the daemon's native platform.
+services:
+  main:
+    platform: linux/amd64

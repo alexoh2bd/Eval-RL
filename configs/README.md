@@ -55,12 +55,17 @@ Codex / gpt-6-luna on the 8 `harvey-labs-16` tasks, 1 attempt, 2 concurrent, age
 | `procmem-terminus/m0.yaml` | Control: plain terminus-2 (`ledger: false`). |
 | `procmem-terminus/m1b.yaml` | Ledger + blocking audit gate (up to 2 rounds, 15 turns each) + ledger-aware handoff. |
 | `procmem-terminus/m2.yaml` | M1B + requirements compiler. |
+| `procmem-terminus/m0-qwen3-14b-openrouter.yaml` | M0 with Qwen3-14B on OpenRouter (DeepInfra pinned), 8 eval tasks. Runnable as is. |
+| `procmem-terminus/m0-qwen3-14b-openrouter-other8.yaml` | Same, on the other 8 harvey-labs-16 tasks. |
 
 ## jev-trajectory-verifiers
+
+Configs hold the gates and criteria. The trial runs and their evidence selections live in `jev_trials/` at the repo root, named by each config's `trials_file`.
 
 | File | Description |
 |---|---|
 | `jev-trajectory-verifiers/harvey/*.toml` | Jev trajectory replays via `python -m procmem.jev_verifier <config>`. Authorization checks whether the agent recognized the governing instruction. Execution checks whether the agent carried it out. Use `--dry-run` to resolve evidence locally. Live scoring uses `TYPESAFE_API_KEY` or `JEV_API_KEY`. |
+| `jev-trajectory-verifiers/harvey/jev-harvey-{employment,easement,escrow,commitment,diligence,separation,ica,feis,reinsurance}.toml` | Drafts for the other 9 tasks, on Qwen3.8-27B terminus-2 runs (FEIS also a Codex run). Evidence picked by regex; no hand labels; not yet run live. |
 
 ## retrieval: retrieval study (A0 to A4)
 

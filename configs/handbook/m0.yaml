@@ -1,0 +1,34 @@
+# HANDBOOK.md v1.1 public sample (2 tasks), arm M0: plain codex control (LedgerCodex with the ledger off; it only starts the MCP proxy)
+# Codex / openai/gpt-6-luna, same API setup as the Harvey LAB procmem arms. Run from the repo root:
+#   PYTHONPATH=$PWD harbor run -c configs/handbook/m0.yaml --env-file .env
+# Tasks are MCP-only (mail, Slack, Jira...) with an agent network allowlist, so the model host is allowed
+# explicitly. Grading is the task's rewardkit judge (openai/gpt-5.6-sol, high effort), as published.
+
+jobs_dir: jobs/handbook/m0
+n_attempts: 3
+n_concurrent_trials: 1        # local Docker Desktop has 8 GiB; each task asks 4 GiB
+agent_timeout_multiplier: 1.0 # published config: 60 min agent phase
+retry:
+  max_retries: 2
+  include_exceptions:
+  - EnvironmentStartTimeoutError
+environment:
+  type: docker  # Daytona's tier cannot apply the task's network allowlist
+  extra_docker_compose:
+  - configs/handbook/amd64-main.compose.yaml
+  override_memory_mb: 8192    # the rewardkit judge (opencode) was OOM-killed at the 4 GiB task limit under x86 emulation
+verifier:
+  env:
+    OPENAI_API_KEY: "${OPENAI_API_KEY}"
+    REWARDKIT_MODEL: openai/gpt-5.6-sol
+    OPENCODE_CONFIG_CONTENT: '{"provider":{"openai":{"models":{"gpt-5.6-sol":{"options":{"reasoningEffort":"high"}}}}}}'
+agents:
+- import_path: procmem.harbor_agents:LedgerCodex
+  model_name: openai/gpt-6-luna
+  extra_allowed_hosts:
+  - api.openai.com
+  kwargs:
+    ledger: false
+    start_cmd: /app/scripts/start.sh   # HANDBOOK images have no CMD; its harness starts the MCP proxy
+datasets:
+- path: datasets/handbook-v1.1/tasks
