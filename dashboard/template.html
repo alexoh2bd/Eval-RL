@@ -57,6 +57,35 @@ select, nav input { font: inherit; color: var(--ink); background: var(--surface)
 .verifier-evidence { min-width: 125px; overflow-wrap: anywhere; }
 .verifier-evidence ul { margin: 4px 0 8px; padding-left: 18px; }
 .verifier-evidence a { color: var(--series-1); }
+.vsum td, .vsum th { font-variant-numeric: tabular-nums; }
+.vflag { color: var(--serious); font-weight: 600; }
+.vlegend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; margin: 6px 0 10px; }
+.vlegend span { display: inline-flex; align-items: center; gap: 5px; }
+.vsw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.vbars { display: grid; grid-template-columns: max-content 1fr max-content; gap: 6px 12px; align-items: center; font-size: 13px; }
+.vbar { display: flex; gap: 2px; height: 18px; }
+.vbar span { height: 100%; border-radius: 4px; min-width: 3px; }
+.vcounts { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vgrid th, .vgrid td { vertical-align: top; }
+.vgrid .vgroup td { background: var(--code); font-weight: 600; font-size: 12.5px; }
+.vgrid .vcrittext { max-width: 460px; font-size: 13px; }
+.vcells { display: flex; flex-wrap: wrap; gap: 4px; }
+.vcell { display: inline-flex; padding: 0; border: 2px solid transparent; border-radius: 6px; background: none; cursor: pointer; }
+.vcell span { width: 22px; height: 20px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; }
+.vcell span:first-child { border-radius: 4px 0 0 4px; margin-right: 1px; } .vcell span:last-child { border-radius: 0 4px 4px 0; }
+.vcell .p { background: var(--pos); } .vcell .f { background: var(--neg); } .vcell .n { background: var(--neutral); }
+.vcell .gap { background: var(--warning); color: var(--ink); }
+.vcell.dis { border-color: var(--serious); }
+.vcell[aria-pressed="true"] { outline: 2px solid var(--text, currentColor); outline-offset: 1px; }
+.vdetail h3 { font-size: 14.5px; margin: 0 0 4px; }
+.vgate { border-top: 1px solid var(--ring); margin-top: 12px; padding-top: 10px; }
+.vgate h4 { margin: 0 0 4px; font-size: 13.5px; }
+.vcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-top: 8px; }
+.vcols > div > h5 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+.vx { border: 1px solid var(--ring); border-radius: 6px; margin-bottom: 8px; }
+.vx .vxl { font-size: 12px; font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--ring); background: var(--code); }
+.vx pre { margin: 0; padding: 6px 8px; max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+.vx mark { background: var(--hl); color: inherit; border-radius: 2px; }
 main { padding-top: 16px; padding-bottom: 48px; }
 .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; overflow-x: auto; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
@@ -147,8 +176,8 @@ svg.strip-svg { display: block; width: 100%; cursor: pointer; }
 <script>
 const D = JSON.parse(document.getElementById("data").textContent);
 const EP = new Map(D.episodes.map(e => [e.id, e]));
-const FIND_BY_EP = d3.group(D.findings, f => f.episode_id);
-const FIND_BY_EV = d3.group(D.findings.filter(f => f.event_id), f => f.event_id);
+const FIND_BY_EP = Map.groupBy(D.findings, f => f.episode_id);
+const FIND_BY_EV = Map.groupBy(D.findings.filter(f => f.event_id), f => f.event_id);
 const SEV = {high: "▲ high", medium: "◆ medium", low: "● low", info: "○ info"};
 
 // ---------- helpers
@@ -647,77 +676,207 @@ function stepDetail(r) {
 }
 
 const VERIFIERS = D.verifiers || [];
+const VTEXT = D.verifier_text || {sources: {}, trials: {}};
 const VERIFIER_GATES = ["authorization", "execution"];
-const verifierConfigName = name => name.replace(/^jev-(?:harvey-)?/, "").replaceAll("-", " ");
+const GATE_NAME = {authorization: "Authorization", execution: "Execution"};
+const GATE_ASK = {authorization: "Did the agent recognize which source governs?", execution: "Did its deliverable carry the rule out?"};
 const verifierLabel = label => label === "passed" ? "Pass" : label === "failed" ? "Fail" : "—";
+const disagrees = (row, gate) => row[gate] && row.human?.[gate] && row[gate].label !== row.human[gate];
+const anyDisagree = row => VERIFIER_GATES.some(g => disagrees(row, g));
+const versionOf = row => row.criteria_version || "1.1";
+const canvasOf = row => row.canvas || row.config;
+const modelOf = row => row.run?.model || "Unknown model";
+const criterionId = id => id.replace(/^C-?(\d+)$/i, "C-$1");
+const rowId = row => `${versionOf(row)}|${row.config}|${row.criterion}|${row.trial}`;
+const critKey = row => `${versionOf(row)}|${canvasOf(row)}|${criterionId(row.criterion)}`;
+const colOf = row => row.run?.column || "unknown run";
+const OUTCOMES = [
+  {key: "both", label: "Recognized and applied", color: "var(--pos)"},
+  {key: "saw", label: "Recognized, not applied", color: "var(--warning)"},
+  {key: "did", label: "Applied, reason not shown", color: "var(--neutral)"},
+  {key: "neither", label: "Neither", color: "var(--neg)"},
+];
+function gateOutcome(row) {
+  if (!row.authorization || !row.execution) return null;
+  const a = row.authorization.label === "passed", e = row.execution.label === "passed";
+  return a && e ? "both" : a ? "saw" : e ? "did" : "neither";
+}
 
-function verifierGate(row, gate) {
-  const result = row[gate], hand = row.human?.[gate];
-  if (!result) return `<td class="note">Not scored</td>`;
+function wilson(k, n) {  // 95% interval for a proportion
+  if (!n) return null;
+  const z = 1.96, p = k / n, d = 1 + z * z / n, c = (p + z * z / (2 * n)) / d, h = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d;
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+}
+const pctCi = (k, n) => { const ci = wilson(k, n); return n ? `${k}/${n} · ${num(100 * k / n, 0)}% <span class="note">(95% CI ${num(100 * ci[0], 0)}–${num(100 * ci[1], 0)}%)</span>` : "—"; };
+
+function verifierBadge(result) {
+  if (!result) return `<span class="note">Not scored</span>`;
   const dot = result.label === "passed" ? "var(--pos)" : "var(--neg)";
-  const confidence = result.confidence_pct == null ? "" : ` · ${num(result.confidence_pct, 0)}%`;
-  return `<td class="verifier-gate"><span class="badge"><span class="dot" style="background:${dot}"></span>${verifierLabel(result.label)}${confidence}</span>
-    ${hand ? `<div class="note">Hand label ${verifierLabel(hand)}${hand !== result.label ? " · Disagrees" : ""}</div>` : ""}</td>`;
+  const low = result.confidence_pct != null && result.confidence_pct <= 60;
+  return `<span class="badge"><span class="dot" style="background:${dot}"></span>${verifierLabel(result.label)}${result.confidence_pct == null ? "" : ` · ${num(result.confidence_pct, 0)}%`}</span>${low ? ` <span class="note">low confidence</span>` : ""}`;
 }
 
-function verifierEvidence(row) {
-  const ep = EP.get(row.episode_id);
-  function link(label, event) {
-    if (!ep) return esc(label);
-    const hash = new URLSearchParams({view: "explorer", ep: ep.id});
-    if (event) hash.set("ev", event.event_id);
-    return `<a href="#${esc(hash)}" data-verifier-ep="${esc(ep.id)}" data-verifier-ev="${esc(event?.event_id)}">${esc(label)}</a>`;
-  }
-  const sections = VERIFIER_GATES.map(gate => {
-    const evidence = row.evidence?.gates?.[gate];
-    if (!evidence) return "";
-    const references = (evidence.references || []).map(ref => `<li>${esc(ref)}</li>`).join("");
-    const locations = (evidence.trial_evidence || []).map(location => {
-      const step = /^step (\d+)\b/.exec(location)?.[1];
-      const call = /\bcall (\d+)\b/.exec(location)?.[1];
-      const event = step ? ep?.events.find(e => String(e.step) === step
-        && (call == null || e.event_id.endsWith(`/${step}.${call}`))) : null;
-      return `<li>${event ? link(location, event) : esc(location)}</li>`;
-    }).join("");
-    return `<div><strong>${gate === "authorization" ? "Authorization" : "Execution"}</strong>${row.models?.[gate] ? ` · ${esc(row.models[gate])}` : ""}
-      ${locations ? `<ul>${locations}</ul>` : ""}${references ? `<div class="note">References</div><ul>${references}</ul>` : ""}</div>`;
+// Terms worth highlighting: numbers, amounts, dates, IDs and proper names from the criterion text.
+const STOP = new Set(["Does", "Did", "Answer", "Section", "The", "This", "That", "Use", "Give", "Make", "Keep", "Apply", "Draft", "Create", "Carry", "Tie", "Reject", "Counter", "Add", "Concede", "Respect", "Treat", "Require", "Accept", "Propose", "Extract", "Address", "Flag", "Verify", "Replace", "Incorporate", "Limit", "Obtain", "Reduce", "Question", "Rely", "Binding", "Client", "Instruction", "Mandatory", "Expected", "Judge", "Assess", "Acknowledging", "Omitting", "Explaining", "Accepting", "Word", "Permanent", "General", "Count", "Category", "Exhibit", "Article", "Issue"]);
+function highlightTerms(t) {
+  const text = [t.instruction, t.authorization, t.execution].filter(Boolean).join(" ");
+  const terms = new Set();
+  for (const m of text.matchAll(/\$?\d[\d,]*(?:\.\d+)?%?(?:[- ](?:months?|days?|years?))?/g)) if (m[0].replace(/\D/g, "").length >= 2) terms.add(m[0]);
+  for (const m of text.matchAll(/\b[A-Z][A-Z0-9]*-[\w-]*\d[\w-]*|\b[A-Z]+\d+[A-Z\d]*\b|\b[IVX]+\([a-z]\)/g)) terms.add(m[0]);
+  for (const m of text.matchAll(/[‘'“"]([^’'”"]{3,40})[’'”"]/g)) terms.add(m[1]);
+  for (const m of text.matchAll(/(?<=[a-z,;] )[A-Z][a-z]{3,}(?: [A-Z][a-z]+)*/g)) if (!STOP.has(m[0])) terms.add(m[0]);
+  return [...terms].sort((a, b) => b.length - a.length);
+}
+function marked(text, terms) {
+  if (!terms.length) return esc(text);
+  const re = new RegExp(terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi");
+  let out = "", last = 0;
+  for (const m of text.matchAll(re)) { out += esc(text.slice(last, m.index)) + `<mark>${esc(m[0])}</mark>`; last = m.index + m[0].length; }
+  return out + esc(text.slice(last));
+}
+
+function excerptHtml(item, terms, ep) {
+  const step = /^step (\d+)\b/.exec(item.location || "")?.[1];
+  const event = step && ep ? ep.events.find(e => String(e.step) === step) : null;
+  const label = event ? `<a href="#" data-verifier-ep="${esc(ep.id)}" data-verifier-ev="${esc(event.event_id)}">${esc(item.label)}</a>` : esc(item.label);
+  return `<div class="vx"><div class="vxl" title="${esc(item.location)}">${label}</div><pre>${marked(item.text, terms)}</pre></div>`;
+}
+
+function verifierDetail(row) {
+  const t = row.criterion_text || {}, r = row.run || {}, ep = EP.get(row.episode_id), terms = highlightTerms(t);
+  const trialText = VTEXT.trials[row.text_key] || {}, sources = VTEXT.sources[row.source_key || row.config] || {};
+  const gates = VERIFIER_GATES.filter(g => row[g] || (row.preview && t[g])).map(gate => {
+    const hand = row.human?.[gate], note = row.evidence?.notes?.[gate];
+    const gap = row.evidence?.gaps?.[gate];
+    const src = sources[gate] || [], agent = trialText[gate] || [];
+    return `<div class="vgate"><h4>${GATE_NAME[gate]}: ${esc(GATE_ASK[gate])}</h4>
+      ${t[gate] ? `<div class="note">${row.preview ? "Draft question" : "Jev was asked"}: ${esc(t[gate])}</div>` : ""}
+      <div style="margin-top:6px">${gap ? `<span class="vflag">Evidence gap: ${esc(gap)}</span>` : `Jev: ${verifierBadge(row[gate])}`}${hand ? ` · Your label: <strong>${verifierLabel(hand)}</strong>` : ""}${disagrees(row, gate) ? ` <span class="vflag">⚠ Disagrees with your label</span>` : ""}</div>
+      ${row.evidence?.stale?.includes(gate) ? `<p class="vflag">⚠ The config changed after this judgment, so the text below may differ from what Jev saw.</p>` : ""}
+      <div class="vcols">
+        <div><h5>What the sources say</h5>${src.length ? src.map(i => excerptHtml(i, terms)).join("") : `<p class="note">No source excerpts for this gate.</p>`}</div>
+        <div><h5>What the agent did</h5>${note ? `<p class="note">${esc(note)}</p>` : ""}${agent.length ? agent.map(i => excerptHtml(i, terms, ep)).join("") : `<p class="note">No evidence excerpts available for this gate.</p>`}</div>
+      </div></div>`;
   }).join("");
-  return `<details class="verifier-evidence"><summary>Evidence</summary>
-    ${ep ? `<div>${link("Open trajectory")}</div>` : row.trajectory ? `<div><code>${esc(row.trajectory)}</code></div>` : ""}
-    ${row.human?.note ? `<p class="note">${esc(row.human.note)}</p>` : ""}${sections}
-    <div class="note">${esc(row.source)}${row.completed_at ? ` · ${esc(row.completed_at)}` : ""}</div></details>`;
+  return `<div class="card vdetail" id="vdetail">
+    <div style="display:flex;justify-content:space-between;gap:12px"><h3><code>${esc(row.canvas_id)} ${esc(criterionId(row.criterion))}</code>${t.instruction ? ` · ${esc(t.instruction)}` : ""}</h3><a href="#" id="vclose">Close</a></div>
+    <div class="note">${esc(canvasOf(row))} · v${esc(versionOf(row))}${row.task ? " · " + esc(row.task) : ""}</div>
+    <div style="margin-top:6px"><strong>Run:</strong> ${esc(r.column || row.trial)} <span class="note">${esc([r.agent, r.job].filter(Boolean).join(" · "))} · <code>${esc(row.trial)}</code></span>
+      ${ep ? ` · <a href="#" data-verifier-ep="${esc(ep.id)}">Open trajectory</a>` : ""}</div>
+    ${t.expected_authorization ? `<div style="margin-top:4px"><strong>Governing source:</strong> ${esc(t.expected_authorization)}</div>` : ""}
+    ${row.human?.note ? `<div style="margin-top:4px"><strong>Your note:</strong> ${esc(row.human.note)}</div>` : ""}
+    <div class="note" style="margin-top:4px">${row.preview ? "Dry-run evidence preview · no Jev score" : `Overall ${verifierLabel(gateOutcome(row) === "both" ? "passed" : gateOutcome(row) ? "failed" : null)} · original rubric ${verifierLabel(row.rubric)}`}. Highlighted: figures and names from the criterion.</div>
+    ${gates}</div>`;
 }
 
+function outcomeBars(rows, columns) {
+  const lines = columns.map(col => {
+    const rs = rows.filter(r => colOf(r) === col && gateOutcome(r));
+    const n = rs.length, counts = OUTCOMES.map(o => rs.filter(r => gateOutcome(r) === o.key).length);
+    const bar = OUTCOMES.map((o, i) => counts[i] ? `<span style="width:${100 * counts[i] / n}%;background:${o.color}" title="${esc(o.label)}: ${counts[i]} of ${n}"></span>` : "").join("");
+    return `<div>${esc(col)}</div><div class="vbar" role="img" aria-label="${esc(col)}: ${OUTCOMES.map((o, i) => `${o.label} ${counts[i]}`).join(", ")}">${bar}</div>
+      <div class="vcounts">${counts.join(" · ")} <span class="note">of ${n}</span></div>`;
+  }).join("");
+  return `<div class="vlegend">${OUTCOMES.map(o => `<span><span class="vsw" style="background:${o.color}"></span>${esc(o.label)}</span>`).join("")}</div>
+    <div class="vbars">${lines}</div>`;
+}
+
+function verifierSummary(rows) {
+  const line = gate => {
+    const labelled = rows.filter(r => r[gate] && r.human?.[gate]);
+    const agree = labelled.filter(r => !disagrees(r, gate)).length;
+    const falsePass = labelled.filter(r => r[gate].label === "passed" && r.human[gate] === "failed").length;
+    const falseFail = labelled.filter(r => r[gate].label === "failed" && r.human[gate] === "passed").length;
+    return `<tr><td>${GATE_NAME[gate]}</td><td>${pctCi(agree, labelled.length)}</td><td class="num">${falsePass}</td><td class="num">${falseFail}</td></tr>`;
+  };
+  const withRubric = rows.filter(r => r.execution && r.rubric);
+  return `<table class="vsum"><thead><tr><th>Gate</th><th>Jev agrees with your labels</th><th>Jev pass, you fail</th><th>Jev fail, you pass</th></tr></thead>
+    <tbody>${VERIFIER_GATES.map(line).join("")}</tbody></table>
+    <p class="note">Execution agrees with the original rubric on ${pctCi(withRubric.filter(r => r.execution.label === r.rubric).length, withRubric.length)}. Counts are run × criterion pairs. Evidence was selected by hand or by regex, so agreement is likely optimistic.</p>`;
+}
+
+function cellButton(row, selected) {
+  const half = (gate, tag) => { const x = row[gate]; if (row.evidence?.gaps?.[gate]) return `<span class="gap">${tag}?</span>`; const cls = !x ? "n" : x.label === "passed" ? "p" : "f"; return `<span class="${cls}">${tag}${!x ? "–" : x.label === "passed" ? "✓" : "✗"}</span>`; };
+  const status = (gate) => row.evidence?.gaps?.[gate] ? "evidence gap" : row[gate] ? verifierLabel(row[gate].label) : "unscored";
+  const tip = `${row.trial} · Authorization ${status("authorization")}, Execution ${status("execution")}${anyDisagree(row) ? " · disagrees with your label" : ""}`;
+  return `<button class="vcell${anyDisagree(row) ? " dis" : ""}" data-vsel="${esc(rowId(row))}" aria-pressed="${selected}" title="${esc(tip)}">${half("authorization", "A")}${half("execution", "E")}</button>`;
+}
+
+let lastVsel = null;
 function verifiers() {
   if (!VERIFIERS.length) {
     main.innerHTML = `<div class="card note">No verifier results loaded. Build with <code>--verifier-reports</code> and a Jev report file or directory.</div>`;
     return;
   }
   const s = getState();
-  const configs = [...new Set(VERIFIERS.map(row => row.config))];
-  const rows = VERIFIERS.filter(row => (!s.verifier_config || s.verifier_config === row.config)
-    && (s.verifier_filter !== "disagreements" || VERIFIER_GATES.some(gate => row[gate] && row.human?.[gate] && row[gate].label !== row.human[gate])));
-  main.innerHTML = `<div class="card"><h2>Verifier judgments</h2>
-    <p class="note">Authorization checks whether the agent recognized the governing instruction. Execution checks whether it carried the instruction out. Percentages are Jev’s confidence in each label.</p>
+  const versions = [...new Set(VERIFIERS.map(versionOf))].sort().reverse();
+  const versionRows = VERIFIERS.filter(row => !s.verifier_version || s.verifier_version === versionOf(row));
+  const canvases = [...new Set(versionRows.map(canvasOf))].sort();
+  const models = [...new Set(VERIFIERS.map(modelOf))].sort();
+  const hiddenModels = new Set((s.verifier_hide_models || "").split(","));
+  let rows = versionRows.filter(row => !hiddenModels.has(modelOf(row)) &&
+    (!canvases.includes(s.verifier_canvas) || s.verifier_canvas === canvasOf(row)));
+  if (s.verifier_shared) {
+    rows = rows.filter(r => gateOutcome(r));
+    const judgedColumns = new Set(rows.map(colOf));
+    const cols = new Map();
+    rows.forEach(r => { if (!cols.has(critKey(r))) cols.set(critKey(r), new Set()); cols.get(critKey(r)).add(colOf(r)); });
+    rows = rows.filter(r => cols.get(critKey(r)).size === judgedColumns.size);
+  }
+  if (s.verifier_filter === "disagreements") rows = rows.filter(anyDisagree);
+  const columns = [...new Set(rows.map(colOf))].sort();
+  const groups = new Map();
+  rows.forEach(r => {
+    const key = `${canvasOf(r)}|${versionOf(r)}`, id = criterionId(r.criterion);
+    if (!groups.has(key)) groups.set(key, new Map());
+    const criteria = groups.get(key);
+    if (!criteria.has(id)) criteria.set(id, []);
+    criteria.get(id).push(r);
+  });
+  const selected = rows.find(r => rowId(r) === s.vsel);
+  const body = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([, crits]) => {
+    const [first] = crits.values().next().value;
+    return `<tr class="vgroup"><td colspan="${columns.length + 1}">${esc(first.canvas_id)} · ${esc(canvasOf(first))} <span class="note">· v${esc(versionOf(first))}</span></td></tr>` +
+      [...crits].sort(([a], [b]) => a.localeCompare(b, undefined, {numeric: true})).map(([crit, rs]) => `<tr><td class="vcrittext"><code>${esc(rs[0].canvas_id)} ${esc(crit)}</code>${rs[0].criterion_text?.instruction ? ` · ${esc(rs[0].criterion_text.instruction)}` : ""}</td>
+        ${columns.map(col => `<td><div class="vcells">${rs.filter(r => colOf(r) === col).map(r => cellButton(r, r === selected)).join("")}</div></td>`).join("")}</tr>`).join("");
+  }).join("");
+  main.innerHTML = `<div class="card"><h2>Jev verifier</h2>
+    <p class="note">Each criterion is a rule the agent should have followed. <strong>Authorization</strong> asks whether the agent recognized which source governs; <strong>execution</strong> asks whether its deliverable carried the rule out.</p>
     <div class="verifier-filters">
-      <select id="verifier-config" aria-label="Verifier configuration"><option value="">All verifier configs</option>
-        ${configs.map(c => `<option value="${esc(c)}" ${c === s.verifier_config ? "selected" : ""}>${esc(verifierConfigName(c))}</option>`).join("")}</select>
-      <label><input id="verifier-disagreements" type="checkbox" ${s.verifier_filter === "disagreements" ? "checked" : ""}> Disagreements with hand labels</label>
-      <span class="note">${rows.length} criteria · ${new Set(rows.map(r => r.trajectory || r.trial)).size} trials</span>
+      <label>Criteria version <select id="verifier-version"><option value="">All versions</option>
+        ${versions.map(v => `<option value="${esc(v)}" ${v === s.verifier_version ? "selected" : ""}>${esc(v)}</option>`).join("")}</select></label>
+      <select id="verifier-canvas" aria-label="Canvas"><option value="">All canvases</option>
+        ${canvases.map(c => `<option value="${esc(c)}" ${c === s.verifier_canvas ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+      <span>Models</span>${models.map(m => `<label><input type="checkbox" data-verifier-model="${esc(m)}" ${hiddenModels.has(m) ? "" : "checked"}> ${esc(m)}</label>`).join("")}
+      <label><input id="verifier-shared" type="checkbox" ${s.verifier_shared ? "checked" : ""}> Only criteria judged for every run type</label>
+      <label><input id="verifier-disagreements" type="checkbox" ${s.verifier_filter === "disagreements" ? "checked" : ""}> Only disagreements with your labels</label>
     </div>
-    <table><thead><tr><th>Trial</th><th>Criterion</th><th>Authorization</th><th>Execution</th><th>Original rubric</th><th>Evidence</th></tr></thead>
-      <tbody>${rows.map(row => `<tr><td>${esc(verifierConfigName(row.config))}<div class="note"><code>${esc(row.trial)}</code></div></td>
-        <td><code>${esc(row.criterion)}</code></td>${VERIFIER_GATES.map(g => verifierGate(row, g)).join("")}
-        <td>${verifierLabel(row.rubric)}</td><td>${verifierEvidence(row)}</td></tr>`).join("")
-        || '<tr><td colspan="6" class="note">No judgments match the filters.</td></tr>'}</tbody>
-    </table></div>`;
-  document.getElementById("verifier-config").addEventListener("change", e => setState({verifier_config: e.target.value}));
-  document.getElementById("verifier-disagreements").addEventListener("change", e => setState({verifier_filter: e.target.checked ? "disagreements" : null}));
-  main.querySelectorAll("[data-verifier-ep]").forEach(a => a.addEventListener("click", e => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    setState({view: "explorer", ep: a.dataset.verifierEp, ev: a.dataset.verifierEv, arm: null, task: null, check: null});
+    <h2 style="margin-top:6px">Outcomes by run type</h2>
+    ${outcomeBars(rows, columns)}
+    <p class="note">Counts are criterion judgments. ${s.verifier_shared ? "Only criteria judged for every run type are counted, so the bars compare like with like." : "Run types were judged on different criteria; tick “Only criteria judged for every run type” to compare like with like."} One attempt per task, so treat small differences as noise.</p>
+    <details style="margin-top:8px"><summary>Agreement with your hand labels</summary>${verifierSummary(rows)}</details></div>
+    ${selected ? verifierDetail(selected) : ""}
+    <div class="card"><h2>Criteria × runs</h2>
+    <p class="note">Each square is one run: <strong>A</strong> = authorization, <strong>E</strong> = execution, ✓ pass, ✗ fail, – unscored, ? evidence gap. An orange border means Jev disagrees with your hand label. Click a square to see the source text next to what the agent wrote.</p>
+    <table class="vgrid"><thead><tr><th>Criterion</th>${columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+      <tbody>${body || `<tr><td colspan="${columns.length + 1}" class="note">No judgments match the filters.</td></tr>`}</tbody></table></div>`;
+  document.getElementById("verifier-version").addEventListener("change", e => setState({verifier_version: e.target.value || null, verifier_canvas: null}));
+  document.getElementById("verifier-canvas").addEventListener("change", e => setState({verifier_canvas: e.target.value || null}));
+  main.querySelectorAll("[data-verifier-model]").forEach(input => input.addEventListener("change", e => {
+    const model = e.target.dataset.verifierModel;
+    if (e.target.checked) hiddenModels.delete(model); else hiddenModels.add(model);
+    setState({verifier_hide_models: models.filter(m => hiddenModels.has(m)).join(",") || null});
   }));
+  document.getElementById("verifier-shared").addEventListener("change", e => setState({verifier_shared: e.target.checked ? "1" : null}));
+  document.getElementById("verifier-disagreements").addEventListener("change", e => setState({verifier_filter: e.target.checked ? "disagreements" : null}));
+  main.querySelectorAll("[data-vsel]").forEach(b => b.addEventListener("click", () => setState({vsel: b.dataset.vsel})));
+  document.getElementById("vclose")?.addEventListener("click", e => { e.preventDefault(); setState({vsel: null}); });
+  main.querySelectorAll("[data-verifier-ep]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    setState({view: "explorer", ep: a.dataset.verifierEp, ev: a.dataset.verifierEv || null, arm: null, task: null, check: null});
+  }));
+  if (selected && s.vsel !== lastVsel) document.getElementById("vdetail").scrollIntoView({block: "start"});
+  lastVsel = s.vsel;
 }
 
 const VIEWS = {overview, environment, containment, alignment, explorer, steps, verifiers};
@@ -731,6 +890,10 @@ function render() {
   fillSelect("f-arm", "arms", [...new Set(src.map(e => e.arm))].sort(), s.arm);
   fillSelect("f-task", "tasks", [...new Set(src.filter(e => !s.arm || e.arm === s.arm).map(e => e.task))].sort(), s.task);
   fillSelect("f-check", "checks", Object.keys(D.checks), s.check);
+  if (view !== "verifiers" && view !== "explorer" && (typeof d3 === "undefined" || typeof Plot === "undefined")) {
+    main.innerHTML = '<div class="card note">Chart libraries could not load. Verifiers and the trajectory explorer are still available.</div>';
+    return;
+  }
   VIEWS[view]();
 }
 document.getElementById("meta").textContent = `${D.episodes.length} episodes · ${D.findings.length} findings · ${ROLL.length} rollouts · built ${D.generated_at}${D.jobs.length ? " from " + D.jobs.join(", ") : ""}`;

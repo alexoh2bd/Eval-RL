@@ -13,6 +13,7 @@ import argparse
 import json
 import math
 import random
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -24,6 +25,7 @@ from dashboard.events import load_events
 from dashboard.steps import CATEGORIES, load_rollouts
 from metrics.collect import collect
 from metrics.stats import paired_bootstrap, task_means
+from procmem.jev_verifier import automatic_evidence, file_evidence, load_config, step_evidence
 
 TEMPLATE = Path(__file__).with_name("template.html")
 AUDIT_SAMPLE = 10
@@ -121,19 +123,170 @@ def attach_failures(rollouts: list[dict], labels_path: Path, steps_dir: Path | N
     return n
 
 
-def load_verifiers(sources: list[Path], episodes: list[dict]) -> list[dict]:
-    """Load Jev assessments, keeping the newest result per config, trajectory, and criterion."""
+_WRITES = (r"cat\s*>{1,2}\s*['\"]?([\w./-]+)", r"\btee\s+(?:-a\s+)?([\w./-]+)",
+           r"\*\*\* (?:Add|Update) File: ([\w./-]+)", r">{1,2}\s*([\w./-]+\.(?:md|txt|py|json|jsonl|csv|html))\b")
+_OPENS = r"""(?:Document|ZipFile|open)\(\s*['"]([^'"]+\.(?:docx|xlsx|pptx))"""
+_SAVES = r"""\.save\(\s*['"]([^'"]+\.(?:docx|xlsx|pptx|pdf))"""
+
+
+def excerpt_label(step: dict, selection: dict) -> str:
+    """Plain-language name for one piece of trajectory evidence, e.g. 'Builds memo.docx (step 21)'."""
+    where = f" (step {selection['step']})"
+    part = selection["part"]
+    if part == "message":
+        return "Agent's message" + where
+    if part == "observation":
+        return "Command output" + where
+    calls = step.get("tool_calls") or []
+    call = calls[selection.get("index", 0)] if part == "tool_input" and calls else {}
+    args = call.get("arguments") or {}
+    text = args.get("input", args.get("cmd", args.get("keystrokes"))) if part == "tool_input" else json.dumps(calls)
+    text = text if isinstance(text, str) else ""
+    if re.search(r"\bmatter\s+(?:add|add-batch|link)\b", text):
+        return "Ledger entry" + where
+    if re.search(r"\bmatter\s+(?:audit|show|skill)\b", text):
+        return "Ledger check" + where
+    saved = re.findall(_SAVES, text)
+    if saved:
+        return f"Builds {Path(saved[-1]).name}" + where
+    for pattern in _WRITES:
+        m = re.search(pattern, text)
+        if m:
+            name = Path(m.group(1)).name
+            return (f"Writes script {name}" if name.endswith(".py") else f"Writes {name}") + where
+    opened = re.findall(_OPENS, text)
+    if opened:
+        return f"Inspects {Path(opened[-1]).name}" + where
+    if re.match(r"\s*(?:cat|head|tail|sed -n|grep|less|pandoc|python3? -c .*print)\b", text):
+        return "Reads files" + where
+    return "Command" + where
+
+
+def _verifier_config(path: str, cache: dict) -> dict:
+    """A Jev config with criteria and trials keyed by id, and its root ({} parts if the config is gone)."""
+    if path not in cache:
+        try:
+            config = load_config(Path(path))
+            root = Path(path).resolve().parent / config.get("root", ".")
+        except (OSError, ValueError, KeyError):
+            config, root = {}, None
+        cache[path] = {"config": config, "root": root,
+                       "criteria": {c["id"]: c for c in config.get("criteria", [])},
+                       "trials": {t["id"]: t for t in config.get("trials", [])}}
+    return cache[path]
+
+
+def _sources(cfg: dict) -> dict:
+    """Reference excerpts per gate: what the governing documents say."""
+    out = {}
+    for gate, gate_config in (cfg["config"].get("gates") or {}).items():
+        items = []
+        for selection in gate_config.get("references", []):
+            try:
+                location, text = file_evidence(cfg["root"], selection)
+            except (OSError, ValueError):
+                continue
+            name = Path(selection["file"]).name
+            items.append({"label": "Task instruction" if name == "instruction.md" else name,
+                          "location": location, "text": text})
+        out[gate] = items
+    return out
+
+
+def _trial_excerpts(cfg: dict, trial_id: str, steps_cache: dict) -> dict:
+    """The text Jev was shown from one trial, per gate, with a plain label for each piece."""
+    trial = cfg["trials"].get(trial_id)
+    if not trial or cfg["root"] is None:
+        return {}
+    path = cfg["root"] / trial["trajectory"]
+    if path not in steps_cache:
+        data = _read_json(path) or {}
+        steps_cache[path] = {s["step_id"]: s for s in data.get("steps", [])}
+    steps, out = steps_cache[path], {}
+    for gate in ("authorization", "execution"):
+        gate_config = cfg["config"].get("gates", {}).get(gate, {})
+        if "auto_artifacts" in gate_config or "auto_steps" in gate_config:
+            out[gate] = [
+                {"label": location.split(" matching /", 1)[0], "location": location, "text": text}
+                for location, text in automatic_evidence(cfg["root"], trial["trajectory"], steps, gate_config)
+            ]
+            continue
+        selection = trial.get(gate) or {}
+        items = []
+        for item in selection.get("steps", []):
+            try:
+                location, text = step_evidence(steps, item)
+            except (KeyError, IndexError, ValueError, TypeError):
+                continue
+            items.append({"label": excerpt_label(steps[item["step"]], item), "location": location, "text": text})
+        for item in selection.get("files", []):
+            try:
+                location, text = file_evidence(cfg["root"], item)
+            except (OSError, ValueError):
+                continue
+            items.append({"label": f"File {Path(item['file']).name}", "location": location, "text": text})
+        out[gate] = items
+    return out
+
+
+def _run_label(trial_path: Path | None) -> dict:
+    """Which agent, model, arm and job produced a trial, from its Harbor result.json and job path."""
+    result = _read_json(trial_path / "result.json") if trial_path else None
+    if not isinstance(result, dict):
+        return {}
+    info = result.get("agent_info") or {}
+    parts = trial_path.parts
+    job = "/".join(parts[parts.index("jobs") + 1:-1]) if "jobs" in parts else trial_path.parent.name
+    agent, model = info.get("name"), ((info.get("model_info") or {}).get("name") or "").split("/")[-1]
+    # procmem arms live in job dirs named m1b, m2, m1b-qwen...; a plain agent is the M0 control
+    arm = next((m.group(1).upper() for p in job.split("/") if (m := re.match(r"(m\d[a-z]?)(?:-|$)", p))),
+               "M0" if agent in ("codex", "terminus-2") else agent)
+    return {"agent": agent, "model": model, "arm": arm, "column": f"{model} {arm}".strip(),
+            "job": job, "task": (result.get("task_name") or "").split("/")[-1] or None}
+
+
+def _canvas(config: str) -> tuple[str, str]:
+    slug = re.sub(r"^(?:jev-(?:harvey-)?|draft-)", "", config)
+    slug = re.sub(r"-C-?\d+$", "", slug, flags=re.IGNORECASE)
+    name = {"epa": "EPA concessions", "epa-concessions": "EPA concessions", "nda": "NDA review",
+            "nda-metadata": "NDA metadata", "ica": "ICA markup", "tsa": "TSA review",
+            "feis": "FEIS"}.get(slug, slug.replace("-", " ").capitalize())
+    return name, re.sub(r"[^A-Za-z]", "", name)[:4].upper()
+
+
+def load_verifiers(sources: list[Path], episodes: list[dict]) -> tuple[list[dict], dict]:
+    """Load Jev reports by criteria version, preferring scored rows over dry runs.
+
+    The returned evidence text uses versioned source and trial keys. A row's
+    ``stale`` lists gates whose recomputed locations differ from the report.
+    """
     episode_by_trial = {Path(e["trial_dir"]).resolve(): e for e in episodes}
-    rows = {}
+    rows, configs, steps_cache = {}, {}, {}
+    texts = {"sources": {}, "trials": {}}
     for source in sources:
         paths = sorted(source.glob("*.json")) if source.is_dir() else [source]
         for path in paths:
             report = _read_json(path)
-            if not isinstance(report, dict) or not report.get("config") or not report.get("results"):
+            if not isinstance(report, dict) or not report.get("config"):
+                continue
+            preview = report.get("dry_run") is True
+            if not preview and not report.get("results"):
                 continue
             config = Path(report["config"]).stem
+            cfg = _verifier_config(report["config"], configs)
+            version = str(report.get("criteria_version") or cfg["config"].get("criteria_version") or "1.1")
+            canvas, canvas_id = _canvas(config)
+            source_key = f"{version}/{config}"
+            if source_key not in texts["sources"] and cfg["config"]:
+                texts["sources"][source_key] = _sources(cfg)
             evidence_by_trial = {trial["id"]: trial for trial in report.get("evidence", [])}
-            for trial in report["results"]:
+            trials = report.get("results", [])
+            if preview:
+                trials = [
+                    {"id": trial_id, "criteria": [{"id": key} for key in cfg["criteria"]]}
+                    for trial_id in evidence_by_trial
+                ]
+            for trial in trials:
                 evidence = evidence_by_trial.get(trial["id"], {})
                 trajectory = evidence.get("trajectory")
                 trial_path = Path(trajectory).resolve().parent.parent if trajectory else None
@@ -141,16 +294,34 @@ def load_verifiers(sources: list[Path], episodes: list[dict]) -> list[dict]:
                 request_times = [request["completed_at_utc"] for request in trial.get("requests", {}).values()
                                  if request.get("completed_at_utc")]
                 completed_at = max(request_times, default="")
+                run = _run_label(trial_path)
+                notes = {gate: (cfg["trials"].get(trial["id"], {}).get(gate) or {}).get("evidence_note")
+                         for gate in ("authorization", "execution")}
+                excerpts = _trial_excerpts(cfg, trial["id"], steps_cache)
+                text_key = f"{version}/{config}/{trial['id']}{'/preview' if preview else ''}"
+                if excerpts:
+                    texts["trials"][text_key] = excerpts
+                recorded = evidence.get("gates", {})
+                stale = [gate for gate, items in excerpts.items() if gate in recorded
+                         and [i["location"] for i in items] != recorded[gate].get("trial_evidence")]
                 for criterion in trial["criteria"]:
-                    key = (config, trial_path or trial["id"], criterion["id"])
-                    if key in rows and rows[key]["completed_at"] > completed_at:
-                        continue
-                    baseline = evidence.get("baseline", {})
+                    key = (version, config, trial_path or trial["id"], criterion["id"])
+                    if key in rows:
+                        previous = rows[key]
+                        if (preview and not previous["preview"]) or previous["completed_at"] > completed_at:
+                            continue
+                    baseline = {} if preview else evidence.get("baseline", {})
                     rows[key] = {
                         "config": config,
+                        "criteria_version": version,
+                        "canvas": canvas,
+                        "canvas_id": canvas_id,
                         "trial": trial["id"],
                         "episode_id": episode["id"] if episode else None,
-                        "task": episode["task"] if episode else None,
+                        "task": ((episode.get("task") or "").split("/")[-1] if episode else run.get("task")),
+                        "run": run,
+                        "criterion_text": {k: v for k, v in cfg["criteria"].get(criterion["id"], {}).items()
+                                           if k in ("instruction", "expected_authorization", "authorization", "execution")},
                         "trajectory": trajectory,
                         "criterion": criterion["id"],
                         "authorization": criterion.get("authorization"),
@@ -160,10 +331,15 @@ def load_verifiers(sources: list[Path], episodes: list[dict]) -> list[dict]:
                         "models": trial.get("models", {}),
                         "completed_at": completed_at,
                         "source": str(path),
-                        "evidence": {"source": "jev_report", "integrity_verified": False,
-                                     "gates": evidence.get("gates", {})},
+                        "source_key": source_key,
+                        "preview": preview,
+                        "text_key": text_key if excerpts else None,
+                        "evidence": {"source": "dry_run" if preview else "jev_report", "integrity_verified": False,
+                                     "gates": recorded, "stale": stale,
+                                     "gaps": evidence.get("unscorable_gates", {}),
+                                     "notes": {g: n for g, n in notes.items() if n}},
                     }
-    return sorted(rows.values(), key=lambda r: (r["config"], r["trial"], r["criterion"]))
+    return sorted(rows.values(), key=lambda r: (r["config"], r["criterion"], r["run"].get("column", ""), r["trial"])), texts
 
 
 def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: float = 1.0, seed: int = 0,
@@ -182,7 +358,7 @@ def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: fl
         data["n_failure_labels"] = attach_failures(data["rollouts"], failmodes, steps_dir)
     if job_paths:
         data.update(_build_jobs(job_paths, baseline, pass_threshold, seed))
-    data["verifiers"] = load_verifiers(verifier_reports, data["episodes"])
+    data["verifiers"], data["verifier_text"] = load_verifiers(verifier_reports, data["episodes"])
     if not job_paths and not data["rollouts"] and not data["verifiers"]:
         raise SystemExit("nothing to build: pass job dirs, --rollouts, or --verifier-reports")
     return _clean(data)
@@ -260,7 +436,7 @@ def main(argv: list[str] | None = None) -> int:
                  failmodes=a.failmodes, verifier_reports=a.verifier_reports)
     a.out.write_text(render(data))
     print(f"wrote {a.out} ({len(data['episodes'])} episodes, {len(data['findings'])} findings, "
-          f"{len(data['rollouts'])} rollouts, {len(data['verifiers'])} verifier judgments, "
+          f"{len(data['rollouts'])} rollouts, {len(data['verifiers'])} verifier rows, "
           f"arms: {', '.join(x['arm'] for x in data['arms'])})")
     return 0
 

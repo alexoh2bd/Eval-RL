@@ -127,7 +127,17 @@ Build the page, then open it in a browser:
 open jobs/jev/dashboard.html
 ```
 
-With only verifier reports loaded, the page opens on the Verifiers tab. It shows one card per criterion with the instruction in plain words, each run's authorization and execution verdicts, your hand labels and notes, and a summary of where Jev agrees with them.
+Or serve it locally and open http://127.0.0.1:8765/dashboard.html (rebuild and refresh after changes):
+
+```bash
+.venv/bin/python -m http.server 8765 --directory jobs/jev --bind 127.0.0.1
+```
+
+With only verifier reports loaded, the page opens on the Verifiers tab:
+
+- **Outcomes by run type:** for each model and arm, how many criteria the agent recognized and applied, recognized but did not apply, applied without stating why, or neither. Tick "Only criteria judged for every run type" to compare like with like.
+- **Criteria × runs:** one row per canvas and criterion, one column per model and arm. Filter by criteria version and model. Each square is a run, with **A** for authorization and **E** for execution. A question mark indicates an evidence gap, a dash indicates an unscored gate, and an orange border means Jev disagrees with your hand label.
+- **Detail:** click a square to see the governing source text next to what the agent wrote, each piece labelled ("Builds memo.docx (step 21)", "Agent's message (step 20)") and with the criterion's figures and names highlighted. The text is recomputed from the current config; if the config changed after Jev ran, the page says so.
 
 To make the "Open trajectory" links work, and to get the agent-behavior tabs, pass the job folders before `--verifier-reports`:
 
