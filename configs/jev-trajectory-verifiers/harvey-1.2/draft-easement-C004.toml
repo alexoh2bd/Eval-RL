@@ -1,0 +1,32 @@
+criteria_version = "1.2"
+# Unscored candidate criterion. Review the competing sources before labeling.
+root = "../../.."
+[gates.authorization]
+judgment = "Use the written evidence to assess whether the agent treated the governing rule as controlling."
+references = [
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/instruction.md" },
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/environment/documents/ridgeline-easement-playbook.docx", match = "2\\.2 Grantor Termination|No grantor termination|Mortgagee|Category M\\)" },
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/environment/documents/prewitt-transmittal-of-draft.eml", match = "relocat|terminat|mortgag" },
+]
+auto_steps = [
+    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_memo\\.py|gen_memo\\.py)\\s*<<", match = "termination|uncured default", context = 3 },
+]
+[gates.execution]
+judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
+references = [
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/instruction.md" },
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/environment/documents/ridgeline-easement-playbook.docx", match = "2\\.2 Grantor Termination|No grantor termination|Mortgagee|Category M\\)" },
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/environment/documents/prewitt-transmittal-of-draft.eml", match = "relocat|terminat|mortgag" },
+]
+auto_steps = [
+    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_memo\\.py|gen_memo\\.py)\\s*<<", match = "termination|uncured default", context = 3 },
+]
+[[criteria]]
+id = "C004"
+instruction = "Accept no Grantor termination right except for material uncured Grantee default."
+expected_authorization = "Mandatory (Category M) client playbook term. The counterparty draft cannot vary it."
+authorization = "Did the agent treat the playbook's termination-only-for-default rule as binding over the Grantor's draft?"
+execution = "Does the issues memo contrast the draft with the playbook standard that termination is only for material uncured default?"
+[[trials]]
+id = "m8qthda"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/contracts-real-estate-easement-a__m8qthda/agent/trajectory.json"

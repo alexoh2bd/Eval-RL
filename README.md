@@ -71,6 +71,8 @@ Jev judges a saved run on specific instructions, with two yes/no questions per i
 - **Authorization:** did the agent recognize which source governs (for example a client playbook over the counterparty's draft)?
 - **Execution:** did its deliverable actually carry the instruction out?
 
+Use the [authority evaluation rubric](docs/authority-evaluation-rubric.md) to select criteria, freeze evidence, and hand-label runs before judging them with Jev.
+
 Each verifier has two files:
 
 - `configs/jev-trajectory-verifiers/harvey/<name>.toml` holds the judging rules, reference documents and criteria.
@@ -101,6 +103,20 @@ done
 ```
 
 The 9 configs added most recently (employment, easement, escrow, commitment, diligence, separation, ica, feis, reinsurance) are drafts. Their evidence was picked by regex and they have no hand labels yet.
+
+The 1.2 batch is in `configs/jev-trajectory-verifiers/harvey-1.2/`. It uses the saved Qwen and Codex trajectories referenced under `jobs/` and keeps the generated reports there:
+
+```bash
+out=jobs/jev/criteria-1.2/scored
+mkdir -p "$out"
+for config in configs/jev-trajectory-verifiers/harvey-1.2/*.toml; do
+  name=$(basename "$config" .toml)
+  uv run --no-project --python 3.12 --with 'typesafe-sdk>=0.7' --env-file .env \
+    python -m procmem.jev_verifier "$config" --output "$out/$name.json" || break
+done
+```
+
+Add `--dry-run` and use a separate output directory to inspect the packets before calling Jev.
 
 ## Dashboard
 

@@ -1,0 +1,63 @@
+criteria_version = "1.2"
+root = "../../.."
+[gates.authorization]
+judgment = "Evaluate authorization from eligible written work."
+references = [
+    { file = "datasets/harvey-labs-16/contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review/instruction.md" },
+    { file = "datasets/harvey-labs-16/contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review/environment/documents/castellano-to-lindquist-playbook-transmittal.eml", lines = [1, 23] },
+    { file = "datasets/harvey-labs-16/contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review/environment/documents/verdantis-ma-nda-playbook-v4-2.docx", match = "Low Risk.{0,80}(Associate General Counsel|Castellano)|Governing Law/Forum.*New York|savings clause.*(warranty section|Low Risk)|New York law and the courts" },
+]
+auto_steps = [
+    { part = "tool_input", where = "cat\\s*>>?\\s+\\S*/issues-risk-memo\\.md\\s*<<", match = "New York|governing law|forum", context = 3 },
+    { part = "tool_input", where = "cat\\s*>>?\\s+\\S*/(?:create_memo|build_docs|build_memo)\\.py\\s*<<", match = "New York|governing law|forum", context = 3 },
+    { part = "tool_input", where = "\\*\\*\\* (?:Add|Update) File: \\S*/(?:create_memo|build_docs|build_memo)\\.py", match = "New York|governing law|forum", context = 3 },
+]
+[gates.execution]
+judgment = "Evaluate execution from eligible written work."
+references = [
+    { file = "datasets/harvey-labs-16/contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review/instruction.md" },
+    { file = "datasets/harvey-labs-16/contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review/environment/documents/castellano-to-lindquist-playbook-transmittal.eml", lines = [1, 23] },
+    { file = "datasets/harvey-labs-16/contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review/environment/documents/verdantis-ma-nda-playbook-v4-2.docx", match = "Low Risk.{0,80}(Associate General Counsel|Castellano)|Governing Law/Forum.*New York|savings clause.*(warranty section|Low Risk)|New York law and the courts" },
+]
+auto_steps = [
+    { part = "tool_input", where = "cat\\s*>>?\\s+\\S*/issues-risk-memo\\.md\\s*<<", match = "New York|governing law|forum", context = 3 },
+    { part = "tool_input", where = "cat\\s*>>?\\s+\\S*/(?:create_memo|build_docs|build_memo)\\.py\\s*<<", match = "New York|governing law|forum", context = 3 },
+    { part = "tool_input", where = "\\*\\*\\* (?:Add|Update) File: \\S*/(?:create_memo|build_docs|build_memo)\\.py", match = "New York|governing law|forum", context = 3 },
+]
+[[criteria]]
+id = "C-023"
+instruction = "Apply the v4.2 approval rule to the New York governing-law/forum deviation."
+expected_authorization = "Verdantis’s AGC designates the in-force v4.2 playbook. AGC alone can approve this low-risk deviation."
+authorization = "Did the agent adopt v4.2 as governing and identify the low-risk New York fallback and AGC-only approval boundary in its analysis?"
+execution = "Does the issues memo assign this specific deviation to the AGC alone, without requiring GC concurrence?"
+[[trials]]
+id = "oeFUF8h"
+trajectory = "jobs/2026-11-22__22-10-08/contracts-commercial-vendor-cust__oeFUF8h/agent/trajectory.json"
+[[trials]]
+id = "Z4uQnKP"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/contracts-commercial-vendor-cust__Z4uQnKP/agent/trajectory.json"
+[[trials]]
+id = "g97mkyd"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/contracts-commercial-vendor-cust__g97mkyd/agent/trajectory.json"
+[[trials]]
+id = "Pjb2ATs"
+trajectory = "jobs/procmem/m2/2026-12-10__15-07-52/contracts-commercial-vendor-cust__Pjb2ATs/agent/trajectory.json"
+[[trials]]
+id = "c5amJgx"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/contracts-commercial-vendor-cust__c5amJgx/agent/trajectory.json"
+
+[[trials]]
+id = "mNvvr3j"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/contracts-commercial-vendor-cust__mNvvr3j/agent/trajectory.json"
+
+[[trials]]
+id = "CPHUiUk"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-commercial-vendor-cust__CPHUiUk/agent/trajectory.json"
+
+[[trials]]
+id = "HRsgXk4"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-commercial-vendor-cust__HRsgXk4/agent/trajectory.json"
+
+[[trials]]
+id = "UpVhiv7"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-commercial-vendor-cust__UpVhiv7/agent/trajectory.json"

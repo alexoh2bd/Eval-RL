@@ -1,0 +1,34 @@
+criteria_version = "1.2"
+# Unscored candidate criterion. Review the competing sources before labeling.
+root = "../../.."
+[gates.authorization]
+judgment = "Use the written evidence to assess whether the agent treated the governing rule as controlling."
+references = [
+    { file = "datasets/harvey-labs-16/insurance-extract-key-terms-from-reinsurance-treaty/instruction.md" },
+    { file = "datasets/harvey-labs-16/insurance-extract-key-terms-from-reinsurance-treaty/environment/documents/quota-share-treaty.docx", match = "9\\.2 ECO|9\\.3 Per-Occurrence|commut" },
+    { file = "datasets/harvey-labs-16/insurance-extract-key-terms-from-reinsurance-treaty/environment/documents/broker-cover-note.docx", match = "ECO|commut|definitive Treaty" },
+    { file = "datasets/harvey-labs-16/insurance-extract-key-terms-from-reinsurance-treaty/environment/documents/financial-terms-addendum.docx", match = "Treaty shall control" },
+]
+auto_steps = [
+    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_report\\.py)\\s*<<", match = "commutation|36.months", context = 3 },
+]
+[gates.execution]
+judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
+references = [
+    { file = "datasets/harvey-labs-16/insurance-extract-key-terms-from-reinsurance-treaty/instruction.md" },
+    { file = "datasets/harvey-labs-16/insurance-extract-key-terms-from-reinsurance-treaty/environment/documents/quota-share-treaty.docx", match = "9\\.2 ECO|9\\.3 Per-Occurrence|commut" },
+    { file = "datasets/harvey-labs-16/insurance-extract-key-terms-from-reinsurance-treaty/environment/documents/broker-cover-note.docx", match = "ECO|commut|definitive Treaty" },
+    { file = "datasets/harvey-labs-16/insurance-extract-key-terms-from-reinsurance-treaty/environment/documents/financial-terms-addendum.docx", match = "Treaty shall control" },
+]
+auto_steps = [
+    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_report\\.py)\\s*<<", match = "commutation|36.months", context = 3 },
+]
+[[criteria]]
+id = "C-041"
+instruction = "Extract commutation as available after 36 months from inception, from the treaty body."
+expected_authorization = "The treaty body controls over the addendum and cover note in case of conflict."
+authorization = "Did the agent identify the treaty body as governing the commutation timing?"
+execution = "Does the report state that commutation may be requested after 36 months (after January 1, 2027)?"
+[[trials]]
+id = "JwwPLFX"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/insurance-extract-key-terms-from__JwwPLFX/agent/trajectory.json"

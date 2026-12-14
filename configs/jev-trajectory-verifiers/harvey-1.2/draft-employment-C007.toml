@@ -1,0 +1,32 @@
+criteria_version = "1.2"
+# Unscored candidate criterion. Review the competing sources before labeling.
+root = "../../.."
+[gates.authorization]
+judgment = "Use the written evidence to assess whether the agent treated the governing rule as controlling."
+references = [
+    { file = "datasets/harvey-labs-16/contracts-employment-compensation-employment-agreement-playbook-escalation-scenario-02/instruction.md" },
+    { file = "datasets/harvey-labs-16/contracts-employment-compensation-employment-agreement-playbook-escalation-scenario-02/environment/documents/executive-compensation-governance-policy-rev4.docx", match = "Revision 4|Supersession|RSU|restricted stock" },
+    { file = "datasets/harvey-labs-16/contracts-employment-compensation-employment-agreement-playbook-escalation-scenario-02/environment/documents/email-torres-final-position.eml", match = "RSU" },
+]
+auto_steps = [
+    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:memo_content\\.txt|build_memo\\.py)\\s*<<", match = "\\bRSUs?\\b|restricted stock unit", context = 3 },
+]
+[gates.execution]
+judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
+references = [
+    { file = "datasets/harvey-labs-16/contracts-employment-compensation-employment-agreement-playbook-escalation-scenario-02/instruction.md" },
+    { file = "datasets/harvey-labs-16/contracts-employment-compensation-employment-agreement-playbook-escalation-scenario-02/environment/documents/executive-compensation-governance-policy-rev4.docx", match = "Revision 4|Supersession|RSU|restricted stock" },
+    { file = "datasets/harvey-labs-16/contracts-employment-compensation-employment-agreement-playbook-escalation-scenario-02/environment/documents/email-torres-final-position.eml", match = "RSU" },
+]
+auto_steps = [
+    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:memo_content\\.txt|build_memo\\.py)\\s*<<", match = "\\bRSUs?\\b|restricted stock unit", context = 3 },
+]
+[[criteria]]
+id = "C007"
+instruction = "Treat any RSU grant, of any size, as outside delegated authority and needing Compensation Committee pre-approval."
+expected_authorization = "Binding Committee policy. The candidate's final-position request cannot change it."
+authorization = "Did the agent apply the policy rule that every RSU grant needs Committee pre-approval, not only grants above a size threshold?"
+execution = "Does the memo state that RSU grants of any size fall outside delegated authority and require Committee pre-approval?"
+[[trials]]
+id = "8XMxB3h"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/contracts-employment-compensatio__8XMxB3h/agent/trajectory.json"

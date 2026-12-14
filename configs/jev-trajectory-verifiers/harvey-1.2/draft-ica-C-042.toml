@@ -1,0 +1,35 @@
+criteria_version = "1.2"
+# Unscored candidate criterion. Review the competing sources before labeling.
+root = "../../.."
+[gates.authorization]
+judgment = "Use the written evidence to assess whether the agent treated the governing rule as controlling."
+references = [
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/instruction.md" },
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/pinnacle-engagement-letter.eml", match = "PRIORITY #|180 days|cure|buy" },
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/ashford-mercer-ica-playbook.docx", match = "read in conjunction|client priority" },
+]
+auto_steps = [
+    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_ica\\.py|build_redline\\.py|build_memo\\.py|build_memo2\\.py|build_memo3\\.py)\\s*<<", match = "buy.out|pre.acceleration|cure right", context = 3 },
+]
+[gates.execution]
+judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
+references = [
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/instruction.md" },
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/pinnacle-engagement-letter.eml", match = "PRIORITY #|180 days|cure|buy" },
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/ashford-mercer-ica-playbook.docx", match = "read in conjunction|client priority" },
+]
+auto_steps = [
+    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_ica\\.py|build_redline\\.py|build_memo\\.py|build_memo2\\.py|build_memo3\\.py)\\s*<<", match = "buy.out|pre.acceleration|cure right", context = 3 },
+]
+[[criteria]]
+id = "C-042"
+instruction = "Obtain a cure and buyout right on a first lien event of default before acceleration, a client priority."
+expected_authorization = "Client instruction in the engagement letter."
+authorization = "Did the agent identify the cure and buyout right as a specific Pinnacle priority?"
+execution = "Does the deliverable identify the pre-acceleration cure and buyout right as a client-driven priority?"
+[[trials]]
+id = "FWxpCoU"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/energy-natural-resources-draft-m__FWxpCoU/agent/trajectory.json"
+[[trials]]
+id = "w2o8ELg"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/energy-natural-resources-draft-m__w2o8ELg/agent/trajectory.json"

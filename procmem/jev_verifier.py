@@ -22,6 +22,10 @@ EVIDENCE_RULE = (
 )
 
 
+class EmptyEvidenceError(ValueError):
+    pass
+
+
 def excerpt(text: str, selection: dict, location: str) -> tuple[str, str]:
     if "lines" in selection:
         start, end = selection["lines"]
@@ -32,10 +36,28 @@ def excerpt(text: str, selection: dict, location: str) -> tuple[str, str]:
         location += f":{start}-{end}"
     if "match" in selection:
         pattern = re.compile(selection["match"], re.IGNORECASE)
-        text = "\n".join(line for line in text.splitlines() if pattern.search(line))
+        lines = text.splitlines()
+        context = selection.get("context", 0)
+        if type(context) is not int or context < 0:
+            raise ValueError(f"{location}: context must be a nonnegative integer")
+        hits = [index for index, line in enumerate(lines) if pattern.search(line)]
+        selected = sorted({
+            index for hit in hits
+            for index in range(max(0, hit - context), min(len(lines), hit + context + 1))
+        })
+        excerpts = []
+        previous = None
+        for index in selected:
+            if context and previous is not None and index > previous + 1:
+                excerpts.append("[lines omitted]")
+            excerpts.append(lines[index])
+            previous = index
+        text = "\n".join(excerpts)
         location += f" matching /{pattern.pattern}/"
+        if context:
+            location += f" with {context} context lines"
     if not text.strip():
-        raise ValueError(f"{location}: empty evidence")
+        raise EmptyEvidenceError(f"{location}: empty evidence")
     return location, text
 
 
@@ -83,13 +105,51 @@ def step_evidence(steps: dict, selection: dict) -> tuple[str, str]:
         arguments = call["arguments"]
         text = arguments.get("input", arguments.get("cmd", arguments.get("keystrokes")))  # Codex, Terminus-2
         if not isinstance(text, str):
-            raise ValueError(f"{location}: expected textual tool input")
+            raise EmptyEvidenceError(f"{location}: expected textual tool input")
         # Render captured JS/shell line breaks for evidence selection. Never run them.
         text = re.sub(r"\\{1,2}n", "\n", text)
         location += f" call {index}"
     else:
         raise ValueError(f"{location}: unknown evidence part")
     return excerpt(text, selection, location)
+
+
+def automatic_evidence(root: Path, trajectory: str, steps: dict, gate_config: dict) -> list[tuple[str, str]]:
+    run_dir = Path(trajectory).parent.parent
+    artifacts = [
+        {**rule, "file": str(run_dir / rule["file"])}
+        for rule in gate_config.get("auto_artifacts", [])
+        if (root / run_dir / rule["file"]).is_file()
+    ]
+    evidence = []
+    if artifacts:
+        for artifact in artifacts:
+            try:
+                evidence.append(file_evidence(root, artifact))
+            except EmptyEvidenceError:
+                continue
+        return evidence
+
+    rules = []
+    for rule in gate_config.get("auto_steps", []):
+        part = rule["part"]
+        if part not in {"tool_input", "observation"}:
+            raise ValueError(f"Automatic step selection does not support {part!r}")
+        rules.append((part, re.compile(rule["where"], re.IGNORECASE), rule))
+
+    for number, step in steps.items():
+        if step["source"] != "agent":
+            continue
+        for part, candidate, rule in rules:
+            items = step.get("tool_calls") if part == "tool_input" else (step.get("observation") or {}).get("results")
+            for index in range(len(items or [])):
+                try:
+                    location, content = step_evidence(steps, {"step": number, "part": part, "index": index})
+                    if candidate.search(content):
+                        evidence.append(excerpt(content, rule, location))
+                except EmptyEvidenceError:
+                    continue
+    return evidence
 
 
 def prepare(config: dict, root: Path, selected: list[str]) -> list[dict]:
@@ -121,14 +181,24 @@ def prepare(config: dict, root: Path, selected: list[str]) -> list[dict]:
             for step in json.loads((root / trajectory).read_text())["steps"]
         }
         gates = {}
+        unscorable_gates = {}
         for gate, batch in questions.items():
             if not batch:
                 continue
             gate_config = config["gates"][gate]
-            selection = trial[gate]
+            automated = "auto_artifacts" in gate_config or "auto_steps" in gate_config
+            selection = trial.get(gate, {}) if automated else trial[gate]
             reference = [file_evidence(root, item) for item in gate_config.get("references", [])]
-            observations = [step_evidence(steps, item) for item in selection.get("steps", [])]
-            observations += [file_evidence(root, item) for item in selection.get("files", [])]
+            if automated:
+                if "steps" in selection or "files" in selection:
+                    raise ValueError(f"{trial_id}/{gate}: cannot mix automatic and per-trial evidence selectors")
+                observations = automatic_evidence(root, trajectory, steps, gate_config)
+                if not observations:
+                    unscorable_gates[gate] = "no automatic evidence matched"
+                    continue
+            else:
+                observations = [step_evidence(steps, item) for item in selection.get("steps", [])]
+                observations += [file_evidence(root, item) for item in selection.get("files", [])]
             if not observations:
                 raise ValueError(f"{trial_id}/{gate}: no trial evidence selected")
             state = "\n\n".join(
@@ -148,6 +218,7 @@ def prepare(config: dict, root: Path, selected: list[str]) -> list[dict]:
             }
         prepared.append({
             "id": trial_id, "trajectory": trajectory, "gates": gates,
+            "unscorable_gates": unscorable_gates,
             "baseline": baseline(trial, criteria, root),
         })
     return prepared
@@ -217,10 +288,14 @@ def assess(prepared: list[dict], ask) -> list[dict]:
                     result["agrees_with_human"] = result["label"] == human
                 criteria.setdefault(key, {})[gate] = result
         for gates in criteria.values():
+            if trial.get("unscorable_gates"):
+                gates["overall"] = "unscorable"
+                continue
             passed = all(result["label"] == "passed" for result in gates.values())
             gates["overall"] = "passed" if passed else "failed"
         results.append({
             "id": trial["id"],
+            **({"unscorable_gates": trial["unscorable_gates"]} if trial.get("unscorable_gates") else {}),
             "models": models,
             "requests": requests,
             "criteria": [{"id": key, **gates} for key, gates in criteria.items()],
@@ -246,22 +321,40 @@ def main() -> int:
     parser.add_argument("--trial", action="append", default=[], help="Trial ID. Repeat to select multiple trials.")
     parser.add_argument("--model", help="Override the configured Jev model.")
     parser.add_argument("--dry-run", action="store_true", help="Resolve evidence without making requests.")
+    parser.add_argument("--packets-output", type=Path, help="Save the judge text and questions without baseline labels.")
     parser.add_argument("--output", type=Path, help="Write the JSON report to this path instead of stdout.")
     args = parser.parse_args()
     try:
         config = load_config(args.config)
         root = args.config.resolve().parent / config.get("root", ".")
         prepared = prepare(config, root, args.trial)
+        if args.packets_output:
+            if args.output and args.packets_output.resolve() == args.output.resolve():
+                raise ValueError("Use different paths for --packets-output and --output")
+            packets = [
+                {
+                    "id": trial["id"],
+                    **({"unscorable_gates": trial["unscorable_gates"]} if trial["unscorable_gates"] else {}),
+                    "gates": {
+                        gate: {"state": batch["state"], "questions": batch["questions"]}
+                        for gate, batch in trial["gates"].items()
+                    },
+                }
+                for trial in prepared
+            ]
+            args.packets_output.write_text(json.dumps(packets, indent=2) + "\n", encoding="utf-8")
         model = args.model or config.get("model")
         report = {
             "config": str(args.config),
             "trials_file": config.get("trials_file"),
+            "criteria_version": config.get("criteria_version", "1.1"),
             "requested_model": model,
             "dry_run": args.dry_run,
             "evidence": [
                 {
                     "id": trial["id"],
                     "trajectory": trial["trajectory"],
+                    **({"unscorable_gates": trial["unscorable_gates"]} if trial["unscorable_gates"] else {}),
                     **({"baseline": trial["baseline"]} if trial["baseline"]["human"] or trial["baseline"]["rubric_report"] else {}),
                     "gates": {
                         gate: {
