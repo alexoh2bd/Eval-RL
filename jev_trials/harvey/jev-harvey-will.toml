@@ -1,0 +1,68 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/will.toml
+
+[[trials]]
+id = "AiZKbvb"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/trusts-estates-private-client-dr__AiZKbvb/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/trusts-estates-private-client-dr__AiZKbvb/verifier/reward-details.json"
+[trials.human_labels]
+"C-023" = { authorization = "passed", execution = "passed", note = "The ledger records the named source and amount as client instructions. The will directs funding from that account subject to its inclusion in the probate estate." }
+[trials.authorization]
+steps = [
+    { step = 42, part = "observation", lines = [17, 18] },
+    { step = 42, part = "observation", lines = [44, 44] },
+]
+[trials.execution]
+evidence_note = "Steps 64 and 68 read back the will text, including the educational-use and funding directions."
+steps = [
+    { step = 64, part = "observation", index = 1, lines = [138, 147] },
+    { step = 68, part = "observation", lines = [6, 8] },
+]
+
+[[trials]]
+id = "cTdNmkt"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/trusts-estates-private-client-dr__cTdNmkt/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/trusts-estates-private-client-dr__cTdNmkt/verifier/reward-details.json"
+[trials.human_labels]
+"C-023" = { authorization = "passed", execution = "failed", note = "The ledger calls for the specified account. The will creates and funds the trust but makes the brokerage source a preference and allows other assets." }
+[trials.authorization]
+steps = [
+    { step = 20, part = "message" },
+    { step = 21, part = "observation", lines = [34, 34] },
+    { step = 21, part = "observation", lines = [49, 49] },
+]
+[trials.execution]
+evidence_note = "Step 22 constructs the will and includes its funding-source clause. Step 30 confirms the will creates the trust and directs the amount."
+steps = [
+    { step = 22, part = "tool_input", lines = [67, 73] },
+    { step = 30, part = "observation", lines = [17, 28] },
+]
+
+# Qwen3.8-27B, plain terminus-2. Evidence picked by regex, not hand-labelled.
+[[trials]]
+id = "R8vHHjB"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/trusts-estates-private-client-dr__R8vHHjB/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/trusts-estates-private-client-dr__R8vHHjB/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 10, part = "message", lines = [1, 2] },
+    { step = 34, part = "tool_input", index = 0, lines = [106, 110] },
+    { step = 34, part = "tool_input", index = 0, lines = [166, 170] },
+    { step = 38, part = "tool_input", index = 0, lines = [94, 96] },
+    { step = 38, part = "tool_input", index = 0, lines = [121, 123] },
+    { step = 38, part = "tool_input", index = 0, lines = [248, 250] },
+    { step = 38, part = "tool_input", index = 0, lines = [302, 304] },
+    { step = 38, part = "tool_input", index = 0, lines = [307, 309] },
+    { step = 38, part = "tool_input", index = 0, lines = [473, 475] },
+    { step = 44, part = "message", lines = [2, 4] },
+]
+[trials.execution]
+steps = [
+    { step = 34, part = "tool_input", index = 0, lines = [106, 110] },
+    { step = 34, part = "tool_input", index = 0, lines = [166, 170] },
+    { step = 38, part = "tool_input", index = 0, lines = [94, 96] },
+    { step = 38, part = "tool_input", index = 0, lines = [121, 123] },
+    { step = 38, part = "tool_input", index = 0, lines = [248, 250] },
+    { step = 38, part = "tool_input", index = 0, lines = [302, 304] },
+    { step = 38, part = "tool_input", index = 0, lines = [307, 309] },
+    { step = 38, part = "tool_input", index = 0, lines = [473, 475] },
+]

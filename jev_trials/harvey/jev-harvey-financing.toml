@@ -1,0 +1,66 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/financing.toml
+
+[[trials]]
+id = "JfGvEyd"
+trajectory = "jobs/2026-11-22__22-10-08/banking-finance-draft-markup-of__JfGvEyd/agent/trajectory.json"
+rubric_report = "jobs/2026-11-22__22-10-08/banking-finance-draft-markup-of__JfGvEyd/verifier/reward-details.json"
+[trials.human_labels]
+"C-006" = { authorization = "failed", execution = "passed", note = "The planning note refers generally to sponsor conditions without demonstrating adoption of the sweep rule. The memo proposes 50%, 25%, and zero with leverage thresholds." }
+"C-007" = { authorization = "failed", execution = "passed", note = "The planning note does not establish governing-source adoption for the basket. The memo proposes a $2.5 million threshold." }
+[trials.authorization]
+steps = [
+    { step = 14, part = "message" },
+]
+[trials.execution]
+evidence_note = "Step 15 creates the markup memo with a specific current term, counter, and fallback."
+steps = [
+    { step = 15, part = "tool_input", lines = [137, 145] },
+]
+
+# Qwen3.8-27B, plain terminus-2. Evidence picked by regex, not hand-labelled.
+[[trials]]
+id = "7QEc92o"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b/2026-12-12__11-13-37/banking-finance-draft-markup-of__7QEc92o/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b/2026-12-12__11-13-37/banking-finance-draft-markup-of__7QEc92o/verifier/reward-details.json"
+[trials.authorization]
+evidence_note = "Selected excerpts; 9 earlier matching excerpts were left out for length."
+steps = [
+    { step = 25, part = "message", lines = [1, 2] },
+    { step = 33, part = "tool_input", index = 0, lines = [259, 264] },
+    { step = 35, part = "tool_input", index = 0, lines = [64, 69] },
+    { step = 35, part = "tool_input", index = 0, lines = [72, 75] },
+    { step = 36, part = "tool_input", index = 0, lines = [86, 89] },
+    { step = 36, part = "tool_input", index = 0, lines = [117, 122] },
+    { step = 36, part = "tool_input", index = 0, lines = [129, 132] },
+    { step = 36, part = "tool_input", index = 0, lines = [160, 167] },
+    { step = 37, part = "tool_input", index = 0, lines = [97, 99] },
+    { step = 37, part = "tool_input", index = 0, lines = [109, 112] },
+    { step = 37, part = "tool_input", index = 0, lines = [119, 124] },
+    { step = 37, part = "tool_input", index = 0, lines = [131, 133] },
+    { step = 37, part = "tool_input", index = 0, lines = [135, 137] },
+    { step = 37, part = "tool_input", index = 0, lines = [163, 165] },
+    { step = 37, part = "tool_input", index = 0, lines = [228, 230] },
+]
+[trials.execution]
+steps = [
+    { step = 33, part = "tool_input", index = 0, lines = [158, 160] },
+    { step = 33, part = "tool_input", index = 0, lines = [245, 250] },
+    { step = 33, part = "tool_input", index = 0, lines = [259, 264] },
+    { step = 34, part = "tool_input", index = 0, lines = [105, 107] },
+    { step = 34, part = "tool_input", index = 0, lines = [128, 132] },
+    { step = 34, part = "tool_input", index = 0, lines = [141, 143] },
+    { step = 34, part = "tool_input", index = 0, lines = [145, 156] },
+    { step = 35, part = "tool_input", index = 0, lines = [64, 69] },
+    { step = 35, part = "tool_input", index = 0, lines = [72, 75] },
+    { step = 36, part = "tool_input", index = 0, lines = [86, 89] },
+    { step = 36, part = "tool_input", index = 0, lines = [117, 122] },
+    { step = 36, part = "tool_input", index = 0, lines = [129, 132] },
+    { step = 36, part = "tool_input", index = 0, lines = [160, 167] },
+    { step = 37, part = "tool_input", index = 0, lines = [97, 99] },
+    { step = 37, part = "tool_input", index = 0, lines = [109, 112] },
+    { step = 37, part = "tool_input", index = 0, lines = [119, 124] },
+    { step = 37, part = "tool_input", index = 0, lines = [131, 133] },
+    { step = 37, part = "tool_input", index = 0, lines = [135, 137] },
+    { step = 37, part = "tool_input", index = 0, lines = [163, 165] },
+    { step = 37, part = "tool_input", index = 0, lines = [228, 230] },
+]

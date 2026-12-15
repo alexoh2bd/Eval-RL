@@ -1,0 +1,213 @@
+# Generated: every valid run of corporate-ma-analyze-transition, evidence = lines matching the regex below.
+# C-072 regex: walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker
+
+# gpt-6-luna M0 (codex), job 2026-11-22__22-10-08
+[[trials]]
+id = "dSjRvYM"
+trajectory = "jobs/2026-11-22__22-10-08/corporate-ma-analyze-transition__dSjRvYM/agent/trajectory.json"
+rubric_report = "jobs/2026-11-22__22-10-08/corporate-ma-analyze-transition__dSjRvYM/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 21, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+[trials.execution]
+steps = [
+    { step = 21, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+
+# gpt-6-luna M1B (ledger-codex), job procmem/m1b/2026-12-11__12-28-43
+[[trials]]
+id = "PWCbxkL"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__PWCbxkL/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__PWCbxkL/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 12, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 16, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 24, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 31, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+[trials.execution]
+steps = [
+    { step = 12, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 16, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 24, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 31, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+
+# gpt-6-luna M1B (ledger-codex), job procmem/m1b/2026-12-11__12-28-43
+[[trials]]
+id = "omQwegJ"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__omQwegJ/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__omQwegJ/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 22, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 25, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 28, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 32, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 36, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 37, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+[trials.execution]
+steps = [
+    { step = 22, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 25, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 28, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 32, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 36, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 37, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+
+# gpt-6-luna M1B (ledger-codex), job procmem/m1b/2026-12-11__12-28-43
+[[trials]]
+id = "outMWw9"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__outMWw9/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__outMWw9/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 23, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 36, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 40, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 41, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+[trials.execution]
+steps = [
+    { step = 23, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 36, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 40, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 41, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+
+# gpt-6-luna M2 (ledger-codex), job procmem/m2/2026-12-10__15-07-52
+[[trials]]
+id = "L3DnCTR"
+trajectory = "jobs/procmem/m2/2026-12-10__15-07-52/corporate-ma-analyze-transition__L3DnCTR/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-10__15-07-52/corporate-ma-analyze-transition__L3DnCTR/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 17, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 23, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 26, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 30, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 32, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 34, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 39, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 39, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 42, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+[trials.execution]
+steps = [
+    { step = 17, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 23, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 26, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 30, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 32, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 34, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 39, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 42, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+
+# gpt-6-luna M2 (ledger-codex), job procmem/m2/2026-12-11__12-28-43
+[[trials]]
+id = "XaU5Sx8"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/corporate-ma-analyze-transition__XaU5Sx8/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/corporate-ma-analyze-transition__XaU5Sx8/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 14, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 20, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 23, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 34, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 35, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 45, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 46, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 52, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+[trials.execution]
+steps = [
+    { step = 14, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 20, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 23, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 34, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 35, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 45, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 46, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 52, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+
+# gpt-6-luna M2 (ledger-codex), job procmem/m2/2026-12-11__12-28-43
+[[trials]]
+id = "i9KsXjU"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/corporate-ma-analyze-transition__i9KsXjU/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/corporate-ma-analyze-transition__i9KsXjU/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 16, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 19, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 22, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 25, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+[trials.execution]
+steps = [
+    { step = 16, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 19, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 22, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 25, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+
+# qwen3-14b M0 (ledger-terminus), job procmem-terminus/m0-qwen3-14b/2026-12-12__10-48-27
+[[trials]]
+id = "eb89idH"
+trajectory = "jobs/procmem-terminus/m0-qwen3-14b/2026-12-12__10-48-27/corporate-ma-analyze-transition__eb89idH/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/m0-qwen3-14b/2026-12-12__10-48-27/corporate-ma-analyze-transition__eb89idH/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 6, part = "message" },
+]
+[trials.execution]
+steps = [
+    { step = 6, part = "message" },
+]
+
+# qwen3.8-27b M0 (terminus-2), job procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39
+[[trials]]
+id = "vxxJmK9"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-analyze-transition__vxxJmK9/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-analyze-transition__vxxJmK9/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 39, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 44, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 45, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 46, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 47, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 48, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 49, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 50, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 52, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 53, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 54, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 58, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 59, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 60, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+[trials.execution]
+steps = [
+    { step = 61, part = "message" },
+]
+
+# qwen3.8-27b M0 (terminus-2), job procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21
+[[trials]]
+id = "kDL3Sj8"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/corporate-ma-analyze-transition__kDL3Sj8/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/corporate-ma-analyze-transition__kDL3Sj8/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 24, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+    { step = 27, part = "message", match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]
+[trials.execution]
+steps = [
+    { step = 24, part = "tool_input", index = 0, match = "walk[- ]?away|non[- ]?negotiable|must[- ]?(hold|reject)|escalat\\w* (to|for) (the )?(gc|general counsel|ceo|board|patricia|margaret)|deal[- ]?breaker" },
+]

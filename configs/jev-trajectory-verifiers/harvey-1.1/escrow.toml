@@ -1,6 +1,7 @@
 # Draft replay config, not yet run or hand-labelled.
-# Dry run: python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey/jev-harvey-escrow.toml --dry-run
+# Dry run: python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey-1.1/escrow.toml --dry-run
 # Evidence was selected by regex from the agent's messages and file-writing commands; check it before relying on results.
+criteria_version = "1.1"
 root = "../../.."
 trials_file = "jev_trials/harvey/jev-harvey-escrow.toml"  # trial runs and their evidence selections
 

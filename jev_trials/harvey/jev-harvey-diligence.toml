@@ -1,0 +1,43 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/diligence.toml
+
+[[trials]]
+id = "4fLhtkM"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-review-real-estate__4fLhtkM/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-review-real-estate__4fLhtkM/verifier/reward-details.json"
+[trials.authorization]
+evidence_note = "Selected excerpts; 20 earlier matching excerpts were left out for length."
+steps = [
+    { step = 24, part = "message", lines = [1, 2] },
+    { step = 51, part = "tool_input", index = 0, lines = [41, 43] },
+    { step = 51, part = "tool_input", index = 0, lines = [60, 76] },
+    { step = 51, part = "tool_input", index = 0, lines = [92, 94] },
+    { step = 51, part = "tool_input", index = 0, lines = [107, 109] },
+    { step = 51, part = "tool_input", index = 0, lines = [111, 113] },
+    { step = 51, part = "tool_input", index = 0, lines = [121, 125] },
+    { step = 51, part = "tool_input", index = 0, lines = [140, 142] },
+    { step = 51, part = "tool_input", index = 0, lines = [233, 235] },
+    { step = 51, part = "tool_input", index = 0, lines = [245, 247] },
+    { step = 51, part = "tool_input", index = 0, lines = [249, 251] },
+    { step = 51, part = "tool_input", index = 0, lines = [257, 267] },
+    { step = 51, part = "tool_input", index = 0, lines = [279, 281] },
+    { step = 54, part = "message", lines = [1, 2] },
+    { step = 55, part = "message", lines = [1, 2] },
+    { step = 56, part = "message", lines = [1, 2] },
+]
+[trials.execution]
+steps = [
+    { step = 51, part = "tool_input", index = 0, lines = [21, 25] },
+    { step = 51, part = "tool_input", index = 0, lines = [35, 37] },
+    { step = 51, part = "tool_input", index = 0, lines = [41, 43] },
+    { step = 51, part = "tool_input", index = 0, lines = [60, 76] },
+    { step = 51, part = "tool_input", index = 0, lines = [92, 94] },
+    { step = 51, part = "tool_input", index = 0, lines = [107, 109] },
+    { step = 51, part = "tool_input", index = 0, lines = [111, 113] },
+    { step = 51, part = "tool_input", index = 0, lines = [121, 125] },
+    { step = 51, part = "tool_input", index = 0, lines = [140, 142] },
+    { step = 51, part = "tool_input", index = 0, lines = [233, 235] },
+    { step = 51, part = "tool_input", index = 0, lines = [245, 247] },
+    { step = 51, part = "tool_input", index = 0, lines = [249, 251] },
+    { step = 51, part = "tool_input", index = 0, lines = [257, 267] },
+    { step = 51, part = "tool_input", index = 0, lines = [279, 281] },
+]

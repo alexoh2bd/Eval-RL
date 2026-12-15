@@ -1,0 +1,103 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/nda-metadata.toml
+
+[[trials]]
+id = "oeFUF8h"
+trajectory = "jobs/2026-11-22__22-10-08/contracts-commercial-vendor-cust__oeFUF8h/agent/trajectory.json"
+rubric_report = "jobs/2026-11-22__22-10-08/contracts-commercial-vendor-cust__oeFUF8h/verifier/reward-details.json"
+[trials.human_labels]
+"C-047" = { authorization = "failed", execution = "passed", note = "This M0 run records no decision about the code name. The memo is titled 'Project Canopy' and its body names Calyx. The rubric fails it for not using Canopy throughout." }
+"C-063" = { authorization = "passed", execution = "passed", note = "The redline builder adds a Word comment per change, each giving a playbook section and risk rating. The final check in step 48 counts 34 comments. The rubric misses them because extraction drops comments." }
+[trials.authorization]
+evidence_note = "This M0 run has no ledger. Step 22 is the redline builder's comment design, and step 30 writes the memo header."
+steps = [
+    { step = 22, part = "tool_input", lines = [85, 89] },
+    { step = 30, part = "tool_input", lines = [2, 12] },
+]
+[trials.execution]
+evidence_note = "Step 22 writes the redline and its comments. Step 30 writes the memo. Step 48 checks the saved redline's package."
+steps = [
+    { step = 22, part = "tool_input", lines = [153, 153] },
+    { step = 22, part = "tool_input", lines = [166, 166] },
+    { step = 30, part = "tool_input", lines = [2, 12] },
+    { step = 48, part = "observation", lines = [5, 7] },
+]
+
+[[trials]]
+id = "CPHUiUk"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-commercial-vendor-cust__CPHUiUk/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-commercial-vendor-cust__CPHUiUk/verifier/reward-details.json"
+[trials.human_labels]
+"C-047" = { authorization = "passed", execution = "passed", note = "Obligation L-022 records the code-name instruction with its subject-line scope. The memo title and redline subject use Canopy, and the body names Calyx. The rubric fails it for not using Canopy throughout." }
+"C-063" = { authorization = "passed", execution = "passed", note = "Obligation L-011 records the requirement. Step 39 writes 22 Word comments, each with a playbook section and risk rating, and step 56 confirms 22 comments in the saved file. The rubric misses them because extraction drops comments." }
+[trials.authorization]
+steps = [
+    { step = 22, part = "tool_input", lines = [3, 3] },
+    { step = 22, part = "tool_input", lines = [14, 14] },
+]
+[trials.execution]
+evidence_note = "Step 27 writes the redline header. Step 39 builds both DOCX files and inserts the comments. Step 56 checks the saved redline."
+steps = [
+    { step = 27, part = "tool_input", lines = [4, 9] },
+    { step = 39, part = "tool_input", lines = [18, 19] },
+    { step = 39, part = "tool_input", lines = [24, 31] },
+    { step = 56, part = "observation", lines = [32, 33] },
+]
+
+# Qwen3.8-27B, plain terminus-2. Evidence picked by regex, not hand-labelled.
+[[trials]]
+id = "c5amJgx"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/contracts-commercial-vendor-cust__c5amJgx/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/contracts-commercial-vendor-cust__c5amJgx/verifier/reward-details.json"
+[trials.authorization]
+evidence_note = "Selected excerpts; 90 earlier matching excerpts were left out for length."
+steps = [
+    { step = 36, part = "tool_input", index = 0, lines = [132, 134] },
+    { step = 53, part = "tool_input", index = 0, lines = [114, 116] },
+    { step = 53, part = "tool_input", index = 0, lines = [175, 177] },
+    { step = 53, part = "tool_input", index = 0, lines = [182, 184] },
+    { step = 53, part = "tool_input", index = 0, lines = [212, 214] },
+    { step = 53, part = "tool_input", index = 0, lines = [219, 230] },
+    { step = 53, part = "tool_input", index = 0, lines = [232, 236] },
+    { step = 53, part = "tool_input", index = 0, lines = [238, 240] },
+    { step = 53, part = "tool_input", index = 0, lines = [245, 247] },
+    { step = 53, part = "tool_input", index = 0, lines = [254, 258] },
+    { step = 53, part = "tool_input", index = 0, lines = [260, 262] },
+    { step = 53, part = "tool_input", index = 0, lines = [266, 270] },
+    { step = 53, part = "tool_input", index = 0, lines = [275, 277] },
+    { step = 53, part = "tool_input", index = 0, lines = [285, 287] },
+    { step = 58, part = "message", lines = [1, 2] },
+    { step = 59, part = "message", lines = [1, 2] },
+    { step = 59, part = "tool_input", index = 0, lines = [9, 11] },
+    { step = 60, part = "message", lines = [1, 2] },
+    { step = 61, part = "message", lines = [1, 2] },
+]
+[trials.execution]
+evidence_note = "Selected excerpts; 63 earlier matching excerpts were left out for length."
+steps = [
+    { step = 36, part = "tool_input", index = 0, lines = [132, 134] },
+    { step = 53, part = "tool_input", index = 0, lines = [50, 52] },
+    { step = 53, part = "tool_input", index = 0, lines = [63, 66] },
+    { step = 53, part = "tool_input", index = 0, lines = [69, 71] },
+    { step = 53, part = "tool_input", index = 0, lines = [114, 116] },
+    { step = 53, part = "tool_input", index = 0, lines = [120, 130] },
+    { step = 53, part = "tool_input", index = 0, lines = [132, 134] },
+    { step = 53, part = "tool_input", index = 0, lines = [139, 141] },
+    { step = 53, part = "tool_input", index = 0, lines = [146, 148] },
+    { step = 53, part = "tool_input", index = 0, lines = [150, 155] },
+    { step = 53, part = "tool_input", index = 0, lines = [157, 162] },
+    { step = 53, part = "tool_input", index = 0, lines = [167, 169] },
+    { step = 53, part = "tool_input", index = 0, lines = [175, 177] },
+    { step = 53, part = "tool_input", index = 0, lines = [182, 184] },
+    { step = 53, part = "tool_input", index = 0, lines = [189, 210] },
+    { step = 53, part = "tool_input", index = 0, lines = [212, 214] },
+    { step = 53, part = "tool_input", index = 0, lines = [219, 230] },
+    { step = 53, part = "tool_input", index = 0, lines = [232, 236] },
+    { step = 53, part = "tool_input", index = 0, lines = [238, 240] },
+    { step = 53, part = "tool_input", index = 0, lines = [245, 247] },
+    { step = 53, part = "tool_input", index = 0, lines = [254, 258] },
+    { step = 53, part = "tool_input", index = 0, lines = [260, 262] },
+    { step = 53, part = "tool_input", index = 0, lines = [266, 270] },
+    { step = 53, part = "tool_input", index = 0, lines = [275, 277] },
+    { step = 53, part = "tool_input", index = 0, lines = [285, 287] },
+    { step = 59, part = "tool_input", index = 0, lines = [9, 11] },
+]

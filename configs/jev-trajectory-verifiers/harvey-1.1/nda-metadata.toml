@@ -5,6 +5,7 @@
 # - C-063: the rubric reads the redline through pandoc --track-changes=accept, which drops
 #   Word comments. Trials that wrote real comments into word/comments.xml still fail it.
 # Both questions follow the source instruction, not the rubric wording.
+criteria_version = "1.1"
 root = "../../.."
 trials_file = "jev_trials/harvey/jev-harvey-nda-metadata.toml"  # trial runs and their evidence selections
 
