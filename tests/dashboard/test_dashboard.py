@@ -278,3 +278,31 @@ def test_run_label_arm(tmp_path, job, agent, arm):
         "name": agent, "model_info": {"name": "qwen/qwen3.8-27b"}}}))
     run = _run_label(trial)
     assert run["arm"] == arm and run["column"] == f"qwen3.8-27b {arm}" and run["job"] == job
+
+
+def test_verifier_cases_attach_review_and_fallback_labels(job, tmp_path):
+    trial = make_trial(job, "draft__Example", "example", reward=1.0)
+    (tmp_path / "draft-ica-C-042.toml").write_text(
+        '[[criteria]]\nid = "C-042"\ninstruction = "Cure right."\nauthorization = "Recognized?"\nexecution = "Applied?"\n'
+        '[[trials]]\nid = "example"\ntrajectory = "x"\n')
+    report = tmp_path / "r.json"
+    report.write_text(json.dumps({
+        "config": str(tmp_path / "draft-ica-C-042.toml"), "criteria_version": "1.2",
+        "evidence": [{"id": "example", "trajectory": str(trial / "agent" / "trajectory.json")}],
+        "results": [{"id": "example", "criteria": [{"id": "C-042", "authorization": {"label": "passed"}}]}],
+    }))
+    cases = tmp_path / "cases.toml"
+    cases.write_text('criteria_version = "1.2"\n[[cases]]\nconfig = "ica-C-042"\ncriterion = "C-042"\nconflict = "Must-have or tradeable?"\n'
+                     '[cases.ground_truth]\nsource = "engagement letter"\nquote = "Must-have."\n'
+                     '[[cases.trials]]\nid = "example"\nlean = "pass"\nfor = ["Priority #5"]\n'
+                     'human = { authorization = "failed" }\n')
+    data = build([job], verifier_reports=[report], verifier_cases=[cases])
+    row, = data["verifiers"]
+    assert row["case_key"] == "1.2/ica-C-042/C-042"  # the frozen draft- name still finds the case
+    assert row["human"] == {"authorization": "failed"}
+    case = data["verifier_text"]["cases"][row["case_key"]]
+    assert case["ground_truth"]["quote"] == "Must-have." and case["trials"]["example"]["for"] == ["Priority #5"]
+    assert build([job], verifier_reports=[report])["verifiers"][0]["case_key"] is None
+    cases.write_text(cases.read_text().replace('"failed"', '"maybe"'))
+    with pytest.raises(ValueError, match="passed or failed"):
+        build([job], verifier_reports=[report], verifier_cases=[cases])

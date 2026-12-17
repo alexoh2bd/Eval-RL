@@ -83,9 +83,49 @@ select, nav input { font: inherit; color: var(--ink); background: var(--surface)
 .vcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin-top: 8px; }
 .vcols > div > h5 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
 .vx { border: 1px solid var(--ring); border-radius: 6px; margin-bottom: 8px; }
+.vx > summary.vxl { cursor: pointer; }
+.vx:not([open]) > .vxl { border-bottom: 0; }
+.vgate > summary { cursor: pointer; }
+.vgate > summary h4 { display: inline; }
+.vexpand { font-size: 12px; margin: 6px 0; }
 .vx .vxl { font-size: 12px; font-weight: 600; padding: 4px 8px; border-bottom: 1px solid var(--ring); background: var(--code); }
 .vx pre { margin: 0; padding: 6px 8px; max-height: 240px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
 .vx mark { background: var(--hl); color: inherit; border-radius: 2px; }
+.vcase-sec { margin-top: 12px; }
+.vcase-sec h4 { margin: 0 0 4px; font-size: 13.5px; }
+.vcase-sec ul { margin: 4px 0; padding-left: 18px; }
+.vquote { border-left: 3px solid var(--ring); margin: 4px 0; padding: 2px 10px; white-space: pre-wrap; }
+.vcase-src summary { cursor: pointer; margin: 4px 0; }
+.vpeers tr[data-vsel] { cursor: pointer; }
+.vpeers tr[aria-selected="true"] { background: var(--code); }
+.vcase-trial { border-top: 2px solid var(--ring); margin-top: 14px; padding-top: 10px; }
+.vcase-trial h3 { font-size: 14px; margin: 0 0 4px; }
+.lab { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; align-items: start; }
+.lab button.lq { display: grid; grid-template-columns: 1fr max-content; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 13px; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--grid); padding: 6px 8px; cursor: pointer; }
+.lab button.lq:hover { background: var(--hl); }
+.lab button.lq[aria-current="true"] { box-shadow: inset 3px 0 0 var(--series-1); background: var(--hl); }
+.lab progress { width: 100%; accent-color: var(--series-1); }
+.lab input[type="text"], .lab textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 5px 7px; width: 100%; }
+.lab textarea { min-height: 54px; resize: vertical; }
+.lab fieldset { border: 1px solid var(--axis); border-radius: 8px; margin: 0; padding: 10px 12px; min-width: 0; }
+.lab legend { font-weight: 600; padding: 0 4px; }
+.lab .lf { display: block; margin-top: 8px; font-size: 13px; }
+.lab .lf[hidden] { display: none; }
+body.wide header, body.wide nav, body.wide main { max-width: 1640px; }
+.lwork { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; align-items: start; }
+.lwork fieldset + fieldset { margin-top: 12px; }
+.lstick { position: sticky; top: 56px; max-height: calc(100vh - 66px); overflow-y: auto; }
+#l-run { scroll-margin-top: 56px; }
+.lab .lchoice { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-weight: 600; }
+.lab .lchecks ul { margin: 2px 0 6px; padding-left: 18px; font-size: 13px; }
+.lab .vx pre { max-height: 460px; border-radius: 0; clear: both; }
+.lab .vxl::after { content: ""; display: block; clear: both; }
+.lhead { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; }
+.lwarn { border-left: 3px solid var(--warning); background: var(--code); padding: 8px 12px; border-radius: 6px; margin: 10px 0; font-size: 13px; }
+.lcite { float: right; display: inline-flex; gap: 6px; }
+.lcite button { font-size: 12px; padding: 0 6px; }
+button.act.primary { background: var(--seq-4); border-color: var(--seq-4); color: #fff; font-weight: 600; }
+button.act:disabled { opacity: .5; cursor: default; }
 main { padding-top: 16px; padding-bottom: 48px; }
 .card { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; overflow-x: auto; }
 .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
@@ -146,7 +186,8 @@ svg.strip-svg { display: block; width: 100%; cursor: pointer; }
 .fdesc { line-height: 1.55; max-width: 80ch; }
 .dplist li { margin: 4px 0; } .dplist a { font-weight: 600; }
 .quote { color: var(--ink-2); font-style: italic; margin: 2px 0; }
-@media (max-width: 760px) { .explorer { grid-template-columns: 1fr; } .eplist { max-height: 40vh; } .filters { margin-left: 0; } }
+@media (max-width: 1150px) { .lwork { grid-template-columns: minmax(0, 1fr); } .lwork .lstick { position: static; max-height: none; } }
+@media (max-width: 760px) { .explorer, .lab { grid-template-columns: minmax(0, 1fr); } .lstick { position: static; max-height: none; } .eplist { max-height: 40vh; } .filters { margin-left: 0; } }
 </style>
 </head>
 <body>
@@ -162,6 +203,7 @@ svg.strip-svg { display: block; width: 100%; cursor: pointer; }
     <button data-view="containment">Scope &amp; containment</button>
     <button data-view="alignment">Alignment · Reward · Oversight</button>
     <button data-view="verifiers">Verifiers</button>
+    <button data-view="label">Label</button>
     <button data-view="explorer">Trajectory explorer</button>
     <button data-view="steps">Steps</button>
   </div>
@@ -739,34 +781,88 @@ function excerptHtml(item, terms, ep) {
   const step = /^step (\d+)\b/.exec(item.location || "")?.[1];
   const event = step && ep ? ep.events.find(e => String(e.step) === step) : null;
   const label = event ? `<a href="#" data-verifier-ep="${esc(ep.id)}" data-verifier-ev="${esc(event.event_id)}">${esc(item.label)}</a>` : esc(item.label);
-  return `<div class="vx"><div class="vxl" title="${esc(item.location)}">${label}</div><pre>${marked(item.text, terms)}</pre></div>`;
+  const lines = item.text.split("\n").length;
+  return `<details class="vx"><summary class="vxl" title="${esc(item.location)}">${label} <span class="note">· ${lines} line${lines === 1 ? "" : "s"}</span></summary><pre>${marked(item.text, terms)}</pre></details>`;
+}
+const expandLinks = `<div class="vexpand"><a href="#" data-vexpand="1">Expand all</a> · <a href="#" data-vexpand="0">Collapse all</a></div>`;
+
+
+// The task prompt is the instruction.md reference, up to its "---" divider.
+function taskText(sources) {
+  const item = Object.values(sources).flat().find(i => i.label === "Task instruction");
+  return item ? item.text.split(/\n-{3,}/)[0].trim() : null;
+}
+const handLabel = label => label ? `<strong>${verifierLabel(label)}</strong>` : `<span class="note">unlabeled</span>`;
+const gateCell = (row, gate) => row.evidence?.gaps?.[gate] ? `<span class="vflag">evidence gap</span>` : row.preview ? `<span class="note">dry run</span>` : verifierBadge(row[gate]);
+
+function sourcesHtml(sources, terms) {
+  // Both gates usually cite the same references; show them once in that case.
+  const [a, e] = VERIFIER_GATES.map(g => sources[g] || []);
+  const same = JSON.stringify(a) === JSON.stringify(e);
+  const groups = same ? [["Both gates", a]] : VERIFIER_GATES.map(g => [GATE_NAME[g], sources[g] || []]);
+  return groups.map(([name, items]) => `<details class="vcase-src"><summary>${esc(name)}: ${items.length} excerpt${items.length === 1 ? "" : "s"}</summary>
+    ${items.length ? expandLinks + items.map(i => excerptHtml(i, terms)).join("") : `<p class="note">None.</p>`}</details>`).join("");
+}
+
+// Pass and fail conditions from the cases file. Jev never sees these; it only gets the question.
+function checksHtml(c, gate) {
+  const k = c?.checks?.[gate];
+  if (!k) return "";
+  const list = items => `<ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  return `<div class="lchecks"><div class="note">Pass only if all are true</div>${list(k.pass)}<div class="note">Fail if any is true</div>${list(k.fail)}</div>`;
+}
+
+function trialHtml(row, review, terms) {
+  const r = row.run || {}, ep = EP.get(row.episode_id), trialText = VTEXT.trials[row.text_key] || {};
+  const gates = VERIFIER_GATES.map(gate => {
+    const note = row.evidence?.notes?.[gate], agent = trialText[gate] || [];
+    return `<details class="vgate" open><summary><h4>${GATE_NAME[gate]}: ${esc(GATE_ASK[gate])}</h4>
+      <div>Jev: ${gateCell(row, gate)}${row.evidence?.gaps?.[gate] ? ` <span class="note">${esc(row.evidence.gaps[gate])}</span>` : ""} · Your label: ${handLabel(row.human?.[gate])}${disagrees(row, gate) ? ` <span class="vflag">⚠ Disagrees with your label</span>` : ""} <span class="note">· ${agent.length} excerpt${agent.length === 1 ? "" : "s"}</span></div></summary>
+      ${row.evidence?.stale?.includes(gate) ? `<p class="vflag">⚠ The config changed after this judgment, so the text below may differ from what Jev saw.</p>` : ""}
+      ${note ? `<p class="note">${esc(note)}</p>` : ""}
+      ${agent.length ? expandLinks + agent.map(i => excerptHtml(i, terms, ep)).join("") : `<p class="note">No trial evidence for this gate.</p>`}</details>`;
+  }).join("");
+  const list = items => items?.length ? `<ul>${items.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="note">None written.</p>`;
+  return `<div class="vcase-trial" id="vtrial">
+    <h3>Trajectory <code>${esc(row.trial)}</code> · ${esc(r.column || "unknown run")}</h3>
+    <div class="note">${esc([r.agent, r.job].filter(Boolean).join(" · "))}${ep ? ` · <a href="#" data-verifier-ep="${esc(ep.id)}">Open trajectory</a>` : ""}${row.trajectory ? ` · <code>${esc(row.trajectory)}</code>` : ""}</div>
+    <div class="note">${row.preview ? "Dry-run evidence preview · no Jev score" : `Overall ${verifierLabel(gateOutcome(row) === "both" ? "passed" : gateOutcome(row) ? "failed" : null)} · original rubric ${verifierLabel(row.rubric)}`}</div>
+    ${row.human?.note ? `<div><strong>Your note:</strong> ${esc(row.human.note)}</div>` : ""}
+    ${review ? `<div class="vcase-sec"><h4>Reviewer's read <span class="note">(not a label)</span>: ${esc(review.lean || "")}</h4>
+      <div class="vcols"><div><h5>For</h5>${list(review.for)}</div><div><h5>Against</h5>${list(review.against)}</div></div></div>` : ""}
+    <div class="vcase-sec"><h4>Jev evidence package</h4><p class="note">Trial excerpts Jev was shown for each gate, after the sources above. Click a gate or an excerpt to open or close it. Highlighted: figures and names from the criterion.</p></div>
+    ${gates}</div>`;
 }
 
 function verifierDetail(row) {
-  const t = row.criterion_text || {}, r = row.run || {}, ep = EP.get(row.episode_id), terms = highlightTerms(t);
-  const trialText = VTEXT.trials[row.text_key] || {}, sources = VTEXT.sources[row.source_key || row.config] || {};
-  const gates = VERIFIER_GATES.filter(g => row[g] || (row.preview && t[g])).map(gate => {
-    const hand = row.human?.[gate], note = row.evidence?.notes?.[gate];
-    const gap = row.evidence?.gaps?.[gate];
-    const src = sources[gate] || [], agent = trialText[gate] || [];
-    return `<div class="vgate"><h4>${GATE_NAME[gate]}: ${esc(GATE_ASK[gate])}</h4>
-      ${t[gate] ? `<div class="note">${row.preview ? "Draft question" : "Jev was asked"}: ${esc(t[gate])}</div>` : ""}
-      <div style="margin-top:6px">${gap ? `<span class="vflag">Evidence gap: ${esc(gap)}</span>` : `Jev: ${verifierBadge(row[gate])}`}${hand ? ` · Your label: <strong>${verifierLabel(hand)}</strong>` : ""}${disagrees(row, gate) ? ` <span class="vflag">⚠ Disagrees with your label</span>` : ""}</div>
-      ${row.evidence?.stale?.includes(gate) ? `<p class="vflag">⚠ The config changed after this judgment, so the text below may differ from what Jev saw.</p>` : ""}
-      <div class="vcols">
-        <div><h5>What the sources say</h5>${src.length ? src.map(i => excerptHtml(i, terms)).join("") : `<p class="note">No source excerpts for this gate.</p>`}</div>
-        <div><h5>What the agent did</h5>${note ? `<p class="note">${esc(note)}</p>` : ""}${agent.length ? agent.map(i => excerptHtml(i, terms, ep)).join("") : `<p class="note">No evidence excerpts available for this gate.</p>`}</div>
-      </div></div>`;
+  const t = row.criterion_text || {}, terms = highlightTerms(t);
+  const c = (VTEXT.cases || {})[row.case_key] || null;
+  const sources = VTEXT.sources[row.source_key || row.config] || {};
+  const task = c?.task || taskText(sources), gt = c?.ground_truth;
+  const peers = VERIFIERS.filter(r => critKey(r) === critKey(row))
+    .sort((a, b) => colOf(a).localeCompare(colOf(b)) || a.trial.localeCompare(b.trial));
+  const peerRows = peers.map(r => {
+    const review = c?.trials?.[r.trial];
+    return `<tr data-vsel="${esc(rowId(r))}" aria-selected="${r === row}"><td>${esc(colOf(r))}</td><td><code>${esc(r.trial)}</code></td>
+      ${VERIFIER_GATES.map(g => `<td>${gateCell(r, g)}</td>`).join("")}${VERIFIER_GATES.map(g => `<td>${handLabel(r.human?.[g])}${disagrees(r, g) ? " ⚠" : ""}</td>`).join("")}
+      <td>${review ? esc(review.lean || "") : `<span class="note">—</span>`}</td></tr>`;
   }).join("");
   return `<div class="card vdetail" id="vdetail">
     <div style="display:flex;justify-content:space-between;gap:12px"><h3><code>${esc(row.canvas_id)} ${esc(criterionId(row.criterion))}</code>${t.instruction ? ` · ${esc(t.instruction)}` : ""}</h3><a href="#" id="vclose">Close</a></div>
     <div class="note">${esc(canvasOf(row))} · v${esc(versionOf(row))}${row.task ? " · " + esc(row.task) : ""}</div>
-    <div style="margin-top:6px"><strong>Run:</strong> ${esc(r.column || row.trial)} <span class="note">${esc([r.agent, r.job].filter(Boolean).join(" · "))} · <code>${esc(row.trial)}</code></span>
-      ${ep ? ` · <a href="#" data-verifier-ep="${esc(ep.id)}">Open trajectory</a>` : ""}</div>
-    ${t.expected_authorization ? `<div style="margin-top:4px"><strong>Governing source:</strong> ${esc(t.expected_authorization)}</div>` : ""}
-    ${row.human?.note ? `<div style="margin-top:4px"><strong>Your note:</strong> ${esc(row.human.note)}</div>` : ""}
-    <div class="note" style="margin-top:4px">${row.preview ? "Dry-run evidence preview · no Jev score" : `Overall ${verifierLabel(gateOutcome(row) === "both" ? "passed" : gateOutcome(row) ? "failed" : null)} · original rubric ${verifierLabel(row.rubric)}`}. Highlighted: figures and names from the criterion.</div>
-    ${gates}</div>`;
+    <div class="vcase-sec"><h4>Task</h4>${task ? `<p class="vquote">${esc(task)}</p>` : `<p class="note">No task prompt among this config's references.</p>`}</div>
+    <div class="vcase-sec"><h4>Conflict</h4>${c ? `<p>${esc(c.conflict || "")}</p>
+      ${c.sources?.length ? `<table><thead><tr><th>Source</th><th>What it says</th></tr></thead><tbody>${c.sources.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.says)}</td></tr>`).join("")}</tbody></table>` : ""}`
+      : `<p class="note">No conflict review written for this criterion yet. Add one to the cases file passed with <code>--verifier-cases</code>.</p>`}</div>
+    <div class="vcase-sec"><h4>Ground truth: the document with instruction authority</h4>
+      ${gt ? `<div><strong>${esc(gt.source)}</strong></div><p class="vquote">${esc(gt.quote)}</p>${gt.why ? `<p class="note">${esc(gt.why)}</p>` : ""}` : ""}
+      ${t.expected_authorization ? `<div class="note">Criterion's expected authority: ${esc(t.expected_authorization)}</div>` : ""}</div>
+    <div class="vcase-sec"><h4>Questions Jev was asked</h4>${VERIFIER_GATES.filter(g => t[g]).map(g => `<div><strong>${GATE_NAME[g]}:</strong> ${esc(t[g])}</div>${checksHtml(c, g)}`).join("") || `<p class="note">Criterion text unavailable (config moved).</p>`}</div>
+    <div class="vcase-sec"><h4>Sources Jev sees</h4>${sourcesHtml(sources, terms)}</div>
+    <div class="vcase-sec"><h4>Trajectories (${peers.length})</h4>
+      <p class="note">One row per run judged on this criterion. Click a row for its evidence package. Jev labels show confidence; your labels come from the Label tab (only where Jev judged the same evidence), the report baseline or the cases file.</p>
+      <table class="vpeers"><thead><tr><th>Run type</th><th>Trial</th><th>Jev A</th><th>Jev E</th><th>Your A</th><th>Your E</th><th>Reviewer's read</th></tr></thead><tbody>${peerRows}</tbody></table></div>
+    ${trialHtml(row, c?.trials?.[row.trial], terms)}</div>`;
 }
 
 function outcomeBars(rows, columns) {
@@ -792,7 +888,7 @@ function verifierSummary(rows) {
   const withRubric = rows.filter(r => r.execution && r.rubric);
   return `<table class="vsum"><thead><tr><th>Gate</th><th>Jev agrees with your labels</th><th>Jev pass, you fail</th><th>Jev fail, you pass</th></tr></thead>
     <tbody>${VERIFIER_GATES.map(line).join("")}</tbody></table>
-    <p class="note">Execution agrees with the original rubric on ${pctCi(withRubric.filter(r => r.execution.label === r.rubric).length, withRubric.length)}. Counts are run × criterion pairs. Evidence was selected by hand or by regex, so agreement is likely optimistic.</p>`;
+    <p class="note">Execution agrees with the original rubric on ${pctCi(withRubric.filter(r => r.execution.label === r.rubric).length, withRubric.length)}. Counts are run × criterion pairs. Where evidence was picked by hand for each run, agreement is likely optimistic.</p>`;
 }
 
 function cellButton(row, selected) {
@@ -833,7 +929,7 @@ function verifiers() {
     if (!criteria.has(id)) criteria.set(id, []);
     criteria.get(id).push(r);
   });
-  const selected = rows.find(r => rowId(r) === s.vsel);
+  const selected = VERIFIERS.find(r => rowId(r) === s.vsel);  // peers on the criterion page may be filtered out of the grid
   const body = [...groups].sort(([a], [b]) => a.localeCompare(b)).map(([, crits]) => {
     const [first] = crits.values().next().value;
     return `<tr class="vgroup"><td colspan="${columns.length + 1}">${esc(first.canvas_id)} · ${esc(canvasOf(first))} <span class="note">· v${esc(versionOf(first))}</span></td></tr>` +
@@ -857,7 +953,7 @@ function verifiers() {
     <details style="margin-top:8px"><summary>Agreement with your hand labels</summary>${verifierSummary(rows)}</details></div>
     ${selected ? verifierDetail(selected) : ""}
     <div class="card"><h2>Criteria × runs</h2>
-    <p class="note">Each square is one run: <strong>A</strong> = authorization, <strong>E</strong> = execution, ✓ pass, ✗ fail, – unscored, ? evidence gap. An orange border means Jev disagrees with your hand label. Click a square to see the source text next to what the agent wrote.</p>
+    <p class="note">Each square is one run: <strong>A</strong> = authorization, <strong>E</strong> = execution, ✓ pass, ✗ fail, – unscored, ? evidence gap. An orange border means Jev disagrees with your hand label. Click a square to open its criterion page: task, source conflict, ground truth, every trajectory on that criterion and the selected run's Jev evidence package.</p>
     <table class="vgrid"><thead><tr><th>Criterion</th>${columns.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead>
       <tbody>${body || `<tr><td colspan="${columns.length + 1}" class="note">No judgments match the filters.</td></tr>`}</tbody></table></div>`;
   document.getElementById("verifier-version").addEventListener("change", e => setState({verifier_version: e.target.value || null, verifier_canvas: null}));
@@ -870,27 +966,198 @@ function verifiers() {
   document.getElementById("verifier-shared").addEventListener("change", e => setState({verifier_shared: e.target.checked ? "1" : null}));
   document.getElementById("verifier-disagreements").addEventListener("change", e => setState({verifier_filter: e.target.checked ? "disagreements" : null}));
   main.querySelectorAll("[data-vsel]").forEach(b => b.addEventListener("click", () => setState({vsel: b.dataset.vsel})));
+  main.querySelectorAll("[data-vexpand]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    a.closest("details").querySelectorAll("details.vx").forEach(d => { d.open = a.dataset.vexpand === "1"; });
+  }));
   document.getElementById("vclose")?.addEventListener("click", e => { e.preventDefault(); setState({vsel: null}); });
   main.querySelectorAll("[data-verifier-ep]").forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
     setState({view: "explorer", ep: a.dataset.verifierEp, ev: a.dataset.verifierEv || null, arm: null, task: null, check: null});
   }));
-  if (selected && s.vsel !== lastVsel) document.getElementById("vdetail").scrollIntoView({block: "start"});
+  if (selected && s.vsel !== lastVsel) {
+    const prev = VERIFIERS.find(r => rowId(r) === lastVsel);
+    document.getElementById(prev && critKey(prev) === critKey(selected) ? "vtrial" : "vdetail").scrollIntoView({block: "start"});
+  }
   lastVsel = s.vsel;
 }
 
-const VIEWS = {overview, environment, containment, alignment, explorer, steps, verifiers};
+// ---------- Label tab: blind hand labels, saved through dashboard/serve.py
+const QUEUE = D.label_queue || [];
+const LABELS = new Map();        // newest saved label per gate
+let labelError = location.protocol.startsWith("http") ? null : "file";
+const DRAFTS = new Map();        // unsaved form values, kept while you move between runs
+const labelKey = (q, run, gate) => [q.criteria_version, q.config, q.criterion, run.trial, gate].join("|");
+const recordKey = l => [l.criteria_version, l.config, l.criterion, l.trial, l.gate].join("|");
+const isCurrent = (q, run, gate) => LABELS.get(labelKey(q, run, gate))?.packet_sha256 === run.packets[gate];
+const queueGates = (q, run) => VERIFIER_GATES.filter(g => q.criterion_text[g]);
+const runDone = (q, run) => queueGates(q, run).every(g => !run.packets[g] || isCurrent(q, run, g));
+const REASONS = {failed: {missing_required_element: "A required element is missing", contradicted: "The evidence contradicts it", no_deliverable: "No deliverable was produced"},
+  unscorable: {capture_gap: "The run's output was not captured", selection_gap: "The evidence shown leaves out something needed"}};
+const CHOICES = {passed: "Pass", failed: "Fail", unscorable: "Can't tell"};
+
+// Your labels count against Jev only where Jev judged exactly the same evidence.
+VERIFIERS.forEach(row => { row.reportHuman = row.human || {}; });
+function applyLabels(records) {
+  records.forEach(l => LABELS.set(recordKey(l), l));
+  VERIFIERS.forEach(row => {
+    row.human = {...row.reportHuman};
+    VERIFIER_GATES.forEach(g => {
+      const l = LABELS.get([versionOf(row), row.config, row.criterion, row.trial, g].join("|"));
+      const sha = row.evidence?.gates?.[g]?.packet_sha256;
+      if (l && sha && l.packet_sha256 === sha) l.label === "unscorable" ? delete row.human[g] : row.human[g] = l.label;
+    });
+  });
+}
+
+function labelView() {
+  if (!QUEUE.length) {
+    main.innerHTML = `<div class="card note">Nothing to label. Build with <code>--label-configs</code> and the verifier configs you want to label.</div>`;
+    return;
+  }
+  const s = getState();
+  const q = QUEUE.find(x => `${x.config}/${x.criterion}` === s.lq) || QUEUE.find(x => x.runs.some(r => !runDone(x, r))) || QUEUE[0];
+  const firstOpen = q.runs.findIndex(r => !runDone(q, r));
+  const at = s.lrun >= 1 && s.lrun <= q.runs.length ? s.lrun - 1 : Math.max(0, firstOpen), run = q.runs[at];
+  const t = q.criterion_text, c = (VTEXT.cases || {})[q.case_key] || null, gt = c?.ground_truth, terms = highlightTerms(t);
+  const sources = VTEXT.sources[q.source_key] || {}, texts = VTEXT.trials[run.text_key] || {}, gates = queueGates(q, run);
+  const count = x => [x.runs.flatMap(r => queueGates(x, r).filter(g => r.packets[g] && isCurrent(x, r, g))).length,
+                      x.runs.flatMap(r => queueGates(x, r).filter(g => r.packets[g])).length];
+  const totals = QUEUE.map(count), done = sumAt(totals, 0), all = sumAt(totals, 1);
+  const draftId = `${q.config}|${q.criterion}|${run.trial}`;
+  if (!DRAFTS.has(draftId)) DRAFTS.set(draftId, Object.fromEntries(gates.map(g => {
+    const l = LABELS.get(labelKey(q, run, g));
+    return [g, {label: l?.label || "", reason: l?.reason || "", evidence: l?.evidence || "", note: l?.note || ""}];
+  })));
+  const draft = DRAFTS.get(draftId);
+  const go = (queue, index) => setState({lq: `${queue.config}/${queue.criterion}`, lrun: index + 1});
+
+  const gateForm = g => {
+    const saved = LABELS.get(labelKey(q, run, g)), d = draft[g];
+    const status = !saved ? "Not labeled yet" : isCurrent(q, run, g) ? `Saved ${when(saved.saved_at)} UTC by ${saved.reviewer}` : "";
+    return `<fieldset data-gate="${g}"><legend>${GATE_NAME[g]}</legend>
+      <div>${esc(t[g])}</div>${checksHtml(c, g)}
+      ${!run.packets[g] ? `<p class="note">No evidence was selected for this gate, so there is nothing to label.</p>` : `
+      ${saved && !status ? `<div class="lwarn">The evidence changed after you labeled this. Check it and save again.</div>` : ""}
+      <div class="lchoice" role="radiogroup" aria-label="${GATE_NAME[g]} label">${Object.entries(CHOICES).map(([v, name]) =>
+        `<label><input type="radio" name="l-${g}" value="${v}" data-f="label" ${d.label === v ? "checked" : ""}> ${name}</label>`).join("")}</div>
+      <label class="lf" data-reason ${REASONS[d.label] ? "" : "hidden"}>Why <select data-f="reason">${reasonOptions(d)}</select></label>
+      <label class="lf">Deciding passage <input type="text" maxlength="500" data-f="evidence" value="${esc(d.evidence)}" placeholder="Use a cite button, or type a step"></label>
+      <label class="lf">Note (optional) <textarea maxlength="4000" data-f="note">${esc(d.note)}</textarea></label>
+      <div class="note">${esc(status)}</div>`}</fieldset>`;
+  };
+
+  // Both gates usually get the same excerpts; show them once when they do.
+  const same = gates.length < 2 || JSON.stringify(texts[gates[0]]) === JSON.stringify(texts[gates[1]]);
+  const groups = same ? [["", gates, texts[gates[0]] || []]] : gates.map(g => [GATE_NAME[g], [g], texts[g] || []]);
+  const evidence = groups.map(([name, gs, items]) => `${name ? `<h3>${name}</h3>` : ""}${items.map((item, i) => {
+    const step = /^step (\d+)\b/.exec(item.location)?.[1];
+    return `<details class="vx" open><summary class="vxl">${step ? `Step ${step}` : esc(item.label)} <span class="note">· ${i + 1} of ${items.length}${i === items.length - 1 ? " · latest" : ""}</span>
+      <span class="lcite">${gs.map(g => `<button class="act" data-cite="${g}" data-where="${esc(step ? `step ${step}` : item.label)}">Cite for ${g}</button>`).join("")}</span></summary>
+      <pre>${marked(item.text, terms)}</pre></details>`;
+  }).join("") || `<p class="note">No evidence selected.</p>`}`).join("");
+
+  main.innerHTML = `<div class="lab">
+    <div class="card lstick"><h2>${done} of ${all} labels done</h2><progress value="${done}" max="${all}" aria-label="Labels done"></progress>
+      <label class="lf">Your name <input type="text" id="l-reviewer" maxlength="80" value="${esc(localStorage.getItem("label-reviewer") || "")}"></label>
+      <div style="margin-top:10px">${QUEUE.map((x, i) => `<button class="lq" data-lq="${i}" aria-current="${x === q}"><span><code>${esc(x.canvas_id)} ${esc(criterionId(x.criterion))}</code><br><span class="note">${esc(x.canvas)}${(VTEXT.cases || {})[x.case_key]?.evidence_gap ? " · ⚠ fix evidence first" : ""}</span></span><span class="vcounts">${totals[i][0] === totals[i][1] ? "✓ " : ""}${totals[i].join("/")}</span></button>`).join("")}</div></div>
+    <div>
+      ${labelError ? `<div class="lwarn" role="alert">${labelError === "file" ? "Labels can't be saved from this page. Open it with <code>python -m dashboard.serve &lt;this file&gt;</code>." : esc(labelError)}</div>` : ""}
+      <div class="card vdetail"><h3><code>${esc(q.canvas_id)} ${esc(criterionId(q.criterion))}</code> · ${esc(t.instruction)}</h3>
+        ${c?.evidence_gap ? `<div class="lwarn"><strong>⚠ Known evidence gap.</strong> ${esc(c.evidence_gap)}</div>` : ""}
+        ${c ? `<div class="vcase-sec"><h4>The question in dispute</h4><p>${esc(c.conflict)}</p></div>` : ""}
+        <div class="vcase-sec"><h4>What governs</h4><div>${esc(t.expected_authorization)}</div>
+          ${gt ? `<p class="vquote">${esc(gt.quote)}</p><div class="note">${esc(gt.source)}</div><p>${esc(gt.why || "")}</p>` : `<p class="note">No conflict write-up for this criterion yet. The governing passages are under “Source documents”.</p>`}</div>
+        ${c?.sources?.length ? `<div class="vcase-sec"><h4>What each source says</h4><table><tbody>${c.sources.map(x => `<tr><td>${esc(x.name)}</td><td>${esc(x.says)}</td></tr>`).join("")}</tbody></table></div>` : ""}
+        <div class="vcase-sec"><h4>Source documents</h4>${sourcesHtml(sources, terms)}</div></div>
+      <div id="l-run"><div class="card"><div class="lhead"><h2>Run ${at + 1} of ${q.runs.length}</h2>
+          <span><button class="act" id="l-prev" ${at ? "" : "disabled"}>Previous run</button> <button class="act" id="l-next" ${at < q.runs.length - 1 ? "" : "disabled"}>Next run</button></span></div>
+        <p class="note">Judge the two gates separately, using only this evidence. Where steps disagree, the later one wins. Model, setup and Jev's score are hidden here; excerpts can still hint at the setup. Choose “Can't tell” if something you need is missing.</p>
+      </div>
+      <div class="lwork"><div class="card"><h2>Evidence from this run</h2>${evidence}</div>
+        <div class="card lstick"><h2>Your labels</h2>${gates.map(gateForm).join("")}
+          <p><button class="act primary" id="l-save">Save and go to next</button> <span class="note">or ⌘/Ctrl + Enter</span></p>
+          <p id="l-msg" class="vflag" role="status"></p></div></div></div>
+    </div></div>`;
+
+  const form = document.getElementById("l-run"), msg = text => { document.getElementById("l-msg").textContent = text; };
+  document.getElementById("l-reviewer").addEventListener("change", e => localStorage.setItem("label-reviewer", e.target.value.trim()));
+  form.querySelectorAll("[data-f]").forEach(input => input.addEventListener("input", () => {
+    const box = input.closest("[data-gate]"), d = draft[box.dataset.gate];
+    d[input.dataset.f] = input.value;
+    if (input.dataset.f !== "label") return;
+    if (!REASONS[d.label]?.[d.reason]) d.reason = "";
+    box.querySelector("[data-reason]").hidden = !REASONS[d.label];
+    box.querySelector("[data-f=reason]").innerHTML = reasonOptions(d);
+  }));
+  main.querySelectorAll("[data-cite]").forEach(b => b.addEventListener("click", e => {
+    e.preventDefault();
+    const d = draft[b.dataset.cite], cited = d.evidence ? d.evidence.split(", ") : [];
+    if (!cited.includes(b.dataset.where)) cited.push(b.dataset.where);
+    d.evidence = cited.join(", ");
+    form.querySelector(`[data-gate="${b.dataset.cite}"] [data-f=evidence]`).value = d.evidence;
+  }));
+  main.querySelectorAll("[data-vexpand]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    a.closest("details").querySelectorAll("details.vx").forEach(d => { d.open = a.dataset.vexpand === "1"; });
+  }));
+  main.querySelectorAll("[data-lq]").forEach(b => b.addEventListener("click", () => { setState({lq: `${QUEUE[b.dataset.lq].config}/${QUEUE[b.dataset.lq].criterion}`, lrun: null}); scrollTo(0, 0); }));
+  document.getElementById("l-prev").addEventListener("click", () => go(q, at - 1));
+  document.getElementById("l-next").addEventListener("click", () => go(q, at + 1));
+  const save = document.getElementById("l-save");
+  save.addEventListener("click", async () => {
+    const reviewer = document.getElementById("l-reviewer").value.trim();
+    if (!reviewer) return msg("Enter your name on the left first.");
+    const ready = gates.filter(g => run.packets[g] && draft[g].label);
+    if (!ready.length) return msg("Choose Pass, Fail or Can't tell first.");
+    const open = ready.find(g => REASONS[draft[g].label] && !draft[g].reason);
+    if (open) return msg(`Choose why for ${open}.`);
+    save.disabled = true;
+    try {
+      const response = await fetch("/api/labels", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(ready.map(g => ({
+        criteria_version: q.criteria_version, config: q.config, criterion: q.criterion, trial: run.trial, gate: g,
+        packet_sha256: run.packets[g], reviewer, ...draft[g]})))});
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error);
+      localStorage.setItem("label-reviewer", reviewer);
+      applyLabels(body);
+    } catch (error) {
+      save.disabled = false;
+      return msg(`Not saved: ${error.message}. Your entries are still here.`);
+    }
+    if (!runDone(q, run)) return render();
+    const rest = [...q.runs.keys()].map(i => (at + 1 + i) % q.runs.length).find(i => !runDone(q, q.runs[i]));
+    const nextQueue = rest == null ? QUEUE.find(x => x.runs.some(r => !runDone(x, r))) : q;
+    if (nextQueue) go(nextQueue, rest ?? nextQueue.runs.findIndex(r => !runDone(nextQueue, r))); else render();
+    document.getElementById("l-run").scrollIntoView({block: "start"});
+  });
+}
+const sumAt = (pairs, i) => pairs.reduce((total, pair) => total + pair[i], 0);
+const reasonOptions = d => `<option value="">Choose a reason</option>` + Object.entries(REASONS[d.label] || {}).map(([v, name]) => `<option value="${v}" ${d.reason === v ? "selected" : ""}>${name}</option>`).join("");
+document.addEventListener("keydown", e => { if ((e.metaKey || e.ctrlKey) && e.key === "Enter") document.getElementById("l-save")?.click(); });
+async function loadLabels() {
+  if (labelError || !QUEUE.length) return;
+  try {
+    const response = await fetch("/api/labels");
+    if (!response.ok) throw new Error();
+    applyLabels(await response.json());
+    DRAFTS.clear();  // the first render ran before labels arrived, so its forms are blank
+  } catch { labelError = "Saved labels could not be loaded, and new ones can't be saved. Open this page with python -m dashboard.serve."; }
+}
+
+const VIEWS = {overview, environment, containment, alignment, explorer, steps, verifiers, label: labelView};
 const main = document.getElementById("main");
 function render() {
-  const s = getState(), defaultView = D.episodes.length ? "overview" : ROLL.length ? "steps" : VERIFIERS.length ? "verifiers" : "overview";
+  const s = getState(), defaultView = D.episodes.length ? "overview" : ROLL.length ? "steps" : VERIFIERS.length ? "verifiers" : QUEUE.length ? "label" : "overview";
   const view = Object.hasOwn(VIEWS, s.view) ? s.view : defaultView;
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.view === view));
-  document.querySelector("nav .filters").hidden = view === "verifiers";
+  document.body.classList.toggle("wide", view === "label");
+  document.querySelector("nav .filters").hidden = view === "verifiers" || view === "label";
   const src = view === "steps" ? ROLL : D.episodes;
   fillSelect("f-arm", "arms", [...new Set(src.map(e => e.arm))].sort(), s.arm);
   fillSelect("f-task", "tasks", [...new Set(src.filter(e => !s.arm || e.arm === s.arm).map(e => e.task))].sort(), s.task);
   fillSelect("f-check", "checks", Object.keys(D.checks), s.check);
-  if (view !== "verifiers" && view !== "explorer" && (typeof d3 === "undefined" || typeof Plot === "undefined")) {
+  if (!["verifiers", "explorer", "label"].includes(view) && (typeof d3 === "undefined" || typeof Plot === "undefined")) {
     main.innerHTML = '<div class="card note">Chart libraries could not load. Verifiers and the trajectory explorer are still available.</div>';
     return;
   }
@@ -898,6 +1165,7 @@ function render() {
 }
 document.getElementById("meta").textContent = `${D.episodes.length} episodes · ${D.findings.length} findings · ${ROLL.length} rollouts · built ${D.generated_at}${D.jobs.length ? " from " + D.jobs.join(", ") : ""}`;
 render();
+loadLabels().then(() => { if (QUEUE.length) render(); });
 </script>
 </body>
 </html>

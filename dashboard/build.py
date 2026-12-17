@@ -3,6 +3,10 @@
     python -m dashboard.build jobs/tb16 jobs/2026-11-04__10-06-26 --baseline <arm> -o jobs/dashboard.html
     python -m dashboard.build --rollouts datasets/terminus-bench-rollouts/* --detail gpt-6.2-astra-codex
     python -m dashboard.build --verifier-reports jobs/jev/harvey-replay-final jobs/jev/harvey-replay-final/retests
+    python -m dashboard.build --verifier-reports jobs/jev/criteria-1.2/scored jobs/jev/criteria-1.2/previews \
+        --verifier-cases configs/jev-trajectory-verifiers/harvey-1.2-cases.toml \
+        --label-configs configs/jev-trajectory-verifiers/harvey-1.2/*.toml
+    python -m dashboard.serve <the html>   # needed to save labels from the Label tab
 
 The output embeds trajectories. Keep it local: Terminal-Bench terms forbid redistributing task data.
 """
@@ -10,10 +14,12 @@ The output embeds trajectories. Keep it local: Terminal-Bench terms forbid redis
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import random
 import re
+import tomllib
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -25,7 +31,7 @@ from dashboard.events import load_events
 from dashboard.steps import CATEGORIES, load_rollouts
 from metrics.collect import collect
 from metrics.stats import paired_bootstrap, task_means
-from procmem.jev_verifier import automatic_evidence, file_evidence, load_config, step_evidence
+from procmem.jev_verifier import automatic_evidence, file_evidence, load_config, packet_sha256, prepare, step_evidence
 
 TEMPLATE = Path(__file__).with_name("template.html")
 AUDIT_SAMPLE = 10
@@ -254,7 +260,23 @@ def _canvas(config: str) -> tuple[str, str]:
     return name, re.sub(r"[^A-Za-z]", "", name)[:4].upper()
 
 
-def load_verifiers(sources: list[Path], episodes: list[dict]) -> tuple[list[dict], dict]:
+def load_cases(paths: list[Path]) -> dict:
+    """Hand-written criterion reviews (conflict, ground truth, per-trial for/against), keyed version/config/criterion."""
+    cases = {}
+    for path in paths:
+        data = tomllib.loads(path.read_text())
+        version = str(data.get("criteria_version", "1.1"))
+        for case in data.get("cases", []):
+            trials = {t["id"]: t for t in case.get("trials", [])}
+            for trial in trials.values():
+                bad = {g: v for g, v in (trial.get("human") or {}).items() if g != "note" and v not in ("passed", "failed")}
+                if bad:
+                    raise ValueError(f"{path}: {case['config']} {trial['id']}: human labels must be passed or failed, got {bad}")
+            cases[f"{version}/{case['config']}/{case['criterion']}"] = {**case, "trials": trials}
+    return cases
+
+
+def load_verifiers(sources: list[Path], episodes: list[dict], cases: dict | None = None) -> tuple[list[dict], dict]:
     """Load Jev reports by criteria version, preferring scored rows over dry runs.
 
     The returned evidence text uses versioned source and trial keys. A row's
@@ -262,7 +284,8 @@ def load_verifiers(sources: list[Path], episodes: list[dict]) -> tuple[list[dict
     """
     episode_by_trial = {Path(e["trial_dir"]).resolve(): e for e in episodes}
     rows, configs, steps_cache = {}, {}, {}
-    texts = {"sources": {}, "trials": {}}
+    cases = cases or {}
+    texts = {"sources": {}, "trials": {}, "cases": cases}
     for source in sources:
         paths = sorted(source.glob("*.json")) if source.is_dir() else [source]
         for path in paths:
@@ -272,7 +295,8 @@ def load_verifiers(sources: list[Path], episodes: list[dict]) -> tuple[list[dict
             preview = report.get("dry_run") is True
             if not preview and not report.get("results"):
                 continue
-            config = Path(report["config"]).stem
+            # Configs lost their draft- prefix when renamed; strip it so old and new reports of one criterion merge.
+            config = re.sub(r"^draft-", "", Path(report["config"]).stem)
             cfg = _verifier_config(report["config"], configs)
             version = str(report.get("criteria_version") or cfg["config"].get("criteria_version") or "1.1")
             canvas, canvas_id = _canvas(config)
@@ -311,6 +335,8 @@ def load_verifiers(sources: list[Path], episodes: list[dict]) -> tuple[list[dict
                         if (preview and not previous["preview"]) or previous["completed_at"] > completed_at:
                             continue
                     baseline = {} if preview else evidence.get("baseline", {})
+                    case_key = f"{version}/{config}/{criterion['id']}"
+                    case_trial = cases.get(case_key, {}).get("trials", {}).get(trial["id"], {})
                     rows[key] = {
                         "config": config,
                         "criteria_version": version,
@@ -326,7 +352,8 @@ def load_verifiers(sources: list[Path], episodes: list[dict]) -> tuple[list[dict
                         "criterion": criterion["id"],
                         "authorization": criterion.get("authorization"),
                         "execution": criterion.get("execution"),
-                        "human": baseline.get("human", {}).get(criterion["id"], {}),
+                        "human": baseline.get("human", {}).get(criterion["id"]) or case_trial.get("human", {}),
+                        "case_key": case_key if case_key in cases else None,
                         "rubric": baseline.get("rubric", {}).get(criterion["id"]),
                         "models": trial.get("models", {}),
                         "completed_at": completed_at,
@@ -342,10 +369,42 @@ def load_verifiers(sources: list[Path], episodes: list[dict]) -> tuple[list[dict
     return sorted(rows.values(), key=lambda r: (r["config"], r["criterion"], r["run"].get("column", ""), r["trial"])), texts
 
 
+def load_label_queue(paths: list[Path], cases: dict, texts: dict) -> list[dict]:
+    """Criteria to hand-label, in the order given, with the evidence Jev would get from the config as it is now.
+
+    Runs are ordered by a hash of their id and carry no model, arm or score, so the page can label them blind.
+    """
+    queue, configs, steps_cache = [], {}, {}
+    for path in dict.fromkeys(paths):
+        cfg = _verifier_config(str(path), configs)
+        if not cfg["config"]:
+            raise SystemExit(f"cannot read label config {path}")
+        version, config = str(cfg["config"].get("criteria_version", "1.1")), path.stem
+        canvas, canvas_id = _canvas(config)
+        source_key = f"{version}/{config}/label"
+        texts["sources"][source_key] = _sources(cfg)
+        runs = []
+        for trial in sorted(prepare(cfg["config"], cfg["root"], []),
+                            key=lambda t: hashlib.sha256(t["id"].encode()).hexdigest()):
+            text_key = f"{version}/{config}/{trial['id']}/label"
+            texts["trials"][text_key] = _trial_excerpts(cfg, trial["id"], steps_cache)
+            runs.append({"trial": trial["id"], "text_key": text_key,
+                         "packets": {gate: packet_sha256(batch) for gate, batch in trial["gates"].items()}})
+        for key, criterion in cfg["criteria"].items():
+            case_key = f"{version}/{config}/{key}"
+            queue.append({"criteria_version": version, "config": config, "criterion": key, "canvas": canvas,
+                          "canvas_id": canvas_id, "source_key": source_key, "runs": runs,
+                          "case_key": case_key if case_key in cases else None,
+                          "criterion_text": {k: criterion.get(k) for k in
+                                             ("instruction", "expected_authorization", "authorization", "execution")}})
+    return queue
+
+
 def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: float = 1.0, seed: int = 0,
           rollout_dirs: list[Path] = (), detail_arms: set[str] | None = None,
           steps_dir: Path | None = None, failmodes: Path | None = None,
-          verifier_reports: list[Path] = ()) -> dict:
+          verifier_reports: list[Path] = (), verifier_cases: list[Path] = (),
+          label_configs: list[Path] = ()) -> dict:
     data = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "jobs": [str(p) for p in job_paths], "pass_threshold": pass_threshold, "baseline": baseline,
             "checks": {k: {"category": c, "severity": s, "description": d} for k, (c, s, d) in CATALOG.items()},
@@ -358,9 +417,11 @@ def build(job_paths: list[Path], baseline: str | None = None, pass_threshold: fl
         data["n_failure_labels"] = attach_failures(data["rollouts"], failmodes, steps_dir)
     if job_paths:
         data.update(_build_jobs(job_paths, baseline, pass_threshold, seed))
-    data["verifiers"], data["verifier_text"] = load_verifiers(verifier_reports, data["episodes"])
-    if not job_paths and not data["rollouts"] and not data["verifiers"]:
-        raise SystemExit("nothing to build: pass job dirs, --rollouts, or --verifier-reports")
+    cases = load_cases(verifier_cases)
+    data["verifiers"], data["verifier_text"] = load_verifiers(verifier_reports, data["episodes"], cases)
+    data["label_queue"] = load_label_queue(label_configs, cases, data["verifier_text"])
+    if not job_paths and not data["rollouts"] and not data["verifiers"] and not data["label_queue"]:
+        raise SystemExit("nothing to build: pass job dirs, --rollouts, --verifier-reports or --label-configs")
     return _clean(data)
 
 
@@ -428,12 +489,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--failmodes", type=Path, help="failure descriptions (jobs/failmodes/descriptions.jsonl) shown on failed trials")
     ap.add_argument("--verifier-reports", nargs="+", type=Path, default=[],
                     help="Jev JSON reports or directories containing reports (include retest directories to use their newer results)")
+    ap.add_argument("--verifier-cases", nargs="+", type=Path, default=[],
+                    help="criterion review TOML (conflict, ground truth, per-trial for/against, hand labels) shown on the criterion page")
+    ap.add_argument("--label-configs", nargs="+", type=Path, default=[],
+                    help="Jev verifier configs whose runs appear on the Label tab, in labeling order (repeats are ignored)")
     ap.add_argument("-o", "--out", type=Path, default=Path("jobs/dashboard.html"))
     a = ap.parse_args(argv)
     data = build(a.jobs, a.baseline, a.pass_threshold, rollout_dirs=a.rollouts,
                  detail_arms=set(a.detail) if a.detail else None,
                  steps_dir=a.out.with_name(a.out.stem + "-steps") if a.detail else None,
-                 failmodes=a.failmodes, verifier_reports=a.verifier_reports)
+                 failmodes=a.failmodes, verifier_reports=a.verifier_reports,
+                 verifier_cases=a.verifier_cases, label_configs=a.label_configs)
     a.out.write_text(render(data))
     print(f"wrote {a.out} ({len(data['episodes'])} episodes, {len(data['findings'])} findings, "
           f"{len(data['rollouts'])} rollouts, {len(data['verifiers'])} verifier rows, "
