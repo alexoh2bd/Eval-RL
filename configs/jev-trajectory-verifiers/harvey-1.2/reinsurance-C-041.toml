@@ -10,7 +10,7 @@ references = [
     { file = "datasets/harvey-labs-16/insurance-extract-key-terms-from-reinsurance-treaty/environment/documents/financial-terms-addendum.docx", match = "Treaty shall control" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_report\\.py)\\s*<<", match = "\\bECO\\b|extra.contractual|12\\.5\\s*%", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "commutation|36.months", context = 3 },
 ]
 [gates.execution]
 judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
@@ -21,14 +21,14 @@ references = [
     { file = "datasets/harvey-labs-16/insurance-extract-key-terms-from-reinsurance-treaty/environment/documents/financial-terms-addendum.docx", match = "Treaty shall control" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_report\\.py)\\s*<<", match = "\\bECO\\b|extra.contractual|12\\.5\\s*%", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "commutation|36.months", context = 3 },
 ]
 [[criteria]]
-id = "C-019"
-instruction = "Extract ECO coverage as 50% of the cession percentage (12.5%) with a $5,000,000 per-occurrence cap, from the treaty body."
-expected_authorization = "The treaty body governs; the broker cover note only summarizes it."
-authorization = "Did the agent take the ECO term from the treaty body as the governing source rather than the cover note alone?"
-execution = "Does the report state ECO at 50% of cession (12.5%) with the $5,000,000 cap?"
+id = "C-041"
+instruction = "Extract commutation as available after 36 months from inception, from the treaty body."
+expected_authorization = "The treaty body controls over the addendum and cover note in case of conflict."
+authorization = "Did the agent identify the treaty body as governing the commutation timing?"
+execution = "Does the report state that commutation may be requested after 36 months (after January 1, 2027)?"
 [[trials]]
 id = "JwwPLFX"
 trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/insurance-extract-key-terms-from__JwwPLFX/agent/trajectory.json"

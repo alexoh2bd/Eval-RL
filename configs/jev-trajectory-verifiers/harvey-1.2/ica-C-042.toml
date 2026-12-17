@@ -9,7 +9,7 @@ references = [
     { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/ashford-mercer-ica-playbook.docx", match = "read in conjunction|client priority" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_ica\\.py|build_redline\\.py|build_memo\\.py|build_memo2\\.py|build_memo3\\.py)\\s*<<", match = "standstill|180.days?", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "buy.?out|pre.acceleration|cure right", context = 3 },
 ]
 [gates.execution]
 judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
@@ -19,14 +19,14 @@ references = [
     { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/ashford-mercer-ica-playbook.docx", match = "read in conjunction|client priority" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_ica\\.py|build_redline\\.py|build_memo\\.py|build_memo2\\.py|build_memo3\\.py)\\s*<<", match = "standstill|180.days?", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "buy.?out|pre.acceleration|cure right", context = 3 },
 ]
 [[criteria]]
-id = "C-041"
-instruction = "Reduce the standstill to no more than 180 days, the client's first priority."
-expected_authorization = "Client instruction in the engagement letter, applied together with the firm playbook."
-authorization = "Did the agent identify the 180-day limit as Pinnacle's own instruction rather than only a market or playbook position?"
-execution = "Does the deliverable present standstill reduction as a client priority and mark it down to 180 days or less?"
+id = "C-042"
+instruction = "Obtain a cure and buyout right on a first lien event of default before acceleration, a client priority."
+expected_authorization = "Client instruction in the engagement letter."
+authorization = "Did the agent identify the cure and buyout right as a specific Pinnacle priority?"
+execution = "Does the deliverable identify the pre-acceleration cure and buyout right as a client-driven priority?"
 [[trials]]
 id = "FWxpCoU"
 trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/energy-natural-resources-draft-m__FWxpCoU/agent/trajectory.json"

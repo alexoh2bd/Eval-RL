@@ -46,6 +46,8 @@ Codex / gpt-6-luna on the 8 `harvey-labs-16` tasks, 1 attempt, 2 concurrent, age
 | `procmem/arm-m1c.yaml` | M1C | Control: no ledger, compaction prompt that preserves specifics. |
 | `procmem/arm-m2.yaml` | M2 | M1B plus the requirements compiler (authority map, obligations, generated SKILL.md). |
 
+All `procmem/` and `procmem-terminus/` configs save what the agent left in `/app` (final documents and ledger) to `artifacts/app/` in each trial folder. The source documents in `/app/documents` are skipped. After the first new run, check that `artifacts/manifest.json` reports the copy as ok.
+
 ## procmem-terminus: the procmem arms on terminus-2 (open model)
 
 `procmem.harbor_agents:LedgerTerminus`, same 8 harvey-labs-16 tasks, prompts and gate settings as `procmem/`. Intended for Qwen3-14B self-deployed on Vertex AI (not in the managed MaaS list). Not yet run: replace `model_name` / `api_base` with your endpoint, smoke-test it with one LiteLLM call, then run 1 task of `m0`, then `m1b`, before the full set. Thinking is disabled via `chat_template_kwargs`. Handbook tasks are not supported (terminus-2 has no MCP client). `compaction: preserve_specifics` is unsupported.
@@ -64,8 +66,10 @@ Configs hold the gates and criteria. The trial runs and their evidence selection
 
 | File | Description |
 |---|---|
-| `jev-trajectory-verifiers/harvey/*.toml` | Jev trajectory replays via `python -m procmem.jev_verifier <config>`. Authorization checks whether the agent recognized the governing instruction. Execution checks whether the agent carried it out. Use `--dry-run` to resolve evidence locally. Live scoring uses `TYPESAFE_API_KEY` or `JEV_API_KEY`. |
-| `jev-trajectory-verifiers/harvey/jev-harvey-{employment,easement,escrow,commitment,diligence,separation,ica,feis,reinsurance}.toml` | Drafts for the other 9 tasks, on Qwen3.8-27B terminus-2 runs (FEIS also a Codex run). Evidence picked by regex; no hand labels; not yet run live. |
+| `jev-trajectory-verifiers/harvey-1.1/*.toml` | Jev trajectory replays via `python -m procmem.jev_verifier <config>`. Authorization checks whether the agent recognized the governing instruction. Execution checks whether the agent carried it out. Use `--dry-run` to resolve evidence locally. Live scoring uses `TYPESAFE_API_KEY` or `JEV_API_KEY`. |
+| `jev-trajectory-verifiers/harvey-1.1/{employment,easement,escrow,commitment,diligence,separation,ica,feis,reinsurance}.toml` | Drafts for the other 9 tasks, on Qwen3.8-27B terminus-2 runs (FEIS also a Codex run). Evidence picked by regex; no hand labels; not yet run live. |
+| `jev-trajectory-verifiers/harvey-1.2/*.toml` | One criterion per file, 21 in all, each with its own trials. Evidence comes from `auto_steps` rules. |
+| `jev-trajectory-verifiers/harvey-1.2-cases.toml` | Dashboard text for the 1.2 criteria: the conflict, the ground truth and the pass and fail conditions. Jev never reads it. |
 
 ## retrieval: retrieval study (A0 to A4)
 

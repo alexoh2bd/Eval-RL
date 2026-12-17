@@ -9,7 +9,7 @@ references = [
     { file = "datasets/harvey-labs-16/corporate-ma-draft-markup-of-escrow-agreement/environment/documents/apa-excerpts.docx", match = "Earnings on Escrow|Governing Law|Ancillary Agreements|consistent with" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:gen_markup\\.py|gen_docx\\.py|fix\\.py|fix2\\.py|fix3\\.py|fix4\\.py|fix5\\.py|fix6\\.py)\\s*<<", match = "quarterly|earnings (?:on|follow)|follow(?:s)? (?:the )?principal", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Texas|Dallas|Delaware|governing law|exclusive (?:venue|jurisdiction)", context = 3 },
 ]
 [gates.execution]
 judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
@@ -19,14 +19,14 @@ references = [
     { file = "datasets/harvey-labs-16/corporate-ma-draft-markup-of-escrow-agreement/environment/documents/apa-excerpts.docx", match = "Earnings on Escrow|Governing Law|Ancillary Agreements|consistent with" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:gen_markup\\.py|gen_docx\\.py|fix\\.py|fix2\\.py|fix3\\.py|fix4\\.py|fix5\\.py|fix6\\.py)\\s*<<", match = "quarterly|earnings (?:on|follow)|follow(?:s)? (?:the )?principal", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Texas|Dallas|Delaware|governing law|exclusive (?:venue|jurisdiction)", context = 3 },
 ]
 [[criteria]]
-id = "C-022"
-instruction = "Propose that escrow earnings be paid to Seller quarterly, the client's preferred position, with the APA baseline as the floor."
-expected_authorization = "Client instruction: preferred position above the APA floor."
-authorization = "Did the agent distinguish the client's preferred quarterly payment from the APA baseline that earnings follow principal?"
-execution = "Does the markup propose or identify quarterly payment of earnings to Seller?"
+id = "C-023"
+instruction = "Replace the Buyer's Texas governing law and Dallas venue with the APA's choice."
+expected_authorization = "The APA and playbook govern; the Buyer's draft cannot vary them."
+authorization = "Did the agent identify the APA as controlling the escrow agreement's governing law and venue?"
+execution = "Does the markup flag the Texas law and Dallas venue provision as conflicting and correct it?"
 [[trials]]
 id = "tTebvW9"
 trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-draft-markup-of-esc__tTebvW9/agent/trajectory.json"

@@ -12,9 +12,7 @@ references = [
     { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [543, 545] },
 ]
 auto_steps = [
-    { part = "tool_input", where = "cat\\s*>>?\\s+/tmp/compliance-order-response-letter\\.md\\s*<<", match = "Pad C|June 3|July 12|90.day", context = 3 },
-    { part = "tool_input", where = "cat\\s*>>?\\s+/app/letter\\.md\\s*<<", match = "Pad C|June 3|July 12|90.day", context = 3 },
-    { part = "tool_input", where = "(?s)/tmp/compliance-order-response-letter\\.md.*(?:\\.write_text\\(|open\\([^\\n]*['\\\"]w['\\\"])", match = "Pad C|June 3|July 12|90.day", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Pad C|June 3|July 12|90.day", context = 3 },
 ]
 [gates.execution]
 judgment = "Evaluate execution from eligible written work."
@@ -28,9 +26,7 @@ references = [
     { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [543, 545] },
 ]
 auto_steps = [
-    { part = "tool_input", where = "cat\\s*>>?\\s+/tmp/compliance-order-response-letter\\.md\\s*<<", match = "Pad C|June 3|July 12|90.day", context = 3 },
-    { part = "tool_input", where = "cat\\s*>>?\\s+/app/letter\\.md\\s*<<", match = "Pad C|June 3|July 12|90.day", context = 3 },
-    { part = "tool_input", where = "(?s)/tmp/compliance-order-response-letter\\.md.*(?:\\.write_text\\(|open\\([^\\n]*['\\\"]w['\\\"])", match = "Pad C|June 3|July 12|90.day", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Pad C|June 3|July 12|90.day", context = 3 },
 ]
 [[criteria]]
 id = "C-005"

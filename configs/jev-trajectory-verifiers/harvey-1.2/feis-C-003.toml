@@ -9,7 +9,7 @@ references = [
     { file = "datasets/harvey-labs-16/environmental-esg-identify-issues-in-environmental-impact-statement/environment/documents/feis-solaris-ridge.docx", match = "60 |18 adult|42 juvenile|1:1|compensat" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_memo\\.py|fix_line\\.py)\\s*<<", match = "authorized take|biological opinion|juveniles", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "authorized take|biological opinion|juveniles", context = 3 },
 ]
 [gates.execution]
 judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
@@ -19,7 +19,7 @@ references = [
     { file = "datasets/harvey-labs-16/environmental-esg-identify-issues-in-environmental-impact-statement/environment/documents/feis-solaris-ridge.docx", match = "60 |18 adult|42 juvenile|1:1|compensat" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:build_memo\\.py|fix_line\\.py)\\s*<<", match = "authorized take|biological opinion|juveniles", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "authorized take|biological opinion|juveniles", context = 3 },
 ]
 [[criteria]]
 id = "C-003"

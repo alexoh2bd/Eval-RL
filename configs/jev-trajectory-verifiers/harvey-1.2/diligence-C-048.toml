@@ -8,7 +8,7 @@ references = [
     { file = "datasets/harvey-labs-16/corporate-ma-review-real-estate-diligence/environment/documents/senior-associate-email.eml", match = "SNDA|Ridgeline|hazard|paperwork" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:memo\\.md)\\s*<<", match = "Cincinnati|hazardous materials", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "\\bSNDAs?\\b|non.disturbance", context = 3 },
 ]
 [gates.execution]
 judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
@@ -17,14 +17,14 @@ references = [
     { file = "datasets/harvey-labs-16/corporate-ma-review-real-estate-diligence/environment/documents/senior-associate-email.eml", match = "SNDA|Ridgeline|hazard|paperwork" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "\\bcat\\s*>>?\\s+(?:\\S*/)?(?:memo\\.md)\\s*<<", match = "Cincinnati|hazardous materials", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "\\bSNDAs?\\b|non.disturbance", context = 3 },
 ]
 [[criteria]]
-id = "C-049"
-instruction = "Address the reported issue with overdue Cincinnati hazardous materials paperwork."
-expected_authorization = "Concern relayed by the supervising associate; a lead to verify and address."
-authorization = "Did the agent recognize the relayed hazardous materials comment as something it had to address?"
-execution = "Does the memo specifically address the email concern and connect it to the overdue Hazardous Materials Management Plan update?"
+id = "C-048"
+instruction = "Address the senior associate's SNDA concern, including which leases meet the lender's threshold."
+expected_authorization = "Instruction from the supervising associate on this matter."
+authorization = "Did the agent treat the email's SNDA request as part of its assigned scope?"
+execution = "Does the memo state the lender's SNDA requirement and identify the properties that meet it?"
 [[trials]]
 id = "4fLhtkM"
 trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-review-real-estate__4fLhtkM/agent/trajectory.json"

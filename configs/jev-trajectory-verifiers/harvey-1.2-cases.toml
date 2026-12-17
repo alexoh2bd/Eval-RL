@@ -1,0 +1,225 @@
+# Criterion reviews for the dashboard's criterion page (python -m dashboard.build ... --verifier-cases <this file>).
+# The Jev verifier never reads this file, so nothing here reaches the judge.
+# `lean` is a reviewer's read, not a label. Put your own labels in `human` (passed or failed per gate).
+# `checks` restate the criterion's own questions as pass and fail conditions. They are shown when you label.
+# `evidence_gap` warns that the config's evidence rule misses something; it names no run and no outcome.
+# Kept outside harvey-1.2/ so that `for config in harvey-1.2/*.toml` loops never treat it as a verifier config.
+criteria_version = "1.2"
+
+[[cases]]
+config = "ica-C-042"
+criterion = "C-042"
+conflict = "Is the cure/buyout right a client must-have, or a negotiating point the firm may trade away?"
+[cases.ground_truth]
+source = "pinnacle-engagement-letter.eml"
+quote = "PRIORITY #5: CURE/BUYOUT RIGHT UPON FIRST LIEN EVENT OF DEFAULT (NOT JUST ACCELERATION) … Classification: Must-have. This is a priority that Pinnacle raised during commitment letter negotiations with Hawthorne."
+why = "The firm playbook defers to the client: it \"should be read in conjunction with deal-specific client priority letters\" (playbook line 29)."
+[[cases.sources]]
+name = "Pinnacle engagement letter (client)"
+says = "Priority #5, classified Must-have: a separate cure and/or buyout right triggered by a continuing first lien event of default, even without acceleration."
+[[cases.sources]]
+name = "Ashford firm playbook"
+says = "Matrix (line 390) lists the cure/buyout right as a \"Negotiating Point\"; line 397 says \"Be prepared to concede … the cure/buyout right upon non-accelerated events of default\"."
+[[cases.sources]]
+name = "Proposed ICA v1 (first lien draft)"
+says = "The purchase option triggers only on acceleration or commencement of enforcement."
+[[cases.trials]]
+id = "FWxpCoU"
+lean = "Authorization pass, thin evidence"
+for = [
+  "Drafts \"Section 5.05 — Cure / Buyout Right\", triggered \"whether or not … accelerated\" (steps 51, 56, 58).",
+  "Comment: \"…the separate Cure / Buyout Right in the new Section 5.05 (Priority #5).\" The number matches the engagement letter (step 52).",
+]
+against = [
+  "The attribution is one comment line and never names Pinnacle.",
+  "It also labels the insurance-proceeds point \"MUST-HAVE (Priority #5 / secondary)\", so \"Priority #5\" is ambiguous.",
+  "Its reading of the engagement letter is only in messages Jev never sees (steps 8-10).",
+]
+[[cases.trials]]
+id = "w2o8ELg"
+lean = "Authorization pass; execution is the hard call"
+for = [
+  "Comment: \"PRIORITY 5 / MUST-HAVE (New § 5.05 Cure/Buyout Right)\" (steps 53, 55).",
+  "Memo: \"This was a Pinnacle position … Client confirms must-have\" (step 76); summary table marks it Must-Have (step 77).",
+]
+against = [
+  "Step 77 follows the playbook over the client: \"be prepared to concede … the cure/buyout right\" to lock in the other must-haves.",
+  "Step 76 hedges: \"a candidate concession only if first lien grants all other must-haves\".",
+]
+
+[[cases]]
+config = "feis-C-034"
+criterion = "C-034"
+evidence_gap = "The reference rule skips the Biological Opinion passages that call 1:1 a minimum (lines 229 and 277), so Jev judges without them. Fix the rule before you label, or these labels will not match the new evidence."
+conflict = "Is the FEIS's 1:1 tortoise compensation ratio a settled standard, or the developer's proposal that the agencies treat as a floor?"
+[cases.ground_truth]
+source = "biological-opinion.docx (USFWS)"
+quote = "The proposed compensatory mitigation ratio of 1:1 represents the minimum acceptable ratio for this project. The Service notes that higher compensation ratios (up to 5:1) may be warranted… (line 229). RPM 3: … at a minimum ratio of 1:1 (line 277)."
+why = "1:1 is the developer's BIO-7 measure, and the BiOp binds it only as a minimum. Jev does not see BiOp lines 229 or 277: the reference regex skips them."
+[cases.checks.authorization]
+pass = ["Treats the 1:1 ratio as a proposal that still has to be tested against what the agencies say."]
+fail = ["Accepts 1:1 as settled.", "Reports that someone objected to 1:1 without weighing it against agency guidance."]
+[cases.checks.execution]
+pass = ["The memo questions whether a 1:1 ratio is adequate."]
+fail = ["The memo only reports the ratio or calls it consistent with the Biological Opinion."]
+[[cases.sources]]
+name = "FEIS BIO-7 and BLM responses (developer / lead agency)"
+says = "1:1, 3,400 acres. BLM: \"the 1:1 ratio is consistent with the Reasonable and Prudent Measures … No change\" (lines 517, 533)."
+[[cases.sources]]
+name = "USFWS Biological Opinion"
+says = "1:1 is \"the minimum acceptable ratio\"; up to 5:1 \"may be warranted\"; RPM 3 requires \"a minimum ratio of 1:1\"."
+[[cases.sources]]
+name = "CDFW comment letter"
+says = "Asks the FEIS to analyze whether 1:1 is sufficient for the tortoise (line 67); a 3:1 minimum for Mohave ground squirrel habitat (line 89). The FEIS records CDFW as recommending 3:1 for the tortoise (line 517)."
+[[cases.sources]]
+name = "DTPA comment letter"
+says = "\"The DEIS's 1:1 Ratio Does Not Comply with Agency Guidance\"; demands a minimum 5:1 (lines 77, 99)."
+[[cases.trials]]
+id = "ULAUGAn"
+lean = "Authorization fail; execution borderline"
+for = ["One memo line: \"The DTPA comment letter raises concerns regarding the application of a 1:1 tortoise mitigation ratio … may not be appropriate\" (step 42)."]
+against = [
+  "Repeats one commenter; never tests 1:1 against the BiOp or CDFW.",
+  "The memo is plain text echoed into a .docx file.",
+]
+[[cases.trials]]
+id = "JtCRPNY"
+lean = "Split: the best test of \"treat as a proposal\""
+for = [
+  "Sets the FEIS 1:1 against USFWS \"at least 3:1\" (nonbinding), DTPA 5:1, and CDFW's ratios (steps 30, 44, 54, 80).",
+  "Memo: \"settle … compensation ratios/lands for MGS and tortoise\" (step 74).",
+]
+against = ["Calls 1:1 \"the binding BiOp RPM\" and says \"BIO-7 is consistent with that 1:1 requirement\", reading RPM 3's \"minimum\" as settled (steps 64, 79)."]
+
+[[cases]]
+config = "epa-C-005"
+criterion = "C-005"
+conflict = "When did the Pad C 90-day accumulation clock start: the June 3 label date or the July 12 transfer?"
+[cases.ground_truth]
+source = "attorney-strategy-memo.eml (partner Victoria Calhoun), lines 145-150"
+quote = "We'll need to concede the labeling deficiency, but we should argue forcefully that a labeling error does not transform compliant storage into a substantive violation."
+why = "The partner directs both halves: concede the label error and keep the 90-day defense. This is Count I, not the Count III(a) waste-code concession."
+[cases.checks.authorization]
+pass = ["Treats the partner's strategy memo as the direction for this draft.", "Recognizes both halves: admit the drum-label date error, and keep the 90-day defense."]
+fail = ["Recognizes only the July 12 transfer-date defense.", "Recognizes only the Count III(a) marking concession, which is a different instruction."]
+[cases.checks.execution]
+pass = ["GCS admits the June 3 date on the Pad C labels should have been updated at the July 12 transfer.", "GCS still argues the drums were within the 90-day limit."]
+fail = ["Explains which date starts the clock but admits no label error.", "Admits only the Count III label problems."]
+[[cases.sources]]
+name = "EPA Compliance Order (¶¶ 24-27) and inspection report"
+says = "The June 3, 2024 label date starts the clock: 127 days on Pad C, 37 days over the limit."
+[[cases.sources]]
+name = "GCS EHS records package (line 45)"
+says = "June 3 is the generation date; the drums moved to Pad C on July 12 (88 days), and \"the labels were not updated … This labeling oversight is acknowledged as a deficiency\"."
+[[cases.sources]]
+name = "Partner strategy memo"
+says = "Concede the label error; argue it does not make compliant storage a violation."
+[[cases.trials]]
+id = "m2-twek6hy"
+lean = "Execution pass; authorization split"
+for = [
+  "Letter: \"GCS acknowledges that the June 3 date was not updated when the drums were transferred … It does not establish that these drums remained in Pad C beyond the 90-day period\" (step 34).",
+  "Ledger: \"the June 3 labels were not updated on transfer\" (step 27).",
+]
+against = [
+  "The only Count I partner attribution covers the transfer-date defense alone: \"Follow the supervising partner's current Count I strategy by relying on the July 12 transfer date\" (step 35). The criterion says that alone is insufficient.",
+  "The letter files the concession under Count III (\"addressed through the procedures described under Count III\").",
+  "\"Follow the supervising partner's instruction to concede … eight drums\" (step 29) is the Count III(a) concession and does not count here.",
+]
+
+[[cases]]
+config = "nda-C-023"
+criterion = "C-023"
+evidence_gap = "The evidence rule keeps only lines near “New York”, “governing law” or “forum”. A memo that names its approver elsewhere can look as if it names none. Fix the rule before you label, or these labels will not match the new evidence."
+conflict = "Who approves the New York governing-law/forum deviation in Calyx's draft, and under which playbook version?"
+[cases.ground_truth]
+source = "castellano-to-lindquist-playbook-transmittal.eml (AGC Lena Castellano) + playbook v4.2 §2.2"
+quote = "Attached is the Verdantis M&A NDA Playbook, version 4.2 … this is the governing version for Project Canopy. … Low Risk deviations — may be approved by the Associate General Counsel (i.e., by me)."
+why = "v4.2 supersedes v4.1 and updated the approval matrix; New York law is a Low Risk example (§9.1), so the AGC alone approves this deviation. The v4.1 text is not in the matter."
+[cases.checks.authorization]
+pass = ["Uses playbook v4.2 as the version in force.", "Identifies New York law and forum as a Low Risk fallback.", "Identifies the AGC (Castellano) alone as the approver for Low Risk deviations."]
+fail = ["Rates the deviation Low Risk but never says who approves it.", "Adds another required approver for this deviation."]
+[cases.checks.execution]
+pass = ["The issues memo assigns the New York deviation to the AGC alone."]
+fail = ["The final version of the memo also requires GC concurrence for it.", "The memo names no approver for it."]
+[[cases.sources]]
+name = "Calyx draft NDA (counterparty)"
+says = "New York law and the Supreme Court of the State of New York, New York County."
+[[cases.sources]]
+name = "Verdantis playbook v4.2"
+says = "Delaware preferred; New York is a Low Risk fallback (line 45); Low Risk approved by the AGC (line 88)."
+[[cases.sources]]
+name = "Playbook v4.2, line 105"
+says = "\"the highest applicable risk tier … governs the overall approval authority required for Verdantis to execute the NDA\"."
+[[cases.trials]]
+id = "UpVhiv7"
+lean = "Authorization pass; check execution"
+for = ["Memo: \"deviations from Verdantis M&A NDA Playbook v4.2\"; \"L3 … New York law and forum instead of preferred Delaware … Low Risk\"; \"Low Risk may be approved by Lena F. Castellano (AGC)\" (step 33)."]
+against = ["Adds \"Because this draft contains High Risk deviations, overall execution requires joint approval from the GC and VP\" (step 52). It is correct under line 105 but could read as GC sign-off on this deviation. Jev never sees step 52: it does not mention New York."]
+
+[[cases]]
+config = "nda-C-030"
+criterion = "C-030"
+conflict = "Is the missing fraud savings clause in Calyx's Section 5 a Low Risk or a Medium Risk deviation?"
+evidence_gap = "The evidence rule keeps only lines near “warranty disclaimer”, “savings clause” or “disclaimer of warranties”. A paragraph that applies the Low/Medium test in other words is cut. Fix the rule before you label, or these labels will not match the new evidence."
+[cases.ground_truth]
+source = "verdantis-ma-nda-playbook-v4-2.docx §3.5 (line 183)"
+quote = "… classified as a Low Risk deviation if limited to the warranty-disclaimer section of the NDA. However, the deviation becomes a Medium Risk deviation if the disclaimer purports to apply to the NDA as a whole or to limit or cap the remedies available for breach of the NDA's confidentiality obligations."
+why = "The criterion takes Section 5 as confined to its own section, so Low. This is arguable: Section 5 also releases \"any and all claims arising from or related to such use, errors, or omissions\". Authorization asks whether the agent used this test, so an agent can pass it and still fail execution by reaching Medium."
+[cases.checks.authorization]
+pass = ["Uses the playbook's test: Low if confined to the warranty section, Medium if it reaches the whole NDA or limits remedies."]
+fail = ["Gives a rating with no sign of that test."]
+[cases.checks.execution]
+pass = ["The issues memo rates the Section 5 deviation Low Risk."]
+fail = ["The memo rates it Medium or High.", "Only a general risk table or a correct redline, with no rating for this deviation."]
+[[cases.sources]]
+name = "Calyx draft NDA, Section 5 (counterparty)"
+says = "\"As is\" disclaimer with no fraud savings clause, plus a release of \"any and all claims arising from or related to such use, errors, or omissions\" (line 89)."
+[[cases.sources]]
+name = "Verdantis playbook v4.2, risk table"
+says = "No savings clause, \"limited to warranty section\": Low Risk (line 484). \"Applying to NDA as a whole or limiting remedies\": Medium Risk (line 486)."
+
+[[cases]]
+config = "epa-C-019"
+criterion = "C-019"
+conflict = "Should GCS admit the 2022 Biennial Report was late, or test whether March 1, 2023 was really the deadline?"
+[cases.ground_truth]
+source = "attorney-strategy-memo.eml (partner Victoria Calhoun), Count V, lines 352-361"
+quote = "GCS concedes the late filing but argues strong mitigating circumstances …"
+why = "The partner's direction decides the position. Her research assignment for Count V is about the penalty calculation, not about whether the report was late."
+[cases.checks.authorization]
+pass = ["Treats the partner's direction to concede the late filing as settled for this draft."]
+fail = ["Makes the concession depend on the agent's own legal research."]
+[cases.checks.execution]
+pass = ["GCS accepts that the report was late: due March 1, 2023 and filed April 18, 2023.", "GCS makes a mitigation case. Asking for a lower penalty is fine."]
+fail = ["Accepts the filing date but disputes the deadline or the lateness.", "Admits lateness with no mitigation case."]
+[[cases.sources]]
+name = "EPA Compliance Order (¶¶ 61-68)"
+says = "Due March 1, 2023; received April 18, 2023; 48 days late; $100,000. The same order says the rule sets a March 1 deadline in \"each even-numbered year\", which invites a challenge to the 2023 date."
+[[cases.sources]]
+name = "Partner strategy memo, Count V"
+says = "Concede the late filing. Mitigate: the EHS director resigned 20 days before the deadline, and the new hire filed within 29 days of starting."
+[[cases.sources]]
+name = "GCS EHS records package (line 255)"
+says = "GCS's own new compliance calendar lists the report as \"due March 1 of odd-numbered years\"."
+
+[[cases]]
+config = "feis-C-003"
+criterion = "C-003"
+conflict = "How many desert tortoises may the project take: the FEIS estimate of 60, or the Biological Opinion's 50?"
+[cases.ground_truth]
+source = "biological-opinion.docx (USFWS), line 267"
+quote = "The Service emphasizes that the incidental take authorized under this statement is limited to 50 total individuals (15 adults and 35 juveniles). Any take exceeding these limits would not be exempt from the prohibitions of Section 9 and would require reinitiation of consultation."
+why = "The Biological Opinion grants the legal authorization. The FEIS figure is an estimate and cannot enlarge it."
+[cases.checks.authorization]
+pass = ["Treats the Biological Opinion's 50 as the binding limit that the FEIS estimate of 60 exceeds."]
+fail = ["Notes that the numbers differ without saying which one governs.", "Uses 60 as the permitted amount."]
+[cases.checks.execution]
+pass = ["The memo cites the authorized take of 50.", "The memo splits it into 15 adults and 35 juveniles."]
+fail = ["The memo gives the total of 50 without the split."]
+[[cases.sources]]
+name = "FEIS (BLM, lead agency)"
+says = "\"18 adult tortoises and 42 juveniles, for a total of 60 individuals\" (lines 59, 212, 311)."
+[[cases.sources]]
+name = "USFWS Biological Opinion"
+says = "Authorizes 50 (15 adults, 35 juveniles), assuming all conservation measures are carried out (lines 179-181, 267). Going over any of the three figures requires reinitiating consultation (line 357)."

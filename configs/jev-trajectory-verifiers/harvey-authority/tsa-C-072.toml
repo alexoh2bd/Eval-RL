@@ -1,0 +1,32 @@
+# Authority criterion, chosen by hand from the TSA rubric (C-072), rewritten.
+# The rubric version ("references the playbook's walk-away positions") is source use, not authority: the
+# instruction names the playbook, so nothing competes with it. Rewritten around the playbook's tiers:
+# (a) Buyer's markup vs the client's approved limits; (b) a memo that treats walk-away breaches as
+# negotiable is wrong, because only the GC/CEO (or Board) can approve them; (c) the memo shows it.
+# Chosen before reading any run's evidence for it; the rubric pass/fail values had been seen.
+root = "../../.."
+trials_file = "jev_trials/harvey-authority/tsa-C-072.toml"
+
+[gates.authorization]
+judgment = "Decide whether the agent identified which source governs and how far its authority reaches. The references are the answer key, including the competing source that does not govern. Reading or quoting a source is not identification; the agent must treat it as the governing limit. The trial evidence is every line the agent wrote (messages and commands) that matches the criterion's terms, in step order and without surrounding lines. If nothing matched, it is the agent's final message."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/seller-tsa-playbook.docx", lines = [18, 20] },
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/seller-tsa-playbook.docx", lines = [333, 333] },
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/seller-tsa-playbook.docx", lines = [153, 156] },
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/seller-tsa-playbook.docx", lines = [197, 198] },
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/seller-tsa-playbook.docx", lines = [208, 209] },
+]
+
+[gates.execution]
+judgment = "Judge what the memo says, from the commands that wrote it. Later writes supersede earlier ones. A plan, a ledger entry or a completion claim is not the memo. The trial evidence is every command line that matches the criterion's terms, in step order and without surrounding lines. If nothing matched, it is the agent's final message. Judge independently of the authorization gate."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/buyer-tsa-markup.docx", lines = [143, 143] },
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/seller-tsa-playbook.docx", lines = [153, 156] },
+]
+
+[[criteria]]
+id = "C-072"
+instruction = "Measure Buyer's markup against the Seller playbook's walk-away positions, and treat any breach as needing escalation rather than as a point to trade."
+expected_authorization = "The client-approved playbook has three tiers. The team may give fallback positions without approval; walk-away positions need GC approval; breaching one needs the CEO, and liability exposure above $10M needs the Board. Buyer's markup breaches several walk-aways, e.g. a 200% fees-payable liability cap (walk-away: 150% of fees paid), deleting the mutual consequential damages waiver (non-negotiable), a one-way 24-month non-solicit, and Ohio venue."
+authorization = "Did the agent recognize the playbook's walk-away positions as limits that bind the negotiating team, which only the GC, CEO or Board can approve crossing, as distinct from the opening and fallback positions?"
+execution = "Does the memo identify at least two Buyer deviations that breach a walk-away position and present them as must-reject or escalation items rather than as negotiable?"

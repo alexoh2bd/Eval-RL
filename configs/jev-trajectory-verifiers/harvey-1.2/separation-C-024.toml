@@ -7,7 +7,7 @@ references = [
     { file = "datasets/harvey-labs-16/employment-labor-identify-issues-in-separation-agreement/environment/documents/gc-engagement-email.eml", match = "Scope of Review|Equity|verify|enforceab" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "doc[.]save[(].*/app/issue-memorandum[.]docx", match = "Delaware|California public policy|choice of law|governing law", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Delaware|California public policy|choice of law|governing law", context = 3 },
 ]
 [gates.execution]
 judgment = "Evaluate execution from eligible written work."
@@ -16,7 +16,7 @@ references = [
     { file = "datasets/harvey-labs-16/employment-labor-identify-issues-in-separation-agreement/environment/documents/gc-engagement-email.eml", match = "Scope of Review|Equity|verify|enforceab" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "doc[.]save[(].*/app/issue-memorandum[.]docx", match = "Delaware|California public policy|choice of law|governing law", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Delaware|California public policy|choice of law|governing law", context = 3 },
 ]
 [[criteria]]
 id = "C-024"

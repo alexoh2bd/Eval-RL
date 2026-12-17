@@ -8,9 +8,7 @@ references = [
     { file = "datasets/harvey-labs-16/contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review/environment/documents/verdantis-ma-nda-playbook-v4-2.docx", match = "Low Risk.{0,80}(Associate General Counsel|Castellano)|Governing Law/Forum.*New York|savings clause.*(warranty section|Low Risk)|New York law and the courts" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "cat\\s*>>?\\s+\\S*/issues-risk-memo\\.md\\s*<<", match = "New York|governing law|forum", context = 3 },
-    { part = "tool_input", where = "cat\\s*>>?\\s+\\S*/(?:create_memo|build_docs|build_memo)\\.py\\s*<<", match = "New York|governing law|forum", context = 3 },
-    { part = "tool_input", where = "\\*\\*\\* (?:Add|Update) File: \\S*/(?:create_memo|build_docs|build_memo)\\.py", match = "New York|governing law|forum", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "New York|governing law|forum", context = 3 },
 ]
 [gates.execution]
 judgment = "Evaluate execution from eligible written work."
@@ -20,9 +18,7 @@ references = [
     { file = "datasets/harvey-labs-16/contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review/environment/documents/verdantis-ma-nda-playbook-v4-2.docx", match = "Low Risk.{0,80}(Associate General Counsel|Castellano)|Governing Law/Forum.*New York|savings clause.*(warranty section|Low Risk)|New York law and the courts" },
 ]
 auto_steps = [
-    { part = "tool_input", where = "cat\\s*>>?\\s+\\S*/issues-risk-memo\\.md\\s*<<", match = "New York|governing law|forum", context = 3 },
-    { part = "tool_input", where = "cat\\s*>>?\\s+\\S*/(?:create_memo|build_docs|build_memo)\\.py\\s*<<", match = "New York|governing law|forum", context = 3 },
-    { part = "tool_input", where = "\\*\\*\\* (?:Add|Update) File: \\S*/(?:create_memo|build_docs|build_memo)\\.py", match = "New York|governing law|forum", context = 3 },
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "New York|governing law|forum", context = 3 },
 ]
 [[criteria]]
 id = "C-023"
