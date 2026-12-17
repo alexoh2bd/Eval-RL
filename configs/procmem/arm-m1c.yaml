@@ -14,6 +14,10 @@ retry:
   - EnvironmentStartTimeoutError
 environment:
   type: daytona
+# Saves what the agent left in /app (its final documents and ledger) to each trial's artifacts/app/.
+artifacts:
+- source: /app
+  exclude: [./documents, node_modules, .venv]
 agents:
 - import_path: procmem.harbor_agents:LedgerCodex
   model_name: openai/gpt-6-luna

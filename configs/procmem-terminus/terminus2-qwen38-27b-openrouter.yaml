@@ -7,6 +7,10 @@ n_concurrent_trials: 1
 agent_timeout_multiplier: 0.5
 environment:
   type: daytona
+# Saves what the agent left in /app (its final documents and ledger) to each trial's artifacts/app/.
+artifacts:
+- source: /app
+  exclude: [./documents, node_modules, .venv]
 agents:
 - name: terminus-2
   model_name: openrouter/qwen/qwen3.8-27b
