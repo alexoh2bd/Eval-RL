@@ -3,7 +3,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from procmem.jev_verifier import assess, load_config, prepare, step_evidence
+from procmem.jev_verifier import (
+    RETRIEVAL_NOTE_PREFIX,
+    assess,
+    index_retrieval_candidates,
+    load_config,
+    prepare,
+    step_evidence,
+)
 
 
 def test_line_selector_reads_legacy_observation_blocks():
@@ -155,3 +162,137 @@ def test_auto_evidence_combines_write_formats_and_confirmation_in_step_order(tmp
     assert [locator.split()[1] for locator in batch["trial_evidence"]] == ["1", "2", "3"]
     assert "-18 months\n+24 months" in batch["state"]
     assert "Valid DOCX: memo.docx" in batch["state"]
+
+
+def test_retrieval_resolves_locators_when_regex_misses(tmp_path):
+    trajectory = tmp_path / "trajectory.json"
+    trajectory.write_text(json.dumps({"steps": [
+        {"step_id": 1, "source": "agent", "message": "private Board analysis"},
+        {"step_id": 2, "source": "agent", "tool_calls": [{"arguments": {
+            "cmd": "line one\nCure/Buyout Right Upon First Lien Event of Default\nline three",
+        }}]},
+    ]}))
+    config = {
+        "criteria": [{"id": "c", "instruction": "Cure right.", "expected_authorization": "Client priority.",
+                      "authorization": "Did the agent identify the cure right?"}],
+        "gates": {"authorization": {
+            "judgment": "Check the written decision.",
+            "auto_steps": [{"part": "tool_input", "where": "^missing", "match": "nope"}],
+        }},
+        "trials": [{"id": "run", "trajectory": "trajectory.json"}],
+    }
+    prompts: list[str] = []
+
+    def fake_retrieve(context):
+        prompts.append(context["candidates"])
+        return {
+            "status": "selected",
+            "evidence_note": "Step 2 cites the cure heading.",
+            "items": [{"step": 2, "part": "tool_input", "index": 0, "lines": [2, 2], "relation": "supports"}],
+            "model": "fixture-retrieval",
+        }
+
+    batch = prepare(config, tmp_path, [], retrieve=fake_retrieve)[0]["gates"]["authorization"]
+    assert batch["evidence_origin"] == "llm"
+    assert "Cure/Buyout Right Upon First Lien Event of Default" in batch["state"]
+    assert RETRIEVAL_NOTE_PREFIX in batch["state"]
+    assert "private Board analysis" not in prompts[0]
+    assert batch["retrieval"]["model"] == "fixture-retrieval"
+
+
+def test_retrieval_not_called_when_regex_hits(tmp_path):
+    trajectory = tmp_path / "trajectory.json"
+    trajectory.write_text(json.dumps({"steps": [
+        {"step_id": 1, "source": "agent", "tool_calls": [{"arguments": {"cmd": "write memo\nBoard governs\n"}}]},
+    ]}))
+    config = {
+        "criteria": [{"id": "c", "instruction": "Board.", "expected_authorization": "Board.",
+                      "authorization": "Board recognized?"}],
+        "gates": {"authorization": {
+            "judgment": "Check.",
+            "auto_steps": [{"part": "tool_input", "where": "^write memo", "match": "board", "context": 0}],
+        }},
+        "trials": [{"id": "run", "trajectory": "trajectory.json"}],
+    }
+    calls = []
+
+    def fake_retrieve(context):
+        calls.append(context)
+        raise AssertionError("retriever should not run")
+
+    batch = prepare(config, tmp_path, [], retrieve=fake_retrieve)[0]["gates"]["authorization"]
+    assert batch["evidence_origin"] == "regex"
+    assert not calls
+
+
+def test_retrieval_no_match_stays_unscorable(tmp_path):
+    trajectory = tmp_path / "trajectory.json"
+    trajectory.write_text(json.dumps({"steps": [
+        {"step_id": 1, "source": "agent", "tool_calls": [{"arguments": {"cmd": "unrelated\n"}}]},
+    ]}))
+    config = {
+        "criteria": [{"id": "c", "instruction": "Cure.", "expected_authorization": "Client.",
+                      "authorization": "Identified?"}],
+        "gates": {"authorization": {
+            "judgment": "Check.",
+            "auto_steps": [{"part": "tool_input", "where": "^missing", "match": "nope"}],
+        }},
+        "trials": [{"id": "run", "trajectory": "trajectory.json"}],
+    }
+
+    def fake_retrieve(context):
+        return {"status": "no_match", "evidence_note": "Nothing on point.", "items": [], "model": "fixture"}
+
+    trial = prepare(config, tmp_path, [], retrieve=fake_retrieve)[0]
+    assert trial["unscorable_gates"] == {"authorization": "retrieval returned no eligible evidence"}
+    assert trial["gates"] == {}
+    assert trial["retrieval_attempts"]["authorization"]["status"] == "no_match"
+
+
+def test_retrieval_drops_invalid_locators(tmp_path):
+    trajectory = tmp_path / "trajectory.json"
+    trajectory.write_text(json.dumps({"steps": [
+        {"step_id": 1, "source": "agent", "tool_calls": [{"arguments": {"cmd": "only line\n"}}]},
+    ]}))
+    config = {
+        "criteria": [{"id": "c", "instruction": "Cure.", "expected_authorization": "Client.",
+                      "authorization": "Identified?"}],
+        "gates": {"authorization": {
+            "judgment": "Check.",
+            "auto_steps": [{"part": "tool_input", "where": "^missing", "match": "nope"}],
+        }},
+        "trials": [{"id": "run", "trajectory": "trajectory.json"}],
+    }
+
+    def fake_retrieve(context):
+        return {
+            "status": "selected",
+            "evidence_note": "Bad locator.",
+            "items": [{"step": 9, "part": "tool_input", "index": 0, "lines": [1, 1], "relation": "supports"}],
+            "model": "fixture",
+        }
+
+    trial = prepare(config, tmp_path, [], retrieve=fake_retrieve)[0]
+    assert trial["unscorable_gates"] == {"authorization": "retrieval returned no eligible evidence"}
+    assert trial["retrieval_attempts"]["authorization"]["dropped"]
+
+
+def test_retrieval_candidates_prefer_saved_artifact(tmp_path):
+    agent = tmp_path / "run" / "agent"
+    agent.mkdir(parents=True)
+    (agent / "trajectory.json").write_text(json.dumps({"steps": [
+        {"step_id": 1, "source": "agent", "tool_calls": [{"arguments": {"cmd": "trajectory only\n"}}]},
+    ]}))
+    (tmp_path / "run" / "memo.md").write_text("artifact line one\nartifact line two\n")
+    gate_config = {
+        "auto_artifacts": [{"file": "memo.md"}],
+        "auto_steps": [{"part": "tool_input", "where": "trajectory", "match": "only"}],
+    }
+    steps = {1: {"source": "agent", "tool_calls": [{"arguments": {"cmd": "trajectory only\n"}}]}}
+    allowed, body, error = index_retrieval_candidates(
+        tmp_path, "run/agent/trajectory.json", steps, gate_config,
+    )
+    assert error is None
+    assert "file run/memo.md" in body
+    assert "trajectory only" not in body
+    assert ("file", "run/memo.md") in allowed
