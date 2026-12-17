@@ -21,7 +21,7 @@ Create a `.env` file in the repo root with your API keys. Which ones a run needs
 | `DAYTONA_API_KEY` | Daytona sandboxes |
 | `JEV_API_KEY` or `TYPESAFE_API_KEY` | The Jev trajectory verifier |
 
-Run tests with `.venv/bin/python -m pytest`.
+Run tests with `.venv/bin/python -m pytest tests`. Without `tests`, pytest also collects the task sets in `datasets/` and fails.
 
 ## Layout
 
@@ -31,7 +31,7 @@ Run tests with `.venv/bin/python -m pytest`.
 | `datasets/` | Local task sets (gitignored). |
 | `jobs/` | Run output (gitignored). Contains benchmark data, so don't publish it. |
 | `procmem/` | Procedural-memory study: the `matter` ledger CLI, the `LedgerCodex` and `LedgerTerminus` agents, and the Jev verifier. |
-| `jev_trials/` | Which saved runs each Jev config judges, and which trajectory steps it shows the judge. |
+| `jev_trials/` | Which saved runs each Jev config judges, and which trajectory steps it shows the judge. Labels saved from the dashboard go to `jev_trials/labels.jsonl`. |
 | `dashboard/` | Builds one self-contained HTML dashboard from jobs and verifier reports. |
 | `metrics/` | Per-trial cost, token and timing metrics, and paired arm comparisons. See [metrics/README.md](metrics/README.md). |
 | `failmodes/` | Case files and descriptions for failed trials. |
@@ -75,28 +75,28 @@ Use the [authority evaluation rubric](docs/authority-evaluation-rubric.md) to se
 
 Each verifier has two files:
 
-- `configs/jev-trajectory-verifiers/harvey/<name>.toml` holds the judging rules, reference documents and criteria.
+- `configs/jev-trajectory-verifiers/harvey-1.1/<name>.toml` holds the judging rules, reference documents and criteria.
 - `jev_trials/harvey/<name>.toml` holds the runs to judge, the trajectory steps to show the judge, and optional hand labels. The config points to it with `trials_file`.
 
 Check that the evidence resolves, without calling the API:
 
 ```bash
-.venv/bin/python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey/jev-harvey-tsa.toml --dry-run
+.venv/bin/python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey-1.1/tsa.toml --dry-run
 ```
 
 Run one config:
 
 ```bash
 uv run --no-project --python 3.12 --with 'typesafe-sdk>=0.7' --env-file .env \
-  python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey/jev-harvey-tsa.toml \
-  --output jobs/jev/my-run/jev-harvey-tsa.json
+  python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey-1.1/tsa.toml \
+  --output jobs/jev/my-run/tsa.json
 ```
 
 Run them all:
 
 ```bash
 out=jobs/jev/my-run; mkdir -p $out
-for f in configs/jev-trajectory-verifiers/harvey/*.toml; do
+for f in configs/jev-trajectory-verifiers/harvey-1.1/*.toml; do
   uv run --no-project --python 3.12 --with 'typesafe-sdk>=0.7' --env-file .env \
     python -m procmem.jev_verifier $f --output $out/$(basename $f .toml).json
 done
@@ -118,6 +118,8 @@ done
 
 Add `--dry-run` and use a separate output directory to inspect the packets before calling Jev.
 
+[docs/jev-widened-evidence.md](docs/jev-widened-evidence.md) compares the first 1.2 evidence rules with the current, wider ones, and lists the criteria whose rules still need a fix.
+
 ## Dashboard
 
 Build the page, then open it in a browser:
@@ -137,7 +139,8 @@ With only verifier reports loaded, the page opens on the Verifiers tab:
 
 - **Outcomes by run type:** for each model and arm, how many criteria the agent recognized and applied, recognized but did not apply, applied without stating why, or neither. Tick "Only criteria judged for every run type" to compare like with like.
 - **Criteria × runs:** one row per canvas and criterion, one column per model and arm. Filter by criteria version and model. Each square is a run, with **A** for authorization and **E** for execution. A question mark indicates an evidence gap, a dash indicates an unscored gate, and an orange border means Jev disagrees with your hand label.
-- **Detail:** click a square to see the governing source text next to what the agent wrote, each piece labelled ("Builds memo.docx (step 21)", "Agent's message (step 20)") and with the criterion's figures and names highlighted. The text is recomputed from the current config; if the config changed after Jev ran, the page says so.
+- **Criterion page:** click a square to open its criterion. The top shows the task prompt, the source conflict, the ground-truth document with its quote, the questions Jev was asked and the sources Jev sees. Below that is every trajectory judged on the criterion (Jev labels with confidence, your labels, the reviewer's read) and the selected run's Jev evidence package, each piece labelled and with the criterion's figures and names highlighted. The evidence is recomputed from the report's config; if the config changed after Jev ran, the page says so.
+- **Cases file:** the conflict, ground truth, per-trial for/against and hand labels come from `--verifier-cases` (for 1.2: `configs/jev-trajectory-verifiers/harvey-1.2-cases.toml`). Jev never reads it. It also holds the pass and fail conditions (`checks`) shown on the page. Add new labels in the Label tab, described below, not in this file.
 
 To make the "Open trajectory" links work, and to get the agent-behavior tabs, pass the job folders before `--verifier-reports`:
 
@@ -145,5 +148,31 @@ To make the "Open trajectory" links work, and to get the agent-behavior tabs, pa
 .venv/bin/python -m dashboard.build jobs/2026-11-22__22-10-08 jobs/procmem/m1b jobs/procmem/m2 \
   --verifier-reports jobs/jev/my-run -o jobs/jev/dashboard.html
 ```
+
+For the 1.2 batch, with the criterion reviews and the Label tab (later report folders win ties, so `previews-current` shows the current packets):
+
+```bash
+J=jobs/jev/criteria-1.2
+C=configs/jev-trajectory-verifiers/harvey-1.2
+.venv/bin/python -m dashboard.build jobs/procmem/m1b jobs/procmem/m2 jobs/procmem-terminus/terminus2-qwen38-27b-rest15 \
+  jobs/procmem-terminus/terminus2-qwen38-27b-turns120 jobs/procmem-terminus/m0-qwen3-14b \
+  --verifier-reports $J/scored $J/rescored-widened $J/previews-current \
+  --verifier-cases configs/jev-trajectory-verifiers/harvey-1.2-cases.toml \
+  --label-configs $C/epa-C-005.toml $C/epa-C-019.toml $C/feis-C-003.toml $C/*.toml -o $J/dashboard.html
+```
+
+### Label runs by hand
+
+`--label-configs` adds a Label tab. Criteria appear in the order given. Saving needs the local server:
+
+```bash
+.venv/bin/python -m dashboard.serve jobs/jev/criteria-1.2/dashboard.html
+```
+
+Open http://127.0.0.1:8766/#view=label. For each run, read the criterion and the evidence, choose Pass, Fail or Can't tell for both gates, and give a reason. Cmd+Enter or Ctrl+Enter saves and opens the next run. The tab hides the model, the setup, Jev's score and the reviewer's read. The Verifiers tab shows them, so label first.
+
+Each save adds a line to `jev_trials/labels.jsonl`. The newest line for a run counts, and older lines stay as history. A label is tied to the exact evidence it was made on. If an evidence rule changes, the tab asks you to check the label again, and the label is not compared with Jev scores made on other evidence.
+
+Restarting the server is not needed after a rebuild. Refresh the page.
 
 For job folders alone: `python -m dashboard.build <job dirs> --baseline <arm> -o jobs/dashboard.html`. Run `python -m dashboard.build -h` for all options. The page embeds trajectories, so keep it under `jobs/`.
