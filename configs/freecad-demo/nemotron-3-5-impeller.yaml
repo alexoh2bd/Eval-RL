@@ -1,0 +1,17 @@
+# Demo: plain terminus-2, free OpenRouter model, FreeCAD impeller (TB 4.0, diagnosis only, never training data).
+#   harbor run -c configs/freecad-demo/nemotron-3-5-impeller.yaml --env-file .env
+jobs_dir: jobs/freecad-demo/nemotron-3-5
+n_attempts: 1
+n_concurrent_trials: 1
+agent_timeout_multiplier: 0.05   # 28800 s x 0.05 = 24 min cap on sandbox time
+environment:
+  type: daytona
+agents:
+- name: terminus-2
+  model_name: openrouter/nvidia/nemotron-3.5-super-vl:free
+  kwargs:
+    max_turns: 60   # cost and time cap
+datasets:
+- path: datasets/terminal-bench-4-0
+  task_names:
+  - freecad-impeller
