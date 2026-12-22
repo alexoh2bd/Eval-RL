@@ -7,3 +7,5 @@ jobs/
 *__pycache__/
 eval_notes/
 .DS_Store
+transcripts/
+scans/
