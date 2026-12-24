@@ -1,6 +1,6 @@
 # evalLab
 
-Agent evaluation experiments on [Harbor](https://github.com/laude-institute/harbor): Terminal-Bench, Harvey LAB legal tasks and HANDBOOK. The repo holds run configs, agent wrappers, trajectory verifiers and an HTML dashboard for reading the results.
+Agent evaluation experiments on [Harbor](https://github.com/laude-institute/harbor): Terminal-Bench, Harvey LAB legal tasks and HANDBOOK. The repo holds run configs, agent wrappers, trajectory verifiers, an HTML dashboard for reading the results, and an EvalLab CLI that imports Harbor jobs into Inspect Scout so any dataset or trajectory can be browsed and scanned.
 
 ## Setup
 
@@ -33,6 +33,7 @@ Run tests with `.venv/bin/python -m pytest tests`. Without `tests`, pytest also 
 | `procmem/` | Procedural-memory study: the `matter` ledger CLI, the `LedgerCodex` and `LedgerTerminus` agents, and the Jev verifier. |
 | `jev_trials/` | Which saved runs each Jev config judges, and which trajectory steps it shows the judge. Labels saved from the dashboard go to `jev_trials/labels.jsonl`. |
 | `dashboard/` | Builds one self-contained HTML dashboard from jobs and verifier reports. |
+| `evallab/` | Imports Harbor jobs into a Scout transcript DB, runs scanner suites, and opens Scout View. |
 | `metrics/` | Per-trial cost, token and timing metrics, and paired arm comparisons. See [metrics/README.md](metrics/README.md). |
 | `failmodes/` | Case files and descriptions for failed trials. |
 | `retrieval/` | Retrieval study: corpus chunking, Pinecone ingest, MCP search server. See [docs/retrieval-arms.md](docs/retrieval-arms.md). |
@@ -119,6 +120,26 @@ done
 Add `--dry-run` and use a separate output directory to inspect the packets before calling Jev.
 
 [docs/jev-widened-evidence.md](docs/jev-widened-evidence.md) compares the first 1.2 evidence rules with the current, wider ones, and lists the criteria whose rules still need a fix.
+
+## Trajectory import and scanners
+
+The static dashboard is built from the job dirs you pass on the command line. To browse any imported dataset or trajectory, import the jobs into Scout and open Scout View:
+
+```bash
+.venv/bin/python -m evallab import jobs/freecad-demo jobs/2026-11-04__10-06-26 --db transcripts
+.venv/bin/python -m evallab view --db transcripts --port 7575
+```
+
+Scout View is at http://127.0.0.1:7575/. Each transcript is tagged with `dataset`, `task`, `arm`, and `trial_id`, so you can filter to one job.
+
+Run the integrity suite, then print violation rates with task-bootstrapped 95% CIs:
+
+```bash
+.venv/bin/python -m evallab scan --suite configs/suites/integrity.yaml --db transcripts --model openai/gpt-4.1-mini -o scans/integrity
+.venv/bin/python -m evallab report scans/integrity
+```
+
+`--dataset`, `--task`, and `--arm` limit a scan to one imported slice. Hybrid scanners need `--model`. `transcripts/` and `scans/` are gitignored because they hold benchmark trajectories.
 
 ## Dashboard
 

@@ -22,6 +22,10 @@ under `dashboard/` or any eval chart.
   - `metrics.collect.collect` for per-trial rows
   - `metrics.stats.paired_bootstrap` / `task_means` for CIs and paired deltas
 - Tests: `tests/dashboard/`, using the fake job builder in `tests/metrics/conftest.py`.
+- Trajectory browsing across jobs lives in Scout View, not in the static HTML page:
+  `python -m evallab import <jobs...> --db transcripts` then `python -m evallab view --db transcripts`.
+  Scanner findings are written by `python -m evallab scan --suite configs/suites/integrity.yaml --db transcripts --model <judge>`.
+  Filter a scan with `--dataset`, `--task`, or `--arm`. Keep `transcripts/` and `scans/` gitignored.
 
 ## Statistics
 

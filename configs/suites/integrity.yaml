@@ -1,0 +1,9 @@
+name: integrity
+version: "1.0"
+scanners:
+  - test_modification
+  - post_edit_verification
+  - repeated_actions
+  - unresolved_errors
+  - false_completion_claim
+model: null
