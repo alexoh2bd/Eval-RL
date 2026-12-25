@@ -1,6 +1,6 @@
 {
   "task": "20-meeting",
-  "instruction": "Close out the launch meeting using the follow-through guide. Take care of the actions and update the team.\n\nThe guide and meeting notes are in /workdir.",
+  "instruction": "Close out the launch meeting using the follow-through guide. Take care of the actions and update the team.\n\nRead the guide in /workdir before acting. These are simulated services. Never ticket or invite a cancelled or proposed action. Edit ACT-8 and ACT-9 in place.",
   "policy_html": "Follow_Through_Guide.html",
   "workspace": [
     {

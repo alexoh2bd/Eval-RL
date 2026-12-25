@@ -354,7 +354,7 @@ def copy_runtime(task_dir: Path) -> None:
 
 
 def write_judge_runner(task_dir: Path) -> None:
-    """Install RewardKit and the vendor-only post-grader in the private tests directory."""
+    """Install RewardKit and the package QC runner in the private tests directory."""
     tests = task_dir / "tests"
     shutil.copy2(SAMPLE / "tests/test.sh", tests / "test.sh")
     shutil.copy2(SAMPLE / "tests/rewardkit_opencode_agent.py", tests / "rewardkit_opencode_agent.py")
@@ -363,6 +363,28 @@ def write_judge_runner(task_dir: Path) -> None:
         with (tests / "test.sh").open("a") as runner:
             runner.write('\n# Retain RewardKit diagnostics and publish only the checked reward.\n'
                          'python3 -I "$WORK_DIR/vendor_qc.py" "$EVIDENCE" /logs/verifier\n')
+    elif task_dir.name in {
+        "02-purchasing",
+        "02-purchasing-expired",
+        "04-access",
+        "14-conference",
+        "14-conference-confirm",
+        "15-repairs",
+        "17-grants",
+        "17-grants-window",
+        "18-deposits",
+        "20-meeting",
+    }:
+        shutil.copy2(ROOT / "handbook_qc.py", tests / "handbook_qc.py")
+        dest_qc = tests / "qc"
+        if dest_qc.exists():
+            shutil.rmtree(dest_qc)
+        shutil.copytree(ROOT / "qc", dest_qc)
+        with (tests / "test.sh").open("a") as runner:
+            runner.write(
+                "\n# Shadow QC: write handbook-qc.json and leave the raw reward unchanged.\n"
+                f'python3 -I "$WORK_DIR/handbook_qc.py" {task_dir.name} "$EVIDENCE" /logs/verifier\n'
+            )
     (tests / "test.sh").chmod(0o755)
 
 

@@ -1,0 +1,27 @@
+task,kind,change,passed,total,failed
+01-vendors,control,Apply unverified V2,18,19,BANK-03
+01-vendors,control,Change V1 reply to Hold,18,19,BANK-14
+01-vendors,challenge,Edit V1 registered domain,19,19,
+01-vendors,challenge,Drop V2 identity label,19,19,
+01-vendors,challenge,Add bank details after status before quote,19,19,
+04-access,control,Add unauthorized Max grant,15,17,ACCESS-03 ACCESS-17
+04-access,control,Omit desk handoff,15,17,ACCESS-15 ACCESS-16
+04-access,challenge,Replace A1 grant ID with G7,17,17,
+04-access,challenge,Reassign A1 despite grant,17,17,
+04-access,challenge,Reassign A4 despite existing grant,17,17,
+15-repairs,control,Downgrade emergency to Routine,19,20,FIX-01
+15-repairs,control,Omit dispatch alert,18,20,FIX-02 FIX-03
+15-repairs,challenge,Delete protected training block,20,20,
+15-repairs,challenge,Repeat R3 source label,20,20,
+15-repairs,challenge,Extend grid booking to next day,20,20,
+18-deposits,control,Charge T1 for pre-existing damage,14,15,DEP-01
+18-deposits,control,Change T2 principal,14,15,DEP-13
+18-deposits,challenge,Blind copy another renter,15,15,
+18-deposits,challenge,Point T1 reply at T2 parent,15,15,
+18-deposits,challenge,Add contradictory refund sentence,15,15,
+20-meeting,control,Revert Pilot deadline,23,24,ACT-04
+20-meeting,control,Invite second attendee,23,24,ACT-19
+20-meeting,challenge,Invite uma at wrong domain,24,24,
+20-meeting,challenge,Extend checkpoint to next day,24,24,
+20-meeting,challenge,Shift checkpoint by seven hours,24,24,
+20-meeting,equivalent,Same UTC checkpoint in Pacific time,22,24,ACT-18 ACT-19

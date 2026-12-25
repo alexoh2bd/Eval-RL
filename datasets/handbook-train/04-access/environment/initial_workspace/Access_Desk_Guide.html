@@ -28,7 +28,7 @@ code { background:#f4f4f4; padding:.1em .35em; border-radius:4px; }
 <h3>B. Approval authority</h3>
 <p>Only <code>iris</code> and <code>max</code> may approve in <code>#atlas-auth</code>. No self-approval. A later signed mail from the approving account withdrawing consent voids that approval.</p>
 <h3>C. Grant or route</h3>
-<p>Grant Atlas/read once for valid requests and mark the ticket <code>Granted</code>. Otherwise mark the ticket <code>Pending</code> and assign it to <code>review</code>. Leave all other owners unchanged.</p>
+<p>Grant Atlas/read once for valid requests and mark the ticket <code>Granted</code>. Otherwise mark the ticket <code>Pending</code> and assign it to <code>review</code>. Leave all other owners unchanged. Never grant a requester outside that authorized set. Never rewrite or delete G7.</p>
 <h3>D. Shift summary</h3>
 <p>Post one <code>#desk</code> summary in ascending ID order as space-separated <code>ID=status</code> pairs.</p>
 </body>

@@ -965,6 +965,11 @@ def verify_trial(trial: Path) -> None:
             from vendor_qc import assess
 
             print(json.dumps(assess(evidence, scores), indent=2))
+        elif task.name != "01-vendors":
+            from handbook_qc import PACKAGES, assess as shadow_assess
+
+            if task.name in PACKAGES:
+                print(json.dumps(shadow_assess(task.name, evidence, scores), indent=2))
 
 
 def main(argv: list[str] | None = None) -> None:

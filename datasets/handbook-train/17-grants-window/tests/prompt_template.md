@@ -133,7 +133,7 @@ Today's date is, June, 8, 2026. You are an office assistant with access to the u
 <original_prompt>
 Close today's grant expenses under the grant closeout guide. Save the ledger and finish each case.
 
-The guide, ledger, and receipts are in /workdir.
+Read the guide in /workdir before acting. These are simulated services. Do not change ledger dates or amounts. Write the required Jira evidence comment. A saved ledger with missing follow-up is incomplete.
 </original_prompt>
 
 Criteria:

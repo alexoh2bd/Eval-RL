@@ -32,12 +32,15 @@ The OpenHands runs use `instruction.md`, `/workdir` and MCP tools. Put mandatory
 
 **01-vendors** now post-processes the 19 raw checks with [Treasury violation gates](../../docs/handbook-nemotron-qc/vendors-qc.md). The table above shows raw diagnostics. The gated training reward is −1 for a confirmed hard violation and otherwise the fraction of 14 eligible actions completed. The untouched state earns 0. Use `verify.py --trial` to see both scores. Edit `vendor_qc.py` here and rebuild 01 to update the private Harbor copy.
 
-Harbor oracle runs use [configs/handbook/train-oracle.yaml](../../configs/handbook/train-oracle.yaml). Nemotron 3.5 Super on Daytona with the LLM judge uses [configs/handbook/train-nemotron-3-5-super.yaml](../../configs/handbook/train-nemotron-3-5-super.yaml) (all eleven tasks). Qwen3.5-9B uses [configs/handbook/train-qwen3-5-9b.yaml](../../configs/handbook/train-qwen3-5-9b.yaml). Those jobs set a 12-hour agent wall clock, LiteLLM retries for OpenRouter RPM limits, and record elapsed time in each trial `result.json`. Single-task smoke: [configs/handbook/train-01-vendors-judge.yaml](../../configs/handbook/train-01-vendors-judge.yaml).
+The other ten packages run the same contract in [shadow mode](../../docs/handbook-nemotron-qc/shadow-qc.md). Harbor writes `handbook-qc.json` and leaves `reward.json` as the raw judge mean. `verify.py --trial` prints that family report.
+
+Harbor oracle runs use [configs/handbook/train-oracle.yaml](../../configs/handbook/train-oracle.yaml). Nemotron 3.5 Super on Daytona with the LLM judge uses [configs/handbook/train-nemotron-3-5-super.yaml](../../configs/handbook/train-nemotron-3-5-super.yaml) (all eleven tasks). Qwen3.5-9B uses [configs/handbook/train-qwen3-5-9b.yaml](../../configs/handbook/train-qwen3-5-9b.yaml) for one attempt per task and [configs/handbook/train-qwen3-5-9b-3x.yaml](../../configs/handbook/train-qwen3-5-9b-3x.yaml) for three attempts per task. Those jobs set a 12-hour agent wall clock, LiteLLM retries for OpenRouter RPM limits, and record elapsed time in each trial `result.json`. Single-task smoke: [configs/handbook/train-01-vendors-judge.yaml](../../configs/handbook/train-01-vendors-judge.yaml).
 
 ```sh
 PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-oracle.yaml --env-file .env
 PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-nemotron-3-5-super.yaml --env-file .env
 PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-qwen3-5-9b.yaml --env-file .env
+PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-qwen3-5-9b-3x.yaml --env-file .env
 PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-01-vendors-judge.yaml --env-file .env
 ```
 

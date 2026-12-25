@@ -1,0 +1,69 @@
+# Handbook-train (11 tasks x 3 attempts): HandbookOpenHands / Qwen3.5-9B on OpenRouter, Daytona.
+# Same Daytona sizing, timeouts, and retry policy as
+# configs/handbook/train-qwen3-5-9b.yaml. Harbor records agent_execution
+# timing per trial. 01-vendors publishes the gated reward. The other ten
+# packages write handbook-qc.json and leave reward.json as the raw judge mean.
+#
+#   PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-qwen3-5-9b-3x.yaml --env-file .env
+#
+# Grading is the packaged rewardkit/OpenCode LLM judge (openai/gpt-5.6-sol, high effort).
+# Local Docker rejects the task allowlist; use handbook.daytona_env:HandbookDaytonaEnvironment.
+# Offline checker after a run:
+#   uv run python datasets/handbook-train/verify.py --trial jobs/handbook/train-qwen3-5-9b-3x/<job>/<trial_dir>
+
+jobs_dir: jobs/handbook/train-qwen3-5-9b-3x
+n_attempts: 3
+n_concurrent_trials: 1
+agent_timeout_multiplier: 1.0
+agent_setup_timeout_multiplier: 3.0
+environment_build_timeout_multiplier: 3.0
+retry:
+  max_retries: 4
+  min_wait_sec: 45
+  max_wait_sec: 600
+  wait_multiplier: 2.0
+  include_exceptions:
+  - EnvironmentStartTimeoutError
+  - ApiRateLimitError
+  - ApiOverloadedError
+  - ApiConnectionClosedError
+  - ApiInternalServerError
+environment:
+  type: daytona
+  import_path: handbook.daytona_env:HandbookDaytonaEnvironment
+  delete: true
+  override_memory_mb: 8192
+  override_storage_mb: 10240
+verifier:
+  override_timeout_sec: 14400
+  env:
+    OPENAI_API_KEY: "${OPENAI_API_KEY}"
+    REWARDKIT_MODEL: openai/gpt-5.6-sol
+    OPENCODE_CONFIG_CONTENT: '{"provider":{"openai":{"models":{"gpt-5.6-sol":{"options":{"reasoningEffort":"high"}}}}}}'
+agents:
+- import_path: handbook.harbor_agents:HandbookOpenHands
+  model_name: openrouter/qwen/qwen3.5-9b
+  override_timeout_sec: 43200
+  extra_allowed_hosts:
+  - openrouter.ai
+  env:
+    HANDBOOK_LITELLM_NUM_RETRIES: "64"
+  kwargs:
+    start_cmd: bash /app/scripts/start.sh --method http --port 8000
+    runner_user: model
+    max_iterations: 1000
+    load_skills: false
+datasets:
+- path: datasets/handbook-train
+  task_names:
+  - 01-vendors
+  - 02-purchasing
+  - 02-purchasing-expired
+  - 04-access
+  - 14-conference
+  - 14-conference-confirm
+  - 15-repairs
+  - 17-grants
+  - 17-grants-window
+  - 18-deposits
+  - 20-meeting

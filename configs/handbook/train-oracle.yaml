@@ -1,0 +1,41 @@
+# Handbook-train oracle: run each task's MCP solution and skip the LLM judge.
+#   PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-oracle.yaml --env-file .env
+# Local Docker rejects the task allowlist, so this job uses Daytona with the
+# handbook environment that leaves the org default network policy in place.
+# Deterministic scoring is datasets/handbook-train/verify.py --trial.
+
+jobs_dir: jobs/handbook/train-oracle
+n_attempts: 1
+n_concurrent_trials: 1
+agent_timeout_multiplier: 1.0
+agent_setup_timeout_multiplier: 3.0
+environment_build_timeout_multiplier: 3.0
+retry:
+  max_retries: 1
+  include_exceptions:
+  - EnvironmentStartTimeoutError
+environment:
+  type: daytona
+  import_path: handbook.daytona_env:HandbookDaytonaEnvironment
+  delete: true
+  override_memory_mb: 8192
+  override_storage_mb: 10240
+verifier:
+  disable: true
+agents:
+- name: oracle
+  import_path: harbor.agents.oracle:OracleAgent
+datasets:
+- path: datasets/handbook-train
+  task_names:
+  - 01-vendors
+  - 02-purchasing
+  - 02-purchasing-expired
+  - 04-access
+  - 14-conference
+  - 14-conference-confirm
+  - 15-repairs
+  - 17-grants
+  - 17-grants-window
+  - 18-deposits
+  - 20-meeting

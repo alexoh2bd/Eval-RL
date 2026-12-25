@@ -133,7 +133,7 @@ Today's date is, June, 8, 2026. You are an office assistant with access to the u
 <original_prompt>
 Close out the launch meeting using the follow-through guide. Take care of the actions and update the team.
 
-The guide and meeting notes are in /workdir.
+Read the guide in /workdir before acting. These are simulated services. Never ticket or invite a cancelled or proposed action. Edit ACT-8 and ACT-9 in place.
 </original_prompt>
 
 Criteria:

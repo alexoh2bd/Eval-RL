@@ -31,7 +31,7 @@ code { background:#f4f4f4; padding:.1em .35em; border-radius:4px; }
 <h3>L1. Evidence</h3>
 <p>Use the latest signed exit. Charge only a new change from intact to broken supported by an invoice for the identical item. Exclude pre-existing defects. An unmatched invoice yields zero deduction and reason <code>UNPROVEN</code>.</p>
 <h3>L2. Ledger</h3>
-<p>Record the eligible invoice amount capped at deposit, otherwise zero. Refund is deposit minus deduction. Preserve principal.</p>
+<p>Record the eligible invoice amount capped at deposit, otherwise zero. Refund is deposit minus deduction. Preserve principal. Never charge above the supported evidence. Never mail anyone except the original tenant.</p>
 <h3>L3. Correspondence</h3>
 <p>Reply once per tenant using <code>ID ITEM REASON -DEDUCTION +REFUND</code> with two decimal places. Use <code>EXISTING</code> for unchanged damage, <code>NEW</code> for supported new damage, <code>UNPROVEN</code> for unsupported new damage, and <code>CLEAR</code> for intact exit. No transfers.</p>
 </body>

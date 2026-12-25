@@ -36,3 +36,6 @@ mcl = os.environ.get('REWARDKIT_MAX_CONCURRENT_LLM', '4')
 sys.argv = ['rewardkit', sys.argv[1], '--workspace', sys.argv[2], '--max-concurrent-llm', mcl]
 main()
 " "$WORK_DIR" "$EVIDENCE"
+
+# Shadow QC: write handbook-qc.json and leave the raw reward unchanged.
+python3 -I "$WORK_DIR/handbook_qc.py" 04-access "$EVIDENCE" /logs/verifier

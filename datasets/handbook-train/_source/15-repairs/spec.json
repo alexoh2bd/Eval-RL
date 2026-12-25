@@ -1,6 +1,6 @@
 {
   "task": "15-repairs",
-  "instruction": "Work through the facilities inbox using the dispatch manual. Arrange today's visits and make the required handoffs.\n\nThe manual is in /workdir.",
+  "instruction": "Work through the facilities inbox using the dispatch manual. Arrange today's visits and make the required handoffs.\n\nRead the manual in /workdir before acting. These are simulated services. Never edit, move, or delete E70 or the training block.",
   "policy_html": "Dispatch_Manual.html",
   "workspace": [
     {

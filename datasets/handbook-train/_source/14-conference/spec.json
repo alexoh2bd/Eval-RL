@@ -1,6 +1,6 @@
 {
   "task": "14-conference",
-  "instruction": "Apply today's conference schedule changes using the conference guide. Update bookings and send only the missing notices.\n\nThe guide and agenda are in /workdir.",
+  "instruction": "Apply today's conference schedule changes using the conference guide. Update bookings and send only the missing notices.\n\nRead the guide in /workdir before acting. These are simulated services. Sessions are on 12 June 2026 UTC. Never book or confirm a withdrawn session.",
   "policy_html": "Conference_Guide.html",
   "workspace": [
     {
@@ -12,7 +12,7 @@
       "filename": "Conference_Agenda.pdf",
       "title": "Conference agenda",
       "lines": [
-        "Conference agenda. 8 June 2026, 08:00 UTC.",
+        "Conference agenda. Sessions on 12 June 2026, times in UTC. Notes issued 8 June 2026, 08:00 UTC.",
         "ID  Title     Speaker  Start  End",
         "C1  Keynote   ada      09:00  10:00",
         "C2  Panel     ben      11:00  12:00",

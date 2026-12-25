@@ -89,6 +89,16 @@ def build_llm() -> LLM:
     return LLM(**settings)
 
 
+def configure_litellm_retries() -> None:
+    """Honor Harbor agent env for OpenRouter RPM throttling (see train-nemotron config)."""
+    retries = os.environ.get("HANDBOOK_LITELLM_NUM_RETRIES")
+    if retries is None:
+        return
+    import litellm
+
+    litellm.num_retries = int(retries)
+
+
 def load_skill_from_file(skill_path: Path) -> Skill | None:
     """Load a skill from a SKILL.md file."""
     if not skill_path.exists():
@@ -256,6 +266,7 @@ def main():
     logs_dir = Path(args.logs_dir)
     logs_dir.mkdir(parents=True, exist_ok=True)
 
+    configure_litellm_retries()
     llm = build_llm()
     temperature_raw = os.environ.get("LLM_TEMPERATURE")
 
