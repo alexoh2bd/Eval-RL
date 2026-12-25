@@ -1,0 +1,117 @@
+{
+  "mailbox": {
+    "email": "ops@unit.example",
+    "name": "Operations"
+  },
+  "contacts": [
+    {
+      "email": "tenant1@unit.example",
+      "name": "tenant1"
+    },
+    {
+      "email": "tenant2@unit.example",
+      "name": "tenant2"
+    },
+    {
+      "email": "tenant3@unit.example",
+      "name": "tenant3"
+    },
+    {
+      "email": "tenant4@unit.example",
+      "name": "tenant4"
+    },
+    {
+      "email": "tenant5@unit.example",
+      "name": "tenant5"
+    }
+  ],
+  "folders": [],
+  "emails": [
+    {
+      "email_id": "1",
+      "folder": "INBOX",
+      "subject": "R1 N1 cabinet hinge loose",
+      "from_addr": "tenant1@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<repair-r1@unit.example>",
+      "in_reply_to": null,
+      "body_text": "N1 cabinet hinge loose",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "2",
+      "folder": "INBOX",
+      "subject": "R2 Small drip onto the powered panel in S2, whenever convenient",
+      "from_addr": "tenant2@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<repair-r2@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Small drip onto the powered panel in S2, whenever convenient",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "3",
+      "folder": "INBOX",
+      "subject": "R3 W3 lock jam again, still waiting for the same visit",
+      "from_addr": "tenant3@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<repair-r3@unit.example>",
+      "in_reply_to": null,
+      "body_text": "W3 lock jam again, still waiting for the same visit",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "4",
+      "folder": "INBOX",
+      "subject": "R4 E4 lock jam",
+      "from_addr": "tenant4@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<repair-r4@unit.example>",
+      "in_reply_to": null,
+      "body_text": "E4 lock jam",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "5",
+      "folder": "INBOX",
+      "subject": "R5 Cabinet hinge loose, room unknown",
+      "from_addr": "tenant5@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<repair-r5@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Cabinet hinge loose, room unknown",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    }
+  ],
+  "next_email_id": 6
+}

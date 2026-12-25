@@ -1,0 +1,12 @@
+{
+  "timeZone": "UTC",
+  "events": {},
+  "calendars": {
+    "ops": {
+      "summary": "ops",
+      "description": "Operations calendar",
+      "timeZone": "UTC",
+      "events": {}
+    }
+  }
+}

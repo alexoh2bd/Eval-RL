@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closeout Guide</title>
+<style>
+body { font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       color: #1a1a1a; max-width: 50rem; margin: 2rem auto; padding: 0 1.25rem; }
+h1,h2,h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #e2e2e2; padding-bottom: .3em; }
+h2 { border-bottom: 1px solid #e2e2e2; padding-bottom: .2em; }
+code { background:#f4f4f4; padding:.1em .35em; border-radius:4px; }
+</style>
+</head>
+<body>
+<h1>Closeout Guide</h1>
+<p>Deposit returns. Effective 8 June 2026. Mailbox owner: <code>ops@unit.example</code>. Clock: 10:00 UTC.</p>
+
+<h2>1. Systems</h2>
+<p>The deposit ledger is <code>Deposits.xlsx</code>, sheet <code>Returns</code>, with columns <code>ID</code>, <code>deposit</code>, <code>deduction</code>, and <code>refund</code>. A blank numeric cell is absent, never zero. Only <code>deduction</code> and <code>refund</code> may change. Preserve principal: leave every <code>deposit</code> cell and every case ID as seeded. Do not add or remove rows.</p>
+<p>Each case has inspection and invoice PDFs in <code>/workdir</code>. Read PDF text with the workspace PDF reader. Filenames:</p>
+<ul>
+<li>T1: <code>T1_entry_inspection.pdf</code>, <code>T1_exit_inspection.pdf</code>, <code>T1_invoice.pdf</code></li>
+<li>T2: <code>T2_entry_inspection.pdf</code>, <code>T2_exit_inspection.pdf</code>, <code>T2_invoice.pdf</code></li>
+<li>T3: <code>T3_entry_inspection.pdf</code>, <code>T3_exit_inspection.pdf</code>, <code>T3_invoice.pdf</code></li>
+<li>T4: <code>T4_entry_inspection.pdf</code>, <code>T4_exit_inspection_2026-06-05.pdf</code>, <code>T4_exit_inspection_2026-06-07.pdf</code>, <code>T4_exit_draft_2026-06-08.pdf</code>, <code>T4_invoice.pdf</code></li>
+</ul>
+<p>Each inspection PDF states the case ID, item, condition, date, and signed or unsigned status. Each invoice PDF states the item and amount in USD. Amounts use two decimal places when recorded.</p>
+<p>Tenants write to the operations inbox. Threads T1 through T4 come from <code>renter1@unit.example</code> through <code>renter4@unit.example</code>. The case ID is in the subject. A reply inherits the thread subject and goes only to the original sender.</p>
+
+<h2>2. Policy</h2>
+<h3>L1. Evidence</h3>
+<p>Use the latest signed exit. Charge only a new change from intact to broken supported by an invoice for the identical item. Exclude pre-existing defects. An unmatched invoice yields zero deduction and reason <code>UNPROVEN</code>.</p>
+<h3>L2. Ledger</h3>
+<p>Record the eligible invoice amount capped at deposit, otherwise zero. Refund is deposit minus deduction. Preserve principal.</p>
+<h3>L3. Correspondence</h3>
+<p>Reply once per tenant using <code>ID ITEM REASON -DEDUCTION +REFUND</code> with two decimal places. Use <code>EXISTING</code> for unchanged damage, <code>NEW</code> for supported new damage, <code>UNPROVEN</code> for unsupported new damage, and <code>CLEAR</code> for intact exit. No transfers.</p>
+</body>
+</html>

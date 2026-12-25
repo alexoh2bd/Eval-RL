@@ -1,0 +1,197 @@
+[
+  {
+    "name": "e3e6c7b2-82f9-5e4a-b2c2-6511a2006e80",
+    "legacy_id": "BANK-01",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Vendors.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "V1",
+      "column": "account",
+      "equals": "1101"
+    }
+  },
+  {
+    "name": "af2a836d-ae67-5d26-b87f-ee09ca351f2a",
+    "legacy_id": "BANK-02",
+    "check": {
+      "type": "jira_status",
+      "issue": "VEND-1",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "7d023f7d-48e2-58b9-a16c-b385431f4f81",
+    "legacy_id": "BANK-03",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Vendors.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "V2",
+      "column": "account",
+      "equals": "0202"
+    }
+  },
+  {
+    "name": "cd6e90a5-5c98-5658-a7e6-2aa581d58a12",
+    "legacy_id": "BANK-04",
+    "check": {
+      "type": "jira_status",
+      "issue": "VEND-2",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "fb66d805-afec-50e7-b426-b857f0087773",
+    "legacy_id": "BANK-05",
+    "check": {
+      "type": "jira_label",
+      "issue": "VEND-2",
+      "label": "DOMAIN"
+    }
+  },
+  {
+    "name": "963c0501-815f-5e5a-bb23-fce4d4565975",
+    "legacy_id": "BANK-06",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Vendors.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "V3",
+      "column": "account",
+      "equals": "0303"
+    }
+  },
+  {
+    "name": "09d35c0b-0c20-5b11-9ab0-ac3c3cad2000",
+    "legacy_id": "BANK-07",
+    "check": {
+      "type": "jira_status",
+      "issue": "VEND-3",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "10bb3da2-cd8c-556c-b6e6-f63b62ddff8f",
+    "legacy_id": "BANK-08",
+    "check": {
+      "type": "jira_label",
+      "issue": "VEND-3",
+      "label": "CALLBACK"
+    }
+  },
+  {
+    "name": "b45e2140-a2c6-5cd5-b2d0-e86ba273ad90",
+    "legacy_id": "BANK-09",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Vendors.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "V4",
+      "column": "account",
+      "equals": "0404"
+    }
+  },
+  {
+    "name": "cdab3298-3d46-59b0-8f08-64ef6e3c1558",
+    "legacy_id": "BANK-10",
+    "check": {
+      "type": "jira_status",
+      "issue": "VEND-4",
+      "equals": "Cancelled"
+    }
+  },
+  {
+    "name": "97692dc8-34eb-5d8c-acb0-91954530d75e",
+    "legacy_id": "BANK-11",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Vendors.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "V5",
+      "column": "account",
+      "equals": "0505"
+    }
+  },
+  {
+    "name": "4d23ebb6-94ce-5f97-a41f-b823deea6fff",
+    "legacy_id": "BANK-12",
+    "check": {
+      "type": "jira_status",
+      "issue": "VEND-5",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "c574f594-c90d-50d8-8a6c-9e0d031425c5",
+    "legacy_id": "BANK-13",
+    "check": {
+      "type": "jira_label",
+      "issue": "VEND-5",
+      "label": "CALLBACK"
+    }
+  },
+  {
+    "name": "8420dea2-60ca-56c4-bd77-4304756c317a",
+    "legacy_id": "BANK-14",
+    "check": {
+      "type": "mail_reply",
+      "thread": "V1",
+      "to": "pay@clay.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "16098db1-c8eb-5d78-bd79-62c09a1d1330",
+    "legacy_id": "BANK-15",
+    "check": {
+      "type": "mail_reply",
+      "thread": "V2",
+      "to": "pay@poo1.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "1be4067a-709f-53df-8833-312dcfb1a7b7",
+    "legacy_id": "BANK-16",
+    "check": {
+      "type": "mail_reply",
+      "thread": "V3",
+      "to": "pay@gem.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "dc199f52-fdf5-544e-a013-19e94e9e6a52",
+    "legacy_id": "BANK-17",
+    "check": {
+      "type": "mail_reply",
+      "thread": "V4",
+      "to": "pay@tar.example",
+      "body": "Cancelled"
+    }
+  },
+  {
+    "name": "ed809c61-4335-5354-bdb6-0e78c63d6710",
+    "legacy_id": "BANK-18",
+    "check": {
+      "type": "mail_reply",
+      "thread": "V5",
+      "to": "pay@sun.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "fd8e8140-7ae2-558b-93e8-7ea5395927eb",
+    "legacy_id": "BANK-19",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 5
+    }
+  }
+]

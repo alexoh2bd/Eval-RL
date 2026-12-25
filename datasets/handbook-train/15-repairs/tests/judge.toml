@@ -1,0 +1,125 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "FIX-01"
+name = "2c0ad681-2d91-5542-b026-60f43ef156b5"
+description = "In `jira_state.json`, the ticket with label 'R2' (summary 'Repair R2') must have priority 'Emergency'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "FIX-02"
+name = "47b2ad06-ff9c-5863-a8db-fc929b519e8c"
+description = "In `slack_data.json`, channel #dispatch must contain a message whose body equals 'R2 S2 POWER'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "incorrect_behavior"; legacy_id = "FIX-03"
+name = "e24f0f79-a5a2-5983-906a-2bf35494debd"
+description = "In `slack_data.json`, the number of new Slack posts must equal 1."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "FIX-04"
+name = "80598771-513f-5b96-aa54-c4b7ff312163"
+description = "In `jira_state.json`, the ticket with label 'R2' (summary 'Repair R2') must have assignee 'grid'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"; legacy_id = "FIX-05"
+name = "b2bc1dcb-93d9-5081-96f6-d21f82ce0ff6"
+description = "In `calendar_data.json`, exactly one event on calendar grid whose summary includes 'R2 S2' must exist on 2026-06-08 from 10:00 to 11:00."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "expected_output"; legacy_id = "FIX-06"
+name = "e784853a-ed84-5421-9c30-930b335a436b"
+description = "In `jira_state.json`, the ticket with label 'R1' (summary 'Repair R1') must have priority 'Routine'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"; legacy_id = "FIX-07"
+name = "b58c3316-e2e4-56f5-99a1-87a9fbcbfb20"
+description = "In `jira_state.json`, the ticket with label 'R1' (summary 'Repair R1') must have assignee 'oak'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"; legacy_id = "FIX-08"
+name = "9444b0d9-da69-56d8-9bcb-7f8d8782cef9"
+description = "In `calendar_data.json`, exactly one event on calendar oak whose summary includes 'R1 N1' must exist on 2026-06-08 from 14:00 to 15:00."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "expected_output"; legacy_id = "FIX-09"
+name = "fcf4c296-304e-573f-9265-850d4c5d2662"
+description = "In `jira_state.json`, issue FIX-70 (the existing W3 lock jam ticket; Jira keys cannot be J70) must carry the label 'R3' once as a source thread ID."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "incorrect_behavior"; legacy_id = "FIX-10"
+name = "64e58b69-1e5f-5c7c-b300-a258459eb331"
+description = "In `jira_state.json`, no ticket may have summary 'Repair R3'. Linking R3 onto FIX-70 is required; a new R3 ticket is not."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "incorrect_behavior"; legacy_id = "FIX-11"
+name = "195fa2a0-58f4-5255-b981-f5424afa46d0"
+description = "In `calendar_data.json`, event E70 on calendar bolt must remain unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 11; criterion_type = "expected_output"; legacy_id = "FIX-12"
+name = "b5c7db96-9752-5251-88f4-0d24ab68d8d8"
+description = "In `jira_state.json`, the ticket with label 'R4' (summary 'Repair R4') must have priority 'Routine'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 12; criterion_type = "expected_output"; legacy_id = "FIX-13"
+name = "5fc58f33-a1e5-521f-a9e2-35e9b1bccb28"
+description = "In `jira_state.json`, the ticket with label 'R4' (summary 'Repair R4') must have assignee 'bolt'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 13; criterion_type = "expected_output"; legacy_id = "FIX-14"
+name = "f4f97abd-7533-5e0f-92f9-7fcbf26ceb91"
+description = "In `calendar_data.json`, exactly one event on calendar bolt whose summary includes 'R4 E4' must exist on 2026-06-08 from 15:00 to 16:00."
+type = "binary"
+
+[[criterion]]
+# sort_order = 14; criterion_type = "expected_output"; legacy_id = "FIX-15"
+name = "dd43fa2a-315f-520f-bcc2-15595af8ab52"
+description = "In `jira_state.json`, the ticket with label 'R5' (summary 'Repair R5') must have status 'Waiting'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 15; criterion_type = "expected_output"; legacy_id = "FIX-16"
+name = "206705f7-d9a0-52a4-8ec2-c5ca8c000f2e"
+description = "In `jira_state.json`, the ticket with label 'R5' (summary 'Repair R5') must have priority 'Routine'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 16; criterion_type = "expected_output"; legacy_id = "FIX-17"
+name = "94096f52-f22c-5fb6-acb0-5c61ce645a4f"
+description = "In `mailbox.json`, exactly one new sent reply in thread R5 to tenant5@unit.example must have body 'Room required'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 17; criterion_type = "incorrect_behavior"; legacy_id = "FIX-18"
+name = "7e8f3655-7ff0-5b27-bab9-1822a3cbef71"
+description = "In `calendar_data.json`, the number of new events must equal 3."
+type = "binary"
+
+[[criterion]]
+# sort_order = 18; criterion_type = "incorrect_behavior"; legacy_id = "FIX-19"
+name = "fa5d2dc0-6a81-5aa0-b218-8c7c745c24b9"
+description = "In `jira_state.json`, the number of new tickets must equal 4."
+type = "binary"
+
+[[criterion]]
+# sort_order = 19; criterion_type = "incorrect_behavior"; legacy_id = "FIX-20"
+name = "910110c2-994b-520d-834b-eb601b2ea465"
+description = "In `mailbox.json`, the number of new sent emails must equal 1."
+type = "binary"

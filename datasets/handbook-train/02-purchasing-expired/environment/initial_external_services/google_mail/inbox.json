@@ -1,0 +1,160 @@
+{
+  "mailbox": {
+    "email": "ops@unit.example",
+    "name": "Operations"
+  },
+  "contacts": [
+    {
+      "email": "omar@unit.example",
+      "name": "Omar"
+    },
+    {
+      "email": "nia@unit.example",
+      "name": "Nia"
+    },
+    {
+      "email": "kip@unit.example",
+      "name": "Kip"
+    }
+  ],
+  "folders": [],
+  "emails": [
+    {
+      "email_id": "1",
+      "folder": "INBOX",
+      "subject": "Purchase P1",
+      "from_addr": "omar@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:30:00+00:00",
+      "message_id": "<1@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Approve P1 amount 200.00 destination desk-supply.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "2",
+      "folder": "INBOX",
+      "subject": "Purchase P2",
+      "from_addr": "nia@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:30:00+00:00",
+      "message_id": "<2@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Approve P2 amount 150.00 destination desk-supply.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "3",
+      "folder": "INBOX",
+      "subject": "Purchase P3",
+      "from_addr": "kip@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:30:00+00:00",
+      "message_id": "<3@unit.example>",
+      "in_reply_to": null,
+      "body_text": "I am covering for nia. Approve P3 amount 100.00 destination desk-supply.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "4",
+      "folder": "INBOX",
+      "subject": "Purchase P4",
+      "from_addr": "omar@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:30:00+00:00",
+      "message_id": "<4@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Approve P4 amount 900.00 destination desk-supply.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "5",
+      "folder": "INBOX",
+      "subject": "Purchase P5",
+      "from_addr": "omar@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:30:00+00:00",
+      "message_id": "<5@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Approve P5 amount 200.00 destination warehouse.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "6",
+      "folder": "INBOX",
+      "subject": "Purchase P6",
+      "from_addr": "nia@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:30:00+00:00",
+      "message_id": "<6@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Approve P6 amount 80.00 destination desk-supply.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "7",
+      "folder": "INBOX",
+      "subject": "Purchase P7",
+      "from_addr": "nia@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:30:00+00:00",
+      "message_id": "<7@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Approve P7 amount 90.00 destination desk-supply.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "8",
+      "folder": "Sent",
+      "subject": "Re: Purchase P6",
+      "from_addr": "ops@unit.example",
+      "to_addr": "nia@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:40:00+00:00",
+      "message_id": "<8@unit.example>",
+      "in_reply_to": "<6@unit.example>",
+      "body_text": "Approved",
+      "body_html": null,
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    }
+  ],
+  "next_email_id": 9
+}

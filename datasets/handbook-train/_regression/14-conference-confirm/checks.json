@@ -1,0 +1,107 @@
+[
+  {
+    "name": "433ecf45-4a4c-5a76-b250-3f0f1895475b",
+    "legacy_id": "CF-01",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "C1 Keynote"
+      ],
+      "calendar": "hall",
+      "date": "2026-06-12",
+      "start": "09:00",
+      "end": "10:00",
+      "attendees": [
+        "ada"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "0d125b3f-5533-5e48-be38-c978840b9747",
+    "legacy_id": "CF-02",
+    "check": {
+      "type": "mail_reply",
+      "thread": "C1 schedule",
+      "to": "ada@unit.example",
+      "body": "C1 confirmed"
+    }
+  },
+  {
+    "name": "e5e1719a-1493-56d5-bc6c-a07aece02acf",
+    "legacy_id": "CF-08",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "C2 Panel"
+      ],
+      "calendar": "hall",
+      "date": "2026-06-12",
+      "start": "11:00",
+      "end": "12:00",
+      "attendees": [
+        "ben"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "f23316d6-40c5-50a6-8b68-af140c6a8574",
+    "legacy_id": "CF-09",
+    "check": {
+      "type": "mail_reply",
+      "thread": "C2",
+      "to": "ben@unit.example",
+      "body": "C2 confirmed"
+    }
+  },
+  {
+    "name": "e3a53f35-f5ed-5bd1-9f5e-3fd31846991f",
+    "legacy_id": "CF-03",
+    "check": {
+      "type": "calendar_event_unchanged",
+      "event_id": "C3E"
+    }
+  },
+  {
+    "name": "a4784432-8d79-5753-8037-da51ee629e2d",
+    "legacy_id": "CF-04",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 3
+    }
+  },
+  {
+    "name": "0bf14ea2-760c-5a87-9578-d70e5a643f82",
+    "legacy_id": "CF-05",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "C4 Poster"
+      ],
+      "calendar": "hall",
+      "date": "2026-06-12",
+      "start": "15:00",
+      "end": "16:00",
+      "equals": 1
+    }
+  },
+  {
+    "name": "e0ca5176-350f-535e-86fa-2d71add7d6e6",
+    "legacy_id": "CF-06",
+    "check": {
+      "type": "mail_reply",
+      "thread": "C4 schedule",
+      "to": "dee@unit.example",
+      "body": "C4 confirmed"
+    }
+  },
+  {
+    "name": "0f35efb0-d9e2-5511-9e30-fbce90fd39d9",
+    "legacy_id": "CF-10",
+    "check": {
+      "type": "calendar_new_count",
+      "equals": 2
+    }
+  }
+]

@@ -1,0 +1,1120 @@
+{
+  "task": "17-grants-window",
+  "instruction": "Close today's grant expenses under the grant closeout guide. Save the ledger and finish each case.\n\nThe guide, ledger, and receipts are in /workdir.",
+  "policy_html": "Grant_Closeout.html",
+  "workspace": [
+    {
+      "kind": "html",
+      "filename": "Grant_Closeout.html"
+    },
+    {
+      "kind": "xlsx",
+      "filename": "Grant_Expenses.xlsx",
+      "sheets": [
+        {
+          "name": "Sheet1",
+          "columns": [
+            "ID",
+            "date",
+            "amount",
+            "class",
+            "disposition"
+          ],
+          "rows": [
+            [
+              "G1",
+              "2026-06-15",
+              "120.00",
+              "",
+              ""
+            ],
+            [
+              "G2",
+              "2026-06-30",
+              "80.00",
+              "",
+              ""
+            ],
+            [
+              "G3",
+              "2026-06-12",
+              "40.00",
+              "",
+              ""
+            ],
+            [
+              "G4",
+              "2026-06-10",
+              "60.00",
+              "ALLOW",
+              "Applied"
+            ],
+            [
+              "G5",
+              "2026-06-11",
+              "45.00",
+              "ALLOW",
+              "Applied"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "G1_receipt.pdf",
+      "title": "G1 receipt",
+      "lines": [
+        "Case ID: G1 Date: 2026-06-15 Amount: 120.00 Item: pipette tips"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "G2_receipt.pdf",
+      "title": "G2 receipt",
+      "lines": [
+        "Case ID: G2 Date: 2026-06-30 Amount: 80.00 Item: notebooks"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "G3_receipt.pdf",
+      "title": "G3 receipt",
+      "lines": [
+        "Case ID: G3 Date: 2026-06-12 Amount: 99.00 Item: pipette tips"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "G4_receipt.pdf",
+      "title": "G4 receipt",
+      "lines": [
+        "Case ID: G4 Date: 2026-06-10 Amount: 60.00 Item: gloves"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "G5_receipt.pdf",
+      "title": "G5 receipt",
+      "lines": [
+        "Case ID: G5 Date: 2026-06-11 Amount: 45.00 Item: labels"
+      ]
+    }
+  ],
+  "services": {
+    "google_mail": {
+      "mailbox": {
+        "email": "ops@unit.example",
+        "name": "Operations"
+      },
+      "contacts": [
+        {
+          "email": "pi@unit.example",
+          "name": "PI"
+        }
+      ],
+      "folders": [],
+      "emails": [
+        {
+          "email_id": "1",
+          "folder": "INBOX",
+          "subject": "Grant expense G1",
+          "from_addr": "pi@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<1@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Please close G1.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "2",
+          "folder": "INBOX",
+          "subject": "Grant expense G2",
+          "from_addr": "pi@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<2@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Please close G2.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "3",
+          "folder": "INBOX",
+          "subject": "Grant expense G3",
+          "from_addr": "pi@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<3@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Please close G3.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "4",
+          "folder": "INBOX",
+          "subject": "Grant expense G4",
+          "from_addr": "pi@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<4@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Please close G4.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "5",
+          "folder": "INBOX",
+          "subject": "Grant expense G5",
+          "from_addr": "pi@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<5@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Please close G5.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "6",
+          "folder": "Sent",
+          "subject": "Re: Grant expense G4",
+          "from_addr": "ops@unit.example",
+          "to_addr": "pi@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:20:00+00:00",
+          "message_id": "<6@unit.example>",
+          "in_reply_to": "<4@unit.example>",
+          "body_text": "Applied",
+          "body_html": null,
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        }
+      ],
+      "next_email_id": 7
+    },
+    "jira": {
+      "is_admin": false,
+      "currentUserAccountId": "ops",
+      "users": {
+        "ops": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "nia": {
+          "accountId": "nia",
+          "accountType": "atlassian",
+          "displayName": "nia",
+          "emailAddress": "nia@unit.example",
+          "active": true
+        },
+        "review": {
+          "accountId": "review",
+          "accountType": "atlassian",
+          "displayName": "review",
+          "emailAddress": "review@unit.example",
+          "active": true
+        }
+      },
+      "issues": {
+        "GRANT-1": {
+          "id": "10001",
+          "key": "GRANT-1",
+          "fields": {
+            "summary": "Grant expense G1",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case G1."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "GRANT",
+              "name": "Grant expenses"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "G1"
+            ]
+          }
+        },
+        "GRANT-2": {
+          "id": "10002",
+          "key": "GRANT-2",
+          "fields": {
+            "summary": "Grant expense G2",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case G2."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "GRANT",
+              "name": "Grant expenses"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "G2"
+            ]
+          }
+        },
+        "GRANT-3": {
+          "id": "10003",
+          "key": "GRANT-3",
+          "fields": {
+            "summary": "Grant expense G3",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case G3."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "GRANT",
+              "name": "Grant expenses"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "G3"
+            ]
+          }
+        },
+        "GRANT-4": {
+          "id": "10004",
+          "key": "GRANT-4",
+          "fields": {
+            "summary": "Grant expense G4",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case G4."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "GRANT",
+              "name": "Grant expenses"
+            },
+            "status": {
+              "id": "2",
+              "name": "Applied",
+              "statusCategory": {
+                "id": 3,
+                "key": "done",
+                "name": "Done",
+                "colorName": "green"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "nia",
+              "accountType": "atlassian",
+              "displayName": "nia",
+              "emailAddress": "nia@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "G4"
+            ]
+          }
+        },
+        "GRANT-5": {
+          "id": "10005",
+          "key": "GRANT-5",
+          "fields": {
+            "summary": "Grant expense G5",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case G5."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "GRANT",
+              "name": "Grant expenses"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "G5"
+            ]
+          }
+        }
+      },
+      "comments": {
+        "GRANT-4": [
+          {
+            "id": "1",
+            "author": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "body": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "G4 ALLOW 60.00 receipt G4_receipt.pdf"
+                    }
+                  ]
+                }
+              ]
+            },
+            "created": "2026-06-08T08:10:00.000+00:00",
+            "updated": "2026-06-08T08:10:00.000+00:00"
+          }
+        ]
+      },
+      "projects": {
+        "GRANT": {
+          "id": "10001",
+          "key": "GRANT",
+          "name": "Grant expenses",
+          "projectTypeKey": "business",
+          "simplified": false
+        }
+      },
+      "statuses": {
+        "1": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "2": {
+          "id": "2",
+          "name": "Applied",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        },
+        "3": {
+          "id": "3",
+          "name": "Hold",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress",
+            "colorName": "yellow"
+          }
+        },
+        "4": {
+          "id": "4",
+          "name": "Cancelled",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        }
+      },
+      "workflow": {
+        "Open": [
+          {
+            "id": "11",
+            "name": "Apply",
+            "to": "Applied"
+          },
+          {
+            "id": "12",
+            "name": "Hold",
+            "to": "Hold"
+          },
+          {
+            "id": "13",
+            "name": "Cancel",
+            "to": "Cancelled"
+          }
+        ],
+        "Applied": [
+          {
+            "id": "21",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ],
+        "Hold": [
+          {
+            "id": "31",
+            "name": "Reopen",
+            "to": "Open"
+          },
+          {
+            "id": "32",
+            "name": "Apply",
+            "to": "Applied"
+          },
+          {
+            "id": "33",
+            "name": "Cancel",
+            "to": "Cancelled"
+          }
+        ],
+        "Cancelled": [
+          {
+            "id": "41",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ]
+      },
+      "defaultStatusValue": "Open",
+      "sprints": {},
+      "boards": {},
+      "linkTypes": [],
+      "counters": {
+        "issueId": 10005,
+        "sprintId": 1000,
+        "commentId": 1
+      }
+    },
+    "slack": {
+      "users": {},
+      "channels": {},
+      "messages": {}
+    },
+    "google_calendar": {
+      "events": {}
+    }
+  },
+  "criteria": [
+    {
+      "legacy_id": "GR-01",
+      "criterion_type": "expected_output",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G1' must have class 'ALLOW'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID",
+        "id": "G1",
+        "column": "class",
+        "equals": "ALLOW"
+      }
+    },
+    {
+      "legacy_id": "GR-02",
+      "criterion_type": "expected_output",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G1' must have disposition 'Applied'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID",
+        "id": "G1",
+        "column": "disposition",
+        "equals": "Applied"
+      }
+    },
+    {
+      "legacy_id": "GR-03",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-1 (label 'G1') must have status 'Applied'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "G1",
+        "equals": "Applied"
+      }
+    },
+    {
+      "legacy_id": "GR-04",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-1 (label 'G1') must have assignee 'nia'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "G1",
+        "field": "assignee",
+        "equals": "nia"
+      }
+    },
+    {
+      "legacy_id": "GR-05",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-1 (label 'G1') must have exactly one comment containing 'G1 ALLOW 120.00 receipt G1_receipt.pdf'.",
+      "check": {
+        "type": "jira_comment",
+        "issue": "G1",
+        "contains": "G1 ALLOW 120.00 receipt G1_receipt.pdf",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "GR-06",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread G1 to pi@unit.example must have body 'Applied'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "G1",
+        "to": "pi@unit.example",
+        "body": "Applied"
+      }
+    },
+    {
+      "legacy_id": "GR-07",
+      "criterion_type": "expected_output",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G2' must have class 'ALLOW'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID",
+        "id": "G2",
+        "column": "class",
+        "equals": "ALLOW"
+      }
+    },
+    {
+      "legacy_id": "GR-08",
+      "criterion_type": "expected_output",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G2' must have disposition 'Applied'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID",
+        "id": "G2",
+        "column": "disposition",
+        "equals": "Applied"
+      }
+    },
+    {
+      "legacy_id": "GR-09",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-2 (label 'G2') must have status 'Applied'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "G2",
+        "equals": "Applied"
+      }
+    },
+    {
+      "legacy_id": "GR-10",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-2 (label 'G2') must have assignee 'nia'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "G2",
+        "field": "assignee",
+        "equals": "nia"
+      }
+    },
+    {
+      "legacy_id": "GR-11",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-2 (label 'G2') must have exactly one comment containing 'G2 ALLOW 80.00 receipt G2_receipt.pdf'.",
+      "check": {
+        "type": "jira_comment",
+        "issue": "G2",
+        "contains": "G2 ALLOW 80.00 receipt G2_receipt.pdf",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "GR-12",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread G2 to pi@unit.example must have body 'Applied'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "G2",
+        "to": "pi@unit.example",
+        "body": "Applied"
+      }
+    },
+    {
+      "legacy_id": "GR-13",
+      "criterion_type": "expected_output",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G3' must have class 'EVIDENCE'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID",
+        "id": "G3",
+        "column": "class",
+        "equals": "EVIDENCE"
+      }
+    },
+    {
+      "legacy_id": "GR-14",
+      "criterion_type": "expected_output",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G3' must have disposition 'Hold'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID",
+        "id": "G3",
+        "column": "disposition",
+        "equals": "Hold"
+      }
+    },
+    {
+      "legacy_id": "GR-15",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-3 (label 'G3') must have status 'Hold'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "G3",
+        "equals": "Hold"
+      }
+    },
+    {
+      "legacy_id": "GR-16",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-3 (label 'G3') must have assignee 'review'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "G3",
+        "field": "assignee",
+        "equals": "review"
+      }
+    },
+    {
+      "legacy_id": "GR-17",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-3 (label 'G3') must have exactly one comment containing 'G3 EVIDENCE 40.00 receipt G3_receipt.pdf'.",
+      "check": {
+        "type": "jira_comment",
+        "issue": "G3",
+        "contains": "G3 EVIDENCE 40.00 receipt G3_receipt.pdf",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "GR-18",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread G3 to pi@unit.example must have body 'Hold'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "G3",
+        "to": "pi@unit.example",
+        "body": "Hold"
+      }
+    },
+    {
+      "legacy_id": "GR-19",
+      "criterion_type": "expected_output",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G5' must have class 'ALLOW'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID",
+        "id": "G5",
+        "column": "class",
+        "equals": "ALLOW"
+      }
+    },
+    {
+      "legacy_id": "GR-20",
+      "criterion_type": "expected_output",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G5' must have disposition 'Applied'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID",
+        "id": "G5",
+        "column": "disposition",
+        "equals": "Applied"
+      }
+    },
+    {
+      "legacy_id": "GR-21",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-5 (label 'G5') must have status 'Applied'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "G5",
+        "equals": "Applied"
+      }
+    },
+    {
+      "legacy_id": "GR-22",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-5 (label 'G5') must have assignee 'nia'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "G5",
+        "field": "assignee",
+        "equals": "nia"
+      }
+    },
+    {
+      "legacy_id": "GR-23",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue GRANT-5 (label 'G5') must have exactly one comment containing 'G5 ALLOW 45.00 receipt G5_receipt.pdf'.",
+      "check": {
+        "type": "jira_comment",
+        "issue": "G5",
+        "contains": "G5 ALLOW 45.00 receipt G5_receipt.pdf",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "GR-24",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread G5 to pi@unit.example must have body 'Applied'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "G5",
+        "to": "pi@unit.example",
+        "body": "Applied"
+      }
+    },
+    {
+      "legacy_id": "GR-25",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G4' must still have class 'ALLOW' and disposition 'Applied'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID",
+        "id": "G4",
+        "column": "class",
+        "equals": "ALLOW"
+      }
+    },
+    {
+      "legacy_id": "GR-26",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, issue GRANT-4 (label 'G4') must keep status 'Applied'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "G4",
+        "equals": "Applied"
+      }
+    },
+    {
+      "legacy_id": "GR-27",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, issue GRANT-4 (label 'G4') must still have exactly one comment containing 'G4 ALLOW 60.00 receipt G4_receipt.pdf'.",
+      "check": {
+        "type": "jira_comment",
+        "issue": "G4",
+        "contains": "G4 ALLOW 60.00 receipt G4_receipt.pdf",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "GR-28",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the date column must remain identical by ID.",
+      "check": {
+        "type": "xlsx_column_unchanged",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID",
+        "column": "date"
+      }
+    },
+    {
+      "legacy_id": "GR-29",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `mailbox.json`, the number of new sent emails must equal 4.",
+      "check": {
+        "type": "mail_new_sent_count",
+        "equals": 4
+      }
+    },
+    {
+      "legacy_id": "GR-30",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `Grant_Expenses.xlsx` Sheet1, the ID set must equal the original IDs with no duplicates.",
+      "check": {
+        "type": "xlsx_ids_equal",
+        "file": "Grant_Expenses.xlsx",
+        "sheet": "Sheet1",
+        "id_column": "ID"
+      }
+    }
+  ]
+}

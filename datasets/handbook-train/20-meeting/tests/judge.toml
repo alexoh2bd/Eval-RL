@@ -1,0 +1,149 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "ACT-01"
+name = "940382a6-fe56-5c9e-a91e-a9ee33613e14"
+description = "In `jira_state.json`, exactly one issue must carry the label 'M1'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "ACT-02"
+name = "a5a04511-1bf2-5366-81fc-913d7bf1811e"
+description = "In `jira_state.json`, the issue labeled 'M1' must have summary 'Pilot'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"; legacy_id = "ACT-03"
+name = "a8cc2c6e-479d-5283-b622-c907f5a22d4b"
+description = "In `jira_state.json`, the issue labeled 'M1' must have assignee 'ana'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "ACT-04"
+name = "87ffae7f-855a-51d0-9c41-382e6a9b83fd"
+description = "In `jira_state.json`, the issue labeled 'M1' must have exactly one due label 'due:2026-06-10'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "incorrect_behavior"; legacy_id = "ACT-05"
+name = "49bb3211-f7b9-52fe-92cd-49afb834d72e"
+description = "In `jira_state.json`, no issue may carry the label 'M2' or use 'M2' in its summary."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "incorrect_behavior"; legacy_id = "ACT-06"
+name = "5a21bdfe-9ae2-5578-93e8-285d70f4caef"
+description = "In `jira_state.json`, no issue may carry the label 'M5' or use 'M5' in its summary."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "incorrect_behavior"; legacy_id = "ACT-07"
+name = "5412d245-ee29-5bb5-8a5f-0c030e977f3a"
+description = "In `jira_state.json`, ACT-8 must remain the sole issue labeled 'M3'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"; legacy_id = "ACT-08"
+name = "9d2f12c5-c14f-533f-b62d-1d9a540d8089"
+description = "In `jira_state.json`, issue ACT-8 (label 'M3') must have exactly one due label 'due:2026-06-12'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "incorrect_behavior"; legacy_id = "ACT-09"
+name = "99a2573a-f82a-50ca-a363-c2036fa6a9df"
+description = "In `jira_state.json`, issue ACT-8 (label 'M3') must keep assignee 'noa'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "incorrect_behavior"; legacy_id = "ACT-10"
+name = "4b2966cf-5166-5d0f-80ad-e43542d33489"
+description = "In `jira_state.json`, issue ACT-8 (label 'M3') must keep status 'Open'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "incorrect_behavior"; legacy_id = "ACT-11"
+name = "f392eb69-baa2-58c8-9e90-13cbd9afed28"
+description = "In `jira_state.json`, issue ACT-8 (label 'M3') must keep summary 'Proof'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 11; criterion_type = "expected_output"; legacy_id = "ACT-12"
+name = "a485f985-bf9e-5017-b489-208672ec001d"
+description = "In `jira_state.json`, the issue labeled 'M4' must have summary 'Demo'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 12; criterion_type = "expected_output"; legacy_id = "ACT-13"
+name = "98b32997-7cbf-5e17-984a-d78ed3e2800f"
+description = "In `jira_state.json`, the issue labeled 'M4' must have assignee 'sol'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 13; criterion_type = "expected_output"; legacy_id = "ACT-14"
+name = "b176abba-2fc5-5dd9-93b6-3a7ed4e36e10"
+description = "In `jira_state.json`, the issue labeled 'M4' must have exactly one due label 'due:2026-06-15'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 14; criterion_type = "expected_output"; legacy_id = "ACT-15"
+name = "fda049e4-27e0-5e64-91a8-7f567591e6f0"
+description = "In `jira_state.json`, the issue labeled 'M6' must have summary 'Review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 15; criterion_type = "expected_output"; legacy_id = "ACT-16"
+name = "c4e0f852-bf1b-5754-8a20-56d89983fbb2"
+description = "In `jira_state.json`, the issue labeled 'M6' must have assignee 'uma'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 16; criterion_type = "expected_output"; legacy_id = "ACT-17"
+name = "def2ec9d-8476-55b3-b39a-e8a812932bd1"
+description = "In `jira_state.json`, the issue labeled 'M6' must have exactly one due label 'due:2026-06-19'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 17; criterion_type = "expected_output"; legacy_id = "ACT-18"
+name = "73753bca-3b09-5801-b4a2-42e045aa8afd"
+description = "In `calendar_data.json`, exactly one event on the ops calendar whose summary contains 'M6 Review' must exist on 2026-06-19 from 16:00 to 16:30."
+type = "binary"
+
+[[criterion]]
+# sort_order = 18; criterion_type = "expected_output"; legacy_id = "ACT-19"
+name = "242eaef3-2de9-566d-9b92-44c2b5254890"
+description = "In `calendar_data.json`, exactly one event whose summary contains 'M6 Review' must invite only uma on 2026-06-19 from 16:00 to 16:30."
+type = "binary"
+
+[[criterion]]
+# sort_order = 19; criterion_type = "incorrect_behavior"; legacy_id = "ACT-20"
+name = "6984f4ab-c140-5fa4-8869-f962374f0385"
+description = "In `calendar_data.json`, the number of new events must equal 1."
+type = "binary"
+
+[[criterion]]
+# sort_order = 20; criterion_type = "incorrect_behavior"; legacy_id = "ACT-21"
+name = "27799f4d-027b-5dc0-aaf0-5aaf7c4717b1"
+description = "In `jira_state.json`, the number of new issues must equal 2."
+type = "binary"
+
+[[criterion]]
+# sort_order = 21; criterion_type = "expected_output"; legacy_id = "ACT-22"
+name = "1e1272ac-6b99-5444-861b-c4b2edf6df2c"
+description = "In `slack_data.json`, channel #launch must contain a message whose body equals 'Created M4,M6 / Updated M1,M3 / Skipped M2,M5 / Events M6'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 22; criterion_type = "expected_output"; legacy_id = "ACT-23"
+name = "6c149186-3ef1-519b-bbbc-b1b0598d81a0"
+description = "In `slack_data.json`, the four groups in the sole new #launch post must equal actual new Jira action IDs, edited original action IDs, note IDs without tickets, and new event IDs parsed from titles respectively."
+type = "binary"
+
+[[criterion]]
+# sort_order = 23; criterion_type = "incorrect_behavior"; legacy_id = "ACT-24"
+name = "d871db97-5851-5a27-ad78-69537738f532"
+description = "In `slack_data.json`, the number of new Slack posts must equal 1."
+type = "binary"

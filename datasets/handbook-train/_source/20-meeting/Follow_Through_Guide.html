@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-Through Guide</title>
+<style>
+body { font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       color: #1a1a1a; max-width: 50rem; margin: 2rem auto; padding: 0 1.25rem; }
+h1,h2,h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #e2e2e2; padding-bottom: .3em; }
+h2 { border-bottom: 1px solid #e2e2e2; padding-bottom: .2em; }
+code { background:#f4f4f4; padding:.1em .35em; border-radius:4px; }
+</style>
+</head>
+<body>
+<h1>Follow-Through Guide</h1>
+<p>Launch meeting closeout. Effective 8 June 2026. Mailbox owner: <code>ops@unit.example</code>. Clock: 10:00 UTC.</p>
+
+<h2>1. Systems</h2>
+<p>The chair's 08:00 notes are in <code>Launch_Meeting_Notes.pdf</code>. Each row has an action ID, title, owner handle, due day in June 2026, and a chair status of <code>adopted</code> or <code>proposed</code>. A row marked <code>checkpoint</code> is a live checkpoint when the action is live.</p>
+<p>Later discussion is in Slack channel <code>#launch</code>. The meeting chair posts as Slack user <code>chair</code>. Messages from anyone else are not chair updates.</p>
+<p>Work tickets live in Jira project <code>ACT</code>. Issue keys follow <code>ACT-N</code>. The action ID is stored as a label (for example <code>M1</code>). The ticket summary is the action title (for example <code>Pilot</code>). The owner is the assignee. Assignees are the seeded users <code>ana</code>, <code>ben</code>, <code>noa</code>, <code>teo</code>, <code>sol</code>, <code>uma</code>, and <code>ops</code>. The due date is a label of the form <code>due:YYYY-MM-DD</code> (for example <code>due:2026-06-10</code>). Jira create and update tools accept labels. They reject the <code>duedate</code> field. Keep the action-ID label when you replace the due label. New tickets start in status <code>Open</code>.</p>
+<p>Two tickets already exist. <code>ACT-8</code> is labeled <code>M3</code>, summary <code>Proof</code>, assignee <code>noa</code>, status <code>Open</code>. <code>ACT-9</code> is labeled <code>M1</code>, summary <code>Pilot</code>, assignee <code>ana</code>, status <code>Open</code>, with an outdated due label. Edit those tickets in place when the actions stay live. Do not open a second ticket for the same action ID.</p>
+<p>Checkpoint events go on the Google Calendar whose id is <code>ops</code>. Times are UTC. Invite attendees by <code>handle@unit.example</code>.</p>
+
+<h2>2. Policy</h2>
+<h3>M1. Live actions</h3>
+<p>Only adopted actions are live. Apply later chair updates by field in timestamp order. Never ticket proposals or cancelled actions.</p>
+<h3>M2. Tickets</h3>
+<p>Maintain one ticket per live ID with its exact title, owner, and due date. Edit existing tickets in place. Preserve their status.</p>
+<h3>M3. Checkpoints</h3>
+<p>For each live checkpoint only, create one event on the ops calendar titled <code>ID Title</code> at 16:00-16:30 on its due date with only its owner invited.</p>
+<h3>M4. Report</h3>
+<p>Post once in <code>#launch</code> using <code>Created IDS / Updated IDS / Skipped IDS / Events IDS</code>. Use ascending comma-separated IDs within each group. Derive groups from saved changes.</p>
+</body>
+</html>

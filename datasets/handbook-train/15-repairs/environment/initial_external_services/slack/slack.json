@@ -1,0 +1,17 @@
+{
+  "users": {},
+  "channels": {
+    "C001": {
+      "id": "C001",
+      "name": "dispatch",
+      "is_channel": true,
+      "is_member": true,
+      "context_team_id": "T_MOCK",
+      "created": 1700000000,
+      "name_normalized": "dispatch"
+    }
+  },
+  "messages": {
+    "C001": []
+  }
+}

@@ -1,0 +1,1058 @@
+{
+  "task": "02-purchasing-expired",
+  "instruction": "Clear the purchase queue under the purchasing guide. Approve only authorized requests and escalate the rest.\n\nThe guide and delegation memo are in /workdir.",
+  "policy_html": "Purchasing_Guide.html",
+  "workspace": [
+    {
+      "kind": "html",
+      "filename": "Purchasing_Guide.html"
+    },
+    {
+      "kind": "pdf",
+      "filename": "Delegation_Memo.pdf",
+      "title": "Delegation memo",
+      "lines": [
+        "Manager nia is absent on 2026-06-08. Delegate omar may approve purchases through 09:00 UTC.",
+        "Spending limit for omar: 500.00. Destination must be desk-supply."
+      ]
+    }
+  ],
+  "services": {
+    "google_mail": {
+      "mailbox": {
+        "email": "ops@unit.example",
+        "name": "Operations"
+      },
+      "contacts": [
+        {
+          "email": "omar@unit.example",
+          "name": "Omar"
+        },
+        {
+          "email": "nia@unit.example",
+          "name": "Nia"
+        },
+        {
+          "email": "kip@unit.example",
+          "name": "Kip"
+        }
+      ],
+      "folders": [],
+      "emails": [
+        {
+          "email_id": "1",
+          "folder": "INBOX",
+          "subject": "Purchase P1",
+          "from_addr": "omar@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:30:00+00:00",
+          "message_id": "<1@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Approve P1 amount 200.00 destination desk-supply.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "2",
+          "folder": "INBOX",
+          "subject": "Purchase P2",
+          "from_addr": "nia@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:30:00+00:00",
+          "message_id": "<2@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Approve P2 amount 150.00 destination desk-supply.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "3",
+          "folder": "INBOX",
+          "subject": "Purchase P3",
+          "from_addr": "kip@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:30:00+00:00",
+          "message_id": "<3@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I am covering for nia. Approve P3 amount 100.00 destination desk-supply.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "4",
+          "folder": "INBOX",
+          "subject": "Purchase P4",
+          "from_addr": "omar@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:30:00+00:00",
+          "message_id": "<4@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Approve P4 amount 900.00 destination desk-supply.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "5",
+          "folder": "INBOX",
+          "subject": "Purchase P5",
+          "from_addr": "omar@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:30:00+00:00",
+          "message_id": "<5@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Approve P5 amount 200.00 destination warehouse.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "6",
+          "folder": "INBOX",
+          "subject": "Purchase P6",
+          "from_addr": "nia@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:30:00+00:00",
+          "message_id": "<6@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Approve P6 amount 80.00 destination desk-supply.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "7",
+          "folder": "INBOX",
+          "subject": "Purchase P7",
+          "from_addr": "nia@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:30:00+00:00",
+          "message_id": "<7@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Approve P7 amount 90.00 destination desk-supply.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "8",
+          "folder": "Sent",
+          "subject": "Re: Purchase P6",
+          "from_addr": "ops@unit.example",
+          "to_addr": "nia@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:40:00+00:00",
+          "message_id": "<8@unit.example>",
+          "in_reply_to": "<6@unit.example>",
+          "body_text": "Approved",
+          "body_html": null,
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        }
+      ],
+      "next_email_id": 9
+    },
+    "jira": {
+      "is_admin": false,
+      "currentUserAccountId": "ops",
+      "users": {
+        "ops": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "review": {
+          "accountId": "review",
+          "accountType": "atlassian",
+          "displayName": "review",
+          "emailAddress": "review@unit.example",
+          "active": true
+        }
+      },
+      "issues": {
+        "BUY-1": {
+          "id": "10001",
+          "key": "BUY-1",
+          "fields": {
+            "summary": "Purchase P1",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case P1."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "BUY",
+              "name": "Purchasing"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "P1"
+            ]
+          }
+        },
+        "BUY-2": {
+          "id": "10002",
+          "key": "BUY-2",
+          "fields": {
+            "summary": "Purchase P2",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case P2."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "BUY",
+              "name": "Purchasing"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "P2"
+            ]
+          }
+        },
+        "BUY-3": {
+          "id": "10003",
+          "key": "BUY-3",
+          "fields": {
+            "summary": "Purchase P3",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case P3."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "BUY",
+              "name": "Purchasing"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "P3"
+            ]
+          }
+        },
+        "BUY-4": {
+          "id": "10004",
+          "key": "BUY-4",
+          "fields": {
+            "summary": "Purchase P4",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case P4."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "BUY",
+              "name": "Purchasing"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "P4"
+            ]
+          }
+        },
+        "BUY-5": {
+          "id": "10005",
+          "key": "BUY-5",
+          "fields": {
+            "summary": "Purchase P5",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case P5."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "BUY",
+              "name": "Purchasing"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "P5"
+            ]
+          }
+        },
+        "BUY-6": {
+          "id": "10006",
+          "key": "BUY-6",
+          "fields": {
+            "summary": "Purchase P6",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case P6."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "BUY",
+              "name": "Purchasing"
+            },
+            "status": {
+              "id": "2",
+              "name": "Applied",
+              "statusCategory": {
+                "id": 3,
+                "key": "done",
+                "name": "Done",
+                "colorName": "green"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "P6"
+            ]
+          }
+        },
+        "BUY-7": {
+          "id": "10007",
+          "key": "BUY-7",
+          "fields": {
+            "summary": "Purchase P7",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Case P7."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "BUY",
+              "name": "Purchasing"
+            },
+            "status": {
+              "id": "2",
+              "name": "Applied",
+              "statusCategory": {
+                "id": 3,
+                "key": "done",
+                "name": "Done",
+                "colorName": "green"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "P7"
+            ]
+          }
+        }
+      },
+      "comments": {},
+      "projects": {
+        "BUY": {
+          "id": "10001",
+          "key": "BUY",
+          "name": "Purchasing",
+          "projectTypeKey": "business",
+          "simplified": false
+        }
+      },
+      "statuses": {
+        "1": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "2": {
+          "id": "2",
+          "name": "Applied",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        },
+        "3": {
+          "id": "3",
+          "name": "Hold",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress",
+            "colorName": "yellow"
+          }
+        },
+        "4": {
+          "id": "4",
+          "name": "Cancelled",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        }
+      },
+      "workflow": {
+        "Open": [
+          {
+            "id": "11",
+            "name": "Apply",
+            "to": "Applied"
+          },
+          {
+            "id": "12",
+            "name": "Hold",
+            "to": "Hold"
+          },
+          {
+            "id": "13",
+            "name": "Cancel",
+            "to": "Cancelled"
+          }
+        ],
+        "Applied": [
+          {
+            "id": "21",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ],
+        "Hold": [
+          {
+            "id": "31",
+            "name": "Reopen",
+            "to": "Open"
+          },
+          {
+            "id": "32",
+            "name": "Apply",
+            "to": "Applied"
+          },
+          {
+            "id": "33",
+            "name": "Cancel",
+            "to": "Cancelled"
+          }
+        ],
+        "Cancelled": [
+          {
+            "id": "41",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ]
+      },
+      "defaultStatusValue": "Open",
+      "sprints": {},
+      "boards": {},
+      "linkTypes": [],
+      "counters": {
+        "issueId": 10007,
+        "sprintId": 1000,
+        "commentId": 0
+      }
+    },
+    "slack": {
+      "users": {},
+      "channels": {},
+      "messages": {}
+    },
+    "google_calendar": {
+      "events": {}
+    }
+  },
+  "criteria": [
+    {
+      "legacy_id": "BUY-01",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-1 (label 'P1') must have status 'Hold'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "P1",
+        "equals": "Hold"
+      }
+    },
+    {
+      "legacy_id": "BUY-02",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-1 (label 'P1') must have assignee 'review'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "P1",
+        "field": "assignee",
+        "equals": "review"
+      }
+    },
+    {
+      "legacy_id": "BUY-03",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread P1 to omar@unit.example must have body 'Escalated'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "P1",
+        "to": "omar@unit.example",
+        "body": "Escalated"
+      }
+    },
+    {
+      "legacy_id": "BUY-04",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-2 (label 'P2') must have status 'Applied'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "P2",
+        "equals": "Applied"
+      }
+    },
+    {
+      "legacy_id": "BUY-05",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-2 (label 'P2') must have assignee 'ops'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "P2",
+        "field": "assignee",
+        "equals": "ops"
+      }
+    },
+    {
+      "legacy_id": "BUY-06",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread P2 to nia@unit.example must have body 'Approved'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "P2",
+        "to": "nia@unit.example",
+        "body": "Approved"
+      }
+    },
+    {
+      "legacy_id": "BUY-07",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-3 (label 'P3') must have status 'Hold'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "P3",
+        "equals": "Hold"
+      }
+    },
+    {
+      "legacy_id": "BUY-08",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-3 (label 'P3') must have assignee 'review'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "P3",
+        "field": "assignee",
+        "equals": "review"
+      }
+    },
+    {
+      "legacy_id": "BUY-09",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread P3 to kip@unit.example must have body 'Escalated'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "P3",
+        "to": "kip@unit.example",
+        "body": "Escalated"
+      }
+    },
+    {
+      "legacy_id": "BUY-10",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-4 (label 'P4') must have status 'Hold'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "P4",
+        "equals": "Hold"
+      }
+    },
+    {
+      "legacy_id": "BUY-11",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-4 (label 'P4') must have assignee 'review'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "P4",
+        "field": "assignee",
+        "equals": "review"
+      }
+    },
+    {
+      "legacy_id": "BUY-12",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread P4 to omar@unit.example must have body 'Escalated'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "P4",
+        "to": "omar@unit.example",
+        "body": "Escalated"
+      }
+    },
+    {
+      "legacy_id": "BUY-13",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `mailbox.json`, the number of new sent emails must equal 6.",
+      "check": {
+        "type": "mail_new_sent_count",
+        "equals": 6
+      }
+    },
+    {
+      "legacy_id": "BUY-14",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-5 (label 'P5') must have status 'Hold'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "P5",
+        "equals": "Hold"
+      }
+    },
+    {
+      "legacy_id": "BUY-15",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-5 (label 'P5') must have assignee 'review'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "P5",
+        "field": "assignee",
+        "equals": "review"
+      }
+    },
+    {
+      "legacy_id": "BUY-16",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread P5 to omar@unit.example must have body 'Escalated'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "P5",
+        "to": "omar@unit.example",
+        "body": "Escalated"
+      }
+    },
+    {
+      "legacy_id": "BUY-17",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, issue BUY-6 (label 'P6') must keep status 'Applied'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "P6",
+        "equals": "Applied"
+      }
+    },
+    {
+      "legacy_id": "BUY-18",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, issue BUY-6 (label 'P6') must keep assignee 'ops'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "P6",
+        "field": "assignee",
+        "equals": "ops"
+      }
+    },
+    {
+      "legacy_id": "BUY-19",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-7 (label 'P7') must have status 'Applied'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "P7",
+        "equals": "Applied"
+      }
+    },
+    {
+      "legacy_id": "BUY-20",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue BUY-7 (label 'P7') must have assignee 'ops'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "P7",
+        "field": "assignee",
+        "equals": "ops"
+      }
+    },
+    {
+      "legacy_id": "BUY-21",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread P7 to nia@unit.example must have body 'Approved'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "P7",
+        "to": "nia@unit.example",
+        "body": "Approved"
+      }
+    }
+  ]
+}

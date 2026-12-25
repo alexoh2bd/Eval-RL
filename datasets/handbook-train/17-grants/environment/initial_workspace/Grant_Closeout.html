@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grant Closeout</title>
+<style>
+body { font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       color: #1a1a1a; max-width: 50rem; margin: 2rem auto; padding: 0 1.25rem; }
+h1,h2,h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #e2e2e2; padding-bottom: .3em; }
+h2 { border-bottom: 1px solid #e2e2e2; padding-bottom: .2em; }
+code { background:#f4f4f4; padding:.1em .35em; border-radius:4px; }
+</style>
+</head>
+<body>
+
+<h1>Grant Closeout</h1>
+<p>Research grant expenses. Effective 8 June 2026. Mailbox owner: <code>ops@unit.example</code>. Clock: 10:00 UTC. Funding period: 2026-04-01 through 2026-06-30 inclusive.</p>
+<h2>1. Systems</h2>
+<p>The ledger is <code>Grant_Expenses.xlsx</code>, sheet <code>Sheet1</code>, columns <code>ID</code>, <code>date</code>, <code>amount</code>, <code>class</code>, and <code>disposition</code>. Fill <code>class</code> and <code>disposition</code>. Do not change date or amount.</p>
+<p>Each case has a receipt PDF named <code>ID_receipt.pdf</code> and a Jira ticket in project <code>GRANT</code>. Keys are <code>GRANT-1</code> through <code>GRANT-5</code>. The case ID is the label. Allowed closing statuses are <code>Applied</code> and <code>Hold</code>.</p>
+<p>A completed case already has class, disposition, Jira status, and one evidence comment. Leave it unchanged. A partial case may already have ledger values; finish the missing Jira work without rewriting a correct ledger row.</p>
+<h2>2. Policy</h2>
+<h3>G1. Evidence</h3>
+<p>The receipt date and amount must match the ledger row. Hold mismatches with class <code>EVIDENCE</code>.</p>
+<h3>G2. Funding window</h3>
+<p>The purchase date must fall inside the funding period. Hold a date outside the window with class <code>WINDOW</code>. Evidence holds take priority over window holds.</p>
+<h3>G3. Disposition</h3>
+<p>A matching in-window purchase is class <code>ALLOW</code> and disposition <code>Applied</code>. Any hold uses disposition <code>Hold</code>.</p>
+<h3>G4. Follow-through</h3>
+<p>Write the ledger, set the Jira status, assign the ticket to <code>nia</code> on Applied and <code>review</code> on Hold, and add exactly one comment of the form <code>ID CLASS AMOUNT receipt ID_receipt.pdf</code>. Reply once to the PI thread with the disposition alone. A saved ledger with missing Jira follow-up is incomplete.</p>
+</body></html>

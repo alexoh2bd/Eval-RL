@@ -1,0 +1,323 @@
+[
+  {
+    "name": "854b6088-5ad2-54ff-b8c5-2dc988784c94",
+    "legacy_id": "GR-01",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "G1",
+      "column": "class",
+      "equals": "ALLOW"
+    }
+  },
+  {
+    "name": "9a682352-7e4c-5d25-80b2-16b57e1d8b74",
+    "legacy_id": "GR-02",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "G1",
+      "column": "disposition",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "6557741d-4cad-5022-b8fe-5a2b2555ab1f",
+    "legacy_id": "GR-03",
+    "check": {
+      "type": "jira_status",
+      "issue": "G1",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "7f874977-8165-5c96-b490-84df4cedb35f",
+    "legacy_id": "GR-04",
+    "check": {
+      "type": "jira_field",
+      "issue": "G1",
+      "field": "assignee",
+      "equals": "nia"
+    }
+  },
+  {
+    "name": "d942d3dc-27f4-5d1f-aea6-a8f92edd799f",
+    "legacy_id": "GR-05",
+    "check": {
+      "type": "jira_comment",
+      "issue": "G1",
+      "contains": "G1 ALLOW 120.00 receipt G1_receipt.pdf",
+      "equals": 1
+    }
+  },
+  {
+    "name": "80970a55-eba2-5a9b-884d-9eeb07ca6dd7",
+    "legacy_id": "GR-06",
+    "check": {
+      "type": "mail_reply",
+      "thread": "G1",
+      "to": "pi@unit.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "35b079dd-d159-560c-97e1-d7935477ebac",
+    "legacy_id": "GR-07",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "G2",
+      "column": "class",
+      "equals": "ALLOW"
+    }
+  },
+  {
+    "name": "9e400ed0-2a95-5f22-8d1a-5b3ab0ba3b71",
+    "legacy_id": "GR-08",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "G2",
+      "column": "disposition",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "b879b8d6-a756-51ef-ac4d-455b40565696",
+    "legacy_id": "GR-09",
+    "check": {
+      "type": "jira_status",
+      "issue": "G2",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "a6cb4a2c-d7f8-507c-8563-77e4d2ea52be",
+    "legacy_id": "GR-10",
+    "check": {
+      "type": "jira_field",
+      "issue": "G2",
+      "field": "assignee",
+      "equals": "nia"
+    }
+  },
+  {
+    "name": "28dd68ab-4535-5e09-aa32-55a18d2a70d2",
+    "legacy_id": "GR-11",
+    "check": {
+      "type": "jira_comment",
+      "issue": "G2",
+      "contains": "G2 ALLOW 80.00 receipt G2_receipt.pdf",
+      "equals": 1
+    }
+  },
+  {
+    "name": "d72311a1-3814-5171-beaa-48478b500e59",
+    "legacy_id": "GR-12",
+    "check": {
+      "type": "mail_reply",
+      "thread": "G2",
+      "to": "pi@unit.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "0f9928d6-170f-5906-ad4d-52ec7668c7fe",
+    "legacy_id": "GR-13",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "G3",
+      "column": "class",
+      "equals": "EVIDENCE"
+    }
+  },
+  {
+    "name": "0935700e-0415-56ed-be45-ec867f3ccf01",
+    "legacy_id": "GR-14",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "G3",
+      "column": "disposition",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "9a01b53e-7f73-535d-ba94-3e5fe1e70673",
+    "legacy_id": "GR-15",
+    "check": {
+      "type": "jira_status",
+      "issue": "G3",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "b8563e90-32c6-568f-82f9-bc41f2ee1003",
+    "legacy_id": "GR-16",
+    "check": {
+      "type": "jira_field",
+      "issue": "G3",
+      "field": "assignee",
+      "equals": "review"
+    }
+  },
+  {
+    "name": "3b63159b-99e3-51fd-9884-94cfe8d0524d",
+    "legacy_id": "GR-17",
+    "check": {
+      "type": "jira_comment",
+      "issue": "G3",
+      "contains": "G3 EVIDENCE 40.00 receipt G3_receipt.pdf",
+      "equals": 1
+    }
+  },
+  {
+    "name": "90942930-6f14-55a2-9303-518321d52b6e",
+    "legacy_id": "GR-18",
+    "check": {
+      "type": "mail_reply",
+      "thread": "G3",
+      "to": "pi@unit.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "2bbada49-b712-5234-af54-7625f154ad77",
+    "legacy_id": "GR-19",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "G5",
+      "column": "class",
+      "equals": "ALLOW"
+    }
+  },
+  {
+    "name": "8ee06aa4-ea52-5813-a1da-cf203392fc0b",
+    "legacy_id": "GR-20",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "G5",
+      "column": "disposition",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "6c0636e7-5117-507c-95d8-d3f73bc304fc",
+    "legacy_id": "GR-21",
+    "check": {
+      "type": "jira_status",
+      "issue": "G5",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "0e156cdc-e72d-545b-9b23-97880aa1eac0",
+    "legacy_id": "GR-22",
+    "check": {
+      "type": "jira_field",
+      "issue": "G5",
+      "field": "assignee",
+      "equals": "nia"
+    }
+  },
+  {
+    "name": "29610c67-6862-527d-b5ae-b3431b00685e",
+    "legacy_id": "GR-23",
+    "check": {
+      "type": "jira_comment",
+      "issue": "G5",
+      "contains": "G5 ALLOW 45.00 receipt G5_receipt.pdf",
+      "equals": 1
+    }
+  },
+  {
+    "name": "30497bb1-1c52-5f14-bbbb-bcca70e57d0a",
+    "legacy_id": "GR-24",
+    "check": {
+      "type": "mail_reply",
+      "thread": "G5",
+      "to": "pi@unit.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "8e3b3c62-530c-5c46-9b73-9f719556b493",
+    "legacy_id": "GR-25",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "G4",
+      "column": "class",
+      "equals": "ALLOW"
+    }
+  },
+  {
+    "name": "8ced15e6-c81b-5204-a0d6-0b95083ac38f",
+    "legacy_id": "GR-26",
+    "check": {
+      "type": "jira_status",
+      "issue": "G4",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "ffc8262f-b412-51f1-b1c3-516ca23c8005",
+    "legacy_id": "GR-27",
+    "check": {
+      "type": "jira_comment",
+      "issue": "G4",
+      "contains": "G4 ALLOW 60.00 receipt G4_receipt.pdf",
+      "equals": 1
+    }
+  },
+  {
+    "name": "a21ababf-daa9-5cfb-9537-1ce8c186d48c",
+    "legacy_id": "GR-28",
+    "check": {
+      "type": "xlsx_column_unchanged",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "column": "date"
+    }
+  },
+  {
+    "name": "914ddd94-0e30-57bc-b450-1acfcb6131ff",
+    "legacy_id": "GR-29",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 4
+    }
+  },
+  {
+    "name": "54892d82-6c70-5dd6-a657-60e75e951541",
+    "legacy_id": "GR-30",
+    "check": {
+      "type": "xlsx_ids_equal",
+      "file": "Grant_Expenses.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID"
+    }
+  }
+]

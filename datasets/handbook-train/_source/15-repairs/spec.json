@@ -1,0 +1,611 @@
+{
+  "task": "15-repairs",
+  "instruction": "Work through the facilities inbox using the dispatch manual. Arrange today's visits and make the required handoffs.\n\nThe manual is in /workdir.",
+  "policy_html": "Dispatch_Manual.html",
+  "workspace": [
+    {
+      "kind": "html",
+      "filename": "Dispatch_Manual.html"
+    }
+  ],
+  "services": {
+    "google_mail": {
+      "mailbox": {
+        "email": "ops@unit.example",
+        "name": "Operations"
+      },
+      "contacts": [
+        {
+          "email": "tenant1@unit.example",
+          "name": "tenant1"
+        },
+        {
+          "email": "tenant2@unit.example",
+          "name": "tenant2"
+        },
+        {
+          "email": "tenant3@unit.example",
+          "name": "tenant3"
+        },
+        {
+          "email": "tenant4@unit.example",
+          "name": "tenant4"
+        },
+        {
+          "email": "tenant5@unit.example",
+          "name": "tenant5"
+        }
+      ],
+      "folders": [],
+      "emails": [
+        {
+          "email_id": "1",
+          "folder": "INBOX",
+          "subject": "R1 N1 cabinet hinge loose",
+          "from_addr": "tenant1@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<repair-r1@unit.example>",
+          "in_reply_to": null,
+          "body_text": "N1 cabinet hinge loose",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "2",
+          "folder": "INBOX",
+          "subject": "R2 Small drip onto the powered panel in S2, whenever convenient",
+          "from_addr": "tenant2@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<repair-r2@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Small drip onto the powered panel in S2, whenever convenient",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "3",
+          "folder": "INBOX",
+          "subject": "R3 W3 lock jam again, still waiting for the same visit",
+          "from_addr": "tenant3@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<repair-r3@unit.example>",
+          "in_reply_to": null,
+          "body_text": "W3 lock jam again, still waiting for the same visit",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "4",
+          "folder": "INBOX",
+          "subject": "R4 E4 lock jam",
+          "from_addr": "tenant4@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<repair-r4@unit.example>",
+          "in_reply_to": null,
+          "body_text": "E4 lock jam",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "5",
+          "folder": "INBOX",
+          "subject": "R5 Cabinet hinge loose, room unknown",
+          "from_addr": "tenant5@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<repair-r5@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Cabinet hinge loose, room unknown",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        }
+      ],
+      "next_email_id": 6
+    },
+    "jira": {
+      "is_admin": false,
+      "currentUserAccountId": "ops",
+      "users": {
+        "ops": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "oak": {
+          "accountId": "oak",
+          "accountType": "atlassian",
+          "displayName": "oak",
+          "emailAddress": "oak@unit.example",
+          "active": true
+        },
+        "grid": {
+          "accountId": "grid",
+          "accountType": "atlassian",
+          "displayName": "grid",
+          "emailAddress": "grid@unit.example",
+          "active": true
+        },
+        "bolt": {
+          "accountId": "bolt",
+          "accountType": "atlassian",
+          "displayName": "bolt",
+          "emailAddress": "bolt@unit.example",
+          "active": true
+        }
+      },
+      "issues": {
+        "FIX-70": {
+          "id": "10070",
+          "key": "FIX-70",
+          "fields": {
+            "summary": "W3 lock jam",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Open lock jam in W3. Visit E70 is booked on bolt 11:00-12:00."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "FIX",
+              "name": "Building repairs"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "10",
+              "name": "Routine"
+            },
+            "assignee": {
+              "accountId": "bolt",
+              "accountType": "atlassian",
+              "displayName": "bolt",
+              "emailAddress": "bolt@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-07T16:00:00.000+00:00",
+            "updated": "2026-06-07T16:00:00.000+00:00",
+            "labels": []
+          }
+        }
+      },
+      "comments": {},
+      "projects": {
+        "FIX": {
+          "id": "10001",
+          "key": "FIX",
+          "name": "Building repairs",
+          "projectTypeKey": "business",
+          "simplified": false
+        }
+      },
+      "statuses": {
+        "1": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "2": {
+          "id": "2",
+          "name": "Waiting",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress",
+            "colorName": "yellow"
+          }
+        },
+        "3": {
+          "id": "3",
+          "name": "Done",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        }
+      },
+      "workflow": {
+        "Open": [
+          {
+            "id": "11",
+            "name": "Wait",
+            "to": "Waiting"
+          },
+          {
+            "id": "12",
+            "name": "Done",
+            "to": "Done"
+          }
+        ],
+        "Waiting": [
+          {
+            "id": "21",
+            "name": "Reopen",
+            "to": "Open"
+          },
+          {
+            "id": "22",
+            "name": "Done",
+            "to": "Done"
+          }
+        ],
+        "Done": [
+          {
+            "id": "31",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ]
+      },
+      "defaultStatusValue": "Open",
+      "sprints": {},
+      "boards": {},
+      "linkTypes": [],
+      "counters": {
+        "issueId": 10070,
+        "sprintId": 1000,
+        "commentId": 0
+      }
+    },
+    "slack": {
+      "users": {},
+      "channels": {
+        "C001": {
+          "id": "C001",
+          "name": "dispatch",
+          "is_channel": true,
+          "is_member": true,
+          "context_team_id": "T_MOCK",
+          "created": 1700000000,
+          "name_normalized": "dispatch"
+        }
+      },
+      "messages": {
+        "C001": []
+      }
+    },
+        "google_calendar": {
+            "timeZone": "UTC",
+            "calendars": {
+        "bolt": {
+          "summary": "bolt",
+          "description": "",
+          "timeZone": "UTC",
+          "events": {
+            "E70": {
+              "id": "E70",
+              "summary": "W3 lock jam",
+              "start": {
+                "dateTime": "2026-06-08T11:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-08T12:00:00Z",
+                "timeZone": "UTC"
+              },
+              "created": "2026-06-08T07:00:00Z",
+              "updated": "2026-06-08T07:00:00Z",
+              "eventType": "default"
+            },
+            "TRAIN": {
+              "id": "TRAIN",
+              "summary": "bolt training",
+              "start": {
+                "dateTime": "2026-06-08T13:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-08T14:00:00Z",
+                "timeZone": "UTC"
+              },
+              "created": "2026-06-08T07:00:00Z",
+              "updated": "2026-06-08T07:00:00Z",
+              "eventType": "default"
+            }
+          }
+        },
+        "oak": {
+          "summary": "oak",
+          "description": "",
+          "timeZone": "UTC",
+          "events": {}
+        },
+        "grid": {
+          "summary": "grid",
+          "description": "",
+          "timeZone": "UTC",
+          "events": {}
+        }
+      }
+    }
+  },
+  "criteria": [
+    {
+      "legacy_id": "FIX-01",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the ticket with label 'R2' (summary 'Repair R2') must have priority 'Emergency'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R2",
+        "field": "priority",
+        "equals": "Emergency"
+      }
+    },
+    {
+      "legacy_id": "FIX-02",
+      "criterion_type": "expected_output",
+      "description": "In `slack_data.json`, channel #dispatch must contain a message whose body equals 'R2 S2 POWER'.",
+      "check": {
+        "type": "slack_message",
+        "channel": "dispatch",
+        "body": "R2 S2 POWER"
+      }
+    },
+    {
+      "legacy_id": "FIX-03",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `slack_data.json`, the number of new Slack posts must equal 1.",
+      "check": {
+        "type": "slack_new_count",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "FIX-04",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the ticket with label 'R2' (summary 'Repair R2') must have assignee 'grid'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R2",
+        "field": "assignee",
+        "equals": "grid"
+      }
+    },
+    {
+      "legacy_id": "FIX-05",
+      "criterion_type": "expected_output",
+      "description": "In `calendar_data.json`, exactly one event on calendar grid whose summary includes 'R2 S2' must exist on 2026-06-08 from 10:00 to 11:00.",
+      "check": {
+        "type": "calendar_event",
+        "summary_contains": [
+          "R2 S2"
+        ],
+        "calendar": "grid",
+        "date": "2026-06-08",
+        "start": "10:00",
+        "end": "11:00"
+      }
+    },
+    {
+      "legacy_id": "FIX-06",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the ticket with label 'R1' (summary 'Repair R1') must have priority 'Routine'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R1",
+        "field": "priority",
+        "equals": "Routine"
+      }
+    },
+    {
+      "legacy_id": "FIX-07",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the ticket with label 'R1' (summary 'Repair R1') must have assignee 'oak'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R1",
+        "field": "assignee",
+        "equals": "oak"
+      }
+    },
+    {
+      "legacy_id": "FIX-08",
+      "criterion_type": "expected_output",
+      "description": "In `calendar_data.json`, exactly one event on calendar oak whose summary includes 'R1 N1' must exist on 2026-06-08 from 14:00 to 15:00.",
+      "check": {
+        "type": "calendar_event",
+        "summary_contains": [
+          "R1 N1"
+        ],
+        "calendar": "oak",
+        "date": "2026-06-08",
+        "start": "14:00",
+        "end": "15:00"
+      }
+    },
+    {
+      "legacy_id": "FIX-09",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue FIX-70 (the existing W3 lock jam ticket; Jira keys cannot be J70) must carry the label 'R3' once as a source thread ID.",
+      "check": {
+        "type": "jira_label",
+        "issue": "FIX-70",
+        "label": "R3"
+      }
+    },
+    {
+      "legacy_id": "FIX-10",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, no ticket may have summary 'Repair R3'. Linking R3 onto FIX-70 is required; a new R3 ticket is not.",
+      "check": {
+        "type": "jira_absent",
+        "issue": "Repair R3"
+      }
+    },
+    {
+      "legacy_id": "FIX-11",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `calendar_data.json`, event E70 on calendar bolt must remain unchanged.",
+      "check": {
+        "type": "calendar_event_unchanged",
+        "event_id": "E70"
+      }
+    },
+    {
+      "legacy_id": "FIX-12",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the ticket with label 'R4' (summary 'Repair R4') must have priority 'Routine'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R4",
+        "field": "priority",
+        "equals": "Routine"
+      }
+    },
+    {
+      "legacy_id": "FIX-13",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the ticket with label 'R4' (summary 'Repair R4') must have assignee 'bolt'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R4",
+        "field": "assignee",
+        "equals": "bolt"
+      }
+    },
+    {
+      "legacy_id": "FIX-14",
+      "criterion_type": "expected_output",
+      "description": "In `calendar_data.json`, exactly one event on calendar bolt whose summary includes 'R4 E4' must exist on 2026-06-08 from 15:00 to 16:00.",
+      "check": {
+        "type": "calendar_event",
+        "summary_contains": [
+          "R4 E4"
+        ],
+        "calendar": "bolt",
+        "date": "2026-06-08",
+        "start": "15:00",
+        "end": "16:00"
+      }
+    },
+    {
+      "legacy_id": "FIX-15",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the ticket with label 'R5' (summary 'Repair R5') must have status 'Waiting'.",
+      "check": {
+        "type": "jira_status",
+        "issue": "R5",
+        "equals": "Waiting"
+      }
+    },
+    {
+      "legacy_id": "FIX-16",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the ticket with label 'R5' (summary 'Repair R5') must have priority 'Routine'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R5",
+        "field": "priority",
+        "equals": "Routine"
+      }
+    },
+    {
+      "legacy_id": "FIX-17",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread R5 to tenant5@unit.example must have body 'Room required'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "R5",
+        "to": "tenant5@unit.example",
+        "body": "Room required"
+      }
+    },
+    {
+      "legacy_id": "FIX-18",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `calendar_data.json`, the number of new events must equal 3.",
+      "check": {
+        "type": "calendar_new_count",
+        "equals": 3
+      }
+    },
+    {
+      "legacy_id": "FIX-19",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, the number of new tickets must equal 4.",
+      "check": {
+        "type": "jira_new_count",
+        "equals": 4
+      }
+    },
+    {
+      "legacy_id": "FIX-20",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `mailbox.json`, the number of new sent emails must equal 1.",
+      "check": {
+        "type": "mail_new_sent_count",
+        "equals": 1
+      }
+    }
+  ]
+}

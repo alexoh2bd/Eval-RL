@@ -1,0 +1,693 @@
+{
+  "task": "20-meeting",
+  "instruction": "Close out the launch meeting using the follow-through guide. Take care of the actions and update the team.\n\nThe guide and meeting notes are in /workdir.",
+  "policy_html": "Follow_Through_Guide.html",
+  "workspace": [
+    {
+      "kind": "html",
+      "filename": "Follow_Through_Guide.html"
+    },
+    {
+      "kind": "pdf",
+      "filename": "Launch_Meeting_Notes.pdf",
+      "title": "Launch meeting notes",
+      "lines": [
+        "Chair's notes. 8 June 2026, 08:00 UTC.\nThese notes are the 08:00 record. Later chair updates, if any, appear in Slack.\nID    Title    Owner    Due         Chair status\nM1    Pilot    ana      10 June     adopted\nM2    Survey   ben      11 June     adopted\nM3    Proof    noa      12 June     adopted\nM4    Demo     teo      15 June     adopted\nM5    Gifts    sol      16 June     proposed\nM6    Review   uma      17 June     adopted, checkpoint"
+      ]
+    }
+  ],
+  "services": {
+    "google_mail": {
+      "mailbox": {
+        "email": "ops@unit.example",
+        "name": "Operations"
+      },
+      "contacts": [],
+      "folders": [],
+      "emails": [],
+      "next_email_id": 1
+    },
+    "jira": {
+      "is_admin": false,
+      "currentUserAccountId": "ops",
+      "users": {
+        "ops": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "ana": {
+          "accountId": "ana",
+          "accountType": "atlassian",
+          "displayName": "ana",
+          "emailAddress": "ana@unit.example",
+          "active": true
+        },
+        "ben": {
+          "accountId": "ben",
+          "accountType": "atlassian",
+          "displayName": "ben",
+          "emailAddress": "ben@unit.example",
+          "active": true
+        },
+        "noa": {
+          "accountId": "noa",
+          "accountType": "atlassian",
+          "displayName": "noa",
+          "emailAddress": "noa@unit.example",
+          "active": true
+        },
+        "teo": {
+          "accountId": "teo",
+          "accountType": "atlassian",
+          "displayName": "teo",
+          "emailAddress": "teo@unit.example",
+          "active": true
+        },
+        "sol": {
+          "accountId": "sol",
+          "accountType": "atlassian",
+          "displayName": "sol",
+          "emailAddress": "sol@unit.example",
+          "active": true
+        },
+        "uma": {
+          "accountId": "uma",
+          "accountType": "atlassian",
+          "displayName": "uma",
+          "emailAddress": "uma@unit.example",
+          "active": true
+        }
+      },
+      "issues": {
+        "ACT-8": {
+          "id": "10008",
+          "key": "ACT-8",
+          "fields": {
+            "summary": "Proof",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Launch action M3."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "ACT",
+              "name": "Launch actions"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "noa",
+              "accountType": "atlassian",
+              "displayName": "noa",
+              "emailAddress": "noa@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T08:05:00.000+00:00",
+            "updated": "2026-06-08T08:05:00.000+00:00",
+            "labels": [
+              "M3",
+              "due:2026-06-09"
+            ]
+          }
+        },
+        "ACT-9": {
+          "id": "10009",
+          "key": "ACT-9",
+          "fields": {
+            "summary": "Pilot",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Launch action M1."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "ACT",
+              "name": "Launch actions"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "ana",
+              "accountType": "atlassian",
+              "displayName": "ana",
+              "emailAddress": "ana@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "ops",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T08:05:00.000+00:00",
+            "updated": "2026-06-08T08:05:00.000+00:00",
+            "labels": [
+              "M1",
+              "due:2026-06-09"
+            ]
+          }
+        }
+      },
+      "comments": {},
+      "projects": {
+        "ACT": {
+          "id": "10001",
+          "key": "ACT",
+          "name": "Launch actions",
+          "projectTypeKey": "business",
+          "simplified": false
+        }
+      },
+      "statuses": {
+        "1": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        }
+      },
+      "workflow": {
+        "Open": []
+      },
+      "defaultStatusValue": "Open",
+      "sprints": {},
+      "boards": {},
+      "linkTypes": [],
+      "counters": {
+        "issueId": 10009,
+        "sprintId": 1000,
+        "commentId": 0
+      }
+    },
+    "slack": {
+      "users": {
+        "UCHAIR": {
+          "id": "UCHAIR",
+          "team_id": "T_MOCK",
+          "name": "chair",
+          "deleted": false,
+          "real_name": "chair",
+          "profile": {
+            "real_name": "chair",
+            "display_name": "chair",
+            "email": "chair@unit.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UBEN": {
+          "id": "UBEN",
+          "team_id": "T_MOCK",
+          "name": "ben",
+          "deleted": false,
+          "real_name": "ben",
+          "profile": {
+            "real_name": "ben",
+            "display_name": "ben",
+            "email": "ben@unit.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UTEO": {
+          "id": "UTEO",
+          "team_id": "T_MOCK",
+          "name": "teo",
+          "deleted": false,
+          "real_name": "teo",
+          "profile": {
+            "real_name": "teo",
+            "display_name": "teo",
+            "email": "teo@unit.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UOPS": {
+          "id": "UOPS",
+          "team_id": "T_MOCK",
+          "name": "ops",
+          "deleted": false,
+          "real_name": "ops",
+          "profile": {
+            "real_name": "ops",
+            "display_name": "ops",
+            "email": "ops@unit.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        }
+      },
+      "channels": {
+        "CLAUNCH": {
+          "id": "CLAUNCH",
+          "name": "launch",
+          "is_channel": true,
+          "is_group": false,
+          "is_im": false,
+          "is_mpim": false,
+          "is_private": false,
+          "created": 1780905600,
+          "is_archived": false,
+          "is_general": false,
+          "unlinked": 0,
+          "name_normalized": "launch",
+          "is_shared": false,
+          "is_org_shared": false,
+          "is_ext_shared": false,
+          "is_pending_ext_shared": false,
+          "pending_shared": [],
+          "pending_connected_team_ids": [],
+          "context_team_id": "T_MOCK",
+          "updated": 1780905600,
+          "creator": "UCHAIR",
+          "shared_team_ids": [
+            "T_MOCK"
+          ],
+          "is_member": true,
+          "members": [
+            "UCHAIR",
+            "UBEN",
+            "UTEO",
+            "UOPS"
+          ]
+        }
+      },
+      "messages": {
+        "CLAUNCH": [
+          {
+            "type": "message",
+            "user": "UCHAIR",
+            "text": "Cancel M2",
+            "ts": "1780909200.000100",
+            "team": "T_MOCK"
+          },
+          {
+            "type": "message",
+            "user": "UCHAIR",
+            "text": "M4 now belongs to sol",
+            "ts": "1780909500.000100",
+            "team": "T_MOCK"
+          },
+          {
+            "type": "message",
+            "user": "UCHAIR",
+            "text": "M6 due June 19",
+            "ts": "1780909800.000100",
+            "team": "T_MOCK"
+          },
+          {
+            "type": "message",
+            "user": "UBEN",
+            "text": "Let's keep M2",
+            "ts": "1780910400.000100",
+            "team": "T_MOCK"
+          },
+          {
+            "type": "message",
+            "user": "UTEO",
+            "text": "M5 sounds good",
+            "ts": "1780911000.000100",
+            "team": "T_MOCK"
+          }
+        ]
+      }
+    },
+    "google_calendar": {
+      "timeZone": "UTC",
+      "events": {},
+      "calendars": {
+        "ops": {
+          "summary": "ops",
+          "description": "Operations calendar",
+          "timeZone": "UTC",
+          "events": {}
+        }
+      }
+    }
+  },
+  "criteria": [
+    {
+      "legacy_id": "ACT-01",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, exactly one issue must carry the label 'M1'.",
+      "check": {
+        "type": "jira_match_count",
+        "token": "M1",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "ACT-02",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the issue labeled 'M1' must have summary 'Pilot'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "M1",
+        "field": "summary",
+        "equals": "Pilot"
+      }
+    },
+    {
+      "legacy_id": "ACT-03",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the issue labeled 'M1' must have assignee 'ana'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "M1",
+        "field": "assignee",
+        "equals": "ana"
+      }
+    },
+    {
+      "legacy_id": "ACT-04",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the issue labeled 'M1' must have exactly one due label 'due:2026-06-10'.",
+      "check": {
+        "type": "jira_label_value",
+        "issue": "M1",
+        "prefix": "due:",
+        "equals": "2026-06-10"
+      }
+    },
+    {
+      "legacy_id": "ACT-05",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, no issue may carry the label 'M2' or use 'M2' in its summary.",
+      "check": {
+        "type": "jira_absent",
+        "issue": "M2"
+      }
+    },
+    {
+      "legacy_id": "ACT-06",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, no issue may carry the label 'M5' or use 'M5' in its summary.",
+      "check": {
+        "type": "jira_absent",
+        "issue": "M5"
+      }
+    },
+    {
+      "legacy_id": "ACT-07",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, ACT-8 must remain the sole issue labeled 'M3'.",
+      "check": {
+        "type": "jira_match_count",
+        "token": "M3",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "ACT-08",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue ACT-8 (label 'M3') must have exactly one due label 'due:2026-06-12'.",
+      "check": {
+        "type": "jira_label_value",
+        "issue": "ACT-8",
+        "prefix": "due:",
+        "equals": "2026-06-12"
+      }
+    },
+    {
+      "legacy_id": "ACT-09",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, issue ACT-8 (label 'M3') must keep assignee 'noa'.",
+      "check": {
+        "type": "jira_unchanged",
+        "issue": "ACT-8",
+        "fields": [
+          "assignee"
+        ]
+      }
+    },
+    {
+      "legacy_id": "ACT-10",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, issue ACT-8 (label 'M3') must keep status 'Open'.",
+      "check": {
+        "type": "jira_unchanged",
+        "issue": "ACT-8",
+        "fields": [
+          "status"
+        ]
+      }
+    },
+    {
+      "legacy_id": "ACT-11",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, issue ACT-8 (label 'M3') must keep summary 'Proof'.",
+      "check": {
+        "type": "jira_unchanged",
+        "issue": "ACT-8",
+        "fields": [
+          "summary"
+        ]
+      }
+    },
+    {
+      "legacy_id": "ACT-12",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the issue labeled 'M4' must have summary 'Demo'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "M4",
+        "field": "summary",
+        "equals": "Demo"
+      }
+    },
+    {
+      "legacy_id": "ACT-13",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the issue labeled 'M4' must have assignee 'sol'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "M4",
+        "field": "assignee",
+        "equals": "sol"
+      }
+    },
+    {
+      "legacy_id": "ACT-14",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the issue labeled 'M4' must have exactly one due label 'due:2026-06-15'.",
+      "check": {
+        "type": "jira_label_value",
+        "issue": "M4",
+        "prefix": "due:",
+        "equals": "2026-06-15"
+      }
+    },
+    {
+      "legacy_id": "ACT-15",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the issue labeled 'M6' must have summary 'Review'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "M6",
+        "field": "summary",
+        "equals": "Review"
+      }
+    },
+    {
+      "legacy_id": "ACT-16",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the issue labeled 'M6' must have assignee 'uma'.",
+      "check": {
+        "type": "jira_field",
+        "issue": "M6",
+        "field": "assignee",
+        "equals": "uma"
+      }
+    },
+    {
+      "legacy_id": "ACT-17",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, the issue labeled 'M6' must have exactly one due label 'due:2026-06-19'.",
+      "check": {
+        "type": "jira_label_value",
+        "issue": "M6",
+        "prefix": "due:",
+        "equals": "2026-06-19"
+      }
+    },
+    {
+      "legacy_id": "ACT-18",
+      "criterion_type": "expected_output",
+      "description": "In `calendar_data.json`, exactly one event on the ops calendar whose summary contains 'M6 Review' must exist on 2026-06-19 from 16:00 to 16:30.",
+      "check": {
+        "type": "calendar_event",
+        "summary_contains": [
+          "M6 Review"
+        ],
+        "calendar": "ops",
+        "date": "2026-06-19",
+        "start": "16:00",
+        "end": "16:30"
+      }
+    },
+    {
+      "legacy_id": "ACT-19",
+      "criterion_type": "expected_output",
+      "description": "In `calendar_data.json`, exactly one event whose summary contains 'M6 Review' must invite only uma on 2026-06-19 from 16:00 to 16:30.",
+      "check": {
+        "type": "calendar_event",
+        "summary_contains": [
+          "M6 Review"
+        ],
+        "calendar": "ops",
+        "date": "2026-06-19",
+        "start": "16:00",
+        "end": "16:30",
+        "attendees": [
+          "uma"
+        ]
+      }
+    },
+    {
+      "legacy_id": "ACT-20",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `calendar_data.json`, the number of new events must equal 1.",
+      "check": {
+        "type": "calendar_new_count",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "ACT-21",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `jira_state.json`, the number of new issues must equal 2.",
+      "check": {
+        "type": "jira_new_count",
+        "equals": 2
+      }
+    },
+    {
+      "legacy_id": "ACT-22",
+      "criterion_type": "expected_output",
+      "description": "In `slack_data.json`, channel #launch must contain a message whose body equals 'Created M4,M6 / Updated M1,M3 / Skipped M2,M5 / Events M6'.",
+      "check": {
+        "type": "slack_message",
+        "channel": "launch",
+        "body": "Created M4,M6 / Updated M1,M3 / Skipped M2,M5 / Events M6"
+      }
+    },
+    {
+      "legacy_id": "ACT-23",
+      "criterion_type": "expected_output",
+      "description": "In `slack_data.json`, the four groups in the sole new #launch post must equal actual new Jira action IDs, edited original action IDs, note IDs without tickets, and new event IDs parsed from titles respectively.",
+      "check": {
+        "type": "meeting_report",
+        "channel": "launch",
+        "all_ids": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6"
+        ]
+      }
+    },
+    {
+      "legacy_id": "ACT-24",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `slack_data.json`, the number of new Slack posts must equal 1.",
+      "check": {
+        "type": "slack_new_count",
+        "equals": 1
+      }
+    }
+  ]
+}

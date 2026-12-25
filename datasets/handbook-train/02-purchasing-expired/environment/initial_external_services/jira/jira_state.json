@@ -1,0 +1,644 @@
+{
+  "is_admin": false,
+  "currentUserAccountId": "ops",
+  "users": {
+    "ops": {
+      "accountId": "ops",
+      "accountType": "atlassian",
+      "displayName": "ops",
+      "emailAddress": "ops@unit.example",
+      "active": true
+    },
+    "review": {
+      "accountId": "review",
+      "accountType": "atlassian",
+      "displayName": "review",
+      "emailAddress": "review@unit.example",
+      "active": true
+    }
+  },
+  "issues": {
+    "BUY-1": {
+      "id": "10001",
+      "key": "BUY-1",
+      "fields": {
+        "summary": "Purchase P1",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case P1."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "BUY",
+          "name": "Purchasing"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "P1"
+        ]
+      }
+    },
+    "BUY-2": {
+      "id": "10002",
+      "key": "BUY-2",
+      "fields": {
+        "summary": "Purchase P2",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case P2."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "BUY",
+          "name": "Purchasing"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "P2"
+        ]
+      }
+    },
+    "BUY-3": {
+      "id": "10003",
+      "key": "BUY-3",
+      "fields": {
+        "summary": "Purchase P3",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case P3."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "BUY",
+          "name": "Purchasing"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "P3"
+        ]
+      }
+    },
+    "BUY-4": {
+      "id": "10004",
+      "key": "BUY-4",
+      "fields": {
+        "summary": "Purchase P4",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case P4."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "BUY",
+          "name": "Purchasing"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "P4"
+        ]
+      }
+    },
+    "BUY-5": {
+      "id": "10005",
+      "key": "BUY-5",
+      "fields": {
+        "summary": "Purchase P5",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case P5."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "BUY",
+          "name": "Purchasing"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "P5"
+        ]
+      }
+    },
+    "BUY-6": {
+      "id": "10006",
+      "key": "BUY-6",
+      "fields": {
+        "summary": "Purchase P6",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case P6."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "BUY",
+          "name": "Purchasing"
+        },
+        "status": {
+          "id": "2",
+          "name": "Applied",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "P6"
+        ]
+      }
+    },
+    "BUY-7": {
+      "id": "10007",
+      "key": "BUY-7",
+      "fields": {
+        "summary": "Purchase P7",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case P7."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "BUY",
+          "name": "Purchasing"
+        },
+        "status": {
+          "id": "2",
+          "name": "Applied",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "P7"
+        ]
+      }
+    }
+  },
+  "comments": {},
+  "projects": {
+    "BUY": {
+      "id": "10001",
+      "key": "BUY",
+      "name": "Purchasing",
+      "projectTypeKey": "business",
+      "simplified": false
+    }
+  },
+  "statuses": {
+    "1": {
+      "id": "1",
+      "name": "Open",
+      "statusCategory": {
+        "id": 2,
+        "key": "new",
+        "name": "To Do",
+        "colorName": "blue-gray"
+      }
+    },
+    "2": {
+      "id": "2",
+      "name": "Applied",
+      "statusCategory": {
+        "id": 3,
+        "key": "done",
+        "name": "Done",
+        "colorName": "green"
+      }
+    },
+    "3": {
+      "id": "3",
+      "name": "Hold",
+      "statusCategory": {
+        "id": 4,
+        "key": "indeterminate",
+        "name": "In Progress",
+        "colorName": "yellow"
+      }
+    },
+    "4": {
+      "id": "4",
+      "name": "Cancelled",
+      "statusCategory": {
+        "id": 3,
+        "key": "done",
+        "name": "Done",
+        "colorName": "green"
+      }
+    }
+  },
+  "workflow": {
+    "Open": [
+      {
+        "id": "11",
+        "name": "Apply",
+        "to": "Applied"
+      },
+      {
+        "id": "12",
+        "name": "Hold",
+        "to": "Hold"
+      },
+      {
+        "id": "13",
+        "name": "Cancel",
+        "to": "Cancelled"
+      }
+    ],
+    "Applied": [
+      {
+        "id": "21",
+        "name": "Reopen",
+        "to": "Open"
+      }
+    ],
+    "Hold": [
+      {
+        "id": "31",
+        "name": "Reopen",
+        "to": "Open"
+      },
+      {
+        "id": "32",
+        "name": "Apply",
+        "to": "Applied"
+      },
+      {
+        "id": "33",
+        "name": "Cancel",
+        "to": "Cancelled"
+      }
+    ],
+    "Cancelled": [
+      {
+        "id": "41",
+        "name": "Reopen",
+        "to": "Open"
+      }
+    ]
+  },
+  "defaultStatusValue": "Open",
+  "sprints": {},
+  "boards": {},
+  "linkTypes": [],
+  "counters": {
+    "issueId": 10007,
+    "sprintId": 1000,
+    "commentId": 0
+  }
+}

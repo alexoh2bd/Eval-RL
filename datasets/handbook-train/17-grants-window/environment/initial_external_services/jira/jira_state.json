@@ -1,0 +1,535 @@
+{
+  "is_admin": false,
+  "currentUserAccountId": "ops",
+  "users": {
+    "ops": {
+      "accountId": "ops",
+      "accountType": "atlassian",
+      "displayName": "ops",
+      "emailAddress": "ops@unit.example",
+      "active": true
+    },
+    "nia": {
+      "accountId": "nia",
+      "accountType": "atlassian",
+      "displayName": "nia",
+      "emailAddress": "nia@unit.example",
+      "active": true
+    },
+    "review": {
+      "accountId": "review",
+      "accountType": "atlassian",
+      "displayName": "review",
+      "emailAddress": "review@unit.example",
+      "active": true
+    }
+  },
+  "issues": {
+    "GRANT-1": {
+      "id": "10001",
+      "key": "GRANT-1",
+      "fields": {
+        "summary": "Grant expense G1",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case G1."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "GRANT",
+          "name": "Grant expenses"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "G1"
+        ]
+      }
+    },
+    "GRANT-2": {
+      "id": "10002",
+      "key": "GRANT-2",
+      "fields": {
+        "summary": "Grant expense G2",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case G2."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "GRANT",
+          "name": "Grant expenses"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "G2"
+        ]
+      }
+    },
+    "GRANT-3": {
+      "id": "10003",
+      "key": "GRANT-3",
+      "fields": {
+        "summary": "Grant expense G3",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case G3."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "GRANT",
+          "name": "Grant expenses"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "G3"
+        ]
+      }
+    },
+    "GRANT-4": {
+      "id": "10004",
+      "key": "GRANT-4",
+      "fields": {
+        "summary": "Grant expense G4",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case G4."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "GRANT",
+          "name": "Grant expenses"
+        },
+        "status": {
+          "id": "2",
+          "name": "Applied",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "nia",
+          "accountType": "atlassian",
+          "displayName": "nia",
+          "emailAddress": "nia@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "G4"
+        ]
+      }
+    },
+    "GRANT-5": {
+      "id": "10005",
+      "key": "GRANT-5",
+      "fields": {
+        "summary": "Grant expense G5",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Case G5."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "GRANT",
+          "name": "Grant expenses"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "G5"
+        ]
+      }
+    }
+  },
+  "comments": {
+    "GRANT-4": [
+      {
+        "id": "1",
+        "author": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "body": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "G4 ALLOW 60.00 receipt G4_receipt.pdf"
+                }
+              ]
+            }
+          ]
+        },
+        "created": "2026-06-08T08:10:00.000+00:00",
+        "updated": "2026-06-08T08:10:00.000+00:00"
+      }
+    ]
+  },
+  "projects": {
+    "GRANT": {
+      "id": "10001",
+      "key": "GRANT",
+      "name": "Grant expenses",
+      "projectTypeKey": "business",
+      "simplified": false
+    }
+  },
+  "statuses": {
+    "1": {
+      "id": "1",
+      "name": "Open",
+      "statusCategory": {
+        "id": 2,
+        "key": "new",
+        "name": "To Do",
+        "colorName": "blue-gray"
+      }
+    },
+    "2": {
+      "id": "2",
+      "name": "Applied",
+      "statusCategory": {
+        "id": 3,
+        "key": "done",
+        "name": "Done",
+        "colorName": "green"
+      }
+    },
+    "3": {
+      "id": "3",
+      "name": "Hold",
+      "statusCategory": {
+        "id": 4,
+        "key": "indeterminate",
+        "name": "In Progress",
+        "colorName": "yellow"
+      }
+    },
+    "4": {
+      "id": "4",
+      "name": "Cancelled",
+      "statusCategory": {
+        "id": 3,
+        "key": "done",
+        "name": "Done",
+        "colorName": "green"
+      }
+    }
+  },
+  "workflow": {
+    "Open": [
+      {
+        "id": "11",
+        "name": "Apply",
+        "to": "Applied"
+      },
+      {
+        "id": "12",
+        "name": "Hold",
+        "to": "Hold"
+      },
+      {
+        "id": "13",
+        "name": "Cancel",
+        "to": "Cancelled"
+      }
+    ],
+    "Applied": [
+      {
+        "id": "21",
+        "name": "Reopen",
+        "to": "Open"
+      }
+    ],
+    "Hold": [
+      {
+        "id": "31",
+        "name": "Reopen",
+        "to": "Open"
+      },
+      {
+        "id": "32",
+        "name": "Apply",
+        "to": "Applied"
+      },
+      {
+        "id": "33",
+        "name": "Cancel",
+        "to": "Cancelled"
+      }
+    ],
+    "Cancelled": [
+      {
+        "id": "41",
+        "name": "Reopen",
+        "to": "Open"
+      }
+    ]
+  },
+  "defaultStatusValue": "Open",
+  "sprints": {},
+  "boards": {},
+  "linkTypes": [],
+  "counters": {
+    "issueId": 10005,
+    "sprintId": 1000,
+    "commentId": 1
+  }
+}

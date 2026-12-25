@@ -1,0 +1,118 @@
+{
+  "mailbox": {
+    "email": "ops@unit.example",
+    "name": "Operations"
+  },
+  "contacts": [
+    {
+      "email": "pi@unit.example",
+      "name": "PI"
+    }
+  ],
+  "folders": [],
+  "emails": [
+    {
+      "email_id": "1",
+      "folder": "INBOX",
+      "subject": "Grant expense G1",
+      "from_addr": "pi@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<1@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Please close G1.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "2",
+      "folder": "INBOX",
+      "subject": "Grant expense G2",
+      "from_addr": "pi@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<2@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Please close G2.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "3",
+      "folder": "INBOX",
+      "subject": "Grant expense G3",
+      "from_addr": "pi@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<3@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Please close G3.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "4",
+      "folder": "INBOX",
+      "subject": "Grant expense G4",
+      "from_addr": "pi@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<4@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Please close G4.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "5",
+      "folder": "INBOX",
+      "subject": "Grant expense G5",
+      "from_addr": "pi@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<5@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Please close G5.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "6",
+      "folder": "Sent",
+      "subject": "Re: Grant expense G4",
+      "from_addr": "ops@unit.example",
+      "to_addr": "pi@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:20:00+00:00",
+      "message_id": "<6@unit.example>",
+      "in_reply_to": "<4@unit.example>",
+      "body_text": "Applied",
+      "body_html": null,
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    }
+  ],
+  "next_email_id": 7
+}

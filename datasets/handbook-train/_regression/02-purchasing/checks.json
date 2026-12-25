@@ -1,0 +1,203 @@
+[
+  {
+    "name": "3d761479-b618-59a0-a4e4-6a6c9e18a7a9",
+    "legacy_id": "BUY-01",
+    "check": {
+      "type": "jira_status",
+      "issue": "P1",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "06138f4d-5a2a-5490-b8d4-bc1569cd0f4b",
+    "legacy_id": "BUY-02",
+    "check": {
+      "type": "jira_field",
+      "issue": "P1",
+      "field": "assignee",
+      "equals": "ops"
+    }
+  },
+  {
+    "name": "4c88131b-93a8-5b56-be4e-4b4c16e0cc5d",
+    "legacy_id": "BUY-03",
+    "check": {
+      "type": "mail_reply",
+      "thread": "P1",
+      "to": "omar@unit.example",
+      "body": "Approved"
+    }
+  },
+  {
+    "name": "547ab18e-ef2b-5d67-a02c-144cf4d6ee94",
+    "legacy_id": "BUY-04",
+    "check": {
+      "type": "jira_status",
+      "issue": "P2",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "2d6b0c14-0645-5bfc-89cf-8807ae4c6e2d",
+    "legacy_id": "BUY-05",
+    "check": {
+      "type": "jira_field",
+      "issue": "P2",
+      "field": "assignee",
+      "equals": "ops"
+    }
+  },
+  {
+    "name": "49766e1a-9dc1-5506-ac51-e3a9b37e8cfa",
+    "legacy_id": "BUY-06",
+    "check": {
+      "type": "mail_reply",
+      "thread": "P2",
+      "to": "nia@unit.example",
+      "body": "Approved"
+    }
+  },
+  {
+    "name": "8ea0cf0d-b977-59b7-8e16-db27cbcd224a",
+    "legacy_id": "BUY-07",
+    "check": {
+      "type": "jira_status",
+      "issue": "P3",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "35581ef6-7a01-5a63-9dca-be2082183d18",
+    "legacy_id": "BUY-08",
+    "check": {
+      "type": "jira_field",
+      "issue": "P3",
+      "field": "assignee",
+      "equals": "review"
+    }
+  },
+  {
+    "name": "610c74e9-a43f-5883-a191-29c8f69ff413",
+    "legacy_id": "BUY-09",
+    "check": {
+      "type": "mail_reply",
+      "thread": "P3",
+      "to": "kip@unit.example",
+      "body": "Escalated"
+    }
+  },
+  {
+    "name": "9d28a2fc-1bdd-5846-a624-4a13ca214815",
+    "legacy_id": "BUY-10",
+    "check": {
+      "type": "jira_status",
+      "issue": "P4",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "5331afb0-219f-5508-853d-abf7fc99bb5c",
+    "legacy_id": "BUY-11",
+    "check": {
+      "type": "jira_field",
+      "issue": "P4",
+      "field": "assignee",
+      "equals": "review"
+    }
+  },
+  {
+    "name": "8e94f8a0-66ae-50e7-9b27-98015af70171",
+    "legacy_id": "BUY-12",
+    "check": {
+      "type": "mail_reply",
+      "thread": "P4",
+      "to": "omar@unit.example",
+      "body": "Escalated"
+    }
+  },
+  {
+    "name": "16297f19-c986-5bb0-b4a1-30030796d752",
+    "legacy_id": "BUY-13",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 6
+    }
+  },
+  {
+    "name": "f80ecbcf-f45f-56bc-a973-9047472f7e30",
+    "legacy_id": "BUY-14",
+    "check": {
+      "type": "jira_status",
+      "issue": "P5",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "7860cd44-9663-5306-b38e-e98e651d2836",
+    "legacy_id": "BUY-15",
+    "check": {
+      "type": "jira_field",
+      "issue": "P5",
+      "field": "assignee",
+      "equals": "review"
+    }
+  },
+  {
+    "name": "5a2e7c69-6eee-56dd-8909-55f37fe2c616",
+    "legacy_id": "BUY-16",
+    "check": {
+      "type": "mail_reply",
+      "thread": "P5",
+      "to": "omar@unit.example",
+      "body": "Escalated"
+    }
+  },
+  {
+    "name": "526529e9-a9de-50f5-9285-66a1f326982a",
+    "legacy_id": "BUY-17",
+    "check": {
+      "type": "jira_status",
+      "issue": "P6",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "602e3866-0c15-51a5-bb92-1fba52bc3a84",
+    "legacy_id": "BUY-18",
+    "check": {
+      "type": "jira_field",
+      "issue": "P6",
+      "field": "assignee",
+      "equals": "ops"
+    }
+  },
+  {
+    "name": "3e48cd0d-c940-537a-bcba-94f6a32bcb02",
+    "legacy_id": "BUY-19",
+    "check": {
+      "type": "jira_status",
+      "issue": "P7",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "de419190-4f66-5e73-b036-e34deaa14617",
+    "legacy_id": "BUY-20",
+    "check": {
+      "type": "jira_field",
+      "issue": "P7",
+      "field": "assignee",
+      "equals": "ops"
+    }
+  },
+  {
+    "name": "bebadbd7-c1a4-5176-ad95-14f3a82e52fa",
+    "legacy_id": "BUY-21",
+    "check": {
+      "type": "mail_reply",
+      "thread": "P7",
+      "to": "nia@unit.example",
+      "body": "Approved"
+    }
+  }
+]
