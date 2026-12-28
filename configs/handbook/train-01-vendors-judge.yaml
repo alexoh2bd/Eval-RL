@@ -1,6 +1,8 @@
-# Handbook-train 01-vendors LLM-judge smoke: HandbookOpenHands / Nemotron 3.5 Super.
-#   PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-01-vendors-judge.yaml --env-file .env
-# Same Daytona and rewardkit settings as configs/handbook/nemotron-3-5-super-openrouter.yaml.
+# Handbook-train 01-vendors LLM-judge smoke: Surge DAYJOB HarborInstalledAgent /
+# Nemotron 3.5 Super. Defaults live in configs/handbook/surge-v1.1.yaml.
+#
+#   PYTHONPATH=$PWD vendor/dayjob/.venv/bin/harbor run \
+#     -c configs/handbook/train-01-vendors-judge.yaml --env-file .env
 
 jobs_dir: jobs/handbook/train-01-vendors-judge
 n_attempts: 1
@@ -9,14 +11,14 @@ agent_timeout_multiplier: 1.0
 agent_setup_timeout_multiplier: 3.0
 environment_build_timeout_multiplier: 3.0
 retry:
-  max_retries: 2
+  max_retries: 3
   include_exceptions:
+  - ApiRateLimitError
   - EnvironmentStartTimeoutError
 environment:
   type: daytona
   import_path: handbook.daytona_env:HandbookDaytonaEnvironment
   delete: true
-  override_memory_mb: 8192
   override_storage_mb: 10240
 verifier:
   env:
@@ -24,15 +26,10 @@ verifier:
     REWARDKIT_MODEL: openai/gpt-5.6-sol
     OPENCODE_CONFIG_CONTENT: '{"provider":{"openai":{"models":{"gpt-5.6-sol":{"options":{"reasoningEffort":"high"}}}}}}'
 agents:
-- import_path: handbook.harbor_agents:HandbookOpenHands
+- import_path: harbor_agents:HarborInstalledAgent
   model_name: openrouter/nvidia/nemotron-3.5-super-vl
   extra_allowed_hosts:
   - openrouter.ai
-  kwargs:
-    start_cmd: bash /app/scripts/start.sh --method http --port 8000
-    runner_user: model
-    max_iterations: 1000
-    load_skills: false
 datasets:
 - path: datasets/handbook-train
   task_names:

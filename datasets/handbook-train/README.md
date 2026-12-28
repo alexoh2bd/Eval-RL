@@ -1,6 +1,6 @@
 # Handbook train tasks
 
-Eleven Harbor packages in HANDBOOK.md v1.1 format. Each task copies the public sample layout: MCP on `http://localhost:8000/mcp`, seeded `/workdir` and `/data`, and the rewardkit/OpenCode LLM judge. The actor never sees the office CLI. Matched-pair siblings keep the same queue and flip one decisive fact.
+Eleven Harbor packages in HANDBOOK.md v1.1 format. Each task copies the public sample layout: MCP on `http://localhost:8000/mcp`, seeded `/workdir` and `/data`, and the rewardkit/OpenCode LLM judge. Actor jobs use Surge DAYJOB `HarborInstalledAgent`. Matched-pair siblings keep the same queue and flip one decisive fact.
 
 | Task | Untouched | Oracle |
 |---|---:|---:|
@@ -28,20 +28,21 @@ uv run python datasets/handbook-train/verify.py --trial jobs/.../<trial_dir>
 
 `build.py` reads `_source/NN-name/spec.json`. The schema is documented in that file's module docstring. Shared helpers include `criterion_name`, `adf`, `jira_user`, `jira_status`, `jira_comment`, `jira_issue`, `empty_slack`, `empty_calendar`, and `mailbox_seed`.
 
-The OpenHands runs use `instruction.md`, `/workdir` and MCP tools. Put mandatory task rules in the visible request or guide, since the recorded OpenHands system message differs from `system_prompt.md`. Grading uses the copied rewardkit/OpenCode judge. Criterion `name` values are `uuid5(NAMESPACE_URL, handbook-train/{task}:{legacy_id})`. `verify.py` is an offline deterministic checker keyed by those UUIDs. It does not call the LLM judge.
+Actor runs use Surge DAYJOB `HarborInstalledAgent`. That harness loads `system_prompt.md`, starts the MCP proxy from executable `/app/scripts/start.sh`, and runs as `model`. Put mandatory task rules in the visible request or guide. Grading uses the copied rewardkit/OpenCode judge. Criterion `name` values are `uuid5(NAMESPACE_URL, handbook-train/{task}:{legacy_id})`. `verify.py` is an offline deterministic checker keyed by those UUIDs. It does not call the LLM judge.
 
 **01-vendors** now post-processes the 19 raw checks with [Treasury violation gates](../../docs/handbook-nemotron-qc/vendors-qc.md). The table above shows raw diagnostics. The gated training reward is −1 for a confirmed hard violation and otherwise the fraction of 14 eligible actions completed. The untouched state earns 0. Use `verify.py --trial` to see both scores. Edit `vendor_qc.py` here and rebuild 01 to update the private Harbor copy.
 
 The other ten packages run the same contract in [shadow mode](../../docs/handbook-nemotron-qc/shadow-qc.md). Harbor writes `handbook-qc.json` and leaves `reward.json` as the raw judge mean. `verify.py --trial` prints that family report.
 
-Harbor oracle runs use [configs/handbook/train-oracle.yaml](../../configs/handbook/train-oracle.yaml). Nemotron 3.5 Super on Daytona with the LLM judge uses [configs/handbook/train-nemotron-3-5-super.yaml](../../configs/handbook/train-nemotron-3-5-super.yaml) (all eleven tasks). Qwen3.5-9B uses [configs/handbook/train-qwen3-5-9b.yaml](../../configs/handbook/train-qwen3-5-9b.yaml) for one attempt per task and [configs/handbook/train-qwen3-5-9b-3x.yaml](../../configs/handbook/train-qwen3-5-9b-3x.yaml) for three attempts per task. Those jobs set a 12-hour agent wall clock, LiteLLM retries for OpenRouter RPM limits, and record elapsed time in each trial `result.json`. Single-task smoke: [configs/handbook/train-01-vendors-judge.yaml](../../configs/handbook/train-01-vendors-judge.yaml).
+Install the pinned DAYJOB runner once with `bash scripts/setup-handbook-harbor.sh`. Actor jobs use Harbor 0.22.0, OpenHands SDK 1.43.1, the published 60-minute agent timeout, 1,000 turns, and the task 4 GiB memory limit. Shared defaults live in [configs/handbook/surge-v1.1.yaml](../../configs/handbook/surge-v1.1.yaml). Harbor oracle runs still use the repo Harbor 0.25 env and [configs/handbook/train-oracle.yaml](../../configs/handbook/train-oracle.yaml). Nemotron 3.5 Super on Daytona with the LLM judge uses [configs/handbook/train-nemotron-3-5-super.yaml](../../configs/handbook/train-nemotron-3-5-super.yaml) (all eleven tasks). Qwen3.5-9B uses [configs/handbook/train-qwen3-5-9b.yaml](../../configs/handbook/train-qwen3-5-9b.yaml) for one attempt per task and [configs/handbook/train-qwen3-5-9b-3x.yaml](../../configs/handbook/train-qwen3-5-9b-3x.yaml) for three attempts per task. Single-task smoke: [configs/handbook/train-01-vendors-judge.yaml](../../configs/handbook/train-01-vendors-judge.yaml).
 
 ```sh
+bash scripts/setup-handbook-harbor.sh
 PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-oracle.yaml --env-file .env
-PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-nemotron-3-5-super.yaml --env-file .env
-PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-qwen3-5-9b.yaml --env-file .env
-PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-qwen3-5-9b-3x.yaml --env-file .env
-PYTHONPATH=$PWD .venv/bin/harbor run -c configs/handbook/train-01-vendors-judge.yaml --env-file .env
+PYTHONPATH=$PWD vendor/dayjob/.venv/bin/harbor run -c configs/handbook/train-nemotron-3-5-super.yaml --env-file .env
+PYTHONPATH=$PWD vendor/dayjob/.venv/bin/harbor run -c configs/handbook/train-qwen3-5-9b.yaml --env-file .env
+PYTHONPATH=$PWD vendor/dayjob/.venv/bin/harbor run -c configs/handbook/train-qwen3-5-9b-3x.yaml --env-file .env
+PYTHONPATH=$PWD vendor/dayjob/.venv/bin/harbor run -c configs/handbook/train-01-vendors-judge.yaml --env-file .env
 ```
 
 Mail and Jira addresses use `unit.example` because the mock EmailStr validator rejects `.test`. Jira keys follow `PROJECT-N`, so tickets are `VEND-1`, `BUY-1`, `ACC-1`, `GRANT-1`, `FIX-70`, and `ACT-8`. Action IDs live in labels. `jira_core` create and update tools reject `duedate`, so `20-meeting` stores due dates as `due:YYYY-MM-DD` labels. `17-grants` scores evidence comments with `jira_comment`.
