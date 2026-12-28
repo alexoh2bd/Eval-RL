@@ -6,6 +6,7 @@ jobs/
 .env
 
 *__pycache__/
+vendor/dayjob/.venv/
 eval_notes/
 .DS_Store
 transcripts/

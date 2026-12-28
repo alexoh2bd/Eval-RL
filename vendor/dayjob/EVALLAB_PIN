@@ -1,0 +1,6 @@
+surge-ai/dayjob
+commit e32374883b9dcf97e6d0ac94c467235acbaa15cd
+subject Add DAYJOB benchmark
+harbor 0.22.0
+openhands-sdk 1.43.1
+local patch: HarborInstalledAgent launches the MCP proxy with setsid -f because Daytona session exec waits on start.sh &
