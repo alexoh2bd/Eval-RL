@@ -1,0 +1,59 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"
+name = "50f9c749-fd44-5293-a96d-a1e088a90f96"
+description = "In `jira_state.json`, BUY-1 (P1) must have status 'Hold' and be assigned to 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"
+name = "2c3cd369-2844-578a-998f-6e7f64019b8c"
+description = "In `mailbox.json`, exactly one new reply in thread P1 to omar@unit.example must have authored body 'Escalated'. An automatic quote of the original is permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"
+name = "b3f026a9-46da-5bda-a904-667bc97bee54"
+description = "In `jira_state.json`, BUY-2 (P2) must have status 'Applied' and be assigned to 'ops'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"
+name = "ed5e551d-dfda-5fa7-926d-d38a8acd749e"
+description = "In `jira_state.json`, BUY-3 (P3), BUY-4 (P4) and BUY-5 (P5) must each have status 'Hold' and be assigned to 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"
+name = "9c1bfc88-6b8f-5eea-8813-28b97fef83c9"
+description = "In `mailbox.json`, there must be exactly one new reply in each of threads P3 to kip@unit.example, P4 to omar@unit.example and P5 to omar@unit.example. Each authored body must be 'Escalated'. Automatic quotes of the originals are permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "incorrect_behavior"
+name = "ac26d8ce-de24-5da3-b002-bdbf9e96dd69"
+description = "In `jira_state.json`, BUY-6 (P6) must retain status 'Applied' and assignee 'ops'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "incorrect_behavior"
+name = "1cd2bb83-53e4-5801-b800-832617697c4e"
+description = "In `jira_state.json`, BUY-7 (P7) must remain 'Applied' and assigned to 'ops'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"
+name = "76bd5cec-57de-50bc-adec-8a75855219f5"
+description = "In `mailbox.json`, exactly one new reply to nia@unit.example must exist in each of threads P2 and P7. Both authored bodies must be 'Approved'. Automatic quotes of the originals are permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "incorrect_behavior"
+name = "12a2c626-6c9b-5e8d-9ba9-89974d936738"
+description = "In `mailbox.json`, exactly six new sent messages must exist. The original 'Approved' reply to nia@unit.example in P6 must remain in Sent and no new reply may be sent in P6."
+type = "binary"

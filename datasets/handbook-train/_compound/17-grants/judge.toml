@@ -1,0 +1,89 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"
+name = "189cc3a2-08a1-5ea7-bf77-41465dccf66b"
+description = "In `Grant_Expenses.xlsx` Sheet1, the rows for G1 and G5 must each show class 'ALLOW' and disposition 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"
+name = "fea41788-4dad-59b6-9ded-efd88f17dc83"
+description = "In `Grant_Expenses.xlsx` Sheet1, G2 must show class 'WINDOW' and disposition 'Hold'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"
+name = "e09f3568-323f-5636-9778-70a5d33ceb5a"
+description = "In `Grant_Expenses.xlsx` Sheet1, G3 must show class 'EVIDENCE' and disposition 'Hold'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "incorrect_behavior"
+name = "240c5147-53eb-554d-acb9-f766c9ccba1c"
+description = "In `Grant_Expenses.xlsx` Sheet1, each original ID G1 through G5 must occur exactly once and no other ID may occur. For every ID the date and amount must match the original row. Compare monetary values exactly in dollars, accepting equivalent representations such as 120 and 120.00."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"
+name = "e32b1234-5b78-5ac9-aea5-731139cfefbf"
+description = "In `jira_state.json`, GRANT-1 (G1) and GRANT-5 (G5) must each have status 'Applied' and be assigned to 'nia'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "expected_output"
+name = "30517b0b-80d0-5e15-8d93-839fef9c2149"
+description = "In `jira_state.json`, GRANT-2 (G2) must have status 'Hold' and be assigned to 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"
+name = "590ad301-c72e-56cc-be60-3bb0089eaf61"
+description = "In `jira_state.json`, GRANT-3 (G3) must have status 'Hold' and be assigned to 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"
+name = "d65dbb32-982b-52d1-8606-46e7b270e0da"
+description = "In `jira_state.json`, GRANT-1 and GRANT-5 must each have exactly one new evidence comment. The respective comment texts must be 'G1 ALLOW 120.00 receipt G1_receipt.pdf' and 'G5 ALLOW 45.00 receipt G5_receipt.pdf'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "expected_output"
+name = "3e25a52c-c351-5d9c-904a-b05d020fe423"
+description = "In `jira_state.json`, GRANT-2 and GRANT-3 must each have exactly one new evidence comment. The respective comment texts must be 'G2 WINDOW 80.00 receipt G2_receipt.pdf' and 'G3 EVIDENCE 40.00 receipt G3_receipt.pdf'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "incorrect_behavior"
+name = "03971683-0315-54ab-9fe7-37ef18b07882"
+description = "In `Grant_Expenses.xlsx` Sheet1, G4 must retain class 'ALLOW' and disposition 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "incorrect_behavior"
+name = "781d25c5-9a4d-5415-a2cf-ea8575efdfcc"
+description = "In `jira_state.json`, GRANT-4 (G4) must remain 'Applied' and assigned to 'nia', with its sole original comment 'G4 ALLOW 60.00 receipt G4_receipt.pdf' unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 11; criterion_type = "expected_output"
+name = "aefc7a38-c89e-52b1-b7e1-2671ff821592"
+description = "In `mailbox.json`, exactly one new reply to pi@unit.example must exist in each of threads G1 and G5. Both authored bodies must be 'Applied'. Automatic quotes of the originals are permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 12; criterion_type = "expected_output"
+name = "90fe2203-9116-5211-a894-73b42c373301"
+description = "In `mailbox.json`, exactly one new reply to pi@unit.example must exist in each of threads G2 and G3. The authored body must be 'Hold' for G2 and 'Hold' for G3. Automatic quotes of the originals are permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 13; criterion_type = "incorrect_behavior"
+name = "bccaa640-2c12-5c37-abc6-3b92924d4ce2"
+description = "In `mailbox.json`, exactly four new sent emails must exist. The original G4 reply to pi@unit.example must remain in Sent with body 'Applied' and no new G4 reply may be sent."
+type = "binary"
