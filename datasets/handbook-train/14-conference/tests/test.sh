@@ -26,6 +26,12 @@ cd "$EVIDENCE"
 # workspace per criterion, which can exceed per-minute input-token quotas.
 # -P keeps the cwd off sys.path, so agent-created files like inspect.py
 # can't shadow stdlib modules and crash the grader.
+# RewardKit treats any tests subdirectory as a nested layout and then skips
+# the root judge.toml. Keep QC helpers out of the discovery directory.
+JUDGE_DIR=$(mktemp -d)
+cp -a "$WORK_DIR"/judge.toml "$WORK_DIR"/prompt_template.md \
+  "$WORK_DIR"/task_prompt.txt "$WORK_DIR"/rewardkit_opencode_agent.py "$JUDGE_DIR/"
+
 python3 -P -c "
 import os
 import sys
@@ -35,7 +41,7 @@ from rewardkit.__main__ import main
 mcl = os.environ.get('REWARDKIT_MAX_CONCURRENT_LLM', '4')
 sys.argv = ['rewardkit', sys.argv[1], '--workspace', sys.argv[2], '--max-concurrent-llm', mcl]
 main()
-" "$WORK_DIR" "$EVIDENCE"
+" "$JUDGE_DIR" "$EVIDENCE"
 
 # Shadow QC: write handbook-qc.json and leave the raw reward unchanged.
 python3 -I "$WORK_DIR/handbook_qc.py" 14-conference "$EVIDENCE" /logs/verifier
