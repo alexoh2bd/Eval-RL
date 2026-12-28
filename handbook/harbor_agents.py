@@ -1,9 +1,9 @@
-"""Context: Harbor OpenHands wrapper for HANDBOOK.md v1.1 tasks.
+"""Context: retired local Harbor OpenHands wrapper for HANDBOOK.md tasks.
 
-HANDBOOK images have no CMD, expose company tools only through an MCP proxy on
-port 8000, and expect the agent to run as `model`. Harbor's stock OpenHands SDK
-agent does none of that, so this wrapper starts `/app/scripts/start.sh`, waits
-for the proxy, installs the MCP-only runner, and executes as `model`.
+Handbook actor jobs now use Surge DAYJOB `harbor_agents:HarborInstalledAgent`.
+This wrapper remains for older jobs. It starts `/app/scripts/start.sh`, waits
+for the proxy, installs the MCP-only runner, and executes as `model`. It does
+not load `system_prompt.md`.
 
 Use via import_path (repo root on PYTHONPATH):
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Context: MCP-only OpenHands SDK runner for HANDBOOK.md tasks.
 
-Harbor's stock runner also exposes terminal and file-editor tools. HANDBOOK.md
-agents may act only through the task MCP proxy, so this copy drops those tools.
-`handbook.harbor_agents:HandbookOpenHands` uploads this file over the stock runner.
+Retired local runner for older HandbookOpenHands jobs. Current handbook actor
+jobs use Surge DAYJOB HarborInstalledAgent. This copy drops terminal and
+file-editor tools and is uploaded by `handbook.harbor_agents:HandbookOpenHands`.
 """
 
 import argparse
