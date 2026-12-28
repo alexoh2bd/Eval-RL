@@ -1,0 +1,37 @@
+# Step 0. TrainConfig in train/config.py validates this CPU-readable example.
+# The settings describe a future GPU run. Loading this file starts no services.
+experiment:
+  name: qwen35-9b-smoke  # Label for metrics and saved batches.
+  seed: 42              # Root seed for reproducible task and sampling seeds.
+
+model:
+  name: Qwen/Qwen3.5-9B    # Base weights and tokenizer shared by both phases.
+  dtype: bfloat16           # Weight precision affects GPU memory consumption.
+  max_context_length: 8192  # Prompt plus completion budget for one model call.
+
+rollout:
+  tasks_per_batch: 2           # Number of distinct initial scenarios.
+  attempts_per_task: 4         # Independent samples from each identical state.
+  concurrency: 4               # Maximum number of simultaneous sandboxes.
+  temperature: 1.0             # Keep the model's original logit scale.
+  top_p: 1.0                   # Keep all probability mass during sampling.
+  top_k: -1                    # Disable the shortlist of highest-scoring tokens.
+  max_new_tokens_per_turn: 512 # Limit the length of each assistant reply.
+  max_turns: 8                 # Bound model calls per sandbox attempt.
+
+training:
+  algorithm: rloo               # Compare each attempt with its peers.
+  num_batches: 2                # Collect fresh rollouts twice.
+  learning_rate: 0.000005       # Step size for adapter updates.
+  micro_batch_size: 1           # Process one example at a time to limit memory.
+  optimizer_steps_per_batch: 1  # Update once before collecting new samples.
+  max_grad_norm: 1.0            # Clip large gradients before the optimizer step.
+  gradient_checkpointing: true  # Trade recomputation for activation memory.
+
+lora:
+  rank: 16      # Controls the number of trainable adapter parameters.
+  alpha: 32     # Standard LoRA scales the update by alpha / rank.
+  dropout: 0.0  # Avoid stochastic differences when replaying a sampled turn.
+
+checkpoint:
+  save_every_batch: true  # Persist each updated policy for reload and recovery.

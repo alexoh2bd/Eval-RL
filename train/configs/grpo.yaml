@@ -1,0 +1,5 @@
+# After step 10. Future GRPO comparison for config.TrainConfig and algorithms.grpo.
+# Copy the tested RLOO settings and keep tasks, sampling and token budgets matched.
+# Add clipping and normalization fields to TrainingConfig before using them here.
+# Check that the run records its policy version and sampling log probabilities.
+# This file is documentation only until the GRPO experiment is implemented.
