@@ -1,0 +1,18 @@
+# Step 4. Default Compute Engine settings for train/infra create and stop.
+# Loading this file starts no VM. CLI flags on the infra scripts override these values.
+project: gen-lang-client-0325305921  # GCP project billed for the VM.
+zone: us-central1-a                  # Zone that offers the chosen A100 type.
+name: train-vm                       # Instance name shared by create and stop.
+machine_type: a2-highgpu-1g          # One A100 40GB for Qwen 9B LoRA smoke runs.
+boot_disk_size: 200GB                # Holds the OS, uv env and cached weights.
+image_family: common-cu129-ubuntu-2204-nvidia-580
+image_project: deeplearning-platform-release
+maintenance_policy: TERMINATE        # GPU hosts cannot live-migrate.
+scopes: storage-rw                   # Lets the VM read and write GCS artifacts.
+max_run_duration: 4h                 # Automatic stop deadline after boot.
+instance_termination_action: STOP    # Keep the disk when the deadline fires.
+model_name: Qwen/Qwen3.5-9B          # Official Transformers checkpoint, not GGUF.
+model_revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+model_dir: models/Qwen3.5-9B         # Local cache relative to the repo root.
+gcs_bucket: gen-lang-client-0325305921-train
+experiment: qwen35-9b-smoke          # Default prefix under train/runs and GCS.

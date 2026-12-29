@@ -3,6 +3,7 @@
 docs/.obsidian/
 docs/papers/
 jobs/
+models/
 .env
 
 *__pycache__/

@@ -64,7 +64,7 @@ to perform before moving on. Start with one file and its tests.
 - [x] 1 · Validate turns, trajectories and JSONL in `rollout/trajectory.py`.
 - [x] 2a · Load Harbor atomic, compound, and gated artifacts in `rewards/verifier.py`.
 - [x] 2b · Score verified results in `rewards/scoring.py` and test missing grades.
-- [ ] 3 · Compute leave-one-out advantages in `algorithms/rloo.py` on CPU.
+- [x] 3 · Compute leave-one-out advantages in `algorithms/rloo.py` on CPU.
 - [ ] 4 · Provision and stop one VM with `infra/`. Load the base in `policy/model.py`.
 - [ ] 5 · Serve one policy in `policy/server.py` and capture calls in `rollout/client.py`.
 - [ ] 6 · Run one isolated attempt with `rollout/sandbox.py`.

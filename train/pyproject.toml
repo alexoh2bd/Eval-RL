@@ -5,8 +5,9 @@ name = "evallab-train"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "pydantic>=2.11,<3",  # Typed experiment settings and validated rollout records
-    "pyyaml>=6",          # Safe configuration loading
+    "pydantic>=2.11,<3",     # Typed experiment settings and validated rollout records
+    "pyyaml>=6",             # Safe configuration loading
+    "huggingface_hub>=0.34", # Download the pinned Qwen revision onto the VM
 ]
 
 # Add GPU libraries only when implementing serving and training. Keep the
