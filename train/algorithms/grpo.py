@@ -1,17 +1,12 @@
-"""After step 10. Compare GRPO with the tested RLOO baseline.
+"""Population-standardized rewards for one group of comparable rollouts."""
 
-Plan
-    Implement grpo_advantages() to center and scale within one group.
-    Add a clipped surrogate using per-token policy ratios in loss.py.
+import math
+from statistics import fmean, pstdev
 
-Dependencies
-    Validated group rewards, behavior log probabilities and PyTorch for
-    the differentiable loss. Keep advantage math independently testable.
 
-Inputs and outputs
-    Map valid rollout IDs to normalized advantages. Set constant groups
-    to zero and report how many groups contribute to each update.
-
-Check
-    Verify finite results for equal rewards and unit ratios before training.
-"""
+def grpo_advantages(rewards: dict[str, float | None]) -> dict[str, float]:
+    valid = {key: value for key, value in rewards.items() if value is not None}
+    if len(valid) < 2 or not all(map(math.isfinite, valid.values())):
+        raise ValueError("GRPO requires at least two finite grades")
+    mean, std = fmean(valid.values()), pstdev(valid.values())
+    return {key: (value - mean) / (std + 1e-8) for key, value in valid.items()}

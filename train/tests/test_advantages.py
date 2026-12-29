@@ -46,3 +46,12 @@ def test_rejects_groups_with_fewer_than_two_graded_rewards():
         rloo_advantages({"a": 0.4})
     with pytest.raises(ValueError, match="at least two"):
         rloo_advantages({"a": 0.4, "b": None})
+
+
+def test_grpo_population_scaling_and_ties():
+    from train.algorithms.grpo import grpo_advantages
+
+    assert grpo_advantages({"a": 0.0, "b": 1.0, "c": None}) == pytest.approx({"a": -1, "b": 1})
+    assert grpo_advantages({"a": 0.0, "b": 0.0}) == {"a": 0.0, "b": 0.0}
+    with pytest.raises(ValueError):
+        grpo_advantages({"a": 1.0, "b": float("nan")})

@@ -1,9 +1,11 @@
 # Qwen 3.5 9B training loop
 
-Steps 0 and 1 run locally on CPU. They cover experiment settings and the record
-of one sandbox attempt. The remaining modules contain implementation notes.
-Only `configs/smoke.yaml` contains a runnable configuration. The CLI, cloud
-scripts, collection and optimization are still unimplemented.
+For the notebook experiment, see the [Colab plan](COLAB_PLAN.md) for the six workflow families, [Vendors review brief](../docs/trajectory-investigations/01-vendors-expansion.md), 108-rollout batches and held-out evaluation.
+
+Start with the [Vendors pilot results and launch instructions](HANDBOOK_RUN.md)
+and the [Handbook notebook](handbook_colab.ipynb). The dedicated pilot uses
+[handbook.yaml](configs/handbook.yaml). The original [smoke notebook](colab.ipynb)
+and the general-purpose CLI are separate from this calibration path.
 
 ## Try the contracts
 
@@ -65,7 +67,7 @@ to perform before moving on. Start with one file and its tests.
 - [x] 2a · Load Harbor atomic, compound, and gated artifacts in `rewards/verifier.py`.
 - [x] 2b · Score verified results in `rewards/scoring.py` and test missing grades.
 - [x] 3 · Compute leave-one-out advantages in `algorithms/rloo.py` on CPU.
-- [ ] 4 · Provision and stop one VM with `infra/`. Load the base in `policy/model.py`.
+- [x] 4 · Provision and stop one VM with `infra/`. Load the base in `policy/model.py`.
 - [ ] 5 · Serve one policy in `policy/server.py` and capture calls in `rollout/client.py`.
 - [ ] 6 · Run one isolated attempt with `rollout/sandbox.py`.
 - [ ] 7 · Collect parallel groups in `rollout/collector.py`.
