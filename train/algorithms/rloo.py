@@ -14,3 +14,26 @@ Inputs and outputs
 Check
     Verify zero sum, equal rewards, mixed signs and invalid group rejection.
 """
+
+from __future__ import annotations
+
+
+def rloo_advantages(rewards: dict[str, float | None]) -> dict[str, float]:
+    """Return leave-one-out advantages for the graded rollouts in one group.
+
+    Missing grades stay out of the peer mean and receive no advantage.
+    """
+    valid = {
+        rollout_id: reward
+        for rollout_id, reward in rewards.items()
+        if reward is not None
+    }
+    k = len(valid)
+    if k < 2:
+        raise ValueError("RLOO requires at least two graded rewards")
+
+    total = sum(valid.values())
+    return {
+        rollout_id: reward - (total - reward) / (k - 1)
+        for rollout_id, reward in valid.items()
+    }

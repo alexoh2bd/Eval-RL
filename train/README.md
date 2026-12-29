@@ -62,8 +62,8 @@ to perform before moving on. Start with one file and its tests.
 
 - [x] 0 · Load and validate the smoke experiment in `config.py`.
 - [x] 1 · Validate turns, trajectories and JSONL in `rollout/trajectory.py`.
-- [ ] 2a · Define the evidence contract and local fixtures in `rewards/verifier.py`.
-- [ ] 2b · Score verified results in `rewards/scoring.py` and test missing grades.
+- [x] 2a · Load Harbor atomic, compound, and gated artifacts in `rewards/verifier.py`.
+- [x] 2b · Score verified results in `rewards/scoring.py` and test missing grades.
 - [ ] 3 · Compute leave-one-out advantages in `algorithms/rloo.py` on CPU.
 - [ ] 4 · Provision and stop one VM with `infra/`. Load the base in `policy/model.py`.
 - [ ] 5 · Serve one policy in `policy/server.py` and capture calls in `rollout/client.py`.
@@ -76,8 +76,5 @@ to perform before moving on. Start with one file and its tests.
 
 ## Next small task
 
-Start in [test_rewards.py](tests/test_rewards.py). Write one fixture with
-a verified failed action and one with missing evidence. Define the smallest
-`VerificationResult` that distinguishes them. Then implement the local
-verifier and test that scoring returns zero for the first and no grade for
-the second. This task needs no live sandbox.
+Start in [rloo.py](algorithms/rloo.py). Compute leave-one-out advantages from
+the rewards `score()` writes. Missing grades stay out of the group mean.
