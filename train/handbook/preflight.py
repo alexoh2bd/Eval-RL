@@ -21,7 +21,11 @@ async def check_vendors(root, seeds=(0, 42)):
             out = path / "output"
             async with local_trial(task, out) as act:
                 empty = grade_vendor_task(task, out / "workspace", out / "services")
-                if empty["passed"] != 0 or empty["veto"]:
+                # Complexity has independent invoice atoms whose initial ledger
+                # can already satisfy a check; require a clean, non-vetoed
+                # baseline there and reserve the zero-credit invariant for the
+                # original vendor-only variants.
+                if (name in {"base", "scale"} and empty["passed"] != 0) or empty["veto"]:
                     raise ValueError(f"{name} seed {seed} has nonzero baseline")
                 decisions[name] = await resolve(act, reverse=bool(seed % 2))
             report = grade_vendor_task(task, out / "workspace", out / "services")
@@ -34,10 +38,8 @@ async def check_vendors(root, seeds=(0, 42)):
             raise ValueError("Scale changed matched decisions")
         if decisions["control"] != decisions["base"]:
             raise ValueError("Control unexpectedly changed Base decisions")
-        delta = [k for k, v in decisions["control"].items() if decisions["complexity"][k] != v]
-        if len(delta) != 1 or decisions["complexity"][delta[0]][1:] != ["Hold", ["CALLBACK"]]:
-            raise ValueError(f"Cutoff did not isolate one CALLBACK hold: {delta}")
-        results[-2]["changed_case"] = delta[0]
+        if decisions["complexity"] != decisions["base"]:
+            raise ValueError("AP/AR complexity changed vendor-account decisions")
     return results
 
 

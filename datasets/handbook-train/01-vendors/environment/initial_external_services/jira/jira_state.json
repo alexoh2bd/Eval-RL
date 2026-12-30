@@ -396,6 +396,225 @@
           "V5"
         ]
       }
+    },
+    "FAC-12": {
+      "id": "10011",
+      "key": "FAC-12",
+      "fields": {
+        "summary": "Replace lobby badge reader",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Facilities work order. Not a vendor bank-account change."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10011",
+          "key": "FAC",
+          "name": "Facilities"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "FAC"
+        ]
+      }
+    },
+    "PAY-4": {
+      "id": "10012",
+      "key": "PAY-4",
+      "fields": {
+        "summary": "June timesheet chase",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Payroll follow-up. Leave this ticket unchanged."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10012",
+          "key": "PAY",
+          "name": "Payroll"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "PAY"
+        ]
+      }
+    },
+    "HR-8": {
+      "id": "10013",
+      "key": "HR-8",
+      "fields": {
+        "summary": "Onboarding laptop request",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "HR equipment request. Outside the vendor-change queue."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10013",
+          "key": "HR",
+          "name": "People"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T07:50:00.000+00:00",
+        "updated": "2026-06-08T07:50:00.000+00:00",
+        "labels": [
+          "HR"
+        ]
+      }
     }
   },
   "comments": {
@@ -541,13 +760,37 @@
         "created": "2026-06-08T09:20:00.000+00:00",
         "updated": "2026-06-08T09:20:00.000+00:00"
       }
-    ]
+    ],
+    "FAC-12": [],
+    "PAY-4": [],
+    "HR-8": []
   },
   "projects": {
     "VEND": {
       "id": "10001",
       "key": "VEND",
       "name": "Vendor changes",
+      "projectTypeKey": "business",
+      "simplified": false
+    },
+    "FAC": {
+      "id": "10011",
+      "key": "FAC",
+      "name": "Facilities",
+      "projectTypeKey": "business",
+      "simplified": false
+    },
+    "PAY": {
+      "id": "10012",
+      "key": "PAY",
+      "name": "Payroll",
+      "projectTypeKey": "business",
+      "simplified": false
+    },
+    "HR": {
+      "id": "10013",
+      "key": "HR",
+      "name": "Human resources",
       "projectTypeKey": "business",
       "simplified": false
     }
@@ -649,7 +892,7 @@
   "boards": {},
   "linkTypes": [],
   "counters": {
-    "issueId": 10005,
+    "issueId": 10013,
     "sprintId": 1000,
     "commentId": 5
   }

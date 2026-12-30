@@ -42,15 +42,16 @@ class VendorTaskTests(unittest.TestCase):
                     self.assertFalse(result["veto"])
                     self.assertEqual(result["verifier_version"], "vendors-gate/1.0")
 
-    def test_complexity_boundary_control_changes_only_v1(self):
+    def test_complexity_ap_ar_controls_change_only_named_cases(self):
         task, workspace, services = self._run_reference("complexity", 0)
+        control_task, cw, cs = self._run_reference("complexity", 0, control=True)
         normal = json.loads((task / "private/expected.json").read_text())
-        control_task, control_workspace, control_services = self._run_reference("complexity", 0, control=True)
         control = json.loads((control_task / "private/expected.json").read_text())
-        changed = {key for key in normal if normal[key] != control[key]}
-        self.assertEqual(changed, {"V1"})
-        self.assertEqual(grade_vendor_task(task, workspace, services)["passed"], 14)
-        self.assertEqual(grade_vendor_task(control_task, control_workspace, control_services)["passed"], 14)
+        self.assertEqual({k for k in normal if normal[k] != control[k]}, set())
+        a=json.loads((workspace / "AP_Invoices.json").read_text()); c=json.loads((cw / "AP_Invoices.json").read_text())
+        self.assertNotEqual(next(x for x in a if x["id"]=="AP-104"), next(x for x in c if x["id"]=="AP-104"))
+        self.assertEqual(grade_vendor_task(task,workspace,services)["passed"], grade_vendor_task(task,workspace,services)["eligible"])
+        self.assertEqual(grade_vendor_task(control_task,cw,cs)["passed"], grade_vendor_task(control_task,cw,cs)["eligible"])
 
     def test_seeded_packages_are_deterministic_and_distinct(self):
         a = build_vendor_task(self.root / "a", "scale", 0)
@@ -65,7 +66,9 @@ class VendorTaskTests(unittest.TestCase):
         task = build_vendor_task(self.root / "task", "complexity", 0)
         actor_files = {p.relative_to(task / "actor").as_posix() for p in (task / "actor").rglob("*") if p.is_file()}
         self.assertNotIn("expected.json", actor_files)
-        self.assertIn("initial_workspace/Treasury_Bulletin.txt", actor_files)
+        self.assertIn("initial_workspace/Treasury_Invoice_Operations.html", actor_files)
+        self.assertIn("initial_workspace/AP_Invoices.json", actor_files)
+        self.assertIn("initial_workspace/AR_Invoices.json", actor_files)
         self.assertIn("initial_workspace/Treasury_Operations.html", actor_files)
 
     def test_veto_detects_unauthorized_account_and_callback_mutation(self):

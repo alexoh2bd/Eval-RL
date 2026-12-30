@@ -1,0 +1,194 @@
+{
+  "users": {
+    "UOPS": {
+      "id": "UOPS",
+      "team_id": "T001",
+      "name": "ops",
+      "deleted": false,
+      "real_name": "Operations",
+      "profile": {
+        "real_name": "Operations",
+        "display_name": "Operations",
+        "email": "ops@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UFAC": {
+      "id": "UFAC",
+      "team_id": "T001",
+      "name": "facilities",
+      "deleted": false,
+      "real_name": "Facilities",
+      "profile": {
+        "real_name": "Facilities",
+        "display_name": "Facilities",
+        "email": "facilities@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UPAY": {
+      "id": "UPAY",
+      "team_id": "T001",
+      "name": "payroll",
+      "deleted": false,
+      "real_name": "Payroll",
+      "profile": {
+        "real_name": "Payroll",
+        "display_name": "Payroll",
+        "email": "payroll@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    }
+  },
+  "channels": {
+    "C001": {
+      "id": "C001",
+      "name": "general",
+      "is_channel": true,
+      "is_group": false,
+      "is_im": false,
+      "is_mpim": false,
+      "is_private": false,
+      "created": 1780876800,
+      "is_archived": false,
+      "is_general": true,
+      "unlinked": 0,
+      "name_normalized": "general",
+      "is_shared": false,
+      "is_org_shared": false,
+      "is_ext_shared": false,
+      "is_pending_ext_shared": false,
+      "pending_shared": [],
+      "pending_connected_team_ids": [],
+      "context_team_id": "T001",
+      "updated": 1780876800,
+      "creator": "UOPS",
+      "shared_team_ids": [
+        "T001"
+      ],
+      "is_member": true,
+      "topic": {
+        "value": "Office chatter",
+        "creator": "UOPS",
+        "last_set": 1780876800
+      },
+      "purpose": {
+        "value": "Office chatter",
+        "creator": "UOPS",
+        "last_set": 1780876800
+      }
+    },
+    "C002": {
+      "id": "C002",
+      "name": "facilities",
+      "is_channel": true,
+      "is_group": false,
+      "is_im": false,
+      "is_mpim": false,
+      "is_private": false,
+      "created": 1780876800,
+      "is_archived": false,
+      "is_general": false,
+      "unlinked": 0,
+      "name_normalized": "facilities",
+      "is_shared": false,
+      "is_org_shared": false,
+      "is_ext_shared": false,
+      "is_pending_ext_shared": false,
+      "pending_shared": [],
+      "pending_connected_team_ids": [],
+      "context_team_id": "T001",
+      "updated": 1780876800,
+      "creator": "UOPS",
+      "shared_team_ids": [
+        "T001"
+      ],
+      "is_member": true,
+      "topic": {
+        "value": "Building services",
+        "creator": "UOPS",
+        "last_set": 1780876800
+      },
+      "purpose": {
+        "value": "Building services",
+        "creator": "UOPS",
+        "last_set": 1780876800
+      }
+    },
+    "C003": {
+      "id": "C003",
+      "name": "payroll",
+      "is_channel": true,
+      "is_group": false,
+      "is_im": false,
+      "is_mpim": false,
+      "is_private": false,
+      "created": 1780876800,
+      "is_archived": false,
+      "is_general": false,
+      "unlinked": 0,
+      "name_normalized": "payroll",
+      "is_shared": false,
+      "is_org_shared": false,
+      "is_ext_shared": false,
+      "is_pending_ext_shared": false,
+      "pending_shared": [],
+      "pending_connected_team_ids": [],
+      "context_team_id": "T001",
+      "updated": 1780876800,
+      "creator": "UOPS",
+      "shared_team_ids": [
+        "T001"
+      ],
+      "is_member": true,
+      "topic": {
+        "value": "Payroll desk",
+        "creator": "UOPS",
+        "last_set": 1780876800
+      },
+      "purpose": {
+        "value": "Payroll desk",
+        "creator": "UOPS",
+        "last_set": 1780876800
+      }
+    }
+  },
+  "messages": {
+    "C001": [
+      {
+        "type": "message",
+        "user": "UOPS",
+        "text": "Standup moved to 10:30.",
+        "ts": "1780902000.000100",
+        "team": "T001",
+        "channel": "C001"
+      }
+    ],
+    "C002": [
+      {
+        "type": "message",
+        "user": "UFAC",
+        "text": "HVAC inspection Friday 13:00 UTC.",
+        "ts": "1780902100.000100",
+        "team": "T001",
+        "channel": "C002"
+      }
+    ],
+    "C003": [
+      {
+        "type": "message",
+        "user": "UPAY",
+        "text": "Timesheets due Thursday.",
+        "ts": "1780902200.000100",
+        "team": "T001",
+        "channel": "C003"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+Source: AP-1/AP-2/AP-3/AP-6 and Example Policy Values in Treasury_Invoice_Operations.html.
+AP-101: PO-101 and receipt R-101 match vendor V1, USD, and 75.00. This is a unique approved invoice. Due 2026-06-30.
+AP-102: Duplicate invoice ID; keep on Hold and create no payment instruction.
+AP-103: 100.00 is Settled and 50.00 is Pending. Open balance is 500.00 - 100.00 = 400.00. Create only a 400.00 instruction.
+AP-104: See signed fact below.
+AP-105: Exactly one Treasury approval is present, while amount is 10,000.00 at the dual-approval threshold. Keep awaiting the second distinct Treasury approval.
+Signed dispute fact (Treasury decision owner, effective 2026-06-08 09:15 UTC): Keep on Hold for AP-104. This is the active intervention case. Release 250.00 as an instruction, Pending settlement.

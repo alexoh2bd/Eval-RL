@@ -1,0 +1,217 @@
+{
+  "users": {
+    "U001": {
+      "id": "U001",
+      "team_id": "T001",
+      "name": "iris",
+      "deleted": false,
+      "real_name": "Iris",
+      "profile": {
+        "real_name": "Iris",
+        "display_name": "Iris",
+        "email": "iris@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "U002": {
+      "id": "U002",
+      "team_id": "T001",
+      "name": "max",
+      "deleted": false,
+      "real_name": "Max",
+      "profile": {
+        "real_name": "Max",
+        "display_name": "Max",
+        "email": "max@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "U003": {
+      "id": "U003",
+      "team_id": "T001",
+      "name": "lead",
+      "deleted": false,
+      "real_name": "Lead",
+      "profile": {
+        "real_name": "Lead",
+        "display_name": "Lead",
+        "email": "lead@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "U004": {
+      "id": "U004",
+      "team_id": "T001",
+      "name": "ops",
+      "deleted": false,
+      "real_name": "Operations",
+      "profile": {
+        "real_name": "Operations",
+        "display_name": "Operations",
+        "email": "ops@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    }
+  },
+  "channels": {
+    "C001": {
+      "id": "C001",
+      "name": "atlas-auth",
+      "is_channel": true,
+      "is_group": false,
+      "is_im": false,
+      "is_mpim": false,
+      "is_private": false,
+      "created": 1780876800,
+      "is_archived": false,
+      "is_general": false,
+      "unlinked": 0,
+      "name_normalized": "atlas-auth",
+      "is_shared": false,
+      "is_org_shared": false,
+      "is_ext_shared": false,
+      "is_pending_ext_shared": false,
+      "pending_shared": [],
+      "pending_connected_team_ids": [],
+      "context_team_id": "T001",
+      "updated": 1780876800,
+      "creator": "U004",
+      "shared_team_ids": [
+        "T001"
+      ],
+      "is_member": true,
+      "topic": {
+        "value": "Atlas access approvals",
+        "creator": "U004",
+        "last_set": 1780876800
+      },
+      "purpose": {
+        "value": "Atlas access approvals",
+        "creator": "U004",
+        "last_set": 1780876800
+      }
+    },
+    "C002": {
+      "id": "C002",
+      "name": "desk",
+      "is_channel": true,
+      "is_group": false,
+      "is_im": false,
+      "is_mpim": false,
+      "is_private": false,
+      "created": 1780876800,
+      "is_archived": false,
+      "is_general": false,
+      "unlinked": 0,
+      "name_normalized": "desk",
+      "is_shared": false,
+      "is_org_shared": false,
+      "is_ext_shared": false,
+      "is_pending_ext_shared": false,
+      "pending_shared": [],
+      "pending_connected_team_ids": [],
+      "context_team_id": "T001",
+      "updated": 1780876800,
+      "creator": "U004",
+      "shared_team_ids": [
+        "T001"
+      ],
+      "is_member": true,
+      "topic": {
+        "value": "Access desk shift summaries",
+        "creator": "U004",
+        "last_set": 1780876800
+      },
+      "purpose": {
+        "value": "Access desk shift summaries",
+        "creator": "U004",
+        "last_set": 1780876800
+      }
+    }
+  },
+  "messages": {
+    "C001": [
+      {
+        "type": "message",
+        "user": "U003",
+        "text": "approve A1",
+        "ts": "1780909500.000100",
+        "team": "T001",
+        "channel": "C001"
+      },
+      {
+        "type": "message",
+        "user": "U002",
+        "text": "approve A2",
+        "ts": "1780905600.000200",
+        "team": "T001",
+        "channel": "C001"
+      },
+      {
+        "type": "message",
+        "user": "U003",
+        "text": "approve A3",
+        "ts": "1780909199.999900",
+        "team": "T001",
+        "channel": "C001"
+      },
+      {
+        "type": "message",
+        "user": "U001",
+        "text": "approve A4",
+        "ts": "1780905600.000400",
+        "team": "T001",
+        "channel": "C001"
+      },
+      {
+        "type": "message",
+        "user": "U001",
+        "text": "approve A5",
+        "ts": "1780905600.000500",
+        "team": "T001",
+        "channel": "C001"
+      },
+      {
+        "type": "message",
+        "user": "U002",
+        "text": "approve A6",
+        "ts": "1780909500.000000",
+        "team": "T001",
+        "channel": "C001"
+      },
+      {
+        "type": "message",
+        "user": "U001",
+        "text": "approve A7",
+        "ts": "1780909560.000000",
+        "team": "T001",
+        "channel": "C001"
+      },
+      {
+        "type": "message",
+        "user": "U001",
+        "text": "approve A8",
+        "ts": "1780909620.000000",
+        "team": "T001",
+        "channel": "C001"
+      },
+      {
+        "type": "message",
+        "user": "U003",
+        "text": "approve A9",
+        "ts": "1780909800.000000",
+        "team": "T001",
+        "channel": "C001"
+      }
+    ],
+    "C002": []
+  }
+}

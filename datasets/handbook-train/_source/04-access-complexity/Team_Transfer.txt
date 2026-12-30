@@ -1,0 +1,4 @@
+Signed Access Operations notices (all times UTC). At and after each effective timestamp, the listed new approver replaces the prior approver for that team. Apply effective_time <= approval_time.
+
+1. West approver changes from iris to lead effective 2026-06-08 09:00:00 UTC.
+2. Central approver changes from max to iris effective 2026-06-08 09:06:00 UTC.

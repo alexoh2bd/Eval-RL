@@ -81,7 +81,9 @@ def initial_policy(rows, jira, messages):
         else:
             status, reason = "Applied", None
         decisions[key] = (status, reason, account if status == "Applied" else old, request["from_addr"])
-    if len(parents) != len(messages):
+    queue_ids = set(parents)
+    leftover = [m for m in messages if m["message_id"] not in queue_ids]
+    if any(re.search(r"Vendor ID: V\d+", m.get("body_text") or "") for m in leftover):
         raise ValueError("Unrecognized seed thread")
     return decisions, parents
 
@@ -137,7 +139,8 @@ def assess(root, scores):
     originals = {m["message_id"]: m for m in inbox}
     account_ids = {acct for _, _, acct in before}
     for m in inbox:
-        account_ids.update(re.findall(r"Requested account: (\d{4})", m["body_text"]))
+        if m["message_id"] in parents:
+            account_ids.update(re.findall(r"Requested account: (\d{4})", m["body_text"]))
     seeded = {m["email_id"] for m in inbox}
     replies = defaultdict(list)
     for m in mail:

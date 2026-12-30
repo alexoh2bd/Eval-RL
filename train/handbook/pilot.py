@@ -43,7 +43,8 @@ def prepare(run, config, policy, verifier):
                 build_vendor_task(staging, slot.variant, slot.environment_seed)
                 staging.rename(task)
             report = grade_vendor_task(task, task / "actor/initial_workspace", task / "private/initial_services")
-            if report["passed"] or report["veto"] or report["verifier_version"] != verifier:
+            if ((slot.variant in {"base", "scale"} and report["passed"])
+                    or report["veto"] or report["verifier_version"] != verifier):
                 raise ValueError("Untouched queue or verifier version failed preflight")
         bound = bind_slot(slot, state_hash(task))
         store.save_slot(bound)

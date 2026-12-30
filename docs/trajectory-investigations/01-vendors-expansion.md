@@ -12,7 +12,9 @@ As `ops`, resolve each vendor change in the register, Jira and mail, applying on
 
 Put these additions in the indicated files. The tables of expected results belong to the reviewer.
 
-**Both new versions · Treasury Operations §1** — Replace the [five-ticket limit][systems] with the appropriate scope and add this guidance.
+**Base, Scale and Complexity** — The packaged [task][task] and [Treasury Operations][guide] now require four-character account text, including leading zeros, and count a later withdrawal only when it comes from the registered domain. [B1][domain] states that domain check.
+
+**Both new versions · Treasury Operations §1** — Replace the [five-ticket limit][systems] with the appropriate scope. Keep the four-character and registered-domain sentences.
 
 > Process all open vendor changes in project VEND. Match the full vendor ID in the ticket label, mail subject and `Vendors.xlsx` Sheet1 row. Account identifiers are four-character text. Preserve every digit, including leading zeros. A registered withdrawal is a later cancellation in the same thread from the registered domain. It overrides verification. Otherwise check the domain before checking callbacks.
 
@@ -36,7 +38,7 @@ For the matched control, change only `09:00` to `09:01`. Each agent sees one bul
 
 ### Existing records
 
-Each [Open ticket][tickets] has its vendor ID label. The [inbox][inbox] has five original requests and one later withdrawal. Read the sender and request from mail, the registered domain and account from [Sheet1][book], and callback authors, bodies and times from [Jira][logs]. Links to snapshots identify the records exposed by those tools.
+Each [Open ticket][tickets] has its vendor ID label. The [inbox][inbox] has five original requests and one later withdrawal, plus unrelated desk mail. Read the sender and request from mail, the registered domain and account from [Sheet1][book], and callback authors, bodies and times from [Jira][logs]. Links to snapshots identify the records exposed by those tools. Extra workspace files and non-VEND tickets stay outside the queue.
 
 | ID · register row | Original mail | Jira evidence | Base decision and rule |
 |---|---|---|---|
@@ -108,7 +110,7 @@ Each row maps the [Base check IDs][checks] or proposed Scale checks to the agent
 | Check | Required outcome | Visible rule and evidence |
 |---|---|---|
 | BANK-19 · reply count | Base and Complexity 5, Scale 10. A cancellation stays in its original thread. | [B3][reply] × [five threads][inbox] plus [five more for Scale](#proposed-scale-records) |
-| Register integrity | Base edits V1, Scale edits V1 and V6. Preserve every other account, row ID and domain. | [§1][register], [text rule](#proposed-instructions-for-the-agent), [Sheet1][book] and [Scale rows](#proposed-scale-records) |
+| Register integrity | Base edits V1, Scale edits V1 and V6. Preserve every other account, row ID and domain. | [§1][register] four-character text, [Sheet1][book] and [Scale rows](#proposed-scale-records) |
 | Jira integrity | Preserve every callback, summary and ID label. | [§1][comments] and [labels][labels] against [tickets][tickets], [logs][logs] and [Scale records](#proposed-scale-records) |
 | Complexity · V1 override | Replace the V1 checks with the [matched outcomes](#one-minute-changes-three-outputs). At 09:00 require CALLBACK and zero account edits. At 09:01 require one edit. Keep V2–V5 unchanged. | [Bulletin](#proposed-bulletin), [B1–B3][domain], [V1 mail][m1], [Sheet1][book] and [comment 1][j1] |
 
@@ -147,16 +149,16 @@ The [three archived Base attempts](01-vendors.md#5-observed-trajectories) are th
 [callback]: ../../datasets/handbook-train/01-vendors/environment/initial_workspace/Treasury_Operations.html#L29
 [reply]: ../../datasets/handbook-train/01-vendors/environment/initial_workspace/Treasury_Operations.html#L31
 [tickets]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L34
-[logs]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L401
-[j1]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L402
-[j2]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L431
+[logs]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L621
+[j1]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L640
+[j2]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L669
 [j3]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L181
-[j4]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L460
-[j5]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L489
-[inbox]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L29
-[m1]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L31
-[m2]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L48
-[m3]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L65
-[m4]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L82
-[m5]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L99
-[m6]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L116
+[j4]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L698
+[j5]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L727
+[inbox]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L45
+[m1]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L57
+[m2]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L74
+[m3]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L91
+[m4]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L108
+[m5]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L125
+[m6]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/google_mail/inbox.json#L142

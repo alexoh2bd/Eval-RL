@@ -16,6 +16,7 @@ Return one JSON object per turn. Do not include explanations or Markdown.
 {"tool":"get_issue","key":"VEND-1","fields":"summary,status,labels,comment"} reads selected fields.
 {"tool":"set_account","id":"V1","account":"1234"} replaces one register account as text.
 {"tool":"update_issue","key":"VEND-1","status":"Hold","labels":["V1","DOMAIN"]} replaces status and labels.
+{"tool":"update_invoice","invoice_id":"AP-101","status":"Pending settlement","balance":"75.00"} saves AP state.\n{"tool":"create_payment","invoice_id":"AP-101","amount":"75.00","rail":"ACH"} creates one pending instruction.\n{"tool":"apply_cash","transaction_id":"TX-204","invoice_id":"AR-204","amount":"30.00"} records an AR application.
 {"tool":"reply","email_id":"1","body":"Hold"} replies to the sender in that message's thread.
 Values above illustrate syntax. Derive actual decisions from the records and guide.
 Call {"tool":"finish"} after checking your work."""
@@ -49,6 +50,25 @@ def _execute(workspace, services, tool, **args):
                 book.save(path)
                 return {"id": case.value, "account": account.value}
         raise ValueError("Unknown vendor ID")
+    if tool == "update_invoice":
+        path = workspace / ("AP_Invoices.json" if args["invoice_id"].startswith("AP-") else "AR_Invoices.json")
+        rows = json.loads(path.read_text())
+        item = next(x for x in rows if x["id"] == args["invoice_id"])
+        if args["status"] not in {"Applied", "Hold", "Pending settlement", "Paid", "Open", "Unapplied"} or not re.fullmatch(r"\d+\.\d{2}", args["balance"]):
+            raise ValueError("Expected status and two-decimal balance")
+        item["status"], item["balance"] = args["status"], args["balance"]
+        path.write_text(json.dumps(rows, indent=2) + "\n")
+        return item
+    if tool == "create_payment":
+        path=workspace/"AP_Payment_Instructions.json"; rows=json.loads(path.read_text())
+        if any(x["invoice_id"]==args["invoice_id"] for x in rows): raise ValueError("Duplicate payment instruction")
+        rows.append({"invoice_id":args["invoice_id"],"amount":args["amount"],"rail":args["rail"],"status":"Pending settlement"})
+        path.write_text(json.dumps(rows,indent=2)+"\n"); return rows[-1]
+    if tool == "apply_cash":
+        path=workspace/"AR_Applications.json"; rows=json.loads(path.read_text())
+        if any(x["transaction_id"]==args["transaction_id"] for x in rows): raise ValueError("Duplicate cash application")
+        rows.append({"transaction_id":args["transaction_id"],"invoice_id":args["invoice_id"],"amount":args["amount"]})
+        path.write_text(json.dumps(rows,indent=2)+"\n"); return rows[-1]
     if tool in ("inbox", "reply"):
         path = services / "google_mail.json"
         mail = json.loads(path.read_text())

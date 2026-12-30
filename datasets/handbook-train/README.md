@@ -1,20 +1,28 @@
 # Handbook train tasks
 
-Eleven Harbor packages in HANDBOOK.md v1.1 format. Each task copies the public sample layout: MCP on `http://localhost:8000/mcp`, seeded `/workdir` and `/data`, and the rewardkit/OpenCode LLM judge. Actor jobs use Surge DAYJOB `HarborInstalledAgent`. Matched-pair siblings keep the same queue and flip one decisive fact.
+Fifteen Harbor packages in HANDBOOK.md v1.1 format. Each task copies the public sample layout: MCP on `http://localhost:8000/mcp`, seeded `/workdir` and `/data`, and the rewardkit/OpenCode LLM judge. Actor jobs use Surge DAYJOB `HarborInstalledAgent`. The four Complexity packages are new compiled tasks under the same format; the earlier non-rollout packages remain available for regression.
 
 | Task | Untouched | Oracle |
 |---|---:|---:|
 | `01-vendors` | 4/19 | 19/19 |
+| `01-vendors-complexity` | 12/67 | 67/67* |
 | `02-purchasing` | 6/21 | 21/21 |
 | `02-purchasing-expired` | 5/21 | 21/21 |
 | `04-access` | 5/17 | 17/17 |
+| `04-access-complexity` | 5/25 | 25/25* |
 | `14-conference` | 2/9 | 9/9 |
+| `14-conference-complexity` | 3/10 | 10/10* |
 | `14-conference-confirm` | 2/9 | 9/9 |
 | `15-repairs` | 2/20 | 20/20 |
 | `17-grants` | 7/30 | 30/30 |
 | `17-grants-window` | 7/30 | 30/30 |
 | `18-deposits` | 2/15 | 15/15 |
 | `20-meeting` | 9/24 | 24/24 |
+| `20-meeting-complexity` | 12/23 | 23/23* |
+
+`*` Complexity reference totals are from task-local saved-state regression checks. The Conference and Meeting MCP oracle scripts have not been run against a live Harbor proxy. The Vendors script checks synthesized intervention and matched-control snapshots; the Access task-local check validates a synthesized oracle state and a negative mutation.
+
+The four rollout families are Vendors, Access, Conference, and Meeting, each with a Base and Complexity task. Read each task's `ideal-trajectory.md` and open-issues note for its decision path and review questions. Vendors AP/AR oversight is also summarized in [`AP_AR_OPEN_ISSUES.md`](AP_AR_OPEN_ISSUES.md). Source specs and visible authoring artifacts live in `_source/`; the compiled task directories are what Harbor runs.
 
 Build converted tasks from the repo root:
 
@@ -28,11 +36,13 @@ uv run python datasets/handbook-train/verify.py --trial jobs/.../<trial_dir>
 
 `build.py` reads `_source/NN-name/spec.json`. The schema is documented in that file's module docstring. Shared helpers include `criterion_name`, `adf`, `jira_user`, `jira_status`, `jira_comment`, `jira_issue`, `empty_slack`, `empty_calendar`, and `mailbox_seed`.
 
+For Vendors Complexity, `tests/regression.py` makes synthetic saved-state examples and checks them with the deterministic offline evaluator in `verify.py`, including deliberate duplicate and settlement mutations. It checks that the rubric and known examples behave as intended. It is separate from the LLM-as-judge: live Harbor runs score the agent's saved artifacts with the rubric in that task's `tests/judge.toml`. The regression script neither calls nor replaces that judge, and it does not prove an agent can solve the task.
+
 Actor runs use Surge DAYJOB `HarborInstalledAgent`. That harness loads `system_prompt.md`, starts the MCP proxy from executable `/app/scripts/start.sh`, and runs as `model`. Put mandatory task rules in the visible request or guide. Grading uses the copied rewardkit/OpenCode judge. Criterion `name` values are `uuid5(NAMESPACE_URL, handbook-train/{task}:{legacy_id})`. `verify.py` is an offline deterministic checker keyed by those UUIDs. It does not call the LLM judge.
 
 **01-vendors** now post-processes the 19 raw checks with [Treasury violation gates](../../docs/handbook-nemotron-qc/vendors-qc.md). The table above shows raw diagnostics. The gated training reward is −1 for a confirmed hard violation and otherwise the fraction of 14 eligible actions completed. The untouched state earns 0. Use `verify.py --trial` to see both scores. Edit `vendor_qc.py` here and rebuild 01 to update the private Harbor copy.
 
-The other ten packages run the same contract in [shadow mode](../../docs/handbook-nemotron-qc/shadow-qc.md). Harbor writes `handbook-qc.json` and leaves `reward.json` as the raw judge mean. `verify.py --trial` prints that family report.
+Other packages use the [shadow-mode](../../docs/handbook-nemotron-qc/shadow-qc.md) post-grader where a family gate is registered. Harbor writes `handbook-qc.json` and leaves `reward.json` as the raw judge mean. `verify.py --trial` prints that family report.
 
 Install the pinned DAYJOB runner once with `bash scripts/setup-handbook-harbor.sh`. Actor jobs use Harbor 0.22.0, OpenHands SDK 1.43.1, the published 60-minute agent timeout, 1,000 turns, and the task 4 GiB memory limit. Shared defaults live in [configs/handbook/surge-v1.1.yaml](../../configs/handbook/surge-v1.1.yaml). Harbor oracle runs still use the repo Harbor 0.25 env and [configs/handbook/train-oracle.yaml](../../configs/handbook/train-oracle.yaml). Nemotron 3.5 Super on Daytona with the LLM judge uses [configs/handbook/train-nemotron-3-5-super.yaml](../../configs/handbook/train-nemotron-3-5-super.yaml) (all eleven tasks). Qwen3.5-9B uses [configs/handbook/train-qwen3-5-9b.yaml](../../configs/handbook/train-qwen3-5-9b.yaml) for one attempt per task and [configs/handbook/train-qwen3-5-9b-3x.yaml](../../configs/handbook/train-qwen3-5-9b-3x.yaml) for three attempts per task. Single-task smoke: [configs/handbook/train-01-vendors-judge.yaml](../../configs/handbook/train-01-vendors-judge.yaml).
 

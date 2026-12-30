@@ -1,0 +1,47 @@
+# Four HANDBOOK task families, Base + Complexity, Qwen3.5-9B via OpenRouter,
+# Surge DAYJOB HarborInstalledAgent on Daytona. One trial per task.
+# Defaults live in configs/handbook/surge-v1.1.yaml.
+#
+#   PYTHONPATH=$PWD vendor/dayjob/.venv/bin/harbor run \
+#     -c configs/handbook/train-qwen3-5-9b-four-families.yaml --env-file .env
+#
+# Offline criterion check after a run:
+#   uv run python datasets/handbook-train/verify.py --trial jobs/handbook/train-qwen3-5-9b-four-families/<job>/<trial_dir>
+
+jobs_dir: jobs/handbook/train-qwen3-5-9b-four-families
+n_attempts: 1
+n_concurrent_trials: 8
+agent_timeout_multiplier: 1.0
+agent_setup_timeout_multiplier: 3.0
+environment_build_timeout_multiplier: 3.0
+retry:
+  max_retries: 3
+  include_exceptions:
+  - ApiRateLimitError
+  - EnvironmentStartTimeoutError
+environment:
+  type: daytona
+  import_path: handbook.daytona_env:HandbookDaytonaEnvironment
+  delete: true
+  override_storage_mb: 10240
+verifier:
+  env:
+    OPENAI_API_KEY: "${OPENAI_API_KEY}"
+    REWARDKIT_MODEL: openai/gpt-5.6-sol
+    OPENCODE_CONFIG_CONTENT: '{"provider":{"openai":{"models":{"gpt-5.6-sol":{"options":{"reasoningEffort":"high"}}}}}}'
+agents:
+- import_path: harbor_agents:HarborInstalledAgent
+  model_name: openrouter/qwen/qwen3.5-9b
+  extra_allowed_hosts:
+  - openrouter.ai
+datasets:
+- path: datasets/handbook-train
+  task_names:
+  - 01-vendors
+  - 01-vendors-complexity
+  - 04-access
+  - 04-access-complexity
+  - 14-conference
+  - 14-conference-complexity
+  - 20-meeting
+  - 20-meeting-complexity

@@ -1,0 +1,10 @@
+{
+  "mailbox": {
+    "email": "ops@unit.example",
+    "name": "Operations"
+  },
+  "contacts": [],
+  "folders": [],
+  "emails": [],
+  "next_email_id": 1
+}

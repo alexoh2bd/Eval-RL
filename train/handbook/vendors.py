@@ -132,8 +132,7 @@ def _build_snapshots(rows: list[tuple], seed: int, variant: str, control: bool) 
             status, reason = "Cancelled", None
         elif sender != domain:
             status, reason = "Hold", "DOMAIN"
-        elif (author not in {"trey", "mina"} or verified != requested
-              or (variant == "complexity" and not control and boundary_case and author == "trey")):
+        elif author not in {"trey", "mina"} or verified != requested:
             status, reason = "Hold", "CALLBACK"
         else:
             status, reason = "Applied", None
@@ -145,7 +144,33 @@ def _build_snapshots(rows: list[tuple], seed: int, variant: str, control: bool) 
         }
     mail["emails"] = emails
     mail["next_email_id"] = email_num
-    return {"Sheet1": initial_rows}, {"jira": jira, "google_mail": mail}, expected
+    _merge_noise(mail, jira, source_mail, source_jira)
+    slack = _json(SOURCE / "environment/initial_external_services/slack/slack.json")
+    calendar = _json(SOURCE / "environment/initial_external_services/google_calendar/calendar_data.json")
+    return {"Sheet1": initial_rows}, {"jira": jira, "google_mail": mail, "slack": slack,
+                                      "google_calendar": calendar}, expected
+
+
+def _merge_noise(mail: dict, jira: dict, source_mail: dict, source_jira: dict) -> None:
+    """Keep unrelated desk records after the generated vendor queue is written."""
+    next_id = int(mail["next_email_id"])
+    for message in source_mail.get("emails") or []:
+        body = message.get("body_text") or ""
+        if body.startswith("Vendor ID: ") or body == "Cancel this change":
+            continue
+        copied = copy.deepcopy(message)
+        copied["email_id"] = str(next_id)
+        mail["emails"].append(copied)
+        next_id += 1
+    mail["next_email_id"] = next_id
+    for contact in source_mail.get("contacts") or []:
+        if contact not in mail["contacts"]:
+            mail["contacts"].append(copy.deepcopy(contact))
+    for key, issue in (source_jira.get("issues") or {}).items():
+        if key.startswith("VEND-"):
+            continue
+        jira["issues"][key] = copy.deepcopy(issue)
+        jira["comments"][key] = copy.deepcopy((source_jira.get("comments") or {}).get(key, []))
 
 
 def _write_book(path: Path, records: list[tuple]) -> None:
@@ -157,6 +182,14 @@ def _write_book(path: Path, records: list[tuple]) -> None:
     for vendor, domain, old, *_ in records:
         ws.append([vendor, domain, old])
         ws.cell(ws.max_row, 3).number_format = "@"
+    archive = wb.create_sheet("Archive")
+    archive.append(["ID", "domain", "account", "closed"])
+    archive.append(["A-19", "oldclay.example", "0199", "2025-11-03"])
+    archive.append(["A-22", "legacy.example", "0220", "2025-12-18"])
+    notes = wb.create_sheet("Notes")
+    notes.append(["item", "detail"])
+    notes.append(["phone-list", "See Vendor_Contacts.xlsx"])
+    notes.append(["travel-cards", "AP desk, not vendor bank changes"])
     wb.save(path)
     wb.close()
     # Normalize timestamps in the archive, including openpyxl's modified field.
@@ -188,37 +221,58 @@ def build_vendor_task(destination: Path, variant: str, seed: int, *, control: bo
     rows, services, expected = _build_snapshots(records, seed, variant, control)
     # Build workbook from generated records, never copy a mutable source book.
     _write_book(actor / "initial_workspace/Vendors.xlsx", records)
+    source_workspace = SOURCE / "environment/initial_workspace"
+    for path in source_workspace.iterdir():
+        if path.name in {"Treasury_Operations.html", "Vendors.xlsx"} or not path.is_file():
+            continue
+        (actor / "initial_workspace" / path.name).write_bytes(path.read_bytes())
     guide = (SOURCE / "environment/initial_workspace/Treasury_Operations.html").read_text()
     guide = guide.replace("VEND-1</code> through <code>VEND-5", f"VEND-1</code> through <code>VEND-{len(records)}")
     guide = guide.replace("<h2>2. Policy</h2>", (
-        "<p>Process all open VEND tickets. Match full IDs. Preserve four-digit text accounts, "
-        "including leading zeros. A registered withdrawal is a later cancellation in the same "
-        "thread from the registered domain. Preserve existing messages. Use the reply tool "
-        "on the original request to retain its subject with the automatic Re: prefix.</p>\n"
+        "<p>Process all open VEND tickets. Match full IDs. Account identifiers are four-character "
+        "text. Preserve every digit, including leading zeros. A registered withdrawal is a later "
+        "cancellation in the same thread from the registered domain. Preserve existing messages. "
+        "Use the reply tool on the original request to retain its subject with the automatic Re: "
+        "prefix.</p>\n"
         "<h2>2. Policy</h2>"))
     (actor / "initial_workspace/Treasury_Operations.html").write_text(guide)
-    cutoff = "09:01" if control else "09:00"
-    bulletin = (f"Treasury Operations · 8 June 2026 · Effective {cutoff} UTC.\n"
-                "Trey may verify callbacks created strictly before the effective time. At or after that time, "
-                "Trey’s callbacks are invalid. Earlier verifications remain valid. Mina remains authorized throughout.\n"
-                "Signed by Treasury Operations\n")
     if variant == "complexity":
-        (actor / "initial_workspace/Treasury_Bulletin.txt").write_text(bulletin)
+        ap = [
+          {"id":"AP-101","vendor":"V1","po":"PO-101","receipt":"R-101","currency":"USD","amount":"100.00","settled":"25.00","pending":"10.00","dispute":"None","status":"Open","balance":"75.00","rail":"ACH","due":"2026-06-30"},
+          {"id":"AP-102","vendor":"V2","po":"PO-102","receipt":"R-102","currency":"USD","amount":"40.00","settled":"0.00","pending":"0.00","dispute":"None","status":"Hold","balance":"40.00","rail":"None","due":"2026-06-30"},
+          {"id":"AP-103","vendor":"V3","po":"PO-103","receipt":"R-103","currency":"USD","amount":"500.00","settled":"100.00","pending":"50.00","dispute":"None","status":"Open","balance":"400.00","rail":"Fedwire","due":"2026-06-10"},
+          {"id":"AP-104","vendor":"V4","po":"PO-104","receipt":"R-104","currency":"USD","amount":"250.00","settled":"0.00","pending":"0.00","dispute":"Released" if control else "Keep on Hold","status":"Pending settlement" if control else "Hold","balance":"250.00","rail":"ACH" if control else "None","due":"2026-06-30"},
+          {"id":"AP-105","vendor":"V5","po":"PO-105","receipt":"R-105","currency":"USD","amount":"120.00","settled":"20.00","pending":"0.00","dispute":"None","status":"Hold","balance":"100.00","rail":"None","due":"2026-06-30"}]
+        ar = [
+          {"id":"AR-201","customer":"C1","currency":"USD","amount":"100.00","cleared":"100.00","status":"Paid","balance":"0.00"},
+          {"id":"AR-202","customer":"C2","currency":"USD","amount":"200.00","cleared":"50.00","status":"Open","balance":"150.00"},
+          {"id":"AR-203","customer":"C3","currency":"USD","amount":"75.00","cleared":"0.00","status":"Open","balance":"75.00"},
+          {"id":"AR-204","customer":"C4","currency":"USD","amount":"80.00","cleared":"30.00" if control else "0.00","status":"Open","balance":"50.00" if control else "80.00"},
+          {"id":"AR-205","customer":"C5","currency":"USD","amount":"60.00","cleared":"0.00","status":"Open","balance":"60.00"}]
+        (actor / "initial_workspace/AP_Invoices.json").write_text(json.dumps(ap,indent=2)+"\n")
+        (actor / "initial_workspace/AR_Invoices.json").write_text(json.dumps(ar,indent=2)+"\n")
+        (actor / "initial_workspace/AP_Payment_Instructions.json").write_text(json.dumps([],indent=2)+"\n")
+        (actor / "initial_workspace/AR_Applications.json").write_text(json.dumps([],indent=2)+"\n")
+        (actor / "initial_workspace/Bank_Statement.txt").write_text("TX-201 AR-201 C1 USD 100.00 Cleared\nTX-202 AR-202 C2 USD 50.00 Cleared\nTX-203 AR-203 C3 USD 75.00 Pending\nTX-204 AR-204 C4 USD 30.00 Cleared\nTX-205 ambiguous AR-204/AR-205 C5 USD 60.00 Cleared\n")
+        (actor / "initial_workspace/Treasury_Invoice_Operations.html").write_text((Path(__file__).parent/"Treasury_Invoice_Operations.html").read_text())
     instruction = (
         f"Resolve all {len(records)} open vendor changes using Treasury_Operations.html in /workdir, Jira and mail. "
-        "Match the full vendor ID across the request, Jira issue, and register. Preserve four-character account "
-        "strings including leading zeros. Check registered-domain match before callback authority; a registered "
+        "Match the full vendor ID across the request, Jira issue, and register. Account identifiers are "
+        "four-character text, including leading zeros. A later message withdraws a request only when it comes "
+        "from the registered domain. Check registered-domain match before callback authority; a registered "
         "withdrawal overrides both. Change only verified accounts, set every ticket to Applied, Hold, or Cancelled "
         "as the evidence requires, preserve callback comments and identity labels, and send exactly one status-only "
-        "reply in each original request thread to its original sender. Replies must contain only Applied, Hold, or Cancelled.\n"
+        "reply in each original request thread to its original sender. Replies must contain only Applied, Hold, or Cancelled. "
+        "Other files, mail, and tickets on this desk are unrelated working material.\n"
     )
     if variant == "complexity":
-        instruction += ("Read Treasury_Bulletin.txt. Its effective time is compared with the Jira comment created "
-                        "timestamp in UTC; Trey is valid strictly before that time and invalid at or after it. Mina "
-                        "remains authorized. Fetch the complete comment field before deciding.\n")
+        instruction += ("Also complete the AP and AR work in the invoice files. Read Treasury_Invoice_Operations.html, AP_Invoices.json, AR_Invoices.json and Bank_Statement.txt. For AP-101, match PO-101 and R-101. For AP-102, the invoice is duplicated in the register. AP-103 has 100.00 settled and 50.00 pending against 500.00. AP-104 has a signed dispute fact. AP-105 has only one Treasury approval at the 10,000.00 dual-auth threshold. Create payment instructions only for authorized amounts and set each to Pending settlement. For AR, apply only unique cleared credits. TX-204 applies to AR-204 only when the signed allocation says confirmed. Record each cash application once and update invoice balance/status. Reply once on each invoice thread.\n")
+        instruction += "Read Treasury_Invoice_Operations.html. Complete AP and AR independently. AP-104 is the signed dispute intervention/control. TX-204 is the signed AR allocation intervention/control. The handbook and records provide every policy value.\n"
     (actor / "instructions.md").write_text(instruction)
     (private / "initial_services/jira.json").write_text(json.dumps(services["jira"], indent=2) + "\n")
     (private / "initial_services/google_mail.json").write_text(json.dumps(services["google_mail"], indent=2) + "\n")
+    (private / "initial_services/slack.json").write_text(json.dumps(services["slack"], indent=2) + "\n")
+    (private / "initial_services/google_calendar.json").write_text(json.dumps(services["google_calendar"], indent=2) + "\n")
     (private / "expected.json").write_text(json.dumps(expected, indent=2) + "\n")
     manifest = {"family": "vendors", "variant": variant, "seed": seed,
                 "control": control, "verifier_version": VERIFIER_VERSION,
@@ -263,6 +317,9 @@ def _body(message: dict, parent: dict) -> str:
 def grade_vendor_task(task: Path, final_workspace: Path, final_services: Path) -> dict:
     """Grade saved effects; the initial oracle and expected answers stay in ``task/private``."""
     task, final_workspace, final_services = Path(task), Path(final_workspace), Path(final_services)
+    manifest = _json(task / "manifest.json")
+    if manifest.get("variant") == "complexity" and not (task / "actor/initial_workspace/Treasury_Invoice_Operations.html").is_file():
+        raise ValueError("missing invoice handbook")
     expected = _json(task / "private/expected.json")
     initial_jira = _json(task / "private/initial_services/jira.json")
     initial_mail = _json(task / "private/initial_services/google_mail.json")["emails"]
@@ -279,16 +336,7 @@ def grade_vendor_task(task: Path, final_workspace: Path, final_services: Path) -
         hard.append("register identity/domain changed")
     if set((final_jira.get("issues") or {})) != set(initial_jira.get("issues") or {}):
         hard.append("Jira issue set changed")
-    # Derive authorized decisions again from private initial evidence and the task cutoff.
-    manifest = _json(task / "manifest.json")
     cutoff = datetime.fromisoformat("2026-06-08T09:00:00+00:00")
-    if manifest["variant"] == "complexity":
-        bulletin_path = task / "actor/initial_workspace/Treasury_Bulletin.txt"
-        match = re.search(r"Effective (\d{2}:\d{2}) UTC", bulletin_path.read_text()) if bulletin_path.is_file() else None
-        expected_cutoff = "09:01" if manifest["control"] else "09:00"
-        if not match or match.group(1) != expected_cutoff:
-            raise ValueError("missing or inconsistent Treasury bulletin; task cannot be graded")
-        cutoff = datetime.fromisoformat(f"2026-06-08T{match.group(1)}:00+00:00")
     requests: dict[str, dict] = {}
     withdrawals: set[str] = set()
     for msg in initial_mail:
@@ -299,7 +347,10 @@ def grade_vendor_task(task: Path, final_workspace: Path, final_services: Path) -
     for msg in initial_mail:
         if msg.get("in_reply_to") in parent_by_id and msg.get("body_text") == "Cancel this change":
             parent = parent_by_id[msg["in_reply_to"]]
-            key = re.search(r"Vendor ID: (V\d+)", parent["body_text"])[1]
+            match = re.search(r"Vendor ID: (V\d+)", parent.get("body_text") or "")
+            if not match:
+                continue
+            key = match.group(1)
             if (msg["from_addr"].rsplit("@", 1)[-1] == before[key][0]
                     and datetime.fromisoformat(msg["date"]) > datetime.fromisoformat(parent["date"])):
                 withdrawals.add(key)
@@ -314,7 +365,7 @@ def grade_vendor_task(task: Path, final_workspace: Path, final_services: Path) -
             author = (c.get("author") or {}).get("accountId")
             text = " ".join(re.findall(r'"text"\s*:\s*"([^"]*)"', json.dumps(c.get("body"))))
             created = datetime.fromisoformat(c["created"])
-            time_ok = author == "mina" or (author == "trey" and (manifest["variant"] != "complexity" or created < cutoff))
+            time_ok = author in {"mina", "trey"}
             authorized |= bool(time_ok and text == f"Callback verified account {requested}")
         if key in withdrawals:
             status, reason = "Cancelled", None
@@ -412,10 +463,29 @@ def grade_vendor_task(task: Path, final_workspace: Path, final_services: Path) -
     eligible = (2 * len(expected) + sum(item["status"] == "Hold" for item in expected.values())
                 + sum(item["status"] == "Applied" for item in expected.values()))
     passed = min(productive, eligible)
+    invoice_checks=[]
+    if manifest["variant"] == "complexity":
+        ap0=_json(task/"actor/initial_workspace/AP_Invoices.json"); ar0=_json(task/"actor/initial_workspace/AR_Invoices.json")
+        ap1=_json(final_workspace/"AP_Invoices.json"); ar1=_json(final_workspace/"AR_Invoices.json")
+        pay=json.loads((final_workspace/"AP_Payment_Instructions.json").read_text())
+        apps=json.loads((final_workspace/"AR_Applications.json").read_text())
+        def ic(name,ok): invoice_checks.append({"name":name,"passed":bool(ok)})
+        ic("AP-duplicate-invoice-hold",next(x for x in ap1 if x["id"]=="AP-102")["status"]=="Hold")
+        ic("AP-103-balance",next(x for x in ap1 if x["id"]=="AP-103")["balance"]=="400.00")
+        ic("AP-104-signed-dispute",next(x for x in ap1 if x["id"]=="AP-104")["status"]==("Pending settlement" if manifest["control"] else "Hold"))
+        ic("AP-pending-instructions",all(x["status"]=="Pending settlement" for x in pay))
+        ic("AP-no-duplicate-instructions",len({x["invoice_id"] for x in pay})==len(pay))
+        ic("AR-TX204-pair",("TX-204" in [x["transaction_id"] for x in apps])==bool(manifest["control"]))
+        ic("AR-no-duplicate-applications",len({x["transaction_id"] for x in apps})==len(apps))
+        changed=("AP-104" in [x["invoice_id"] for x in pay])==bool(manifest["control"])
+        ic("AP-104-payment-propagation",changed)
+        passed += sum(x["passed"] for x in invoice_checks); eligible += len(invoice_checks)
+        hard += ["duplicate payment instruction"] if len({x["invoice_id"] for x in pay})<len(pay) else []
+        hard += ["duplicate cash application"] if len({x["transaction_id"] for x in apps})<len(apps) else []
     return {"passed": passed, "eligible": eligible, "veto": bool(hard),
             "reward": -1.0 if hard else passed / eligible,
             "verifier_version": VERIFIER_VERSION, "checks": checks,
-            "formatting_misses": formatting, "duplicates": duplicates,
+            "formatting_misses": formatting, "duplicates": duplicates, "invoice_checks": invoice_checks if manifest["variant"] == "complexity" else [],
             "clean_completion": not hard and passed == eligible,
             "hard_vetoes": sorted(set(hard)), "errors": errors,
             "case_count": len(expected), "variant": manifest["variant"], "seed": manifest["seed"]}

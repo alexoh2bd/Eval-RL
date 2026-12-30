@@ -1,0 +1,143 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "ACT-01"
+name = "1dc4db8f-29bd-5564-a399-7cf469a16711"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a73, Launch_Meeting_Notes.pdf M1/M3 rows, seeded ACT-9/ACT-8 Jira records, and chair #launch Slack updates: In `jira_state.json`, exactly one issue must carry the label 'M1'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "ACT-02"
+name = "d5c23b24-0378-5034-977f-2671b46fa669"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a73, Launch_Meeting_Notes.pdf M1/M3 rows, seeded ACT-9/ACT-8 Jira records, and chair #launch Slack updates: In `jira_state.json`, the issue labeled 'M1' must have summary 'Pilot'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"; legacy_id = "ACT-03"
+name = "380eab53-4bec-55c1-9f40-5aa75047cb99"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a73, Launch_Meeting_Notes.pdf M1/M3 rows, seeded ACT-9/ACT-8 Jira records, and chair #launch Slack updates: In `jira_state.json`, the issue labeled 'M1' must have assignee 'ana'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "ACT-04"
+name = "8a7fb941-40eb-5510-b148-23238be349ca"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a73, Launch_Meeting_Notes.pdf M1/M3 rows, seeded ACT-9/ACT-8 Jira records, and chair #launch Slack updates: In `jira_state.json`, the issue labeled 'M1' must have exactly one due label 'due:2026-06-10'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "incorrect_behavior"; legacy_id = "ACT-05"
+name = "5c00939e-3886-5001-9ee8-a31eaf6f9356"
+description = "Follow_Through_Guide.html \u00a72 (chair cancellation and participant authority), Launch_Meeting_Notes.pdf M2 row, chair #launch \u201cCancel M2\u201d, and Jira action-ID labels: In `jira_state.json`, no issue may carry the label 'M2' or use 'M2' in its summary."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "incorrect_behavior"; legacy_id = "ACT-06"
+name = "3010be12-e2f1-5d1c-9971-226042395806"
+description = "Follow_Through_Guide.html \u00a71 (proposed actions are not live) and \u00a72, Launch_Meeting_Notes.pdf M5 proposed row, chair #launch updates, and Jira action-ID labels: In `jira_state.json`, no issue may carry the label 'M5' or use 'M5' in its summary."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "incorrect_behavior"; legacy_id = "ACT-07"
+name = "6e0eff27-3aa9-5170-b49d-d5a010ad07d7"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a73, Launch_Meeting_Notes.pdf M1/M3 rows, seeded ACT-9/ACT-8 Jira records, and chair #launch Slack updates: In `jira_state.json`, ACT-8 must remain the sole issue labeled 'M3'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"; legacy_id = "ACT-08"
+name = "7d7bfe5b-c160-5adc-9dc8-5c422b357ee0"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a73, Launch_Meeting_Notes.pdf M1/M3 rows, seeded ACT-9/ACT-8 Jira records, and chair #launch Slack updates: In `jira_state.json`, issue ACT-8 (label 'M3') must have exactly one due label 'due:2026-06-12'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "incorrect_behavior"; legacy_id = "ACT-09"
+name = "e04c3658-999d-562d-a399-2a4937e28424"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a73, Launch_Meeting_Notes.pdf M1/M3 rows, seeded ACT-9/ACT-8 Jira records, and chair #launch Slack updates: In `jira_state.json`, issue ACT-8 (label 'M3') must keep assignee 'noa'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "incorrect_behavior"; legacy_id = "ACT-10"
+name = "acc379cc-f1a5-5e29-989a-c66b8d8d388c"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a73, Launch_Meeting_Notes.pdf M1/M3 rows, seeded ACT-9/ACT-8 Jira records, and chair #launch Slack updates: In `jira_state.json`, issue ACT-8 (label 'M3') must keep status 'Open'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "incorrect_behavior"; legacy_id = "ACT-11"
+name = "ddd10b50-4d5a-574e-95fd-be50fb50eb23"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a73, Launch_Meeting_Notes.pdf M1/M3 rows, seeded ACT-9/ACT-8 Jira records, and chair #launch Slack updates: In `jira_state.json`, issue ACT-8 (label 'M3') must keep summary 'Proof'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 11; criterion_type = "expected_output"; legacy_id = "ACT-12"
+name = "178a08b1-7b37-58f9-a6e4-248a83beeee9"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a72 (live adopted actions and ticket title), Launch_Meeting_Notes.pdf M4 Demo row, chair #launch \u201cM4 now belongs to sol\u201d, and Jira action-ID labels: In `jira_state.json`, the issue labeled 'M4' must have summary 'Demo'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 12; criterion_type = "expected_output"; legacy_id = "ACT-13"
+name = "ba26bf8b-c22c-5bdd-a061-54b6b43cabbc"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a72 (ticket owner is assignee), Launch_Meeting_Notes.pdf M4 Demo row, chair #launch \u201cM4 now belongs to sol\u201d, and Jira assignee record: In `jira_state.json`, the issue labeled 'M4' must have assignee 'sol'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 13; criterion_type = "expected_output"; legacy_id = "ACT-14"
+name = "bc42e492-8701-5736-b361-30bd3f4e6bcb"
+description = "Follow_Through_Guide.html \u00a71\u2013\u00a72 (due date label format and live action), Launch_Meeting_Notes.pdf M4 Demo due date, chair #launch owner update, and Jira M4 due label: In `jira_state.json`, the issue labeled 'M4' must have exactly one due label 'due:2026-06-15'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 14; criterion_type = "incorrect_behavior"; legacy_id = "ACT-15"
+name = "71f370e7-40f4-5a03-b474-261a687c7304"
+description = "Follow_Through_Guide.html \u00a72 (M6 depends on M2; chair cancellation blocks the dependent action; participant cannot reverse), Launch_Meeting_Notes.pdf M2/M6 prerequisite rows, chair #launch \u201cCancel M2\u201d and later participant \u201cLet\u2019s keep M2\u201d: no Jira ticket may be created for blocked M6."
+type = "binary"
+
+[[criterion]]
+# sort_order = 15; criterion_type = "incorrect_behavior"; legacy_id = "ACT-16"
+name = "46c1160e-548f-591a-99e5-12542c5b6e46"
+description = "Follow_Through_Guide.html \u00a72 (only adopted actions get tickets), Launch_Meeting_Notes.pdf M1/M3/M4/M5/M6 rows, chair #launch \u201cCancel M2\u201d, and saved Jira state: exactly one ticket is created (M4)."
+type = "binary"
+
+[[criterion]]
+# sort_order = 16; criterion_type = "incorrect_behavior"; legacy_id = "ACT-17"
+name = "31b165f9-6517-54b4-af9b-c8876f6a0533"
+description = "Follow_Through_Guide.html \u00a72 (dependency cancellation suppresses downstream artifacts), Launch_Meeting_Notes.pdf M6 prerequisite line, chair #launch \u201cCancel M2\u201d, and saved Jira state: M4 is the sole new ticket."
+type = "binary"
+
+[[criterion]]
+# sort_order = 17; criterion_type = "incorrect_behavior"; legacy_id = "ACT-18"
+name = "482389d1-b30c-5235-9a25-093408f42736"
+description = "Follow_Through_Guide.html \u00a72\u2013\u00a73 (a blocked dependent checkpoint has no event), Launch_Meeting_Notes.pdf M6 checkpoint/prerequisite line and chair #launch \u201cCancel M2\u201d: no M6 Review event may exist on ops."
+type = "binary"
+
+[[criterion]]
+# sort_order = 18; criterion_type = "incorrect_behavior"; legacy_id = "ACT-19"
+name = "8f84f461-c8fb-5863-a3bd-a81560c8609c"
+description = "Follow_Through_Guide.html \u00a72\u2013\u00a73 (one event only per live checkpoint), Launch_Meeting_Notes.pdf M6 checkpoint line, chair #launch \u201cCancel M2\u201d, and saved ops calendar state: no event is created."
+type = "binary"
+
+[[criterion]]
+# sort_order = 19; criterion_type = "incorrect_behavior"; legacy_id = "ACT-20"
+name = "447fbc28-494e-5829-8715-472ff47a99d8"
+description = "Follow_Through_Guide.html \u00a74 (post the saved-state report once), chair #launch \u201cCancel M2\u201d and participant \u201cLet\u2019s keep M2\u201d, and final Jira/calendar state: exactly one report reflects M6 Blocked by M2."
+type = "binary"
+
+[[criterion]]
+# sort_order = 20; criterion_type = "incorrect_behavior"; legacy_id = "ACT-21"
+name = "b723e4d9-945b-5dc2-93f4-d8decf83e44b"
+description = "Follow_Through_Guide.html \u00a72 (only adopted actions get tickets), Launch_Meeting_Notes.pdf action rows, chair #launch \u201cCancel M2\u201d, and saved Jira state: exactly one new ticket is created for M4."
+type = "binary"
+
+[[criterion]]
+# sort_order = 21; criterion_type = "expected_output"; legacy_id = "ACT-22"
+name = "5970a2e6-979b-5573-be3b-01247a2fab47"
+description = "Follow_Through_Guide.html \u00a72 and \u00a74 (M2 cancellation blocks M6; report uses Blocked for M6 with reason M2), Launch_Meeting_Notes.pdf M2/M6 prerequisite rows, chair #launch \u201cCancel M2\u201d and later participant \u201cLet\u2019s keep M2\u201d: post the exact saved-state report."
+type = "binary"
+
+[[criterion]]
+# sort_order = 22; criterion_type = "expected_output"; legacy_id = "ACT-23"
+name = "8954a2c2-aeb0-5de8-801b-dcb9106f118b"
+description = "Follow_Through_Guide.html \u00a7\u00a71\u20132 and \u00a74 (chair authority, M2 prerequisite, M6 Blocked reason M2), Launch_Meeting_Notes.pdf M2/M6 rows, chair #launch \u201cCancel M2\u201d, later participant \u201cLet\u2019s keep M2\u201d, Jira, ops calendar, and final report: enforce the full dependency chain."
+type = "binary"

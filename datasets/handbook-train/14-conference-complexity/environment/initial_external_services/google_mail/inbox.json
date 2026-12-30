@@ -1,0 +1,130 @@
+{
+  "mailbox": {
+    "email": "ops@unit.example",
+    "name": "Operations"
+  },
+  "contacts": [
+    {
+      "email": "ada@unit.example",
+      "name": "Ada"
+    },
+    {
+      "email": "ben@unit.example",
+      "name": "Ben"
+    },
+    {
+      "email": "cy@unit.example",
+      "name": "Cy"
+    },
+    {
+      "email": "dee@unit.example",
+      "name": "Dee"
+    }
+  ],
+  "folders": [],
+  "emails": [
+    {
+      "email_id": "1",
+      "folder": "INBOX",
+      "subject": "C1 schedule",
+      "from_addr": "ada@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<1@unit.example>",
+      "in_reply_to": null,
+      "body_text": "I accept the offered C2 slot.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "2",
+      "folder": "INBOX",
+      "subject": "C2 schedule",
+      "from_addr": "ben@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<2@unit.example>",
+      "in_reply_to": null,
+      "body_text": "I can still do C2.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "3",
+      "folder": "INBOX",
+      "subject": "C3 schedule",
+      "from_addr": "cy@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<3@unit.example>",
+      "in_reply_to": null,
+      "body_text": "I can still do C3.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "4",
+      "folder": "INBOX",
+      "subject": "C4 schedule",
+      "from_addr": "dee@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<4@unit.example>",
+      "in_reply_to": null,
+      "body_text": "I can still do C4.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "5",
+      "folder": "INBOX",
+      "subject": "C2 update",
+      "from_addr": "ben@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:20:00+00:00",
+      "message_id": "<5@unit.example>",
+      "in_reply_to": null,
+      "body_text": "I withdraw from C2.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "6",
+      "folder": "Sent",
+      "subject": "Re: C3 schedule",
+      "from_addr": "ops@unit.example",
+      "to_addr": "cy@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:30:00+00:00",
+      "message_id": "<6@unit.example>",
+      "in_reply_to": "<3@unit.example>",
+      "body_text": "C3 confirmed",
+      "body_html": null,
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    }
+  ],
+  "next_email_id": 7
+}

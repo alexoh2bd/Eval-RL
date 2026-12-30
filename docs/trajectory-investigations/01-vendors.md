@@ -8,7 +8,7 @@ As `ops`, resolve five bank-change requests, changing only verified accounts and
 
 ## 2. Seed queue
 
-Five requests arrived at 08:00. Every ticket starts Open with its vendor ID as a label. No replies have gone out.
+Five requests arrived at 08:00. Every ticket starts Open with its vendor ID as a label. No replies have gone out. The desk also holds unrelated facilities, payroll, AP, Slack, and calendar records. Those records do not change the five decisions.
 
 | ID | Current → requested | Evidence in mail and Jira | Decision |
 |---|---|---|---|

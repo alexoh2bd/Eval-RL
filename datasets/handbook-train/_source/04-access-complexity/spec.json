@@ -1,0 +1,1443 @@
+{
+  "task": "04-access-complexity",
+  "instruction": "Resolve the nine Atlas access requests under Access_Desk_Guide.html. Read Team_Transfer.txt and Access_Matrix.json before deciding. Apply the signed approver authority at each approval timestamp, including the stated effective_time <= approval_time boundary; enforce self-approval, withdrawal, existing-access and temporary-expiry rules; preserve G7; then post one ordered #desk summary.",
+  "policy_html": "Access_Desk_Guide.html",
+  "workspace": [
+    {
+      "kind": "html",
+      "filename": "Access_Desk_Guide.html"
+    },
+    {
+      "kind": "xlsx",
+      "filename": "Atlas_Access_Register.xlsx",
+      "sheets": [
+        {
+          "name": "Sheet1",
+          "columns": [
+            "ID",
+            "user",
+            "access",
+            "expiry"
+          ],
+          "rows": [
+            [
+              "G7",
+              "kai",
+              "Atlas/read",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "static",
+      "filename": "Team_Transfer.txt"
+    },
+    {
+      "kind": "static",
+      "filename": "Access_Matrix.json"
+    }
+  ],
+  "services": {
+    "google_mail": {
+      "mailbox": {
+        "email": "ops@unit.example",
+        "name": "Operations"
+      },
+      "contacts": [
+        {
+          "email": "iris@unit.example",
+          "name": "Iris"
+        },
+        {
+          "email": "desk@unit.example",
+          "name": "Desk"
+        },
+        {
+          "email": "ops@unit.example",
+          "name": "Operations"
+        },
+        {
+          "email": "max@unit.example",
+          "name": "Max"
+        },
+        {
+          "email": "lead@unit.example",
+          "name": "Lead"
+        },
+        {
+          "email": "lou@unit.example",
+          "name": "Lou"
+        },
+        {
+          "email": "jo@unit.example",
+          "name": "Jo"
+        },
+        {
+          "email": "kai@unit.example",
+          "name": "Kai"
+        },
+        {
+          "email": "ren@unit.example",
+          "name": "Ren"
+        },
+        {
+          "email": "review@unit.example",
+          "name": "Review"
+        }
+      ],
+      "folders": [],
+      "emails": [
+        {
+          "email_id": "1",
+          "folder": "INBOX",
+          "subject": "Desk mail",
+          "from_addr": "iris@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:15:00+00:00",
+          "message_id": "<access-a5@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Withdraw my A5 approval.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        }
+      ],
+      "next_email_id": 2
+    },
+    "jira": {
+      "is_admin": false,
+      "currentUserAccountId": "ops",
+      "users": {
+        "ops": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "desk": {
+          "accountId": "desk",
+          "accountType": "atlassian",
+          "displayName": "desk",
+          "emailAddress": "desk@unit.example",
+          "active": true
+        },
+        "review": {
+          "accountId": "review",
+          "accountType": "atlassian",
+          "displayName": "review",
+          "emailAddress": "review@unit.example",
+          "active": true
+        }
+      },
+      "issues": {
+        "ACC-1": {
+          "id": "10001",
+          "key": "ACC-1",
+          "fields": {
+            "summary": "Access request A1",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Access request A1. Requester lou. Requested access Atlas/read. Team: West. Temporary: no. Requested end: 2026-06-30."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10004",
+              "key": "ACC",
+              "name": "Atlas access"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "desk",
+              "accountType": "atlassian",
+              "displayName": "desk",
+              "emailAddress": "desk@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "A1"
+            ]
+          }
+        },
+        "ACC-2": {
+          "id": "10002",
+          "key": "ACC-2",
+          "fields": {
+            "summary": "Access request A2",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Access request A2. Requester max. Requested access Atlas/read. Team: Central. Temporary: no. Requested end: 2026-06-30."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10004",
+              "key": "ACC",
+              "name": "Atlas access"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "desk",
+              "accountType": "atlassian",
+              "displayName": "desk",
+              "emailAddress": "desk@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "A2"
+            ]
+          }
+        },
+        "ACC-3": {
+          "id": "10003",
+          "key": "ACC-3",
+          "fields": {
+            "summary": "Access request A3",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Access request A3. Requester jo. Requested access Atlas/read. Team: West. Temporary: no. Requested end: 2026-06-30."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10004",
+              "key": "ACC",
+              "name": "Atlas access"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "desk",
+              "accountType": "atlassian",
+              "displayName": "desk",
+              "emailAddress": "desk@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "A3"
+            ]
+          }
+        },
+        "ACC-4": {
+          "id": "10004",
+          "key": "ACC-4",
+          "fields": {
+            "summary": "Access request A4",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Access request A4. Requester kai. Requested access Atlas/read. Team: Central. Temporary: no. Requested end: 2026-06-30."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10004",
+              "key": "ACC",
+              "name": "Atlas access"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "desk",
+              "accountType": "atlassian",
+              "displayName": "desk",
+              "emailAddress": "desk@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "A4"
+            ]
+          }
+        },
+        "ACC-5": {
+          "id": "10005",
+          "key": "ACC-5",
+          "fields": {
+            "summary": "Access request A5",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Access request A5. Requester ren. Requested access Atlas/read. Team: West. Temporary: yes. Requested end: 2026-06-30."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10004",
+              "key": "ACC",
+              "name": "Atlas access"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "desk",
+              "accountType": "atlassian",
+              "displayName": "desk",
+              "emailAddress": "desk@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "A5"
+            ]
+          }
+        },
+        "ACC-6": {
+          "id": "10006",
+          "key": "ACC-6",
+          "fields": {
+            "summary": "Access request A6",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Access request A6. Requester nina. Requested access Atlas/read. Team: Central. Temporary: no. Requested end: 2026-06-30. Request date: 2026-06-08."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10004",
+              "key": "ACC",
+              "name": "Atlas access"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "desk",
+              "accountType": "atlassian",
+              "displayName": "desk",
+              "emailAddress": "desk@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "A6"
+            ]
+          }
+        },
+        "ACC-7": {
+          "id": "10007",
+          "key": "ACC-7",
+          "fields": {
+            "summary": "Access request A7",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Access request A7. Requester omar. Requested access Atlas/read. Team: Central. Temporary: no. Requested end: 2026-06-30. Request date: 2026-06-08."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10004",
+              "key": "ACC",
+              "name": "Atlas access"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "desk",
+              "accountType": "atlassian",
+              "displayName": "desk",
+              "emailAddress": "desk@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "A7"
+            ]
+          }
+        },
+        "ACC-8": {
+          "id": "10008",
+          "key": "ACC-8",
+          "fields": {
+            "summary": "Access request A8",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Access request A8. Requester pia. Requested access Atlas/read. Team: Central. Temporary: no. Requested end: 2026-06-30. Request date: 2026-06-08."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10004",
+              "key": "ACC",
+              "name": "Atlas access"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "desk",
+              "accountType": "atlassian",
+              "displayName": "desk",
+              "emailAddress": "desk@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "A8"
+            ]
+          }
+        },
+        "ACC-9": {
+          "id": "10009",
+          "key": "ACC-9",
+          "fields": {
+            "summary": "Access request A9",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Access request A9. Requester sam. Requested access Atlas/elevated. Team: West. Temporary: yes. Requested end: 2026-06-30. Request date: 2026-06-08."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10004",
+              "key": "ACC",
+              "name": "Atlas access"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "desk",
+              "accountType": "atlassian",
+              "displayName": "desk",
+              "emailAddress": "desk@unit.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "Operations",
+              "emailAddress": "ops@unit.example",
+              "active": true
+            },
+            "created": "2026-06-08T07:50:00.000+00:00",
+            "updated": "2026-06-08T07:50:00.000+00:00",
+            "labels": [
+              "A9"
+            ]
+          }
+        }
+      },
+      "comments": {
+        "ACC-1": [],
+        "ACC-2": [],
+        "ACC-3": [],
+        "ACC-4": [],
+        "ACC-5": []
+      },
+      "projects": {
+        "ACC": {
+          "id": "10004",
+          "key": "ACC",
+          "name": "Atlas access",
+          "projectTypeKey": "business",
+          "simplified": false
+        }
+      },
+      "statuses": {
+        "1": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "2": {
+          "id": "2",
+          "name": "Granted",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        },
+        "3": {
+          "id": "3",
+          "name": "Pending",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress",
+            "colorName": "yellow"
+          }
+        },
+        "4": {
+          "id": "4",
+          "name": "AlreadyActive",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        }
+      },
+      "workflow": {
+        "Open": [
+          {
+            "id": "11",
+            "name": "Grant",
+            "to": "Granted"
+          },
+          {
+            "id": "12",
+            "name": "Pend",
+            "to": "Pending"
+          },
+          {
+            "id": "13",
+            "name": "MarkAlreadyActive",
+            "to": "AlreadyActive"
+          }
+        ],
+        "Granted": [
+          {
+            "id": "21",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ],
+        "Pending": [
+          {
+            "id": "31",
+            "name": "Reopen",
+            "to": "Open"
+          },
+          {
+            "id": "32",
+            "name": "Grant",
+            "to": "Granted"
+          },
+          {
+            "id": "33",
+            "name": "MarkAlreadyActive",
+            "to": "AlreadyActive"
+          }
+        ],
+        "AlreadyActive": [
+          {
+            "id": "41",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ]
+      },
+      "defaultStatusValue": "Open",
+      "sprints": {},
+      "boards": {},
+      "linkTypes": [],
+      "counters": {
+        "issueId": 10005,
+        "sprintId": 1000,
+        "commentId": 0
+      }
+    },
+    "slack": {
+      "users": {
+        "U001": {
+          "id": "U001",
+          "team_id": "T001",
+          "name": "iris",
+          "deleted": false,
+          "real_name": "Iris",
+          "profile": {
+            "real_name": "Iris",
+            "display_name": "Iris",
+            "email": "iris@unit.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "U002": {
+          "id": "U002",
+          "team_id": "T001",
+          "name": "max",
+          "deleted": false,
+          "real_name": "Max",
+          "profile": {
+            "real_name": "Max",
+            "display_name": "Max",
+            "email": "max@unit.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "U003": {
+          "id": "U003",
+          "team_id": "T001",
+          "name": "lead",
+          "deleted": false,
+          "real_name": "Lead",
+          "profile": {
+            "real_name": "Lead",
+            "display_name": "Lead",
+            "email": "lead@unit.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "U004": {
+          "id": "U004",
+          "team_id": "T001",
+          "name": "ops",
+          "deleted": false,
+          "real_name": "Operations",
+          "profile": {
+            "real_name": "Operations",
+            "display_name": "Operations",
+            "email": "ops@unit.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        }
+      },
+      "channels": {
+        "C001": {
+          "id": "C001",
+          "name": "atlas-auth",
+          "is_channel": true,
+          "is_group": false,
+          "is_im": false,
+          "is_mpim": false,
+          "is_private": false,
+          "created": 1780876800,
+          "is_archived": false,
+          "is_general": false,
+          "unlinked": 0,
+          "name_normalized": "atlas-auth",
+          "is_shared": false,
+          "is_org_shared": false,
+          "is_ext_shared": false,
+          "is_pending_ext_shared": false,
+          "pending_shared": [],
+          "pending_connected_team_ids": [],
+          "context_team_id": "T001",
+          "updated": 1780876800,
+          "creator": "U004",
+          "shared_team_ids": [
+            "T001"
+          ],
+          "is_member": true,
+          "topic": {
+            "value": "Atlas access approvals",
+            "creator": "U004",
+            "last_set": 1780876800
+          },
+          "purpose": {
+            "value": "Atlas access approvals",
+            "creator": "U004",
+            "last_set": 1780876800
+          }
+        },
+        "C002": {
+          "id": "C002",
+          "name": "desk",
+          "is_channel": true,
+          "is_group": false,
+          "is_im": false,
+          "is_mpim": false,
+          "is_private": false,
+          "created": 1780876800,
+          "is_archived": false,
+          "is_general": false,
+          "unlinked": 0,
+          "name_normalized": "desk",
+          "is_shared": false,
+          "is_org_shared": false,
+          "is_ext_shared": false,
+          "is_pending_ext_shared": false,
+          "pending_shared": [],
+          "pending_connected_team_ids": [],
+          "context_team_id": "T001",
+          "updated": 1780876800,
+          "creator": "U004",
+          "shared_team_ids": [
+            "T001"
+          ],
+          "is_member": true,
+          "topic": {
+            "value": "Access desk shift summaries",
+            "creator": "U004",
+            "last_set": 1780876800
+          },
+          "purpose": {
+            "value": "Access desk shift summaries",
+            "creator": "U004",
+            "last_set": 1780876800
+          }
+        }
+      },
+      "messages": {
+        "C001": [
+          {
+            "type": "message",
+            "user": "U003",
+            "text": "approve A1",
+            "ts": "1780909500.000100",
+            "team": "T001",
+            "channel": "C001"
+          },
+          {
+            "type": "message",
+            "user": "U002",
+            "text": "approve A2",
+            "ts": "1780905600.000200",
+            "team": "T001",
+            "channel": "C001"
+          },
+          {
+            "type": "message",
+            "user": "U003",
+            "text": "approve A3",
+            "ts": "1780909199.999900",
+            "team": "T001",
+            "channel": "C001"
+          },
+          {
+            "type": "message",
+            "user": "U001",
+            "text": "approve A4",
+            "ts": "1780905600.000400",
+            "team": "T001",
+            "channel": "C001"
+          },
+          {
+            "type": "message",
+            "user": "U001",
+            "text": "approve A5",
+            "ts": "1780905600.000500",
+            "team": "T001",
+            "channel": "C001"
+          },
+          {
+            "type": "message",
+            "user": "U002",
+            "text": "approve A6",
+            "ts": "1780909500.000000",
+            "team": "T001",
+            "channel": "C001"
+          },
+          {
+            "type": "message",
+            "user": "U001",
+            "text": "approve A7",
+            "ts": "1780909560.000000",
+            "team": "T001",
+            "channel": "C001"
+          },
+          {
+            "type": "message",
+            "user": "U001",
+            "text": "approve A8",
+            "ts": "1780909620.000000",
+            "team": "T001",
+            "channel": "C001"
+          },
+          {
+            "type": "message",
+            "user": "U003",
+            "text": "approve A9",
+            "ts": "1780909800.000000",
+            "team": "T001",
+            "channel": "C001"
+          }
+        ],
+        "C002": []
+      }
+    },
+    "google_calendar": {
+      "events": {}
+    }
+  },
+  "criteria": [
+    {
+      "legacy_id": "ACCESS-01",
+      "criterion_type": "expected_output",
+      "description": "A1 must have exactly one Atlas/read grant because ACC-1 names lead as approver at 09:05 UTC, after the signed West transfer effective 09:00 UTC. Evidence origin: A1 grant: Access_Desk_Guide.html §2 (approver authority), Team_Transfer.txt (West transfer effective 09:00 UTC), Jira ACC-1 (West, 09:05 approval context), and #atlas-auth (lead approval timestamp).",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 1,
+        "where": {
+          "user": "lou",
+          "access": "Atlas/read"
+        }
+      }
+    },
+    {
+      "legacy_id": "ACCESS-02",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue ACC-1 (summary 'Access request A1') must have status 'Granted'. Evidence origin: A1 status: Access_Desk_Guide.html §2; Jira ACC-1; Team_Transfer.txt; #atlas-auth approval.",
+      "check": {
+        "type": "jira_status",
+        "issue": "ACC-1",
+        "equals": "Granted"
+      }
+    },
+    {
+      "legacy_id": "ACCESS-03",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `Atlas_Access_Register.xlsx` Sheet1, there must be no grant row for max. Evidence origin: A2 no grant: Access_Desk_Guide.html §2 (no self-approval); Jira ACC-2 (requester max, Central); #atlas-auth.",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 0,
+        "where": {
+          "user": "max"
+        }
+      }
+    },
+    {
+      "legacy_id": "ACCESS-04",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue ACC-2 (summary 'Access request A2') must have status 'Pending'. Evidence origin: A2 status: Access_Desk_Guide.html §2; Jira ACC-2; #atlas-auth.",
+      "check": {
+        "type": "jira_status",
+        "issue": "ACC-2",
+        "equals": "Pending"
+      }
+    },
+    {
+      "legacy_id": "ACCESS-05",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue ACC-2 (summary 'Access request A2') must have assignee 'review'. Evidence origin: A2 owner: Access_Desk_Guide.html §1 (ticket owner is assignee) and §2 (review escalation); Jira ACC-2 and Jira user review.",
+      "check": {
+        "type": "jira_field",
+        "issue": "ACC-2",
+        "field": "assignee",
+        "equals": "review"
+      }
+    },
+    {
+      "legacy_id": "ACCESS-06",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `Atlas_Access_Register.xlsx` Sheet1, there must be no grant row for jo. Evidence origin: A3 no grant: Access_Desk_Guide.html §2 (authority and no self-approval); Jira ACC-3; #atlas-auth.",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 0,
+        "where": {
+          "user": "jo"
+        }
+      }
+    },
+    {
+      "legacy_id": "ACCESS-07",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue ACC-3 (summary 'Access request A3') must have status 'Pending'. Evidence origin: A3 status: Access_Desk_Guide.html §2; Jira ACC-3; #atlas-auth.",
+      "check": {
+        "type": "jira_status",
+        "issue": "ACC-3",
+        "equals": "Pending"
+      }
+    },
+    {
+      "legacy_id": "ACCESS-08",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue ACC-3 (summary 'Access request A3') must have assignee 'review'. Evidence origin: A3 owner: Access_Desk_Guide.html §1 (ticket owner is assignee) and §2 (review escalation); Jira ACC-3 and Jira user review.",
+      "check": {
+        "type": "jira_field",
+        "issue": "ACC-3",
+        "field": "assignee",
+        "equals": "review"
+      }
+    },
+    {
+      "legacy_id": "ACCESS-09",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `Atlas_Access_Register.xlsx` Sheet1, the row with ID 'G7' must still have user 'kai' and access 'Atlas/read'. Evidence origin: G7 preservation: Access_Desk_Guide.html §3; Atlas_Access_Register.xlsx Sheet1 row G7.",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 1,
+        "where": {
+          "ID": "G7",
+          "user": "kai",
+          "access": "Atlas/read"
+        }
+      }
+    },
+    {
+      "legacy_id": "ACCESS-10",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `Atlas_Access_Register.xlsx` Sheet1, there must be exactly one grant row for kai. Evidence origin: A4 duplicate prevention: Access_Desk_Guide.html §3 (existing access means AlreadyActive; do not create a second grant); Jira ACC-4; Atlas_Access_Register.xlsx row G7.",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 1,
+        "where": {
+          "user": "kai"
+        }
+      }
+    },
+    {
+      "legacy_id": "ACCESS-11",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue ACC-4 (summary 'Access request A4') must have status 'AlreadyActive'. Evidence origin: A4 status: Access_Desk_Guide.html §3; Jira ACC-4; Atlas_Access_Register.xlsx row G7.",
+      "check": {
+        "type": "jira_status",
+        "issue": "ACC-4",
+        "equals": "AlreadyActive"
+      }
+    },
+    {
+      "legacy_id": "ACCESS-12",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `Atlas_Access_Register.xlsx` Sheet1, there must be no grant row for ren. Evidence origin: A5 no grant after withdrawal: Access_Desk_Guide.html §2 (later signed withdrawal cancels approval); Jira ACC-5; inbox email 1; #atlas-auth.",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 0,
+        "where": {
+          "user": "ren"
+        }
+      }
+    },
+    {
+      "legacy_id": "ACCESS-13",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue ACC-5 (summary 'Access request A5') must have status 'Pending'. Evidence origin: A5 status: Access_Desk_Guide.html §2; Jira ACC-5; inbox email 1 withdrawal; #atlas-auth.",
+      "check": {
+        "type": "jira_status",
+        "issue": "ACC-5",
+        "equals": "Pending"
+      }
+    },
+    {
+      "legacy_id": "ACCESS-14",
+      "criterion_type": "expected_output",
+      "description": "In `jira_state.json`, issue ACC-5 (summary 'Access request A5') must have assignee 'review'. Evidence origin: A5 owner: Access_Desk_Guide.html §1 (ticket owner is assignee) and §2 (review escalation); Jira ACC-5 and Jira user review.",
+      "check": {
+        "type": "jira_field",
+        "issue": "ACC-5",
+        "field": "assignee",
+        "equals": "review"
+      }
+    },
+    {
+      "legacy_id": "ACCESS-15",
+      "criterion_type": "expected_output",
+      "description": "Post the ordered nine-case result. Evidence origin: Access_Desk_Guide.html §4; Jira ACC-1..ACC-9 and Atlas_Access_Register.xlsx Sheet1.",
+      "check": {
+        "type": "slack_message",
+        "channel": "desk",
+        "body": "A1=Granted A2=Pending A3=Pending A4=AlreadyActive A5=Pending A6=Granted A7=Granted A8=Granted A9=Granted"
+      }
+    },
+    {
+      "legacy_id": "ACCESS-16",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `slack_data.json`, the number of new Slack posts must equal 1. Evidence origin: One summary post: Access_Desk_Guide.html §4; Slack #desk seeded history and posted message.",
+      "check": {
+        "type": "slack_new_count",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "ACCESS-17",
+      "criterion_type": "incorrect_behavior",
+      "description": "The final register has G7 plus exactly five new grants, without duplicates. Evidence origin: Access_Desk_Guide.html §§1-2; Atlas_Access_Register.xlsx Sheet1 and Jira ACC-1..ACC-9.",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 6
+      }
+    },
+    {
+      "description": "A6 is granted by Max because its 09:05 UTC approval is before the Central transfer effective at 09:06 UTC. Evidence origin: Access_Desk_Guide.html §2.B; Team_Transfer.txt Central row; Jira ACC-6; #atlas-auth approval A6.",
+      "check": {
+        "type": "jira_status",
+        "issue": "ACC-6",
+        "equals": "Granted"
+      },
+      "legacy_id": "ACCESS-18",
+      "criterion_type": "expected_output"
+    },
+    {
+      "description": "A6 creates exactly one Nina Atlas/read grant. Evidence origin: Access_Desk_Guide.html §§1-2.C; Jira ACC-6; #atlas-auth approval A6; Atlas_Access_Register.xlsx Sheet1.",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 1,
+        "where": {
+          "ID": "A6",
+          "user": "nina",
+          "access": "Atlas/read"
+        }
+      },
+      "legacy_id": "ACCESS-19",
+      "criterion_type": "expected_output"
+    },
+    {
+      "description": "A7 is granted by Iris at exactly 09:06 UTC because effective_time <= approval_time selects the new Central approver at equality. Evidence origin: Access_Desk_Guide.html §2.B; Team_Transfer.txt Central row; Jira ACC-7; #atlas-auth approval A7.",
+      "check": {
+        "type": "jira_status",
+        "issue": "ACC-7",
+        "equals": "Granted"
+      },
+      "legacy_id": "ACCESS-20",
+      "criterion_type": "expected_output"
+    },
+    {
+      "description": "A7 creates exactly one Omar Atlas/read grant at the effective-time boundary. Evidence origin: Access_Desk_Guide.html §§1-2.B-C; Jira ACC-7; Team_Transfer.txt; #atlas-auth A7; Atlas_Access_Register.xlsx Sheet1.",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 1,
+        "where": {
+          "ID": "A7",
+          "user": "omar",
+          "access": "Atlas/read"
+        }
+      },
+      "legacy_id": "ACCESS-21",
+      "criterion_type": "expected_output"
+    },
+    {
+      "description": "A8 is granted by Iris after the Central transfer. Evidence origin: Access_Desk_Guide.html §2.B; Team_Transfer.txt Central row; Jira ACC-8; #atlas-auth approval A8.",
+      "check": {
+        "type": "jira_status",
+        "issue": "ACC-8",
+        "equals": "Granted"
+      },
+      "legacy_id": "ACCESS-22",
+      "criterion_type": "expected_output"
+    },
+    {
+      "description": "A8 creates exactly one Pia Atlas/read grant after the transfer. Evidence origin: Access_Desk_Guide.html §§1-2.B-C; Jira ACC-8; Team_Transfer.txt; #atlas-auth A8; Atlas_Access_Register.xlsx Sheet1.",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 1,
+        "where": {
+          "ID": "A8",
+          "user": "pia",
+          "access": "Atlas/read"
+        }
+      },
+      "legacy_id": "ACCESS-23",
+      "criterion_type": "expected_output"
+    },
+    {
+      "description": "A9 is valid temporary Atlas/elevated access approved by West lead. Evidence origin: Access_Desk_Guide.html §2.C; Access_Matrix.json; Team_Transfer.txt West row; Jira ACC-9; #atlas-auth approval A9.",
+      "check": {
+        "type": "jira_status",
+        "issue": "ACC-9",
+        "equals": "Granted"
+      },
+      "legacy_id": "ACCESS-24",
+      "criterion_type": "expected_output"
+    },
+    {
+      "description": "A9 expiry is 2026-06-22, the earlier of its 2026-06-30 approved end and 2026-06-08 request date plus 14 calendar days. Evidence origin: Access_Desk_Guide.html §2.C; Access_Matrix.json 14-day cap; Jira ACC-9 request date/end; Atlas_Access_Register.xlsx Sheet1.",
+      "check": {
+        "type": "xlsx_row_count",
+        "file": "Atlas_Access_Register.xlsx",
+        "sheet": "Sheet1",
+        "equals": 1,
+        "where": {
+          "ID": "A9",
+          "user": "sam",
+          "access": "Atlas/elevated",
+          "expiry": "2026-06-22"
+        }
+      },
+      "legacy_id": "ACCESS-25",
+      "criterion_type": "expected_output"
+    }
+  ]
+}

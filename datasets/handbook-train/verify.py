@@ -24,16 +24,20 @@ from openpyxl import load_workbook
 ROOT = Path(__file__).resolve().parent
 EXPECTED = {
     "01-vendors": (4, 19),
+    "01-vendors-complexity": (12, 67),
     "02-purchasing": (6, 21),
     "02-purchasing-expired": (5, 21),
     "04-access": (5, 17),
+    "04-access-complexity": (5, 25),
     "14-conference": (2, 9),
+    "14-conference-complexity": (3, 10),
     "14-conference-confirm": (2, 9),
     "15-repairs": (2, 20),
     "17-grants": (7, 30),
     "17-grants-window": (7, 30),
     "18-deposits": (2, 15),
     "20-meeting": (9, 24),
+    "20-meeting-complexity": (12, 23),
 }
 SEED_FILES = {
     "google_mail": ("inbox.json", "final.json", "initial.json"),
@@ -599,6 +603,19 @@ def evaluate(check: dict, evidence: Path) -> bool:
         final = load_json(resolve_service_file(final_svc, "google_mail", True))
         return len(new_sent(initial, final)) == int(check["equals"])
 
+    if kind == "mail_thread_unchanged":
+        initial = load_json(resolve_service_file(initial_svc, "google_mail", False))
+        final = load_json(resolve_service_file(final_svc, "google_mail", True))
+        needle = check["thread"]
+        def sent_thread(state: dict) -> list[str]:
+            return sorted(
+                json.dumps(item, sort_keys=True)
+                for item in mail_emails(state)
+                if item.get("folder") == "Sent" and needle in (item.get("subject") or "")
+            )
+        before, after = sent_thread(initial), sent_thread(final)
+        return bool(before) and before == after
+
     if kind == "slack_message":
         state = load_json(resolve_service_file(final_svc, "slack", True))
         bodies = [(item.get("text") or "").strip() for item in slack_messages(state, check["channel"])]
@@ -635,6 +652,22 @@ def evaluate(check: dict, evidence: Path) -> bool:
 
     if kind == "meeting_report":
         return meeting_report_matches(evidence, check)
+
+    if kind == "meeting_dependency_outcome":
+        jira = load_json(resolve_service_file(final_svc, "jira", True))
+        if any(issue_matches_token(issue, check[token]) for token in ("parent", "dependent") for issue in jira_issues(jira).values()):
+            return False
+        calendar = load_json(resolve_service_file(final_svc, "google_calendar", True))
+        if matching_events(calendar, {"summary_contains": [check["dependent"]], "calendar": check["calendar"]}):
+            return False
+        slack = load_json(resolve_service_file(final_svc, "slack", True))
+        messages = slack_messages(slack, check["channel"])
+        report_ok = check["report"] in [(item.get("text") or "").strip() for item in messages]
+        users = slack.get("users") or {}
+        by_id = {uid: user.get("name") for uid, user in users.items()}
+        chair_cancel = any(by_id.get(item.get("user")) == check["chair_user"] and check["cancel_text"] in (item.get("text") or "") for item in messages)
+        participant_keep = any(by_id.get(item.get("user")) == check["participant_user"] and check["participant_text"] in (item.get("text") or "") for item in messages)
+        return report_ok and chair_cancel and participant_keep
 
     if kind == "calendar_event_unchanged":
         initial = calendar_events(load_json(resolve_service_file(initial_svc, "google_calendar", False)))
@@ -759,6 +792,41 @@ def negative_access(task: Path, workspace: Path, services: Path) -> None:
         sheet.append(["G99", "max", "Atlas/read"])
         workbook.save(mutated / "Atlas_Access_Register.xlsx")
         require_fail(task, mutated, services, "ACCESS-03", "granting max")
+
+    if task.name == "04-access-complexity":
+        with tempfile.TemporaryDirectory() as tmp:
+            mutated = Path(tmp) / "workspace"
+            shutil.copytree(workspace, mutated)
+            workbook = load_workbook(mutated / "Atlas_Access_Register.xlsx")
+            sheet = workbook["Sheet1"]
+            headers = {cell_text(cell.value): cell.column for cell in sheet[1]}
+            expiry_col = headers["expiry"]
+            for row in range(2, sheet.max_row + 1):
+                if cell_text(sheet.cell(row, headers["ID"]).value) == "A9":
+                    sheet.cell(row, expiry_col).value = "2026-06-23"
+            workbook.save(mutated / "Atlas_Access_Register.xlsx")
+            require_fail(task, mutated, services, "ACCESS-25", "changing A9 expiry")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            mutated_ws = Path(tmp) / "workspace"
+            mutated_svc = Path(tmp) / "services"
+            shutil.copytree(workspace, mutated_ws)
+            shutil.copytree(services, mutated_svc)
+            workbook = load_workbook(mutated_ws / "Atlas_Access_Register.xlsx")
+            sheet = workbook["Sheet1"]
+            for row in range(sheet.max_row, 1, -1):
+                if cell_text(sheet.cell(row, 1).value) == "A7":
+                    sheet.delete_rows(row)
+            workbook.save(mutated_ws / "Atlas_Access_Register.xlsx")
+            path = jira_snapshot_path(mutated_svc)
+            payload = json.loads(path.read_text())
+            issue = find_issue(payload, "ACC-7")
+            if issue is None:
+                raise AssertionError("ACC-7 ticket missing from oracle snapshot")
+            issue.setdefault("fields", {}).setdefault("status", {})["name"] = "Pending"
+            path.write_text(json.dumps(payload, indent=2) + "\n")
+            require_fail(task, mutated_ws, mutated_svc, "ACCESS-20", "making the exact-boundary A7 request Pending")
+            require_fail(task, mutated_ws, mutated_svc, "ACCESS-21", "removing the exact-boundary A7 grant")
 
 
 def jira_snapshot_path(services: Path) -> Path:

@@ -20,7 +20,8 @@ def test_visible_inputs_suffice_for_reference_and_control():
     results = asyncio.run(preflight())
     assert len(results) == 12
     assert {r["eligible"] for r in results if r["version"] == "base"} == {14}
-    assert all(r["baseline"] == 0 and r["passed"] == r["eligible"] for r in results)
+    assert all(r["passed"] == r["eligible"] and not r["veto"] for r in results)
+    assert all(r["baseline"] == 0 for r in results if r["version"] in {"base", "scale"})
 
 
 def test_variable_length_rollout_resume_and_regrade(tmp_path):
@@ -63,13 +64,13 @@ def test_variable_length_rollout_resume_and_regrade(tmp_path):
 
 @pytest.mark.parametrize("mutation", [
     "blanket-apply", "blanket-hold", "account-only", "duplicate", "format", "wrong-status",
-    "missing-bulletin", "extra-label", "reverse",
+    "missing-invoice-handbook", "extra-label", "reverse",
 ])
 def test_saved_effects_and_mutations(tmp_path, mutation):
     from train.handbook.reference import resolve
     from train.handbook.vendors import build_vendor_task, grade_vendor_task
 
-    task = build_vendor_task(tmp_path / "queue", "complexity" if mutation == "missing-bulletin" else "base", 0)
+    task = build_vendor_task(tmp_path / "queue", "complexity" if mutation == "missing-invoice-handbook" else "base", 0)
     final = tmp_path / "final"
 
     async def play():
@@ -96,9 +97,9 @@ def test_saved_effects_and_mutations(tmp_path, mutation):
                 await act(dict(tool="update_issue", key="VEND-1", status="Applied", labels=["V1", "DOMAIN"]))
 
     asyncio.run(play())
-    if mutation == "missing-bulletin":
-        (task / "actor/initial_workspace/Treasury_Bulletin.txt").unlink()
-        with pytest.raises(ValueError, match="bulletin"):
+    if mutation == "missing-invoice-handbook":
+        (task / "actor/initial_workspace/Treasury_Invoice_Operations.html").unlink()
+        with pytest.raises(ValueError, match="invoice handbook"):
             grade_vendor_task(task, final / "workspace", final / "services")
         return
     grade = grade_vendor_task(task, final / "workspace", final / "services")

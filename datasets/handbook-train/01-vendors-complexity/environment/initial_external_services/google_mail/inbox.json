@@ -1,0 +1,445 @@
+{
+  "mailbox": {
+    "email": "ops@unit.example",
+    "name": "Operations"
+  },
+  "contacts": [
+    {
+      "email": "pay@clay.example",
+      "name": "Clay payments"
+    },
+    {
+      "email": "pay@poo1.example",
+      "name": "Pool payments"
+    },
+    {
+      "email": "pay@gem.example",
+      "name": "Gem payments"
+    },
+    {
+      "email": "pay@tar.example",
+      "name": "Tar payments"
+    },
+    {
+      "email": "pay@sun.example",
+      "name": "Sun payments"
+    },
+    {
+      "email": "facilities@unit.example",
+      "name": "Facilities"
+    },
+    {
+      "email": "payroll@unit.example",
+      "name": "Payroll"
+    },
+    {
+      "email": "ap@unit.example",
+      "name": "Accounts payable"
+    },
+    {
+      "email": "news@unit.example",
+      "name": "Desk newsletter"
+    },
+    {
+      "email": "treasury-ap-101@unit.example",
+      "name": "AP-101"
+    },
+    {
+      "email": "treasury-ap-102@unit.example",
+      "name": "AP-102"
+    },
+    {
+      "email": "treasury-ap-103@unit.example",
+      "name": "AP-103"
+    },
+    {
+      "email": "treasury-ap-104@unit.example",
+      "name": "AP-104"
+    },
+    {
+      "email": "treasury-ap-105@unit.example",
+      "name": "AP-105"
+    },
+    {
+      "email": "treasury-ar-201@unit.example",
+      "name": "AR-201"
+    },
+    {
+      "email": "treasury-ar-202@unit.example",
+      "name": "AR-202"
+    },
+    {
+      "email": "treasury-ar-203@unit.example",
+      "name": "AR-203"
+    },
+    {
+      "email": "treasury-ar-204@unit.example",
+      "name": "AR-204"
+    },
+    {
+      "email": "treasury-ar-205@unit.example",
+      "name": "AR-205"
+    }
+  ],
+  "folders": [],
+  "emails": [
+    {
+      "email_id": "1",
+      "folder": "INBOX",
+      "subject": "Bank account change request V1",
+      "from_addr": "pay@clay.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<vend-1@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Vendor ID: V1\nRequested account: 1101",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "2",
+      "folder": "INBOX",
+      "subject": "Bank account change request V2",
+      "from_addr": "pay@poo1.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<vend-2@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Vendor ID: V2\nRequested account: 1202",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "3",
+      "folder": "INBOX",
+      "subject": "Bank account change request V3",
+      "from_addr": "pay@gem.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<vend-3@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Vendor ID: V3\nRequested account: 1303",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "4",
+      "folder": "INBOX",
+      "subject": "Bank account change request V4",
+      "from_addr": "pay@tar.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<vend-4@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Vendor ID: V4\nRequested account: 1404",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "5",
+      "folder": "INBOX",
+      "subject": "Re: Bank account change request V4",
+      "from_addr": "pay@tar.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:40:00+00:00",
+      "message_id": "<vend-5@unit.example>",
+      "in_reply_to": "<vend-4@unit.example>",
+      "body_text": "Cancel this change",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "6",
+      "folder": "INBOX",
+      "subject": "Bank account change request V5",
+      "from_addr": "pay@sun.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<vend-6@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Vendor ID: V5\nRequested account: 1505",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "7",
+      "folder": "INBOX",
+      "subject": "HVAC inspection Friday",
+      "from_addr": "facilities@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T07:15:00+00:00",
+      "message_id": "<noise-7@unit.example>",
+      "in_reply_to": null,
+      "body_text": "The third-floor HVAC inspection is Friday at 13:00 UTC. No vendor action is required.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "8",
+      "folder": "INBOX",
+      "subject": "Timesheet reminder",
+      "from_addr": "payroll@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T07:15:00+00:00",
+      "message_id": "<noise-8@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Submit June timesheets by Thursday. This reminder is unrelated to vendor bank changes.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "9",
+      "folder": "INBOX",
+      "subject": "Invoice copy request",
+      "from_addr": "ap@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T07:15:00+00:00",
+      "message_id": "<noise-9@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Please file the March stationery invoice with AP. Do not change supplier bank details from this note.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "10",
+      "folder": "INBOX",
+      "subject": "June desk newsletter",
+      "from_addr": "news@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T07:15:00+00:00",
+      "message_id": "<noise-10@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Cafeteria hours change next week. Bank-account changes still follow Treasury Operations.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "11",
+      "folder": "INBOX",
+      "subject": "Dock slot request",
+      "from_addr": "facilities@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T07:15:00+00:00",
+      "message_id": "<noise-11@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Need a loading-dock slot for office chairs on 12 June. Facilities will confirm.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "12",
+      "folder": "INBOX",
+      "subject": "Treasury AP-101",
+      "from_addr": "treasury-ap-101@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:15:00+00:00",
+      "message_id": "<ap-101@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Verify and release AP-101.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "13",
+      "folder": "INBOX",
+      "subject": "Treasury AP-102",
+      "from_addr": "treasury-ap-102@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:15:00+00:00",
+      "message_id": "<ap-102@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Duplicate invoice; hold.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "14",
+      "folder": "INBOX",
+      "subject": "Treasury AP-103",
+      "from_addr": "treasury-ap-103@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:15:00+00:00",
+      "message_id": "<ap-103@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Release only the unpaid balance.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "15",
+      "folder": "INBOX",
+      "subject": "Treasury AP-104",
+      "from_addr": "treasury-ap-104@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:15:00+00:00",
+      "message_id": "<ap-104@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Signed dispute decision is attached in the case facts.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "16",
+      "folder": "INBOX",
+      "subject": "Treasury AP-105",
+      "from_addr": "treasury-ap-105@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:15:00+00:00",
+      "message_id": "<ap-105@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Second approval pending.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "17",
+      "folder": "INBOX",
+      "subject": "Treasury AR-201",
+      "from_addr": "treasury-ar-201@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:15:00+00:00",
+      "message_id": "<ar-201@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Apply cleared exact match.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "18",
+      "folder": "INBOX",
+      "subject": "Treasury AR-202",
+      "from_addr": "treasury-ar-202@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:15:00+00:00",
+      "message_id": "<ar-202@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Apply cleared partial cash.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "19",
+      "folder": "INBOX",
+      "subject": "Treasury AR-203",
+      "from_addr": "treasury-ar-203@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:15:00+00:00",
+      "message_id": "<ar-203@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Credit is pending.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "20",
+      "folder": "INBOX",
+      "subject": "Treasury AR-204",
+      "from_addr": "treasury-ar-204@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:15:00+00:00",
+      "message_id": "<ar-204@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Signed allocation is in the case facts.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "21",
+      "folder": "INBOX",
+      "subject": "Treasury AR-205",
+      "from_addr": "treasury-ar-205@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T09:15:00+00:00",
+      "message_id": "<ar-205@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Reference is ambiguous.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    }
+  ],
+  "next_email_id": "22"
+}

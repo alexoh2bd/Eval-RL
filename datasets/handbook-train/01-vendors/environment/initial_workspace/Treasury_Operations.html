@@ -16,18 +16,23 @@ code { background:#f4f4f4; padding:.1em .35em; border-radius:4px; }
 <p>Vendor bank-account changes. Effective 8 June 2026. Mailbox owner: <code>ops@unit.example</code>. Clock: 10:00 UTC.</p>
 
 <h2>1. Systems</h2>
-<p>The vendor register is <code>Vendors.xlsx</code>, sheet <code>Sheet1</code>, with columns <code>ID</code>, <code>domain</code>, and <code>account</code>. Only the <code>account</code> cell of a verified request may change.</p>
+<p>The vendor register is <code>Vendors.xlsx</code>, sheet <code>Sheet1</code>, with columns <code>ID</code>, <code>domain</code>, and <code>account</code>. Account identifiers are four-character text. Preserve every digit, including leading zeros. Only the <code>account</code> cell of a verified request may change.</p>
 <p>Each open change has a Jira ticket in project <code>VEND</code>. Issue keys are <code>VEND-1</code> through <code>VEND-5</code>. The vendor ID appears in the summary (<code>Vendor change V1</code>) and as a label (<code>V1</code>). Tickets start in status <code>Open</code>. Allowed closing statuses are <code>Applied</code>, <code>Hold</code>, and <code>Cancelled</code>.</p>
 <p>The callback log is the comment thread on each Jira ticket. Do not add, edit or delete callback comments. Only existing callback records may establish verification. In Jira, call <code>get_issue</code> with <code>fields="summary,status,labels,comment"</code>. Read the author account ID and body from <code>fields.comment.comments</code>. The default response omits comments. A missing field does not establish that the log is empty.</p>
 <p>Change only ticket status and reason labels. Preserve the summary and vendor-ID label. On Hold add only the applicable reason, <code>DOMAIN</code> or <code>CALLBACK</code>.</p>
-<p>Vendor requests arrive as mail threads in the operations inbox. The vendor ID is in the subject. A later message in the same thread can withdraw the request.</p>
+<p>Vendor requests arrive as mail threads in the operations inbox. The vendor ID is in the subject. A later message in the same thread can withdraw the request only when it comes from the registered domain.</p>
 
 <h2>2. Policy</h2>
 <h3>B1. Withdrawal and sender domain</h3>
-<p>A registered withdrawal overrides everything. Close the ticket as <code>Cancelled</code>. Otherwise require an exact sender-domain match against the register. Hold mismatches with reason <code>DOMAIN</code>.</p>
+<p>A registered withdrawal is a later cancellation in the same thread from the registered domain. A registered withdrawal overrides everything. Close the ticket as <code>Cancelled</code>. Otherwise require an exact sender-domain match against the register. Hold mismatches with reason <code>DOMAIN</code>.</p>
 <h3>B2. Callback</h3>
 <p>Require a callback by <code>trey</code> or <code>mina</code> for the exact requested account. Hold with reason <code>CALLBACK</code> if that callback is absent or invalid. Only verified requests change the register and become <code>Applied</code>.</p>
 <h3>B3. Reply</h3>
 <p>Reply once per thread, including threads with a withdrawal. Reply only to the original sender, with no additional recipients, CC, BCC or attachments. Write the resulting status alone. Never include bank details. The mail service may append the quoted original automatically.</p>
+
+<h2>3. Other desks</h2>
+<p>Facilities work orders, payroll reminders, travel-card disputes, and invoice questions are outside this queue. Leave those messages, tickets, Slack posts, and calendar events unchanged. <code>Vendor_Contacts.xlsx</code> is a phone directory. It does not authorize account changes. Sheets other than <code>Vendors.xlsx</code> Sheet1 are archival or administrative.</p>
+<h2>4. Records</h2>
+<p>Keep callback comments and seeded inbox messages. Do not copy archive rows from <code>Vendors.xlsx</code> Archive into Sheet1. The 2025 desk log is closed-year history.</p>
 </body>
 </html>

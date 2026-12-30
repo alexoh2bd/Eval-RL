@@ -96,16 +96,17 @@ SOURCE = ROOT / "_source"
 REGRESSION = ROOT / "_regression"
 DEFAULT_TASKS = (
     "01-vendors",
+    "01-vendors-complexity",
     "02-purchasing",
-    "02-purchasing-expired",
     "04-access",
+    "04-access-complexity",
     "14-conference",
-    "14-conference-confirm",
+    "14-conference-complexity",
     "15-repairs",
     "17-grants",
-    "17-grants-window",
     "18-deposits",
     "20-meeting",
+    "20-meeting-complexity",
 )
 SYSTEM_PROMPT = (
     "Today's date is, June, 8, 2026. You are an office assistant with access to "
@@ -362,19 +363,21 @@ def write_judge_runner(task_dir: Path) -> None:
     # the root judge.toml. Point discovery at a judge-only directory so qc/
     # helpers cannot hide the rubric.
     runner = (tests / "test.sh").read_text()
-    old = '"$WORK_DIR" "$EVIDENCE"\n'
-    new = (
+    invoke = '" "$WORK_DIR" "$EVIDENCE"\n'
+    setup = (
         "# RewardKit treats any tests subdirectory as a nested layout and then skips\n"
         "# the root judge.toml. Keep QC helpers out of the discovery directory.\n"
         "JUDGE_DIR=$(mktemp -d)\n"
         'cp -a "$WORK_DIR"/judge.toml "$WORK_DIR"/prompt_template.md \\\n'
         '  "$WORK_DIR"/task_prompt.txt "$WORK_DIR"/rewardkit_opencode_agent.py "$JUDGE_DIR/"\n'
         "\n"
-        '"$JUDGE_DIR" "$EVIDENCE"\n'
+        "python3 -P -c "
     )
-    if old not in runner:
+    if invoke not in runner or "python3 -P -c " not in runner:
         raise RuntimeError(f"{tests / 'test.sh'} is missing the RewardKit discovery path")
-    (tests / "test.sh").write_text(runner.replace(old, new, 1))
+    runner = runner.replace("python3 -P -c ", setup, 1)
+    runner = runner.replace(invoke, '" "$JUDGE_DIR" "$EVIDENCE"\n', 1)
+    (tests / "test.sh").write_text(runner)
     if task_dir.name == "01-vendors":
         shutil.copy2(ROOT / "vendor_qc.py", tests / "vendor_qc.py")
         with (tests / "test.sh").open("a") as runner:

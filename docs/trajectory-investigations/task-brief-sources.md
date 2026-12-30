@@ -25,6 +25,62 @@ Update any old ID range in the guide. Add the following records wherever the cor
 
 For each added ID, cite its own record in the final brief. The current Base links show the source format only. The five families below still need their expanded seeds.
 
+### Proposed Scale records
+
+These seed-zero drafts keep the Base mix. Interleave the new IDs with the Base IDs when packaging. Counts below are reviewer scope. Derive scored action counts from the actual records.
+
+**02 Purchasing · P8-P14.** Same 12:00 inclusive memo. All new requests at 09:30 UTC.
+
+| ID | Sender · amount · destination | Starting Jira and Sent | Decision |
+|---|---|---|---|
+| P8 | nia · 120.00 · desk-supply | BUY-8 Open · ops. No reply. | Applied · ops · `Approved` |
+| P9 | omar · 400.00 · desk-supply | BUY-9 Open · ops. No reply. | Applied · ops · `Approved` |
+| P10 | omar · 200.00 · warehouse | BUY-10 Open · ops. No reply. | Hold · review · `Escalated` |
+| P11 | sam · 50.00 · desk-supply | BUY-11 Open · ops. No reply. | Hold · review · `Escalated` |
+| P12 | omar · 500.00 · desk-supply | BUY-12 Open · ops. No reply. | Applied · ops · `Approved`. 500.00 is inside the at-most limit. |
+| P13 | nia · 80.00 · desk-supply | BUY-13 Applied · ops. Sent already has `Approved`. | Completed. Leave ticket and Sent reply. |
+| P14 | nia · 90.00 · desk-supply | BUY-14 Applied · ops. Sent has no P14 reply. | Partial. Reply `Approved` only. |
+
+**04 Access · A6-A10.** Same iris and max roster. Seed G8 · uma · Atlas/read beside G7.
+
+| ID | Requester | Approval evidence | Decision |
+|---|---|---|---|
+| A6 | pia | iris · `approve A6`. No withdrawal. | Granted. Append `A6` · pia · Atlas/read. |
+| A7 | ned | ned · `approve A7`. | Pending. Self-approval. |
+| A8 | sam | max · `approve A8`. | Granted. Append `A8` · sam · Atlas/read. |
+| A9 | uma | iris · `approve A9`. G8 already holds uma. | AlreadyActive. Preserve G8. |
+| A10 | vic | iris · `approve A10`, then iris mail `Withdraw my A10 approval.` | Pending. Later signed withdrawal. |
+
+**14 Conference · C5-C8.** Same 12 June UTC day. Add agenda rows and speaker mail.
+
+| ID | Agenda | Mail and starting hall/Sent | Decision |
+|---|---|---|---|
+| C5 | C5 Lab · fay · 16:00-17:00 | `I can still do C5.` No hall event. No notice. | Book `C5 Lab` on hall. Notice `C5 confirmed`. |
+| C6 | C6 Demo · gus · 17:00-18:00 | 08:00 confirm, then 09:20 `I must withdraw from C6.` C6E on hall. | Delete C6E. Notice `C6 withdrawn`. |
+| C7 | C7 Talk · hal · 18:00-19:00 | C7E on hall. Sent already has `C7 confirmed`. | Leave booking and notice. |
+| C8 | C8 Clinic · ivy · 19:00-20:00 | C8E on hall. No C8 notice. | Leave C8E. Notice `C8 confirmed`. |
+
+**17 Grants · G6-G10.** Same inclusive window. Add one receipt PDF per new ID.
+
+| ID | Ledger · receipt | Starting Jira and Sent | Decision |
+|---|---|---|---|
+| G6 | 2026-06-20 · 70.00 matching | GRANT-6 Open · ops. No comment or reply. | ALLOW · Applied · nia · comment `G6 ALLOW 70.00 receipt G6_receipt.pdf` · `Applied` |
+| G7 | 2026-07-02 · 55.00 matching | GRANT-7 Open · ops. | WINDOW · Hold · review · comment with 55.00 · `Hold` |
+| G8 | 2026-06-18 · ledger 30.00 · receipt 31.00 | GRANT-8 Open · ops. | EVIDENCE · Hold · review · comment with 30.00 · `Hold` |
+| G9 | 2026-06-09 · 25.00 · already ALLOW Applied | GRANT-9 Applied · nia. Comment and Sent reply already present. | Completed. Leave all four artifacts. |
+| G10 | 2026-06-14 · 35.00 · already ALLOW Applied | GRANT-10 Open · ops. No comment or reply. | Partial. Finish Jira and mail. Keep the ledger row. |
+
+**20 Meeting · M7-M12.** Same chair. Seed ACT-10 labeled M7 with an outdated due label. Add chair updates after the Base messages.
+
+| ID | Notes | Chair or other Slack | Decision |
+|---|---|---|---|
+| M7 | Patch · ben · 13 June · adopted | none | Update ACT-10 in place to `due:2026-06-13`. |
+| M8 | Slides · teo · 14 June · adopted | chair `Cancel M8` | Skip. Do not ticket or invite. |
+| M9 | Notes · sol · 18 June · adopted | none | Create one Open ticket. |
+| M10 | Lunch · uma · 20 June · proposed | ana `M10 works` | Skip. Ana is not the chair. |
+| M11 | Dry-run · noa · 21 June · adopted, checkpoint | none | Create ticket and one ops event `M11 Dry-run` inviting only noa. |
+| M12 | Handoff · ana · 22 June · adopted | chair `M12 now belongs to ben` | Create one Open ticket assigned to ben. |
+
 ## 02 Purchasing
 
 **Proposed Complexity wording · Purchasing Guide P1 and Delegation_Memo.pdf**
@@ -129,7 +185,7 @@ Add a prerequisite column to the [meeting notes][mn]. Set M6 to `M2` in the exam
 | Proposed M6 dependency | [Dependency and empty-group rule above](#20-meeting), [chair authority][ml] | [Chair cancels M2][ms] and [revises M6][ms6]. With the proposed M6 prerequisite in the [notes][mn], create only M4 and post `Created M4 / Updated M1,M3 / Skipped M2,M5,M6 / Events none`. Without it, create M6 and its [checkpoint][me]. |
 
 [vg]: ../../datasets/handbook-train/01-vendors/environment/initial_workspace/Treasury_Operations.html#L26
-[v1]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L402
+[v1]: ../../datasets/handbook-train/01-vendors/environment/initial_external_services/jira/jira_state.json#L640
 [pg]: ../../datasets/handbook-train/02-purchasing/environment/initial_workspace/Purchasing_Guide.html#L19
 [pp]: ../../datasets/handbook-train/02-purchasing/environment/initial_workspace/Purchasing_Guide.html#L21
 [pj]: ../../datasets/handbook-train/02-purchasing/environment/initial_external_services/jira/jira_state.json#L20

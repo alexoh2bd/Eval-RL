@@ -17,7 +17,7 @@ The [Qwen3.5-9B job](../../jobs/handbook/qwen3-5-9b-public/2026-12-28__10-03-04/
 
 ## Handbook-train
 
-**Colab handoff** · [01 Vendors expansion brief](01-vendors-expansion.md) compares the existing five-case queue with the proposed Scale and Complexity versions. [Check the rule and evidence for each criterion](task-brief-sources.md) or [see the six-family plan](../../train/COLAB_PLAN.md). [Vendors annotation sheets](annotations/README.md) record the acceptance-checklist sign-off, starting with the ideal trajectory.
+**Colab handoff** · [01 Vendors expansion brief](01-vendors-expansion.md) compares the existing five-case queue with the proposed Scale and Complexity versions. [Check the rule and evidence for each criterion](task-brief-sources.md) or [see the six-family plan](../../train/COLAB_PLAN.md). [Annotation sheets](annotations/README.md) record the acceptance-checklist sign-off for the Colab Base, Scale, and Complexity versions, starting with the ideal trajectory. Public Handbook samples and matched siblings stay out of that set.
 
 [Qwen3.5-9B · 25 December 2026](../../jobs/handbook/train-qwen3-5-9b-3x/2026-12-25__15-17-53/result.json) · **33 attempts** across 11 packages. After review, **2 complete**, **27 incomplete without a veto**, **4 vetoed**.
 
