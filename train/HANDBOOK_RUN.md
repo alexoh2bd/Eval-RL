@@ -1,48 +1,30 @@
-# Vendors pilot · Local results and Colab launch
+# Handbook · Four-family rollout handoff
 
-**Local checks passed. Live calibration is pending.** The [Handbook notebook](handbook_colab.ipynb) runs the first review in the [Colab plan](COLAB_PLAN.md). The smoke notebook remains independent. This run produced zero Qwen samples and no trained Qwen adapter.
+## Current one-attempt run
 
-## What ran
+The current config, [train-qwen3-5-9b-four-families.yaml](../configs/handbook/train-qwen3-5-9b-four-families.yaml), runs these eight task variants once:
 
-| Check | Result |
-|---|---|
-| Original smoke notebook | 16 CPU attempts, two optimizer steps and a successful reload |
-| [Operator reference](handbook/reference.py) | All 12 queues passed using the same tools exposed to the agent. All untouched queues scored zero. |
-| [CPU rehearsal](handbook/rehearse.py) | Two batches of 108 synthetic trajectories. Both updates changed toy weights. Maximum replay drift was zero. A repeat loaded both checkpoints and generated zero new trajectories. |
-| [Scheduler](handbook/plan.py) | 346 unique planned slots. The three feasibility IDs recur within the 18 calibration slots. Training reserves 216 slots and evaluation reserves 112. |
-| Local tests | 76 tests and six subtests passed with PyTorch. The packaged notebook also ran from the extracted support zip. |
-
-The synthetic trajectories have one to three turns and one to six sampled tokens. They test bookkeeping, gradients and recovery. They provide no measurement of long-context performance, memory demand or learning on office tasks.
-
-## What changes in Vendors
-
-| Seed | Base | Scale | Complexity at 09:00 UTC | Control at 09:01 UTC | Only affected case |
-|---|---|---|---|---|---|
-| 0 | 14/14 | 28/28 | 14/14 | 14/14 | V1 |
-| 41 | 14/14 | 28/28 | 14/14 | 14/14 | V2 |
-| 42 | 14/14 | 28/28 | 14/14 | 14/14 | V3 |
-
-The scores above are reference solutions. In the [seed-zero example](../docs/trajectory-investigations/01-vendors-expansion.md#one-minute-changes-three-outputs), Trey verifies 1101 at 09:00. With the 09:01 cutoff the operator saves 1101, marks V1 Applied and replies Applied. Moving the cutoff back one minute leaves 0101 in the register, adds CALLBACK to the held ticket and changes the reply to Hold. The paired checks confirm the remaining cases stay fixed.
-
-Each generated task includes a reviewer-only `review.md` with row-level links to the guide, applicable bulletin, workbook ID, message numbers and Jira comments. The agent sees the instructions and dedicated [office tools](handbook/tools.py). The checker reads saved effects. It cannot establish whether someone temporarily changed and restored a protected field.
-
-The [mutation tests](tests/test_handbook_runtime.py) cover blanket approval and holds, stopping after the account write, duplicate mail, an extra label, wrong decisions, a formatting miss and alternate order. A missing bulletin stops grading. During integration, tool-level testing found duplicate mail IDs after a withdrawal. A single sequence now assigns IDs to requests and cancellations.
-
-## Run the pilot
-
-From the repository root, build the upload and run the reference checks.
-
-```sh
-uv run --project train --locked python -m train.colab_bundle --handbook
-uv run --project train --locked python -m train.handbook.preflight
-uv run --project train --locked python -m pytest train/tests -q
+```text
+01-vendors                01-vendors-complexity
+04-access                 04-access-complexity
+14-conference             14-conference-complexity
+20-meeting                20-meeting-complexity
 ```
 
-The lightweight training environment skips PyTorch tests when PyTorch is absent. For the synthetic replay, use the local PyTorch environment or Colab's CPU runtime. Run `python -m train.handbook.rehearse train/runs/handbook-rehearsal` twice to check recovery.
+The user has already started this run. Do not start a duplicate job. Its output is configured under `jobs/handbook/train-qwen3-5-9b-four-families/`. The config is an end-to-end task check with one attempt per variant; it is not a training batch and makes no adapter update.
 
-1. Open [handbook_colab.ipynb](handbook_colab.ipynb) in Colab. Leave `STAGE = "local"` and upload `train/runs/handbook-support.zip` when prompted. The zip excludes the public benchmark, its service stack and its judge.
-2. For billable feasibility, select a BF16 GPU, enable the Colab secret `DAYTONA_API_KEY`, choose a fresh run name and set `STAGE = "feasibility"`. The notebook uses Harbor's Daytona environment and a separate Python tool process in each trial. The local environment constructor was checked. The remote image build, file transfer, Qwen inference and GPU backward passes remain untested.
-3. Inspect the three attempts before setting `STAGE = "calibration"` with the same run name. Check peak memory, elapsed time, token counts, errors and replay drift. The provisional limits are 32,768 context tokens, 512 generated tokens per call, 80 turns and a 0.1 absolute log-probability drift threshold. Version any changes under a new run name. An interrupted trial without a complete snapshot pauses collection for inspection.
-4. Calibration adds 15 attempts and stops. Review the saved traces and verifier reports for substantive variation in at least two of three groups. Keep calibration out of policy updates. The other five families have authoring briefs and schedule entries only. Live training, independent transfer and public evaluation remain pending the review.
+After it finishes, retain the full job folder privately and check that each task variant has a result, an agent trajectory and verifier artifacts. Compare the exact task names to the config. Report infrastructure failures separately from valid agent attempts, including low scores. Keep the config, dataset and verifier revisions with the run record.
 
-Local artifacts under `train/runs/` are ignored by Git. This checkout contains the upload zip, `vendor-reference-results.json`, seed-zero examples in `vendors-review/`, all planned slots in `vendors-01-dry/schedule.json` and synthetic metrics in `handbook-rehearsal/`. Drive uses a separate run directory for live attempts.
+For the deterministic atomic criteria, use `datasets/handbook-train/verify.py` against saved trial directories after the run. The task RewardKit judge is a distinct semantic grader. Preserve both reports and include missing grades, vetoes and formatting misses in the handoff. This document intentionally does not report results for the active run.
+
+## Later six-peer collection
+
+The separate [rollout config](../configs/handbook/train-qwen3-5-9b-four-families-rollouts.yaml) requests six attempts for each of the eight variants (48 total), with concurrency one and a new job directory. It is for one frozen policy batch. Do not mix its results with the initial one-attempt check. Review and freeze the initial run and task revisions before starting that later collection.
+
+The rollouts config is set up for the DAYJOB Harbor environment and the same OpenRouter Qwen 3.5 9B and RewardKit judge. Keep `OPENROUTER_API_KEY`, `OPENAI_API_KEY` and `DAYTONA_API_KEY` in the runtime's secret store. For Colab, use the repository's pinned `vendor/dayjob` Harbor environment from the repository root, mount private Drive storage for outputs, and use the command in the config header. The Colab notebook is a runbook and does not launch the current or later job by itself.
+
+## Training limitation
+
+The current Colab notebook and trainer do not yet consume the Harbor/OpenRouter rollout records. The trainer replays exact local model prompt/completion token IDs with the sampled token log probabilities. The current Harbor config stores provider-side trajectories. Text-only re-tokenization cannot produce a faithful replay record.
+
+Training is ready only after a collector connects local trainable Qwen to the task/tool loop, records token-level samples and frozen-policy provenance, attaches grades to all 48 slots, and supports batch resume. Then verify replay drift and a backward pass without stepping before enabling one RLOO update. Store the adapter, optimizer and RNG state with the run manifest on Drive and reload from a fresh runtime before the next batch. See [COLAB_PLAN.md](COLAB_PLAN.md) for the workflow and blockers.

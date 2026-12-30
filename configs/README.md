@@ -24,6 +24,7 @@ Same 16 tasks (seed 20261104, categories allocated proportionally, drawn from th
 | File | Agent / model | Attempts | Environment | Tasks |
 |---|---|---:|---|---|
 | `handbook/train-qwen3-5-9b-four-families.yaml` | HarborInstalledAgent / openrouter/qwen/qwen3.5-9b | 1 each | Daytona | Vendors, Access, Conference, and Meeting; Base and Complexity |
+| `handbook/train-qwen3-5-9b-four-families-rollouts.yaml` | HarborInstalledAgent / openrouter/qwen/qwen3.5-9b | 6 each | Daytona | One frozen-policy rollout batch across the same eight task variants; 48 attempts total |
 
 ## abstain: AgentAbstain
 

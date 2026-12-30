@@ -1,11 +1,12 @@
 # Qwen 3.5 9B training loop
 
-For the notebook experiment, see the [Colab plan](COLAB_PLAN.md) for the six workflow families, [Vendors review brief](../docs/trajectory-investigations/01-vendors-expansion.md), 108-rollout batches and held-out evaluation.
-
-Start with the [Vendors pilot results and launch instructions](HANDBOOK_RUN.md)
-and the [Handbook notebook](handbook_colab.ipynb). The dedicated pilot uses
-[handbook.yaml](configs/handbook.yaml). The original [smoke notebook](colab.ipynb)
-and the general-purpose CLI are separate from this calibration path.
+The current Handbook experiment uses four families and Base + Complexity
+variants. Read the [Colab plan](COLAB_PLAN.md) and [run handoff](HANDBOOK_RUN.md)
+for its eight-task initial check, later six-peer rollout batch, Drive handling,
+and the training work still needed to connect Harbor rollouts to local Qwen
+updates. The [Handbook notebook](handbook_colab.ipynb) is the runbook for that
+handoff; it does not launch a job. The Vendors callback pilot and original
+[smoke notebook](colab.ipynb) are historical, separate workflows.
 
 ## Try the contracts
 
