@@ -1,58 +1,47 @@
-# Google Colab plan · Four Handbook families
+# Google Colab plan · Four complexity tasks
 
 ## Current experiment
 
-The experiment has four families, each with a Base and Complexity task:
+Train on four independently authored workplace queues. The initial check uses one attempt per task. A subsequent batch has six independent attempts per task under one frozen policy.
 
-| Family | Base | Complexity |
-|---|---|---|
-| Vendors | `01-vendors` | `01-vendors-complexity` |
-| Access | `04-access` | `04-access-complexity` |
-| Conference | `14-conference` | `14-conference-complexity` |
-| Meeting | `20-meeting` | `20-meeting-complexity` |
+| Training task | What the queue tests | Check | Batch |
+|---|---|---:|---:|
+| `01-vendors-complexity` | Vendor callbacks, ledger reconciliation and threaded replies | 1 | 6 |
+| `04-access-complexity` | Timestamped authority, register decisions and Jira handoffs | 1 | 6 |
+| `20-meeting-complexity` | Chair updates, dependencies and invitations | 1 | 6 |
+| [`21-hr-complexity`](../datasets/handbook-train/_source/21-hr-complexity/PLAN.md) | Recruiting, onboarding and departures at Relayforge | 1 | 6 |
+| **Total** | | **4** | **24** |
 
-The active config, [train-qwen3-5-9b-four-families.yaml](../configs/handbook/train-qwen3-5-9b-four-families.yaml), has `n_attempts: 1`: eight one-off task runs for the initial end-to-end check. It is not the six-sample rollout batch and it does not train an adapter. Let that run finish in the environment where it was started. Do not launch the same config from Colab.
+The HR package is compiled. Wait for the data review below before launching either job. Conference and all Base runs are retired from this experiment. Retain historical runs separately for reproducibility. Exclude their attempts from training and comparisons.
 
-The config writes under `jobs/handbook/train-qwen3-5-9b-four-families/`. Keep the whole job directory private. It contains benchmark trajectories and may contain API details. After the run finishes, record the job ID, config revision and task-level result for each of the eight task names. Use the saved verifier artifacts to diagnose failures; do not treat an LLM summary alone as the score.
+## Training data boundary
 
-## Colab's role
+Reserve **HR Crestwood** for final external validation after freezing the adapter, prompts, tools and evaluation protocol. Use independently authored development queues to make all training and checkpoint decisions. The [published intended use](../datasets/handbook-v1.1/README.md#intended-use) also excludes derived material from training.
 
-Colab is intended to hold the later rollout and training artifacts on Drive and, once the collector is ready, provide a GPU for Qwen LoRA updates. It should not hold secrets in notebook source or output. Add `OPENROUTER_API_KEY`, `OPENAI_API_KEY` and `DAYTONA_API_KEY` as Colab secrets and read them at runtime. Keep notebooks, configs and reports free of key values.
+- Design Relayforge from ordinary workplace operations. Keep public scenarios, handbooks, messages, supporting files, solutions, rubrics, outputs and paraphrases out of authoring inputs, demonstrations, retrieval indexes, rewards and training traces. A different company name or a few edited rules would still risk leakage.
+- Audit all four packages before collection. The current [builder](../datasets/handbook-train/build.py) reads the sample Dockerfile, base environment, runner and prompt template from the Crestwood directory. Inventory those dependencies, establish independent or permitted sources for shared tooling and replace any sample-derived content before training. Document provenance for the actual runtime, fixtures, prompts and graders. The current packages have not passed this review.
+- Allowlist the four training IDs and their reviewed file hashes. Inspect actor-visible files and tool responses for unexpected fixtures. Keep private answers and grader inputs outside actor context. Reject traces of unknown origin. Keep validation storage, logs and credentials separate from the collector.
+- Run Crestwood only after the freeze. Report validation scores separately. Do not feed its traces, errors or grades into tuning, selection or subsequent training batches.
 
-For the future rollout batch, use [train-qwen3-5-9b-four-families-rollouts.yaml](../configs/handbook/train-qwen3-5-9b-four-families-rollouts.yaml). It freezes the same model and task set, requests six attempts for each of the eight task variants, limits concurrency to one, and writes to a separate job directory. That is 48 candidate trajectories for one policy batch. Keep the policy fixed across all 48 and preserve the individual attempt folders and verifier outputs. Do not mix the initial eight-task check into the six-peer groups.
+## Subagent execution in Colab
 
-Use the repo's pinned DAYJOB Harbor installation for these configs. In Colab, place the repository in the runtime, install the matching `vendor/dayjob` environment, mount Drive, and set the three secrets in the process environment. Then run the command shown in the rollout config from the repository root. The live launch is intentionally a manual action after the current run has been reviewed.
+Use a dedicated subagent for the Harbor jobs. The [subagent handoff](HANDBOOK_SUBAGENT.md) contains the exact allowlist, commands, stop points, and reporting format. The subagent may run the four-task check after provenance review is approved. It must return the four results and deterministic reports for review before starting the rollout batch. Start the 24-attempt batch only after the task files, verifier and policy are frozen and the user approves that stage. Keep credentials in Colab secrets and all outputs in the private Drive folder.
 
-## Training readiness
+The notebook is a runbook and does not launch jobs. It passes run commands to the delegated subagent. Do not read or score HR Crestwood during either stage.
 
-The training adapter path is not ready to consume those Harbor rollouts. Harbor calls Qwen through OpenRouter and saves provider-side trajectory records. `train/handbook/update.py` instead replays exact prompt and completion token IDs with the original per-token log probabilities from the same local Hugging Face policy. Re-tokenizing provider text later does not recreate those sampling records. The old `handbook_colab.ipynb` is a Vendors callback pilot and must not be used for this four-family experiment.
+## Collection and training readiness
 
-Before training, implement and review a collector that samples from the trainable Qwen policy, records exact token IDs and old log probabilities, attaches each attempt to its task, initial-state hash, frozen policy ID and deterministic grade, and stores complete resumable batches on Drive. Connect its tool-use loop to all eight task variants. Then verify that an untouched replay has acceptable log-probability drift, run a no-step backward pass, and only then enable the optimizer. Do not train directly on the current OpenRouter run output.
+Use the [run handoff](HANDBOOK_RUN.md) for the separate four-attempt check and 24-attempt Harbor collection. Preserve trial directories, task revisions and verifier outputs privately on Drive. The [Colab notebook](handbook_colab.ipynb) is a runbook. Store credentials in Colab secrets.
 
-The intended batch shape is:
+Harbor calls Qwen through OpenRouter. Those jobs evaluate and collect provider trajectories. They do not update model weights. The [local trainer](handbook/update.py) requires exact prompt and completion token IDs and original per-token log probabilities from the trainable policy. Re-tokenizing provider text cannot recover those values. Training requires separate collection with the local policy.
 
-```text
-one frozen policy
-  8 task variants × 6 independent attempts = 48 trajectories
-  saved trajectories + deterministic/LLM grades
-       ↓ validate provenance, completeness, and reward variation
-  one RLOO update, then save adapter + optimizer + RNG + manifest
-       ↓ reload in a fresh runtime before collecting the next batch
-```
-
-Run one training batch at a time. A missing or interrupted slot pauses that batch; it is not replaced with a new sample after seeing rewards. Keep low-scoring agent attempts when their actions and grades are valid. Retry only infrastructure or grading failures against the saved evidence.
+1. Connect local Qwen to the same task and tool loop. Record tokens, old log probabilities, policy ID, initial-state hash, sampling seed, task and verifier revisions for each attempt.
+2. Freeze one policy for 24 attempts. Keep the same initial state within each six-attempt group. Save deterministic and semantic grades and retain valid low scores. Pause on missing slots and retry infrastructure or grading failures without resampling based on reward.
+3. Check group completeness, provenance, reward variation and replay drift. Measure memory on the longest task and test a backward pass without stepping.
+4. Apply one RLOO update only after those checks. Save adapter, optimizer, RNG and manifest together. Reload them in a fresh runtime before the next batch.
 
 ## Evaluation and reporting
 
-Use `datasets/handbook-train/verify.py` against saved trial directories for the deterministic criterion checks. The task's RewardKit judge remains a separate semantic check. Report both, including eligible criteria, vetoes, missing grades and formatting misses. For model comparisons, freeze the final adapter first and use fresh matched queues. The public Handbook v1.1 samples are final external validation only; they are not training data or checkpoint-selection data.
+Use [verify.py](../datasets/handbook-train/verify.py) on saved trial directories for deterministic checks. Preserve the RewardKit judge report separately. Report resolved cases, critical violations, duplicate outcomes, valid-action recall, formatting misses, missing grades and vetoes per task. For HR, break out recruiting, onboarding and offboarding. Compare frozen policies on the same fresh internal queues.
 
-Report per-family resolved-case fraction, critical violations, duplicate outcomes, valid-action recall and formatting-only misses. Compare each Base queue with its matched Complexity case and keep unaffected cases visible. Include policy/checkpoint ID, base model revision, config hash, task revision, verifier revision, seeds, token counts, wall time, GPU peak memory and failed/retried slot IDs.
-
-## Outstanding implementation work
-
-- Connect the trainable local Qwen policy to the Harbor task/tool interaction loop and capture replayable token-level samples.
-- Add batch-grade ingestion, provenance checks and resumable six-peer RLOO groups for the eight current task variants.
-- Replace the old Vendors-only [handbook_colab.ipynb](handbook_colab.ipynb) workflow with the reviewed collector/trainer flow once those integrations exist.
-- Measure Colab memory and replay cost on the longest task before setting a batch runtime estimate.
-
-Until those items are complete, Colab can host artifacts and serve as the future GPU target, but the 48-rollout batch cannot be turned into a verified policy update by the current notebook.
+Include model and checkpoint revisions, config hash, task and verifier revisions, seeds, token counts, wall time, peak GPU memory and failed or retried slot IDs. The local collector, resumable grade ingestion and replay checks remain implementation work.

@@ -1,11 +1,10 @@
-# Six peer rollouts for each of the four-family Base + Complexity tasks.
-# Keep separate from the one-attempt initial run. This collects samples only;
-# it does not apply a policy update.
+# Six attempts per task for 24 provider trajectories. No policy update.
+# Run only after the check results are reviewed and the policy is frozen.
 #
 #   PYTHONPATH=$PWD vendor/dayjob/.venv/bin/harbor run \
 #     -c configs/handbook/train-qwen3-5-9b-four-families-rollouts.yaml --env-file .env
 
-jobs_dir: jobs/handbook/train-qwen3-5-9b-four-families-rollouts
+jobs_dir: jobs/handbook/train-qwen3-5-9b-complexity-rollouts
 n_attempts: 6
 n_concurrent_trials: 1
 agent_timeout_multiplier: 1.0
@@ -31,14 +30,13 @@ agents:
   model_name: openrouter/qwen/qwen3.5-9b
   extra_allowed_hosts:
   - openrouter.ai
+# Require each task separately so a missing package fails resolution.
 datasets:
 - path: datasets/handbook-train
-  task_names:
-  - 01-vendors
-  - 01-vendors-complexity
-  - 04-access
-  - 04-access-complexity
-  - 14-conference
-  - 14-conference-complexity
-  - 20-meeting
-  - 20-meeting-complexity
+  task_names: [01-vendors-complexity]
+- path: datasets/handbook-train
+  task_names: [04-access-complexity]
+- path: datasets/handbook-train
+  task_names: [20-meeting-complexity]
+- path: datasets/handbook-train
+  task_names: [21-hr-complexity]

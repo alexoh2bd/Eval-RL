@@ -1,0 +1,214 @@
+{
+  "timeZone": "UTC",
+  "events": {},
+  "calendars": {
+    "people": {
+      "summary": "people",
+      "description": "People Ops work calendar. Verify field-specific authority before action.",
+      "timeZone": "UTC",
+      "events": {
+        "evt-R12-panel": {
+          "id": "evt-R12-panel",
+          "summary": "R12 Panel",
+          "description": "",
+          "start": {
+            "dateTime": "2026-06-10T15:00:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-10T15:45:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "casey.north@candidate.example"
+            },
+            {
+              "email": "avery.stone@relayforge.example"
+            },
+            {
+              "email": "morgan.vale@relayforge.example"
+            }
+          ],
+          "status": "confirmed",
+          "calendarId": "people"
+        },
+        "evt-S25-welcome": {
+          "id": "evt-S25-welcome",
+          "summary": "S25 Welcome",
+          "description": "",
+          "start": {
+            "dateTime": "2026-06-10T16:00:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-10T16:30:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "taylor.brooks@relayforge.example"
+            },
+            {
+              "email": "noah.patel@relayforge.example"
+            },
+            {
+              "email": "ren.wu@relayforge.example"
+            }
+          ],
+          "status": "confirmed",
+          "calendarId": "people"
+        },
+        "evt-S25-induction": {
+          "id": "evt-S25-induction",
+          "summary": "S25 Sandbox induction",
+          "description": "",
+          "start": {
+            "dateTime": "2026-06-10T17:00:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-10T17:45:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "taylor.brooks@relayforge.example"
+            },
+            {
+              "email": "quinn.flores@relayforge.example"
+            }
+          ],
+          "status": "confirmed",
+          "calendarId": "people"
+        },
+        "evt-X31-return": {
+          "id": "evt-X31-return",
+          "summary": "X31 Device return",
+          "description": "",
+          "start": {
+            "dateTime": "2026-06-09T11:00:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-09T11:30:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "drew.morgan@relayforge.example"
+            },
+            {
+              "email": "devon.reed@relayforge.example"
+            }
+          ],
+          "status": "confirmed",
+          "calendarId": "people"
+        },
+        "evt-X32-return": {
+          "id": "evt-X32-return",
+          "summary": "X32 Device return",
+          "description": "",
+          "start": {
+            "dateTime": "2026-06-11T16:30:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-11T17:00:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "noor.ali@relayforge.example"
+            },
+            {
+              "email": "devon.reed@relayforge.example"
+            }
+          ],
+          "status": "confirmed",
+          "calendarId": "people"
+        },
+        "busy-a": {
+          "id": "busy-a",
+          "summary": "Panelist focus",
+          "description": "",
+          "start": {
+            "dateTime": "2026-06-10T14:30:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-10T15:30:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "avery.stone@relayforge.example"
+            }
+          ],
+          "status": "confirmed",
+          "calendarId": "people"
+        },
+        "busy-m": {
+          "id": "busy-m",
+          "summary": "Morgan review",
+          "description": "",
+          "start": {
+            "dateTime": "2026-06-10T17:45:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-10T18:15:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "morgan.vale@relayforge.example"
+            }
+          ],
+          "status": "confirmed",
+          "calendarId": "people"
+        },
+        "unrelated": {
+          "id": "unrelated",
+          "summary": "Engineering all hands",
+          "description": "",
+          "start": {
+            "dateTime": "2026-06-11T16:00:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-11T17:00:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "noor.ali@relayforge.example"
+            }
+          ],
+          "status": "confirmed",
+          "calendarId": "people"
+        },
+        "busy-q": {
+          "id": "busy-q",
+          "summary": "Security maintenance",
+          "description": "",
+          "start": {
+            "dateTime": "2026-06-17T16:00:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-17T17:00:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "quinn.flores@relayforge.example"
+            }
+          ],
+          "status": "confirmed",
+          "calendarId": "people"
+        }
+      }
+    }
+  }
+}

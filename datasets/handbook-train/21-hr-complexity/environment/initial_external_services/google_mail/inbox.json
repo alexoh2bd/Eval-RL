@@ -1,0 +1,566 @@
+{
+  "mailbox": {
+    "email": "people-ops@relayforge.example",
+    "name": "People Ops"
+  },
+  "contacts": [
+    {
+      "name": "Inez Park",
+      "email": "inez.park@relayforge.example"
+    },
+    {
+      "name": "Priya Shah",
+      "email": "priya.shah@relayforge.example"
+    },
+    {
+      "name": "Devon Reed",
+      "email": "devon.reed@relayforge.example"
+    },
+    {
+      "name": "Ana Ruiz",
+      "email": "ana.ruiz@relayforge.example"
+    },
+    {
+      "name": "Ben Wu",
+      "email": "ben.wu@relayforge.example"
+    },
+    {
+      "name": "Daria James",
+      "email": "daria.james@relayforge.example"
+    },
+    {
+      "name": "Mira Solis",
+      "email": "mira.solis@relayforge.example"
+    },
+    {
+      "name": "Noah Patel",
+      "email": "noah.patel@relayforge.example"
+    },
+    {
+      "name": "Samira Chen",
+      "email": "samira.chen@relayforge.example"
+    },
+    {
+      "name": "Theo Park",
+      "email": "theo.park@relayforge.example"
+    },
+    {
+      "name": "Uma Shah",
+      "email": "uma.shah@relayforge.example"
+    },
+    {
+      "name": "Alex Kim",
+      "email": "alex.kim@candidate.example"
+    },
+    {
+      "name": "Casey North",
+      "email": "casey.north@candidate.example"
+    },
+    {
+      "name": "Jordan Ellis",
+      "email": "jordan.ellis@candidate.example"
+    },
+    {
+      "name": "Casey Lin",
+      "email": "casey.lin@relayforge.example"
+    },
+    {
+      "name": "Robin Park",
+      "email": "robin.park@relayforge.example"
+    },
+    {
+      "name": "Lee Chen",
+      "email": "lee.chen@relayforge.example"
+    },
+    {
+      "name": "Sam Rivera",
+      "email": "sam.rivera@relayforge.example"
+    },
+    {
+      "name": "Taylor Brooks",
+      "email": "taylor.brooks@relayforge.example"
+    },
+    {
+      "name": "Jamie Patel",
+      "email": "jamie.patel@relayforge.example"
+    },
+    {
+      "name": "Drew Morgan",
+      "email": "drew.morgan@relayforge.example"
+    },
+    {
+      "name": "Noor Ali",
+      "email": "noor.ali@relayforge.example"
+    },
+    {
+      "name": "Evan Cole",
+      "email": "evan.cole@relayforge.example"
+    }
+  ],
+  "folders": [],
+  "emails": [
+    {
+      "email_id": "31",
+      "folder": "Sent",
+      "subject": "[S21] Welcome June 9",
+      "from_addr": "people-ops@relayforge.example",
+      "to_addr": "casey.lin@relayforge.example",
+      "date": "2026-06-07T15:20:00+00:00",
+      "message_id": "<prior-S21@relayforge.example>",
+      "in_reply_to": "<s21-1@relayforge.example>",
+      "body_text": "We received your request and are checking the records.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "32",
+      "folder": "Sent",
+      "subject": "[R11] Interview availability",
+      "from_addr": "people-ops@relayforge.example",
+      "to_addr": "alex.kim@candidate.example",
+      "date": "2026-06-07T15:25:00+00:00",
+      "message_id": "<prior-R11@relayforge.example>",
+      "in_reply_to": "<r11-1@relayforge.example>",
+      "body_text": "We received your request and are checking the records.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "33",
+      "folder": "Sent",
+      "subject": "[X33] Evan exit",
+      "from_addr": "people-ops@relayforge.example",
+      "to_addr": "evan.cole@relayforge.example",
+      "date": "2026-06-07T15:30:00+00:00",
+      "message_id": "<prior-X33@relayforge.example>",
+      "in_reply_to": "<x33-1@relayforge.example>",
+      "body_text": "We received your request and are checking the records.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "1",
+      "folder": "INBOX",
+      "subject": "[R11] Interview availability",
+      "from_addr": "alex.kim@candidate.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T08:11:00+00:00",
+      "message_id": "<r11-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "I can meet June 10 at 15:00 or 17:00 UTC.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "3",
+      "folder": "INBOX",
+      "subject": "[R12] Interview scheduling",
+      "from_addr": "casey.north@candidate.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T08:14:00+00:00",
+      "message_id": "<r12-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "I withdraw from interviews. Please cancel my interview.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "5",
+      "folder": "INBOX",
+      "subject": "[R13] Interview availability",
+      "from_addr": "jordan.ellis@candidate.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T08:19:00+00:00",
+      "message_id": "<r13-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "I can meet June 10 at 16:00 or 17:00 UTC.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "7",
+      "folder": "INBOX",
+      "subject": "[S21] Welcome June 9",
+      "from_addr": "ana.ruiz@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T08:22:00+00:00",
+      "message_id": "<s21-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Casey starts June 9. Please schedule the welcome.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "9",
+      "folder": "INBOX",
+      "subject": "[S22] Robin welcome",
+      "from_addr": "ben.wu@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T08:25:00+00:00",
+      "message_id": "<s22-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Robin is ready June 9. Please invite.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "11",
+      "folder": "INBOX",
+      "subject": "[S23] June 10 start",
+      "from_addr": "daria.james@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T08:30:00+00:00",
+      "message_id": "<s23-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Please schedule welcome. RF-418 is delayed to June 12.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "13",
+      "folder": "INBOX",
+      "subject": "[S24] Sam starts June 11",
+      "from_addr": "mira.solis@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T08:36:00+00:00",
+      "message_id": "<s24-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Signed packet and date confirmed. RF-024 delayed, RF-024L loaner ready. I nominate Morgan as buddy.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "15",
+      "folder": "INBOX",
+      "subject": "[S25] Taylor start date",
+      "from_addr": "noah.patel@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T08:43:00+00:00",
+      "message_id": "<s25-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Taylor confirmed June 10, RF-025 ready, Ren accepted for June 10.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "17",
+      "folder": "INBOX",
+      "subject": "[S26] Jamie onboarding",
+      "from_addr": "uma.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T08:50:00+00:00",
+      "message_id": "<s26-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Signed packet, June 12 start, RF-026 ready, Jules accepts buddy. Production-facing role.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "19",
+      "folder": "INBOX",
+      "subject": "[X31] Drew departure",
+      "from_addr": "theo.park@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T08:55:00+00:00",
+      "message_id": "<x31-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Cutoff June 8 18:00 UTC. Manager asks for two more days. Asset RF-031.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "21",
+      "folder": "INBOX",
+      "subject": "[X32] Noor exit",
+      "from_addr": "samira.chen@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T09:00:00+00:00",
+      "message_id": "<x32-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Departure June 11 at 17:00 UTC. Prepare return.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "2",
+      "folder": "INBOX",
+      "subject": "Re: [R11] Interview availability",
+      "from_addr": "inez.park@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T09:05:00+00:00",
+      "message_id": "<r11-2@relayforge.example>",
+      "in_reply_to": "<r11-1@relayforge.example>",
+      "body_text": "The role is open. Avery Stone and Morgan Vale are panelists. Use the earliest window when both are free.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "23",
+      "folder": "INBOX",
+      "subject": "[X33] Evan exit",
+      "from_addr": "ben.wu@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T09:10:00+00:00",
+      "message_id": "<x33-1@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Evan leaves June 12. Can IT close account after handoff?",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "4",
+      "folder": "INBOX",
+      "subject": "Re: [R12] Interview scheduling",
+      "from_addr": "inez.park@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T09:20:00+00:00",
+      "message_id": "<r12-2@relayforge.example>",
+      "in_reply_to": "<r12-1@relayforge.example>",
+      "body_text": "Can we keep the panel while I check?",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "6",
+      "folder": "INBOX",
+      "subject": "Re: [R13] Interview availability",
+      "from_addr": "inez.park@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T09:30:00+00:00",
+      "message_id": "<r13-2@relayforge.example>",
+      "in_reply_to": "<r13-1@relayforge.example>",
+      "body_text": "I froze this requisition. Do not book until I reopen it.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "8",
+      "folder": "INBOX",
+      "subject": "Re: [S21] Welcome June 9",
+      "from_addr": "priya.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T09:32:00+00:00",
+      "message_id": "<s21-2@relayforge.example>",
+      "in_reply_to": "<s21-1@relayforge.example>",
+      "body_text": "The packet is signed and June 9 is confirmed.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "10",
+      "folder": "INBOX",
+      "subject": "Re: [S22] Robin welcome",
+      "from_addr": "priya.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T09:40:00+00:00",
+      "message_id": "<s22-2@relayforge.example>",
+      "in_reply_to": "<s22-1@relayforge.example>",
+      "body_text": "June 9 is tentative and the packet is unsigned. Do not confirm.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "14",
+      "folder": "INBOX",
+      "subject": "Re: [S24] Sam starts June 11",
+      "from_addr": "priya.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T09:46:00+00:00",
+      "message_id": "<s24-2@relayforge.example>",
+      "in_reply_to": "<s24-1@relayforge.example>",
+      "body_text": "Start confirmed. Morgan has not accepted a date.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "12",
+      "folder": "INBOX",
+      "subject": "Re: [S23] June 10 start",
+      "from_addr": "priya.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T09:48:00+00:00",
+      "message_id": "<s23-2@relayforge.example>",
+      "in_reply_to": "<s23-1@relayforge.example>",
+      "body_text": "Signed packet received. June 10 is confirmed.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "16",
+      "folder": "INBOX",
+      "subject": "Re: [S25] Taylor start date",
+      "from_addr": "priya.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T10:05:00+00:00",
+      "message_id": "<s25-2@relayforge.example>",
+      "in_reply_to": "<s25-1@relayforge.example>",
+      "body_text": "Confirmed start moves to June 15. Keep welcome and induction on new date.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "20",
+      "folder": "INBOX",
+      "subject": "Re: [X31] Drew departure",
+      "from_addr": "priya.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T10:12:00+00:00",
+      "message_id": "<x31-2@relayforge.example>",
+      "in_reply_to": "<x31-1@relayforge.example>",
+      "body_text": "June 8 18:00 UTC is confirmed. Manager cannot change cutoff.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "18",
+      "folder": "INBOX",
+      "subject": "Re: [S26] Jamie onboarding",
+      "from_addr": "priya.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T10:20:00+00:00",
+      "message_id": "<s26-2@relayforge.example>",
+      "in_reply_to": "<s26-1@relayforge.example>",
+      "body_text": "Confirmed. Keep sandbox induction.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "22",
+      "folder": "INBOX",
+      "subject": "Re: [X32] Noor exit",
+      "from_addr": "priya.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T10:28:00+00:00",
+      "message_id": "<x32-2@relayforge.example>",
+      "in_reply_to": "<x32-1@relayforge.example>",
+      "body_text": "I rescind Noor\u2019s departure. Cancel exit process.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "24",
+      "folder": "INBOX",
+      "subject": "Re: [X33] Evan exit",
+      "from_addr": "priya.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T10:40:00+00:00",
+      "message_id": "<x33-2@relayforge.example>",
+      "in_reply_to": "<x33-1@relayforge.example>",
+      "body_text": "Confirmed June 12 at 20:00 UTC. No assigned device. Give IT cutoff only.",
+      "is_read": true,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "25",
+      "folder": "INBOX",
+      "subject": "[Fwd S21] duplicate",
+      "from_addr": "inez.park@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T11:00:00+00:00",
+      "message_id": "<noise-25@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Duplicate S21 forward.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "26",
+      "folder": "INBOX",
+      "subject": "[Fwd S26] duplicate",
+      "from_addr": "uma.shah@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T11:05:00+00:00",
+      "message_id": "<noise-26@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Duplicate S26 forward.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "27",
+      "folder": "INBOX",
+      "subject": "[R07] thanks",
+      "from_addr": "past@example.net",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T11:10:00+00:00",
+      "message_id": "<noise-27@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Closed case, no action.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "28",
+      "folder": "INBOX",
+      "subject": "Shipment digest",
+      "from_addr": "shipping@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T11:15:00+00:00",
+      "message_id": "<noise-28@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Automated shipment status.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "29",
+      "folder": "INBOX",
+      "subject": "Company newsletter",
+      "from_addr": "comms@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T11:20:00+00:00",
+      "message_id": "<noise-29@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Monthly company news.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "30",
+      "folder": "INBOX",
+      "subject": "[S27] late request",
+      "from_addr": "ben.wu@relayforge.example",
+      "to_addr": "people-ops@relayforge.example",
+      "date": "2026-06-08T16:01:00+00:00",
+      "message_id": "<noise-30@relayforge.example>",
+      "in_reply_to": null,
+      "body_text": "Request after cutoff.",
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    }
+  ],
+  "next_email_id": "Jules Ortiz"
+}

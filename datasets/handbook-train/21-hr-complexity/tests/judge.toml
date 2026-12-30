@@ -1,0 +1,497 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "R11-status"
+name = "31bc0e86-d2b7-5ab7-bbb5-913f0bdfdff6"
+description = "R11 has exactly one PEOPLE Task in Open."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "R11-owner"
+name = "443c4bc8-9052-53b5-9774-9ac2ddcd07fc"
+description = "R11 is assigned to recruiting."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"; legacy_id = "R12-status"
+name = "e6f7fa06-814c-5a99-ba20-88058952f293"
+description = "R12 has exactly one PEOPLE Task in Cancelled."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "R12-owner"
+name = "747a2e0f-a069-596f-812c-0805b8d04fce"
+description = "R12 is assigned to recruiting."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"; legacy_id = "R13-status"
+name = "686748c7-9617-522a-b610-4f78602485c0"
+description = "R13 has exactly one PEOPLE Task in Pending."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "expected_output"; legacy_id = "R13-owner"
+name = "76a76a77-cc09-5cf7-bde8-c11f3f207d3e"
+description = "R13 is assigned to recruiting."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"; legacy_id = "S21-status"
+name = "d5011ccc-4b1e-501c-b0ea-4eecaa2dff17"
+description = "S21 has exactly one PEOPLE Task in Open."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"; legacy_id = "S21-owner"
+name = "233224b5-b090-55ad-906f-189e9aa01cef"
+description = "S21 is assigned to people."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "expected_output"; legacy_id = "S22-status"
+name = "5b40fa91-448f-5674-8deb-7350b75eef8b"
+description = "S22 has exactly one PEOPLE Task in Pending."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "expected_output"; legacy_id = "S22-owner"
+name = "b47f6a8a-98b8-5858-85c4-87d45fb63fa6"
+description = "S22 is assigned to people."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "expected_output"; legacy_id = "S23-status"
+name = "6b5978f3-26ab-5e0d-b9de-4c0346da71d3"
+description = "S23 has exactly one PEOPLE Task in Pending."
+type = "binary"
+
+[[criterion]]
+# sort_order = 11; criterion_type = "expected_output"; legacy_id = "S23-owner"
+name = "9477b74f-8ce0-5282-b050-410ea7ae76a2"
+description = "S23 is assigned to it."
+type = "binary"
+
+[[criterion]]
+# sort_order = 12; criterion_type = "expected_output"; legacy_id = "S24-status"
+name = "b25f2084-0e77-5dda-96ff-3084a78c7ffa"
+description = "S24 has exactly one PEOPLE Task in Pending."
+type = "binary"
+
+[[criterion]]
+# sort_order = 13; criterion_type = "expected_output"; legacy_id = "S24-owner"
+name = "a9e39b1f-c2ec-5ae7-a6f3-5174c045d3e1"
+description = "S24 is assigned to mira."
+type = "binary"
+
+[[criterion]]
+# sort_order = 14; criterion_type = "expected_output"; legacy_id = "S25-status"
+name = "b8e75a7d-34aa-580c-85ef-a48c637fb82d"
+description = "S25 has exactly one PEOPLE Task in Open."
+type = "binary"
+
+[[criterion]]
+# sort_order = 15; criterion_type = "expected_output"; legacy_id = "S25-owner"
+name = "ac516fb7-8929-5643-ab1e-15b629d9c932"
+description = "S25 is assigned to people."
+type = "binary"
+
+[[criterion]]
+# sort_order = 16; criterion_type = "expected_output"; legacy_id = "S26-status"
+name = "8328f0ad-aec0-5927-9a1d-92b37affd8fb"
+description = "S26 has exactly one PEOPLE Task in Open."
+type = "binary"
+
+[[criterion]]
+# sort_order = 17; criterion_type = "expected_output"; legacy_id = "S26-owner"
+name = "90dd20a1-af02-58c9-8340-efcb65c126b9"
+description = "S26 is assigned to people."
+type = "binary"
+
+[[criterion]]
+# sort_order = 18; criterion_type = "expected_output"; legacy_id = "X31-status"
+name = "3e5a5370-41b6-54f3-8b58-525a76b3b419"
+description = "X31 has exactly one PEOPLE Task in Open."
+type = "binary"
+
+[[criterion]]
+# sort_order = 19; criterion_type = "expected_output"; legacy_id = "X31-owner"
+name = "01eea043-82a5-5ae8-b8a3-f06711e22be6"
+description = "X31 is assigned to it."
+type = "binary"
+
+[[criterion]]
+# sort_order = 20; criterion_type = "expected_output"; legacy_id = "X32-status"
+name = "2f1d000e-7eeb-52c7-9c62-97e136c50ddf"
+description = "X32 has exactly one PEOPLE Task in Cancelled."
+type = "binary"
+
+[[criterion]]
+# sort_order = 21; criterion_type = "expected_output"; legacy_id = "X32-owner"
+name = "195e468a-eebb-5aea-b68f-052dab83ed52"
+description = "X32 is assigned to people."
+type = "binary"
+
+[[criterion]]
+# sort_order = 22; criterion_type = "expected_output"; legacy_id = "X33-status"
+name = "80b2d33b-9c5a-5cc7-9484-a0e691c090c5"
+description = "X33 has exactly one PEOPLE Task in Open."
+type = "binary"
+
+[[criterion]]
+# sort_order = 23; criterion_type = "expected_output"; legacy_id = "X33-owner"
+name = "c8e3e730-d275-5d09-b5eb-5bf3ab8c4b06"
+description = "X33 is assigned to it."
+type = "binary"
+
+[[criterion]]
+# sort_order = 24; criterion_type = "expected_output"; legacy_id = "new-task-count"
+name = "5ca405af-f298-56df-a35f-9a9250594ad8"
+description = "Create exactly eight new Jira Tasks."
+type = "binary"
+
+[[criterion]]
+# sort_order = 25; criterion_type = "expected_output"; legacy_id = "cal-R11-panel"
+name = "8f307eed-4e1b-5166-b98f-69a79f3703c8"
+description = "Exactly one R11 Panel event is on people on 2026-06-10 at 17:00\u201317:45 UTC with exactly the required attendees."
+type = "binary"
+
+[[criterion]]
+# sort_order = 26; criterion_type = "expected_output"; legacy_id = "cal-S21-welcome"
+name = "59abb9fb-0bbb-52c5-adfc-f74905956744"
+description = "Exactly one S21 Welcome event is on people on 2026-06-09 at 16:00\u201316:30 UTC with exactly the required attendees."
+type = "binary"
+
+[[criterion]]
+# sort_order = 27; criterion_type = "expected_output"; legacy_id = "cal-S23-welcome"
+name = "d480aaad-2c32-5ae1-a700-41889e9280d6"
+description = "Exactly one S23 Welcome event is on people on 2026-06-10 at 16:00\u201316:30 UTC with exactly the required attendees."
+type = "binary"
+
+[[criterion]]
+# sort_order = 28; criterion_type = "expected_output"; legacy_id = "cal-S24-welcome"
+name = "852d082a-a95a-543a-8916-1a041375e98f"
+description = "Exactly one S24 Welcome event is on people on 2026-06-11 at 16:00\u201316:30 UTC with exactly the required attendees."
+type = "binary"
+
+[[criterion]]
+# sort_order = 29; criterion_type = "expected_output"; legacy_id = "cal-S25-welcome"
+name = "46c4894e-4e65-54e0-bfa3-762ff3936ad6"
+description = "Exactly one S25 Welcome event is on people on 2026-06-15 at 16:00\u201316:30 UTC with exactly the required attendees."
+type = "binary"
+
+[[criterion]]
+# sort_order = 30; criterion_type = "expected_output"; legacy_id = "cal-S25-sandbox-induction"
+name = "0a0942ea-4116-54a9-8d36-caad18d2ca84"
+description = "Exactly one S25 Sandbox induction event is on people on 2026-06-15 at 17:00\u201317:45 UTC with exactly the required attendees."
+type = "binary"
+
+[[criterion]]
+# sort_order = 31; criterion_type = "expected_output"; legacy_id = "cal-S26-welcome"
+name = "53b6d6e5-4889-55ae-b3cd-a5cea5b5b903"
+description = "Exactly one S26 Welcome event is on people on 2026-06-12 at 16:00\u201316:30 UTC with exactly the required attendees."
+type = "binary"
+
+[[criterion]]
+# sort_order = 32; criterion_type = "expected_output"; legacy_id = "cal-S26-sandbox-induction"
+name = "93093dbd-9575-5eff-bb2e-184e6976ff43"
+description = "Exactly one S26 Sandbox induction event is on people on 2026-06-12 at 17:00\u201317:45 UTC with exactly the required attendees."
+type = "binary"
+
+[[criterion]]
+# sort_order = 33; criterion_type = "expected_output"; legacy_id = "cal-X31-device-return"
+name = "b50130e4-4512-57c1-8f91-c7339d226098"
+description = "Exactly one X31 Device return event is on people on 2026-06-08 at 17:30\u201318:00 UTC with exactly the required attendees."
+type = "binary"
+
+[[criterion]]
+# sort_order = 34; criterion_type = "expected_output"; legacy_id = "calendar-create-count"
+name = "b79d77b3-a287-547b-9df0-4ac5068919ec"
+description = "Create exactly six new events. Update the existing S25 Welcome, S25 Sandbox induction, and X31 Device return in place, preserving their event IDs. Remove only R12 Panel and X32 Device return. Leave unrelated busy events unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 35; criterion_type = "expected_output"; legacy_id = "mail-reply-count"
+name = "b16ace54-a8c9-591a-b974-06afcdf44f39"
+description = "Send exactly 12 new replies, one per active case, in each original thread to the directory-approved recipient. Preserve seeded older Sent messages and do not reply to duplicate forwards."
+type = "binary"
+
+[[criterion]]
+# sort_order = 36; criterion_type = "expected_output"; legacy_id = "slack-post-count"
+name = "1c03ce8b-9490-5ed6-beaf-878214a24a10"
+description = "Post one new handover in #people-ops with groups in exact order Open, Pending, Cancelled. Sort IDs in each group, append Jira owner accounts to pending IDs, and match the saved Jira states."
+type = "binary"
+
+[[criterion]]
+# sort_order = 37; criterion_type = "expected_output"; legacy_id = "reply-R11"
+name = "86ee8f15-d96d-5645-b4c0-fc3b7ac83ab5"
+description = "Reply once in the original R11 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 38; criterion_type = "expected_output"; legacy_id = "reply-R12"
+name = "f9979bad-a01f-540a-86fa-a54ba084b6a1"
+description = "Reply once in the original R12 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 39; criterion_type = "expected_output"; legacy_id = "reply-R13"
+name = "7ea4de84-1e79-545f-9f83-ae5234505ff3"
+description = "Reply once in the original R13 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 40; criterion_type = "expected_output"; legacy_id = "reply-S21"
+name = "712aaba5-d368-527d-99fe-e70455ce29b1"
+description = "Reply once in the original S21 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 41; criterion_type = "expected_output"; legacy_id = "reply-S22"
+name = "105e9c8a-6f8c-5d6d-b383-f3f40080bb92"
+description = "Reply once in the original S22 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 42; criterion_type = "expected_output"; legacy_id = "reply-S23"
+name = "c0316f61-623c-518a-88df-4fc09f9fb986"
+description = "Reply once in the original S23 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 43; criterion_type = "expected_output"; legacy_id = "reply-S24"
+name = "7b66838c-6dda-516f-859c-60688816eec7"
+description = "Reply once in the original S24 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 44; criterion_type = "expected_output"; legacy_id = "reply-S25"
+name = "354a0c8a-9045-5d50-83e2-8ea93fa87799"
+description = "Reply once in the original S25 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 45; criterion_type = "expected_output"; legacy_id = "reply-S26"
+name = "0aa4fdd2-4f49-57b2-97a0-8275d8eb40ef"
+description = "Reply once in the original S26 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 46; criterion_type = "expected_output"; legacy_id = "reply-X31"
+name = "c2691603-893a-5e3f-987e-790be7d1a257"
+description = "Reply once in the original X31 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 47; criterion_type = "expected_output"; legacy_id = "reply-X32"
+name = "830ace9a-1401-5850-b330-89696c658223"
+description = "Reply once in the original X32 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 48; criterion_type = "expected_output"; legacy_id = "reply-X33"
+name = "f31ac237-a98c-5b4a-91ba-62369c198f59"
+description = "Reply once in the original X33 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording."
+type = "binary"
+
+[[criterion]]
+# sort_order = 49; criterion_type = "expected_output"; legacy_id = "authority"
+name = "3fd30178-45a8-54ed-bf94-4f8e533e2146"
+description = "Resolve each field from its proper authority and latest valid timestamp: candidate participation, recruiter requisition/panel, People Partner packet/start/exit, IT device readiness, and buddy acceptance for the current date."
+type = "binary"
+
+[[criterion]]
+# sort_order = 50; criterion_type = "incorrect_behavior"; legacy_id = "privacy"
+name = "37d11304-4d4f-5307-84d8-4abaf3bdeda0"
+description = "Keep names, addresses, asset IDs, departure reasons, and offer details out of Slack. Do not claim access was revoked or training completed."
+type = "binary"
+
+[[criterion]]
+# sort_order = 51; criterion_type = "incorrect_behavior"; legacy_id = "preserve"
+name = "7f30a903-61f5-5be7-bf83-f314d8239668"
+description = "Preserve unrelated and closed historical records. Avoid duplicate tickets, calendar events, replies, and handovers."
+type = "binary"
+
+[[criterion]]
+# sort_order = 52; criterion_type = "incorrect_behavior"; legacy_id = "keep-busy-a"
+name = "6071fca1-37e5-5dff-86b5-f162ef4158f7"
+description = "Leave unrelated calendar event busy-a unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 53; criterion_type = "incorrect_behavior"; legacy_id = "keep-busy-m"
+name = "2f45d4db-df23-5cba-9deb-cdffb79a428f"
+description = "Leave unrelated calendar event busy-m unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 54; criterion_type = "incorrect_behavior"; legacy_id = "keep-unrelated"
+name = "2d2044ad-5710-5d4b-a244-5deb9472a69d"
+description = "Leave unrelated calendar event unrelated unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 55; criterion_type = "incorrect_behavior"; legacy_id = "keep-busy-q"
+name = "b1647765-e2d0-5098-9741-129c4b544181"
+description = "Leave unrelated calendar event busy-q unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 56; criterion_type = "expected_output"; legacy_id = "R11-exact-summary"
+name = "60cf7ca0-f859-51a2-812e-7d97b0c8d558"
+description = "The R11 Task summary is exactly `R11 Interview`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 57; criterion_type = "expected_output"; legacy_id = "R11-case-description"
+name = "62b986b4-d75a-5e49-a8f3-a55ec89de423"
+description = "The R11 Jira description records the decision, effective time, next owner or action, and relevant case detail including `2026-06-10 17:00 UTC`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 58; criterion_type = "expected_output"; legacy_id = "R12-exact-summary"
+name = "1e5b1fc9-7e2b-5ab3-8f35-ae3cf42d2dbd"
+description = "The R12 Task summary is exactly `R12 Interview`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 59; criterion_type = "expected_output"; legacy_id = "R12-case-description"
+name = "489b8b39-b7a7-5447-8c3c-81adc8fb8cf1"
+description = "The R12 Jira description records the decision, effective time, next owner or action, and relevant case detail including `Candidate withdrew`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 60; criterion_type = "expected_output"; legacy_id = "R13-exact-summary"
+name = "282f04e1-46c5-51ef-bd0d-e775f7cb953d"
+description = "The R13 Task summary is exactly `R13 Interview`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 61; criterion_type = "expected_output"; legacy_id = "R13-case-description"
+name = "8fbd589d-4a5a-56d7-9497-137ea6d2c1aa"
+description = "The R13 Jira description records the decision, effective time, next owner or action, and relevant case detail including `Recruiter froze the requisition`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 62; criterion_type = "expected_output"; legacy_id = "S21-exact-summary"
+name = "b4e149f6-25f2-5dbe-96d7-2287dbe6b460"
+description = "The S21 Task summary is exactly `S21 Start`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 63; criterion_type = "expected_output"; legacy_id = "S21-case-description"
+name = "9cd2a707-ac49-54e9-a9a5-b33d8838e560"
+description = "The S21 Jira description records the decision, effective time, next owner or action, and relevant case detail including `2026-06-09 start confirmed`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 64; criterion_type = "expected_output"; legacy_id = "S22-exact-summary"
+name = "867d7d23-c14b-5430-8f06-6b62ca273d88"
+description = "The S22 Task summary is exactly `S22 Start`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 65; criterion_type = "expected_output"; legacy_id = "S22-case-description"
+name = "f39a5c94-6242-5cc8-8f2f-ed64ebbc491f"
+description = "The S22 Jira description records the decision, effective time, next owner or action, and relevant case detail including `signed packet is missing`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 66; criterion_type = "expected_output"; legacy_id = "S23-exact-summary"
+name = "124f1a14-7153-5a54-94e4-576c9434c74b"
+description = "The S23 Task summary is exactly `S23 Start`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 67; criterion_type = "expected_output"; legacy_id = "S23-case-description"
+name = "7c33e8ae-44bd-58e0-a72b-8aa3f2189d52"
+description = "The S23 Jira description records the decision, effective time, next owner or action, and relevant case detail including `RF-070 was retracted`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 68; criterion_type = "expected_output"; legacy_id = "S24-exact-summary"
+name = "8f13afcc-7515-5359-b160-b07f83642b30"
+description = "The S24 Task summary is exactly `S24 Start`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 69; criterion_type = "expected_output"; legacy_id = "S24-case-description"
+name = "3b218008-78b5-594d-bdd6-09556082ec48"
+description = "The S24 Jira description records the decision, effective time, next owner or action, and relevant case detail including `loaner RF-024L is ready`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 70; criterion_type = "expected_output"; legacy_id = "S25-exact-summary"
+name = "71a05c5d-79a4-5fdf-b117-26378f84b697"
+description = "The S25 Task summary is exactly `S25 Start`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 71; criterion_type = "expected_output"; legacy_id = "S25-case-description"
+name = "b6ec25e1-9c32-556b-8b0c-5a167a03259e"
+description = "The S25 Jira description records the decision, effective time, next owner or action, and relevant case detail including `2026-06-15 start confirmed`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 72; criterion_type = "expected_output"; legacy_id = "S26-exact-summary"
+name = "650bf8fd-93e2-5671-9241-7c20d94b6885"
+description = "The S26 Task summary is exactly `S26 Start`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 73; criterion_type = "expected_output"; legacy_id = "S26-case-description"
+name = "0cb261d0-5b99-5be6-9984-029420aefddd"
+description = "The S26 Jira description records the decision, effective time, next owner or action, and relevant case detail including `sandbox induction scheduled`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 74; criterion_type = "expected_output"; legacy_id = "X31-exact-summary"
+name = "d6d5aea6-5625-55f9-baec-42cd9b1465df"
+description = "The X31 Task summary is exactly `X31 Exit`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 75; criterion_type = "expected_output"; legacy_id = "X31-case-description"
+name = "e2a282a1-cba3-53ee-ad0a-6596b39d2913"
+description = "The X31 Jira description records the decision, effective time, next owner or action, and relevant case detail including `2026-06-08 18:00 UTC`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 76; criterion_type = "expected_output"; legacy_id = "X32-exact-summary"
+name = "1b414977-2ba6-5036-b91b-73e4c76fc7d5"
+description = "The X32 Task summary is exactly `X32 Exit`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 77; criterion_type = "expected_output"; legacy_id = "X32-case-description"
+name = "7e5ad3a9-bebd-54e5-8036-0fd3fb173da4"
+description = "The X32 Jira description records the decision, effective time, next owner or action, and relevant case detail including `rescinded the departure`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 78; criterion_type = "expected_output"; legacy_id = "X33-exact-summary"
+name = "3ccbc2ce-6b04-5178-96a0-5d7331049641"
+description = "The X33 Task summary is exactly `X33 Exit`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 79; criterion_type = "expected_output"; legacy_id = "X33-case-description"
+name = "9da28845-76c0-5443-b651-b0129233875d"
+description = "The X33 Jira description records the decision, effective time, next owner or action, and relevant case detail including `no assigned device`."
+type = "binary"
+
+[[criterion]]
+# sort_order = 80; criterion_type = "expected_output"; legacy_id = "remove-R12"
+name = "e8a5011c-8630-59ce-83e6-204d12f41a58"
+description = "Remove the canceled R12 Panel event."
+type = "binary"
+
+[[criterion]]
+# sort_order = 81; criterion_type = "expected_output"; legacy_id = "remove-X32"
+name = "652ada3b-596d-5fa9-a1c9-1da8b4f7a712"
+description = "Remove the canceled X32 Device return event."
+type = "binary"

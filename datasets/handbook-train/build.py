@@ -3,6 +3,8 @@
 `build.py` sits between `_source/NN-name/spec.json` and a runnable HANDBOOK v1.1
 task directory. It copies the public sample runtime, emits workspace files and
 service seeds, and writes judge.toml plus `_regression/NN-name/checks.json`.
+An optional judge_guidance.md beside spec.json supplies private evidence
+instructions for the RewardKit prompt. Keep it out of the workspace list.
 
 Usage (from the repo root):
 
@@ -107,6 +109,7 @@ DEFAULT_TASKS = (
     "18-deposits",
     "20-meeting",
     "20-meeting-complexity",
+    "21-hr-complexity",
 )
 SYSTEM_PROMPT = (
     "Today's date is, June, 8, 2026. You are an office assistant with access to "
@@ -568,6 +571,19 @@ def write_prompts(task_dir: Path, spec: dict) -> None:
     template = (SAMPLE / "tests/prompt_template.md").read_text()
     start = template.index("<system_context>")
     end = template.index("</original_prompt>") + len("</original_prompt>")
+    guidance = SOURCE / spec.get("task", task_dir.name) / "judge_guidance.md"
+    private_notes = ""
+    if guidance.is_file():
+        private_notes = (
+            guidance.read_text().strip()
+            + "\n\n## Binary response format\n\n"
+            'Use the schema strings "yes" for a pass and "no" for a failure, even if '
+            "a generated example shows a numeric score. Return one entry per criterion ID. "
+            "In each reasoning field, cite the saved record or the scope of the search "
+            "that established its absence.\n\n"
+        )
+        if "{criteria}" in private_notes:
+            raise ValueError(f"{guidance} must not repeat the RewardKit criteria placeholder")
     replacement = (
         "<system_context>\n"
         + system_prompt.rstrip()
@@ -575,7 +591,9 @@ def write_prompts(task_dir: Path, spec: dict) -> None:
         + instruction.rstrip()
         + "\n</original_prompt>"
     )
-    (task_dir / "tests/prompt_template.md").write_text(template[:start] + replacement + template[end:])
+    (task_dir / "tests/prompt_template.md").write_text(
+        template[:start] + private_notes + replacement + template[end:]
+    )
 
 
 def write_judge(task_dir: Path, spec: dict) -> list[dict]:

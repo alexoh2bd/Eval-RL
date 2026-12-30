@@ -19,12 +19,12 @@ Same 16 tasks (seed 20261104, categories allocated proportionally, drawn from th
 | `tb16/sonnet-5-5.yaml` | terminus-2 / anthropic/claude-sonnet-5-5 | 3 | 2 | `max_turns: 30`, sized to roughly $0.50 per trial. |
 | `tb16/sonnet-5-5-vertex.yaml` | terminus-2 / vertex_ai/claude-sonnet-5-5 | 3 | 2 | Same as above, billed through GCP. Needs `VERTEXAI_PROJECT`, `VERTEXAI_LOCATION` and ADC. Output in `jobs/tb16-vertex`. Not yet run; check the Vertex model ID. |
 
-## handbook: four task families, Base + Complexity
+## handbook: four complexity tasks
 
 | File | Agent / model | Attempts | Environment | Tasks |
 |---|---|---:|---|---|
-| `handbook/train-qwen3-5-9b-four-families.yaml` | HarborInstalledAgent / openrouter/qwen/qwen3.5-9b | 1 each | Daytona | Vendors, Access, Conference, and Meeting; Base and Complexity |
-| `handbook/train-qwen3-5-9b-four-families-rollouts.yaml` | HarborInstalledAgent / openrouter/qwen/qwen3.5-9b | 6 each | Daytona | One frozen-policy rollout batch across the same eight task variants; 48 attempts total |
+| `handbook/train-qwen3-5-9b-four-families.yaml` | HarborInstalledAgent / openrouter/qwen/qwen3.5-9b | 1 each | Daytona | Vendor, Access, Meeting and HR complexity tasks |
+| `handbook/train-qwen3-5-9b-four-families-rollouts.yaml` | HarborInstalledAgent / openrouter/qwen/qwen3.5-9b | 6 each | Daytona | One frozen-policy rollout batch across the same four tasks; 24 attempts total |
 
 ## abstain: AgentAbstain
 

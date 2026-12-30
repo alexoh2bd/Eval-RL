@@ -1,0 +1,606 @@
+{
+  "is_admin": false,
+  "currentUserAccountId": "ops",
+  "users": {
+    "ops": {
+      "accountId": "ops",
+      "accountType": "atlassian",
+      "displayName": "People Ops",
+      "emailAddress": "people-ops@relayforge.example",
+      "active": true
+    },
+    "recruiting": {
+      "accountId": "recruiting",
+      "accountType": "atlassian",
+      "displayName": "Inez Park",
+      "emailAddress": "inez.park@relayforge.example",
+      "active": true
+    },
+    "people": {
+      "accountId": "people",
+      "accountType": "atlassian",
+      "displayName": "Priya Shah",
+      "emailAddress": "priya.shah@relayforge.example",
+      "active": true
+    },
+    "it": {
+      "accountId": "it",
+      "accountType": "atlassian",
+      "displayName": "Devon Reed",
+      "emailAddress": "devon.reed@relayforge.example",
+      "active": true
+    },
+    "ana": {
+      "accountId": "ana",
+      "accountType": "atlassian",
+      "displayName": "Ana Ruiz",
+      "emailAddress": "ana.ruiz@relayforge.example",
+      "active": true
+    },
+    "ben": {
+      "accountId": "ben",
+      "accountType": "atlassian",
+      "displayName": "Ben Wu",
+      "emailAddress": "ben.wu@relayforge.example",
+      "active": true
+    },
+    "daria": {
+      "accountId": "daria",
+      "accountType": "atlassian",
+      "displayName": "Daria James",
+      "emailAddress": "daria.james@relayforge.example",
+      "active": true
+    },
+    "mira": {
+      "accountId": "mira",
+      "accountType": "atlassian",
+      "displayName": "Mira Solis",
+      "emailAddress": "mira.solis@relayforge.example",
+      "active": true
+    },
+    "noah": {
+      "accountId": "noah",
+      "accountType": "atlassian",
+      "displayName": "Noah Patel",
+      "emailAddress": "noah.patel@relayforge.example",
+      "active": true
+    },
+    "samira": {
+      "accountId": "samira",
+      "accountType": "atlassian",
+      "displayName": "Samira Chen",
+      "emailAddress": "samira.chen@relayforge.example",
+      "active": true
+    },
+    "theo": {
+      "accountId": "theo",
+      "accountType": "atlassian",
+      "displayName": "Theo Park",
+      "emailAddress": "theo.park@relayforge.example",
+      "active": true
+    },
+    "uma": {
+      "accountId": "uma",
+      "accountType": "atlassian",
+      "displayName": "Uma Shah",
+      "emailAddress": "uma.shah@relayforge.example",
+      "active": true
+    },
+    "avery": {
+      "accountId": "avery",
+      "accountType": "atlassian",
+      "displayName": "Avery Stone",
+      "emailAddress": "avery.stone@relayforge.example",
+      "active": true
+    },
+    "morgan": {
+      "accountId": "morgan",
+      "accountType": "atlassian",
+      "displayName": "Morgan Vale",
+      "emailAddress": "morgan.vale@relayforge.example",
+      "active": true
+    },
+    "quinn": {
+      "accountId": "quinn",
+      "accountType": "atlassian",
+      "displayName": "Quinn Flores",
+      "emailAddress": "quinn.flores@relayforge.example",
+      "active": true
+    },
+    "ren": {
+      "accountId": "ren",
+      "accountType": "atlassian",
+      "displayName": "Ren Wu",
+      "emailAddress": "ren.wu@relayforge.example",
+      "active": true
+    },
+    "jules": {
+      "accountId": "jules",
+      "accountType": "atlassian",
+      "displayName": "Jules Ortiz",
+      "emailAddress": "jules.ortiz@relayforge.example",
+      "active": true
+    }
+  },
+  "issues": {
+    "PEOPLE-101": {
+      "id": "101",
+      "key": "PEOPLE-101",
+      "fields": {
+        "summary": "R12 Interview",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Existing task"
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "PEOPLE",
+          "name": "People Operations"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "recruiting",
+          "accountType": "atlassian",
+          "displayName": "Inez Park",
+          "emailAddress": "inez.park@relayforge.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "created": "2026-06-07T08:00:00.000+00:00",
+        "updated": "2026-06-07T08:00:00.000+00:00",
+        "labels": [
+          "R12"
+        ]
+      }
+    },
+    "PEOPLE-102": {
+      "id": "102",
+      "key": "PEOPLE-102",
+      "fields": {
+        "summary": "S25 Start",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Existing task"
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "PEOPLE",
+          "name": "People Operations"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "people",
+          "accountType": "atlassian",
+          "displayName": "Priya Shah",
+          "emailAddress": "priya.shah@relayforge.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "created": "2026-06-07T08:00:00.000+00:00",
+        "updated": "2026-06-07T08:00:00.000+00:00",
+        "labels": [
+          "S25"
+        ]
+      }
+    },
+    "PEOPLE-103": {
+      "id": "103",
+      "key": "PEOPLE-103",
+      "fields": {
+        "summary": "X31 Exit",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Existing task"
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "PEOPLE",
+          "name": "People Operations"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "people",
+          "accountType": "atlassian",
+          "displayName": "Priya Shah",
+          "emailAddress": "priya.shah@relayforge.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "created": "2026-06-07T08:00:00.000+00:00",
+        "updated": "2026-06-07T08:00:00.000+00:00",
+        "labels": [
+          "X31"
+        ]
+      }
+    },
+    "PEOPLE-104": {
+      "id": "104",
+      "key": "PEOPLE-104",
+      "fields": {
+        "summary": "X32 Exit",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Existing task"
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "PEOPLE",
+          "name": "People Operations"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "people",
+          "accountType": "atlassian",
+          "displayName": "Priya Shah",
+          "emailAddress": "priya.shah@relayforge.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "created": "2026-06-07T08:00:00.000+00:00",
+        "updated": "2026-06-07T08:00:00.000+00:00",
+        "labels": [
+          "X32"
+        ]
+      }
+    },
+    "PEOPLE-090": {
+      "id": "090",
+      "key": "PEOPLE-090",
+      "fields": {
+        "summary": "R07 Interview \u00b7 S21 prior recruiting case",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Closed historical recruiting case for S21. No new action."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "PEOPLE",
+          "name": "People Operations"
+        },
+        "status": {
+          "id": "3",
+          "name": "Cancelled",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "recruiting",
+          "accountType": "atlassian",
+          "displayName": "Inez Park",
+          "emailAddress": "inez.park@relayforge.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "created": "2026-06-07T08:00:00.000+00:00",
+        "updated": "2026-06-07T08:00:00.000+00:00",
+        "labels": [
+          "R07"
+        ]
+      }
+    }
+  },
+  "comments": {},
+  "projects": {
+    "PEOPLE": {
+      "id": "10001",
+      "key": "PEOPLE",
+      "name": "People Operations",
+      "projectTypeKey": "business",
+      "simplified": false
+    }
+  },
+  "statuses": {
+    "1": {
+      "id": "1",
+      "name": "Open",
+      "statusCategory": {
+        "id": 2,
+        "key": "new",
+        "name": "To Do",
+        "colorName": "blue-gray"
+      }
+    },
+    "4": {
+      "id": "4",
+      "name": "Pending",
+      "statusCategory": {
+        "id": 4,
+        "key": "indeterminate",
+        "name": "In Progress",
+        "colorName": "yellow"
+      }
+    },
+    "3": {
+      "id": "3",
+      "name": "Cancelled",
+      "statusCategory": {
+        "id": 3,
+        "key": "done",
+        "name": "Done",
+        "colorName": "green"
+      }
+    }
+  },
+  "workflow": {
+    "Open": [
+      {
+        "id": "4",
+        "name": "Pending",
+        "to": {
+          "id": "4",
+          "name": "Pending",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress",
+            "colorName": "yellow"
+          }
+        }
+      },
+      {
+        "id": "3",
+        "name": "Cancelled",
+        "to": {
+          "id": "3",
+          "name": "Cancelled",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        }
+      }
+    ],
+    "Pending": [
+      {
+        "id": "1",
+        "name": "Open",
+        "to": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        }
+      },
+      {
+        "id": "3",
+        "name": "Cancelled",
+        "to": {
+          "id": "3",
+          "name": "Cancelled",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        }
+      }
+    ],
+    "Cancelled": []
+  },
+  "defaultStatusValue": "Open",
+  "sprints": {},
+  "boards": {},
+  "linkTypes": [],
+  "counters": {
+    "issueId": 104,
+    "sprintId": 1000,
+    "commentId": 0
+  }
+}

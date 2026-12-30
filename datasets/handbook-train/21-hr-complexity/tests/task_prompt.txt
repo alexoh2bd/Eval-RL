@@ -1,0 +1,1 @@
+Work through the People Ops inbox using People_Ops.html. Handle recruiting, starts and departures received by 16:00 UTC today. Read each thread and check the relevant Slack updates before acting. Update the PEOPLE board and people calendar, reply in original threads, then leave one handover in #people-ops. Keep personal details out of Slack.

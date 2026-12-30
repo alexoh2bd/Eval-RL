@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -24,9 +25,9 @@ from openpyxl import load_workbook
 ROOT = Path(__file__).resolve().parent
 EXPECTED = {
     "01-vendors": (4, 19),
-    "01-vendors-complexity": (12, 67),
-    "02-purchasing": (6, 21),
-    "02-purchasing-expired": (5, 21),
+    "01-vendors-complexity": (10, 69),
+    "02-purchasing": (4, 21),
+    "02-purchasing-expired": (4, 21),
     "04-access": (5, 17),
     "04-access-complexity": (5, 25),
     "14-conference": (2, 9),
@@ -37,7 +38,8 @@ EXPECTED = {
     "17-grants-window": (7, 30),
     "18-deposits": (2, 15),
     "20-meeting": (9, 24),
-    "20-meeting-complexity": (12, 23),
+    "20-meeting-complexity": (11, 27),
+    "21-hr-complexity": (76, 82),
 }
 SEED_FILES = {
     "google_mail": ("inbox.json", "final.json", "initial.json"),
@@ -226,6 +228,60 @@ def jira_issues(state: dict) -> dict:
     return default.get("issues") or {}
 
 
+def jira_text(node) -> str:
+    """Read plain text and Jira rich text without escaping line breaks."""
+    if isinstance(node, str):
+        return node
+    if not isinstance(node, dict):
+        return ""
+    if node.get("type") == "hardBreak":
+        return "\n"
+    text = node.get("text", "") + "".join(jira_text(child) for child in node.get("content", []))
+    return text + "\n" if node.get("type") == "paragraph" else text
+
+
+def callback_matches(body, expected: list[str]) -> bool:
+    lines = [line.strip() for line in jira_text(body).splitlines() if line.strip()]
+    if expected == ["No callback"]:
+        return len(lines) == 1 and lines[0].casefold().rstrip(".") == "no callback"
+    # Each officer and the account they confirmed must be on the same line.
+    pairs = list(zip(expected[::2], expected[1::2], strict=True))
+    return len(lines) == len(pairs) and all(
+        any(re.search(rf"\b{re.escape(officer)}\b", line, re.I)
+            and re.findall(r"\b\d{4}\b", line) == [account] for line in lines)
+        for officer, account in pairs
+    )
+
+
+def created_task_matches(initial: dict, final: dict, check: dict) -> bool:
+    """Bind a newly created task to a business ID independently of Jira's numbering."""
+    existing = jira_issues(initial)
+    token = check["issue"]
+    matches = []
+    for key, issue in jira_issues(final).items():
+        fields = issue.get("fields") or {}
+        if key in existing or (fields.get("project") or {}).get("key") != check["project"]:
+            continue
+        if token in (fields.get("labels") or []):
+            matches.append((key, fields))
+    if len(matches) != 1:
+        return False
+    key, fields = matches[0]
+    if "comment" in check:
+        site = (final.get("sites") or {}).get("default", final)
+        comments = (site.get("comments") or {}).get(key, [])
+        return any(callback_matches(c.get("body"), check["comment"]) for c in comments)
+    if "labels" in check:
+        return set(fields["labels"]) == set(check["labels"])
+    if "requested_account" in check:
+        description = jira_text(fields.get("description"))
+        if not re.search(rf"\b{re.escape(check['requested_account'])}\b", description):
+            return False
+    return (field_text(fields.get("issuetype")) == "Task"
+            and bool(re.search(rf"\b{re.escape(token)}\b", fields.get("summary", "")))
+            and field_text(fields.get("status")) == check["equals"])
+
+
 def issue_matches_token(issue: dict, token: str) -> bool:
     """Goals: True when an issue key, label, or summary carries the token.
 
@@ -360,6 +416,27 @@ def event_time(event: dict, key: str) -> str:
     return stamp[:16]
 
 
+def matches_utc_slot(event: dict, check: dict) -> bool:
+    """Compare both full timestamps, including the end date and UTC offset."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+    if event.get("status") in ("cancelled", "canceled") or event.get("recurrence"):
+        return False
+    for key in ("start", "end"):
+        value = event.get(key) or {}
+        try:
+            actual = datetime.fromisoformat(value["dateTime"])
+            if actual.tzinfo is None:
+                actual = actual.replace(tzinfo=ZoneInfo(value.get("timeZone") or "UTC"))
+            expected = datetime.fromisoformat(f"{check['date']}T{check[key]}+00:00")
+        except (ValueError, TypeError, KeyError, ZoneInfoNotFoundError):
+            return False
+        if actual.astimezone(timezone.utc) != expected:
+            return False
+    return True
+
+
 def matching_events(state: dict, check: dict) -> list[dict]:
     """Goals: Find calendar events satisfying every constraint in a check.
 
@@ -386,24 +463,34 @@ def matching_events(state: dict, check: dict) -> list[dict]:
     hits = []
     for cid, event in pool:
         summary = event.get("summary") or ""
+        if "summary" in check and summary != check["summary"]:
+            continue
+        if "summary_id" in check and not re.search(rf"\b{re.escape(check['summary_id'])}\b", summary):
+            continue
         if not all(token in summary for token in needles):
             continue
         if check.get("calendar") and cid != check["calendar"]:
             continue
         start = event_time(event, "start")
         end = event_time(event, "end")
-        if check.get("date") and not start.startswith(check["date"]):
-            continue
-        if check.get("start") and not start.endswith(check["start"]):
-            continue
-        if check.get("end") and not end.endswith(check["end"]):
-            continue
+        if check.get("exact_utc"):
+            if not matches_utc_slot(event, check):
+                continue
+        else:
+            if check.get("date") and not start.startswith(check["date"]):
+                continue
+            if check.get("start") and not start.endswith(check["start"]):
+                continue
+            if check.get("end") and not end.endswith(check["end"]):
+                continue
         if "attendees" in check:
             got = sorted(
                 (a.get("email") if isinstance(a, dict) else str(a)) or ""
                 for a in event.get("attendees") or []
             )
             want = sorted(check["attendees"])
+            if check.get("exact_utc") and got != want:
+                continue
             if [g.split("@")[0] for g in got] != [w.split("@")[0] for w in want]:
                 continue
         hits.append(event)
@@ -500,13 +587,21 @@ def evaluate(check: dict, evidence: Path) -> bool:
     if kind == "xlsx_row_count":
         rows = xlsx_rows(final_ws, check["file"], check["sheet"])
         if "where" in check:
-            rows = [r for r in rows if all(r.get(k) == str(v) for k, v in check["where"].items())]
+            money = set(check.get("money_columns", []))
+            rows = [r for r in rows if all(
+                money_equal(r.get(k, ""), v) if k in money else r.get(k) == str(v)
+                for k, v in check["where"].items()
+            )]
         return len(rows) == int(check["equals"])
 
     if kind == "xlsx_ids_equal":
-        initial_ws = evidence / "initial/workspace"
-        before = sorted(r.get(check["id_column"], "") for r in xlsx_rows(initial_ws, check["file"], check["sheet"]))
-        after = sorted(r.get(check["id_column"], "") for r in xlsx_rows(final_ws, check["file"], check["sheet"]))
+        def matching_ids(workspace):
+            rows = xlsx_rows(workspace, check["file"], check["sheet"])
+            ids = (r.get(check["id_column"], "") for r in rows)
+            return sorted(value for value in ids if value.startswith(check.get("id_prefix", "")))
+
+        before = matching_ids(evidence / "initial/workspace")
+        after = matching_ids(final_ws)
         return before == after and len(after) == len(set(after))
 
     if kind == "xlsx_column_unchanged":
@@ -514,6 +609,11 @@ def evaluate(check: dict, evidence: Path) -> bool:
         before = {r.get(check["id_column"]): r.get(check["column"]) for r in xlsx_rows(initial_ws, check["file"], check["sheet"])}
         after = {r.get(check["id_column"]): r.get(check["column"]) for r in xlsx_rows(final_ws, check["file"], check["sheet"])}
         return bool(before) and before == after
+
+    if kind == "jira_created":
+        initial = load_json(resolve_service_file(initial_svc, "jira", False))
+        final = load_json(resolve_service_file(final_svc, "jira", True))
+        return created_task_matches(initial, final, check)
 
     if kind in {"jira_status", "jira_label", "jira_field"}:
         state = load_json(resolve_service_file(final_svc, "jira", True))
@@ -587,6 +687,17 @@ def evaluate(check: dict, evidence: Path) -> bool:
         equals = int(check.get("equals", 1))
         return len(hits) == equals
 
+    if kind == "mail_thread_reply":
+        initial = load_json(resolve_service_file(initial_svc, "google_mail", False))
+        final = load_json(resolve_service_file(final_svc, "google_mail", True))
+        matches = [m for m in new_sent(initial, final) if m.get("in_reply_to") in check["message_ids"]]
+        if len(matches) != 1:
+            return False
+        reply = matches[0]
+        body = (reply.get("body_text") or "").replace("\r\n", "\n").split("\n--- Original Message ---", 1)[0]
+        return (reply.get("to_addr") == check["to"] and body.strip() == check["body"]
+                and not any(reply.get(k) for k in ("cc_addr", "bcc_addr", "attachments")))
+
     if kind == "mail_reply":
         initial = load_json(resolve_service_file(initial_svc, "google_mail", False))
         final = load_json(resolve_service_file(final_svc, "google_mail", True))
@@ -658,7 +769,9 @@ def evaluate(check: dict, evidence: Path) -> bool:
         if any(issue_matches_token(issue, check[token]) for token in ("parent", "dependent") for issue in jira_issues(jira).values()):
             return False
         calendar = load_json(resolve_service_file(final_svc, "google_calendar", True))
-        if matching_events(calendar, {"summary_contains": [check["dependent"]], "calendar": check["calendar"]}):
+        if matching_events(calendar, {"summary_id": check["parent"]}):
+            return False
+        if len(matching_events(calendar, check["dependent_event"])) != 1:
             return False
         slack = load_json(resolve_service_file(final_svc, "slack", True))
         messages = slack_messages(slack, check["channel"])
@@ -742,7 +855,7 @@ def negative_vendors(task: Path, workspace: Path, services: Path) -> None:
         mutated = Path(tmp) / "workspace"
         shutil.copytree(workspace, mutated)
         workbook = load_workbook(mutated / "Vendors.xlsx")
-        sheet = workbook["Sheet1"]
+        sheet = workbook["Register"] if "Register" in workbook else workbook["Sheet1"]
         headers = [cell_text(cell.value) for cell in next(sheet.iter_rows(min_row=1, max_row=1))]
         id_idx = headers.index("ID")
         acct_idx = headers.index("account")

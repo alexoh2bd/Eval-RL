@@ -1,16 +1,15 @@
-# Four HANDBOOK task families, Base + Complexity, Qwen3.5-9B via OpenRouter,
-# Surge DAYJOB HarborInstalledAgent on Daytona. One trial per task.
-# Defaults live in configs/handbook/surge-v1.1.yaml.
+# One attempt per task for four end-to-end checks. No policy update.
+# Run only after the training-data review in train/COLAB_PLAN.md is approved.
 #
 #   PYTHONPATH=$PWD vendor/dayjob/.venv/bin/harbor run \
 #     -c configs/handbook/train-qwen3-5-9b-four-families.yaml --env-file .env
 #
 # Offline criterion check after a run:
-#   uv run python datasets/handbook-train/verify.py --trial jobs/handbook/train-qwen3-5-9b-four-families/<job>/<trial_dir>
+#   uv run python datasets/handbook-train/verify.py --trial jobs/handbook/train-qwen3-5-9b-complexity-check/<job>/<trial_dir>
 
-jobs_dir: jobs/handbook/train-qwen3-5-9b-four-families
+jobs_dir: jobs/handbook/train-qwen3-5-9b-complexity-check
 n_attempts: 1
-n_concurrent_trials: 8
+n_concurrent_trials: 4
 agent_timeout_multiplier: 1.0
 agent_setup_timeout_multiplier: 3.0
 environment_build_timeout_multiplier: 3.0
@@ -34,14 +33,13 @@ agents:
   model_name: openrouter/qwen/qwen3.5-9b
   extra_allowed_hosts:
   - openrouter.ai
+# Require each task separately so a missing package fails resolution.
 datasets:
 - path: datasets/handbook-train
-  task_names:
-  - 01-vendors
-  - 01-vendors-complexity
-  - 04-access
-  - 04-access-complexity
-  - 14-conference
-  - 14-conference-complexity
-  - 20-meeting
-  - 20-meeting-complexity
+  task_names: [01-vendors-complexity]
+- path: datasets/handbook-train
+  task_names: [04-access-complexity]
+- path: datasets/handbook-train
+  task_names: [20-meeting-complexity]
+- path: datasets/handbook-train
+  task_names: [21-hr-complexity]

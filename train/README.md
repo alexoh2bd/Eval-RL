@@ -1,12 +1,11 @@
 # Qwen 3.5 9B training loop
 
-The current Handbook experiment uses four families and Base + Complexity
-variants. Read the [Colab plan](COLAB_PLAN.md) and [run handoff](HANDBOOK_RUN.md)
-for its eight-task initial check, later six-peer rollout batch, Drive handling,
-and the training work still needed to connect Harbor rollouts to local Qwen
-updates. The [Handbook notebook](handbook_colab.ipynb) is the runbook for that
-handoff; it does not launch a job. The Vendors callback pilot and original
-[smoke notebook](colab.ipynb) are historical, separate workflows.
+The [Handbook experiment](COLAB_PLAN.md) plans four complexity tasks covering
+Vendors, Access, Meeting and [Relayforge HR](../datasets/handbook-train/_source/21-hr-complexity/PLAN.md).
+The [run handoff](HANDBOOK_RUN.md) covers the four-attempt check, the later
+24-attempt batch and the remaining training work. A dedicated [Colab subagent](HANDBOOK_SUBAGENT.md)
+executes the Harbor stages after the data review. The [Handbook notebook](handbook_colab.ipynb) is a manual runbook. The Vendors
+callback pilot and original [smoke notebook](colab.ipynb) are historical workflows.
 
 ## Try the contracts
 
