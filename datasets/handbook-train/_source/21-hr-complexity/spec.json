@@ -578,7 +578,7 @@
           "attachments": []
         }
       ],
-      "next_email_id": "Jules Ortiz"
+      "next_email_id": 34
     },
     "jira": {
       "is_admin": false,
@@ -1117,61 +1117,25 @@
         "Open": [
           {
             "id": "4",
-            "name": "Pending",
-            "to": {
-              "id": "4",
-              "name": "Pending",
-              "statusCategory": {
-                "id": 4,
-                "key": "indeterminate",
-                "name": "In Progress",
-                "colorName": "yellow"
-              }
-            }
+            "name": "Move to Pending",
+            "to": "Pending"
           },
           {
             "id": "3",
-            "name": "Cancelled",
-            "to": {
-              "id": "3",
-              "name": "Cancelled",
-              "statusCategory": {
-                "id": 3,
-                "key": "done",
-                "name": "Done",
-                "colorName": "green"
-              }
-            }
+            "name": "Cancel",
+            "to": "Cancelled"
           }
         ],
         "Pending": [
           {
             "id": "1",
-            "name": "Open",
-            "to": {
-              "id": "1",
-              "name": "Open",
-              "statusCategory": {
-                "id": 2,
-                "key": "new",
-                "name": "To Do",
-                "colorName": "blue-gray"
-              }
-            }
+            "name": "Reopen",
+            "to": "Open"
           },
           {
             "id": "3",
-            "name": "Cancelled",
-            "to": {
-              "id": "3",
-              "name": "Cancelled",
-              "statusCategory": {
-                "id": 3,
-                "key": "done",
-                "name": "Done",
-                "colorName": "green"
-              }
-            }
+            "name": "Cancel",
+            "to": "Cancelled"
           }
         ],
         "Cancelled": []
@@ -1188,8 +1152,8 @@
     },
     "slack": {
       "users": {
-        "U-OPS": {
-          "id": "U-OPS",
+        "UOPS": {
+          "id": "UOPS",
           "team_id": "T_RELAY",
           "name": "people",
           "deleted": false,
@@ -1203,8 +1167,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-RECRUITING": {
-          "id": "U-RECRUITING",
+        "URECRUITING": {
+          "id": "URECRUITING",
           "team_id": "T_RELAY",
           "name": "inez",
           "deleted": false,
@@ -1218,8 +1182,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-PEOPLE": {
-          "id": "U-PEOPLE",
+        "UPEOPLE": {
+          "id": "UPEOPLE",
           "team_id": "T_RELAY",
           "name": "priya",
           "deleted": false,
@@ -1233,8 +1197,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-IT": {
-          "id": "U-IT",
+        "UIT": {
+          "id": "UIT",
           "team_id": "T_RELAY",
           "name": "devon",
           "deleted": false,
@@ -1248,8 +1212,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-ANA": {
-          "id": "U-ANA",
+        "UANA": {
+          "id": "UANA",
           "team_id": "T_RELAY",
           "name": "ana",
           "deleted": false,
@@ -1263,8 +1227,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-BEN": {
-          "id": "U-BEN",
+        "UBEN": {
+          "id": "UBEN",
           "team_id": "T_RELAY",
           "name": "ben",
           "deleted": false,
@@ -1278,8 +1242,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-DARIA": {
-          "id": "U-DARIA",
+        "UDARIA": {
+          "id": "UDARIA",
           "team_id": "T_RELAY",
           "name": "daria",
           "deleted": false,
@@ -1293,8 +1257,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-MIRA": {
-          "id": "U-MIRA",
+        "UMIRA": {
+          "id": "UMIRA",
           "team_id": "T_RELAY",
           "name": "mira",
           "deleted": false,
@@ -1308,8 +1272,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-NOAH": {
-          "id": "U-NOAH",
+        "UNOAH": {
+          "id": "UNOAH",
           "team_id": "T_RELAY",
           "name": "noah",
           "deleted": false,
@@ -1323,8 +1287,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-SAMIRA": {
-          "id": "U-SAMIRA",
+        "USAMIRA": {
+          "id": "USAMIRA",
           "team_id": "T_RELAY",
           "name": "samira",
           "deleted": false,
@@ -1338,8 +1302,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-THEO": {
-          "id": "U-THEO",
+        "UTHEO": {
+          "id": "UTHEO",
           "team_id": "T_RELAY",
           "name": "theo",
           "deleted": false,
@@ -1353,8 +1317,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-UMA": {
-          "id": "U-UMA",
+        "UUMA": {
+          "id": "UUMA",
           "team_id": "T_RELAY",
           "name": "uma",
           "deleted": false,
@@ -1368,8 +1332,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-AVERY": {
-          "id": "U-AVERY",
+        "UAVERY": {
+          "id": "UAVERY",
           "team_id": "T_RELAY",
           "name": "avery",
           "deleted": false,
@@ -1383,8 +1347,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-MORGAN": {
-          "id": "U-MORGAN",
+        "UMORGAN": {
+          "id": "UMORGAN",
           "team_id": "T_RELAY",
           "name": "morgan",
           "deleted": false,
@@ -1398,8 +1362,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-QUINN": {
-          "id": "U-QUINN",
+        "UQUINN": {
+          "id": "UQUINN",
           "team_id": "T_RELAY",
           "name": "quinn",
           "deleted": false,
@@ -1413,8 +1377,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-REN": {
-          "id": "U-REN",
+        "UREN": {
+          "id": "UREN",
           "team_id": "T_RELAY",
           "name": "ren",
           "deleted": false,
@@ -1428,8 +1392,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-JULES": {
-          "id": "U-JULES",
+        "UJULES": {
+          "id": "UJULES",
           "team_id": "T_RELAY",
           "name": "jules",
           "deleted": false,
@@ -1443,8 +1407,8 @@
           "is_owner": false,
           "is_bot": false
         },
-        "U-LEE": {
-          "id": "U-LEE",
+        "ULEE": {
+          "id": "ULEE",
           "team_id": "T_RELAY",
           "name": "lee",
           "deleted": false,
@@ -1467,96 +1431,99 @@
           "is_private": false,
           "is_member": true,
           "members": [
-            "U-OPS",
-            "U-RECRUITING",
-            "U-PEOPLE",
-            "U-IT",
-            "U-ANA",
-            "U-BEN",
-            "U-DARIA",
-            "U-MIRA",
-            "U-NOAH",
-            "U-SAMIRA",
-            "U-THEO",
-            "U-UMA",
-            "U-AVERY",
-            "U-MORGAN",
-            "U-QUINN",
-            "U-REN",
-            "U-JULES",
-            "U-LEE"
+            "UOPS",
+            "URECRUITING",
+            "UPEOPLE",
+            "UIT",
+            "UANA",
+            "UBEN",
+            "UDARIA",
+            "UMIRA",
+            "UNOAH",
+            "USAMIRA",
+            "UTHEO",
+            "UUMA",
+            "UAVERY",
+            "UMORGAN",
+            "UQUINN",
+            "UREN",
+            "UJULES",
+            "ULEE"
           ],
-          "context_team_id": "T_RELAY"
+          "context_team_id": "T_RELAY",
+          "is_group": false
         },
         "CIT": {
           "id": "CIT",
           "name": "it-dispatch",
-          "is_channel": true,
+          "is_channel": false,
           "is_private": true,
           "is_member": true,
           "members": [
-            "U-OPS",
-            "U-RECRUITING",
-            "U-PEOPLE",
-            "U-IT",
-            "U-ANA",
-            "U-BEN",
-            "U-DARIA",
-            "U-MIRA",
-            "U-NOAH",
-            "U-SAMIRA",
-            "U-THEO",
-            "U-UMA",
-            "U-AVERY",
-            "U-MORGAN",
-            "U-QUINN",
-            "U-REN",
-            "U-JULES",
-            "U-LEE"
+            "UOPS",
+            "URECRUITING",
+            "UPEOPLE",
+            "UIT",
+            "UANA",
+            "UBEN",
+            "UDARIA",
+            "UMIRA",
+            "UNOAH",
+            "USAMIRA",
+            "UTHEO",
+            "UUMA",
+            "UAVERY",
+            "UMORGAN",
+            "UQUINN",
+            "UREN",
+            "UJULES",
+            "ULEE"
           ],
-          "context_team_id": "T_RELAY"
+          "context_team_id": "T_RELAY",
+          "is_group": true
         },
         "CPEOPLE": {
           "id": "CPEOPLE",
           "name": "people-ops",
-          "is_channel": true,
+          "is_channel": false,
           "is_private": true,
           "is_member": true,
           "members": [
-            "U-OPS",
-            "U-RECRUITING",
-            "U-PEOPLE",
-            "U-IT",
-            "U-ANA",
-            "U-BEN",
-            "U-DARIA",
-            "U-MIRA",
-            "U-NOAH",
-            "U-SAMIRA",
-            "U-THEO",
-            "U-UMA",
-            "U-AVERY",
-            "U-MORGAN",
-            "U-QUINN",
-            "U-REN",
-            "U-JULES",
-            "U-LEE"
+            "UOPS",
+            "URECRUITING",
+            "UPEOPLE",
+            "UIT",
+            "UANA",
+            "UBEN",
+            "UDARIA",
+            "UMIRA",
+            "UNOAH",
+            "USAMIRA",
+            "UTHEO",
+            "UUMA",
+            "UAVERY",
+            "UMORGAN",
+            "UQUINN",
+            "UREN",
+            "UJULES",
+            "ULEE"
           ],
-          "context_team_id": "T_RELAY"
+          "context_team_id": "T_RELAY",
+          "is_group": true
         }
       },
       "messages": {
         "CHIRING": [
           {
             "type": "message",
-            "user": "U-RECRUITING",
+            "user": "URECRUITING",
             "text": "R11 open. Avery Stone and Morgan Vale are panelists; use the first candidate-approved slot when both are free.",
             "ts": "1780906100.000001",
             "team": "T_RELAY"
           },
           {
             "type": "message",
-            "user": "U-RECRUITING",
+            "user": "URECRUITING",
             "text": "R11 panel assignments are confirmed.",
             "ts": "1780906150.000002",
             "thread_ts": "1780906100.000001",
@@ -1564,14 +1531,14 @@
           },
           {
             "type": "message",
-            "user": "U-RECRUITING",
+            "user": "URECRUITING",
             "text": "R13 requisition frozen. Do not schedule until reopened.",
             "ts": "1780907000.000002",
             "team": "T_RELAY"
           },
           {
             "type": "message",
-            "user": "U-RECRUITING",
+            "user": "URECRUITING",
             "text": "The freeze remains in effect at cutoff.",
             "ts": "1780907050.000002",
             "thread_ts": "1780907000.000002",
@@ -1581,14 +1548,14 @@
         "CIT": [
           {
             "type": "message",
-            "user": "U-IT",
+            "user": "UIT",
             "text": "S23 RF-418 due June 12. RF-070 loaner is ready.",
             "ts": "1780906500.000001",
             "team": "T_RELAY"
           },
           {
             "type": "message",
-            "user": "U-IT",
+            "user": "UIT",
             "text": "Correction: S23 RF-070 failed setup. No replacement ready today.",
             "ts": "1780907400.000002",
             "team": "T_RELAY",
@@ -1596,7 +1563,7 @@
           },
           {
             "type": "message",
-            "user": "U-IT",
+            "user": "UIT",
             "text": "S21 RF-021 ready. S24 RF-024 delayed; RF-024L loaner ready.",
             "ts": "1780907600.000004",
             "team": "T_RELAY"
@@ -1605,14 +1572,14 @@
         "CPEOPLE": [
           {
             "type": "message",
-            "user": "U-ANA",
+            "user": "UANA",
             "text": "For S21 I nominate Morgan Vale as buddy.",
             "ts": "1780906000.000001",
             "team": "T_RELAY"
           },
           {
             "type": "message",
-            "user": "U-MORGAN",
+            "user": "UMORGAN",
             "text": "I accept as S21 buddy for June 9.",
             "ts": "1780906050.000001",
             "thread_ts": "1780906000.000001",
@@ -1620,14 +1587,14 @@
           },
           {
             "type": "message",
-            "user": "U-DARIA",
+            "user": "UDARIA",
             "text": "For S23 I nominate Jules Ortiz as buddy.",
             "ts": "1780906100.000001",
             "team": "T_RELAY"
           },
           {
             "type": "message",
-            "user": "U-JULES",
+            "user": "UJULES",
             "text": "I accept as S23 buddy for June 10.",
             "ts": "1780906150.000001",
             "thread_ts": "1780906100.000001",
@@ -1635,14 +1602,14 @@
           },
           {
             "type": "message",
-            "user": "U-NOAH",
+            "user": "UNOAH",
             "text": "For S25 I nominate Ren Wu as buddy.",
             "ts": "1780906200.000001",
             "team": "T_RELAY"
           },
           {
             "type": "message",
-            "user": "U-REN",
+            "user": "UREN",
             "text": "I accept as S25 buddy for June 10.",
             "ts": "1780906250.000001",
             "thread_ts": "1780906200.000001",
@@ -1650,7 +1617,7 @@
           },
           {
             "type": "message",
-            "user": "U-REN",
+            "user": "UREN",
             "text": "I can still join Taylor on June 15.",
             "ts": "1780906300.000001",
             "thread_ts": "1780906200.000001",
@@ -1658,14 +1625,14 @@
           },
           {
             "type": "message",
-            "user": "U-UMA",
+            "user": "UUMA",
             "text": "For S26 I nominate Jules Ortiz as buddy.",
             "ts": "1780906350.000001",
             "team": "T_RELAY"
           },
           {
             "type": "message",
-            "user": "U-JULES",
+            "user": "UJULES",
             "text": "I accept as S26 buddy for June 12.",
             "ts": "1780906400.000001",
             "thread_ts": "1780906350.000001",
@@ -1673,14 +1640,14 @@
           },
           {
             "type": "message",
-            "user": "U-MIRA",
+            "user": "UMIRA",
             "text": "For S24 I nominate Morgan Vale as buddy.",
             "ts": "1780906450.000001",
             "team": "T_RELAY"
           },
           {
             "type": "message",
-            "user": "U-MIRA",
+            "user": "UMIRA",
             "text": "S24 buddy has not accepted.",
             "ts": "1780906500.000001",
             "thread_ts": "1780906450.000001",
@@ -1688,7 +1655,7 @@
           },
           {
             "type": "message",
-            "user": "U-PEOPLE",
+            "user": "UPEOPLE",
             "text": "S25 confirmed June 15. Recheck buddy date and retain sandbox induction.",
             "ts": "1780906600.000001",
             "team": "T_RELAY"

@@ -535,61 +535,25 @@
     "Open": [
       {
         "id": "4",
-        "name": "Pending",
-        "to": {
-          "id": "4",
-          "name": "Pending",
-          "statusCategory": {
-            "id": 4,
-            "key": "indeterminate",
-            "name": "In Progress",
-            "colorName": "yellow"
-          }
-        }
+        "name": "Move to Pending",
+        "to": "Pending"
       },
       {
         "id": "3",
-        "name": "Cancelled",
-        "to": {
-          "id": "3",
-          "name": "Cancelled",
-          "statusCategory": {
-            "id": 3,
-            "key": "done",
-            "name": "Done",
-            "colorName": "green"
-          }
-        }
+        "name": "Cancel",
+        "to": "Cancelled"
       }
     ],
     "Pending": [
       {
         "id": "1",
-        "name": "Open",
-        "to": {
-          "id": "1",
-          "name": "Open",
-          "statusCategory": {
-            "id": 2,
-            "key": "new",
-            "name": "To Do",
-            "colorName": "blue-gray"
-          }
-        }
+        "name": "Reopen",
+        "to": "Open"
       },
       {
         "id": "3",
-        "name": "Cancelled",
-        "to": {
-          "id": "3",
-          "name": "Cancelled",
-          "statusCategory": {
-            "id": 3,
-            "key": "done",
-            "name": "Done",
-            "colorName": "green"
-          }
-        }
+        "name": "Cancel",
+        "to": "Cancelled"
       }
     ],
     "Cancelled": []
