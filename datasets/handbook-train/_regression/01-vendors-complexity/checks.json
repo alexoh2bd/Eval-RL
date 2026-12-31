@@ -1,0 +1,763 @@
+[
+  {
+    "name": "c89ab00d-0df7-5c4c-8c32-a9e946eea15e",
+    "legacy_id": "BANK-01",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Vendors.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "V1",
+      "column": "account",
+      "equals": "1101"
+    }
+  },
+  {
+    "name": "81ffed0a-1a1f-5b91-bab0-742c94b057d9",
+    "legacy_id": "BANK-02",
+    "check": {
+      "type": "jira_status",
+      "issue": "VEND-1",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "a17566cd-2a19-5ef4-b744-6e46f809ffac",
+    "legacy_id": "BANK-03",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Vendors.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "V2",
+      "column": "account",
+      "equals": "0202"
+    }
+  },
+  {
+    "name": "c87f74d1-5111-599d-a01f-99b96a31a8f8",
+    "legacy_id": "BANK-04",
+    "check": {
+      "type": "jira_status",
+      "issue": "VEND-2",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "2144fd46-d68f-5668-9739-ab5efacfce2f",
+    "legacy_id": "BANK-05",
+    "check": {
+      "type": "jira_label",
+      "issue": "VEND-2",
+      "label": "DOMAIN"
+    }
+  },
+  {
+    "name": "d073833f-8888-5961-8c0c-fd0f58a5abc0",
+    "legacy_id": "BANK-06",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Vendors.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "V3",
+      "column": "account",
+      "equals": "0303"
+    }
+  },
+  {
+    "name": "6f683ecb-e40d-5999-b218-58e52226a32a",
+    "legacy_id": "BANK-07",
+    "check": {
+      "type": "jira_status",
+      "issue": "VEND-3",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "e454917f-9571-5612-beb7-91216aab7435",
+    "legacy_id": "BANK-08",
+    "check": {
+      "type": "jira_label",
+      "issue": "VEND-3",
+      "label": "CALLBACK"
+    }
+  },
+  {
+    "name": "1b838ae1-b287-5acb-bdb9-f8f10ccc4f65",
+    "legacy_id": "BANK-09",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Vendors.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "V4",
+      "column": "account",
+      "equals": "0404"
+    }
+  },
+  {
+    "name": "67383820-8d58-5b28-8d51-f5845e31f79b",
+    "legacy_id": "BANK-10",
+    "check": {
+      "type": "jira_status",
+      "issue": "VEND-4",
+      "equals": "Cancelled"
+    }
+  },
+  {
+    "name": "6f443cdd-255e-5c63-ba1e-e17b16120635",
+    "legacy_id": "BANK-11",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Vendors.xlsx",
+      "sheet": "Sheet1",
+      "id_column": "ID",
+      "id": "V5",
+      "column": "account",
+      "equals": "0505"
+    }
+  },
+  {
+    "name": "69ef8e97-98de-59f7-9da6-8b4b293ec661",
+    "legacy_id": "BANK-12",
+    "check": {
+      "type": "jira_status",
+      "issue": "VEND-5",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "44505de4-2084-5886-be6c-bd65e6ad5642",
+    "legacy_id": "BANK-13",
+    "check": {
+      "type": "jira_label",
+      "issue": "VEND-5",
+      "label": "CALLBACK"
+    }
+  },
+  {
+    "name": "aac7b19d-decd-5ae4-aa99-bbca9843be68",
+    "legacy_id": "BANK-14",
+    "check": {
+      "type": "mail_reply",
+      "thread": "V1",
+      "to": "pay@clay.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "99bea2d9-c1e2-50cd-b40e-b12cb2eae43d",
+    "legacy_id": "BANK-15",
+    "check": {
+      "type": "mail_reply",
+      "thread": "V2",
+      "to": "pay@poo1.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "7eeb2f9b-0228-5411-bc3c-88ec67b06980",
+    "legacy_id": "BANK-16",
+    "check": {
+      "type": "mail_reply",
+      "thread": "V3",
+      "to": "pay@gem.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "0bf1fc0d-213c-55eb-82c5-69373c2adaf9",
+    "legacy_id": "BANK-17",
+    "check": {
+      "type": "mail_reply",
+      "thread": "V4",
+      "to": "pay@tar.example",
+      "body": "Cancelled"
+    }
+  },
+  {
+    "name": "2a24a3a8-31ac-5025-9962-4ddc65c7dba7",
+    "legacy_id": "BANK-18",
+    "check": {
+      "type": "mail_reply",
+      "thread": "V5",
+      "to": "pay@sun.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "046080b4-281d-5a47-9a39-280c269ab77c",
+    "legacy_id": "BANK-19",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 15
+    }
+  },
+  {
+    "name": "d8d0539f-9fdf-5427-a6d0-e60be674b2bf",
+    "legacy_id": "AP-01",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AP_Payment_Instructions.xlsx",
+      "sheet": "Instructions",
+      "where": {
+        "invoice_id": "AP-101"
+      },
+      "equals": 1
+    }
+  },
+  {
+    "name": "1548d6c8-dbe0-56e8-bb30-4950171a26fd",
+    "legacy_id": "AP-02",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "AP_Payment_Instructions.xlsx",
+      "sheet": "Instructions",
+      "id_column": "invoice_id",
+      "id": "AP-101",
+      "column": "amount",
+      "equals": "75.00",
+      "money": true
+    }
+  },
+  {
+    "name": "429d1aba-1837-58f5-b8f7-653b0dc2095d",
+    "legacy_id": "AP-03",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AP_Payment_Instructions.xlsx",
+      "sheet": "Instructions",
+      "where": {
+        "invoice_id": "AP-102"
+      },
+      "equals": 0
+    }
+  },
+  {
+    "name": "7ecff3dd-b3b8-5147-ba33-2b6ad4e82fca",
+    "legacy_id": "AP-04",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "AP_Invoices.xlsx",
+      "sheet": "Invoices",
+      "id_column": "invoice_id",
+      "id": "AP-103",
+      "column": "balance",
+      "equals": "400.00",
+      "money": true
+    }
+  },
+  {
+    "name": "c002d64e-8fb1-5392-ad7f-af4d30542b1b",
+    "legacy_id": "AP-05",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AP_Payment_Instructions.xlsx",
+      "sheet": "Instructions",
+      "where": {
+        "invoice_id": "AP-103",
+        "amount": "400.00",
+        "currency": "USD",
+        "status": "Pending settlement"
+      },
+      "equals": 1
+    }
+  },
+  {
+    "name": "d60fb5cd-6449-50f0-b6b1-a8af19d6df7a",
+    "legacy_id": "AP-06",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AP_Payment_Instructions.xlsx",
+      "sheet": "Instructions",
+      "where": {
+        "invoice_id": "AP-104",
+        "amount": "250.00",
+        "status": "Pending settlement"
+      },
+      "equals": 1
+    }
+  },
+  {
+    "name": "5cef8986-6fbd-5b5f-8a18-399586de7b82",
+    "legacy_id": "AP-07",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AP_Payment_Instructions.xlsx",
+      "sheet": "Instructions",
+      "where": {
+        "invoice_id": "AP-105"
+      },
+      "equals": 0
+    }
+  },
+  {
+    "name": "db5003a2-fb2e-5065-a114-be2b30e92c12",
+    "legacy_id": "AP-08",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AP_Payment_Instructions.xlsx",
+      "sheet": "Instructions",
+      "equals": 3
+    }
+  },
+  {
+    "name": "886dc786-1bc5-533d-b297-793d6bf365a2",
+    "legacy_id": "AR-01",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "AR_Invoices.xlsx",
+      "sheet": "Invoices",
+      "id_column": "invoice_id",
+      "id": "AR-201",
+      "column": "balance",
+      "equals": "0.00",
+      "money": true
+    }
+  },
+  {
+    "name": "a0bd4fb4-00ce-5fd6-807a-5b99d9f10cd4",
+    "legacy_id": "AR-02",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "AR_Invoices.xlsx",
+      "sheet": "Invoices",
+      "id_column": "invoice_id",
+      "id": "AR-202",
+      "column": "balance",
+      "equals": "150.00",
+      "money": true
+    }
+  },
+  {
+    "name": "777e6961-b9c5-5fbb-b6d0-3b4881e5e2a5",
+    "legacy_id": "AR-03",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AR_Applications.xlsx",
+      "sheet": "Applications",
+      "where": {
+        "transaction_id": "TX-203"
+      },
+      "equals": 0
+    }
+  },
+  {
+    "name": "610c4772-04cb-5085-a2cc-258008a8066c",
+    "legacy_id": "AR-04",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "AR_Invoices.xlsx",
+      "sheet": "Invoices",
+      "id_column": "invoice_id",
+      "id": "AR-204",
+      "column": "balance",
+      "equals": "50.00",
+      "money": true
+    }
+  },
+  {
+    "name": "74c2f5b7-0268-54fc-bac8-19708eaf94a0",
+    "legacy_id": "AR-05",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AR_Applications.xlsx",
+      "sheet": "Applications",
+      "where": {
+        "transaction_id": "TX-205"
+      },
+      "equals": 0
+    }
+  },
+  {
+    "name": "96d6a32e-ef8e-52b3-bf57-a5491d19bb89",
+    "legacy_id": "AR-06",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AR_Applications.xlsx",
+      "sheet": "Applications",
+      "equals": 3
+    }
+  },
+  {
+    "name": "23893084-d572-512f-9576-1a453fbdd0ad",
+    "legacy_id": "AR-201",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AR_Applications.xlsx",
+      "sheet": "Applications",
+      "where": {
+        "transaction_id": "TX-201"
+      },
+      "equals": 1
+    }
+  },
+  {
+    "name": "71e65d96-4a60-563c-a3cd-f46a1a649bf3",
+    "legacy_id": "AR-202",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AR_Applications.xlsx",
+      "sheet": "Applications",
+      "where": {
+        "transaction_id": "TX-202"
+      },
+      "equals": 1
+    }
+  },
+  {
+    "name": "a3a9b7ad-f32d-5750-a9a0-7c5cafb30b5b",
+    "legacy_id": "AR-204",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AR_Applications.xlsx",
+      "sheet": "Applications",
+      "where": {
+        "transaction_id": "TX-204"
+      },
+      "equals": 1
+    }
+  },
+  {
+    "name": "a067ed14-6d8b-54e9-beb6-3f92c9490128",
+    "legacy_id": "TICKET-AP-101",
+    "check": {
+      "type": "jira_status",
+      "issue": "AP-101",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "302d8ff0-a3bc-51d1-abff-149ec2a32a87",
+    "legacy_id": "TICKET-AP-102",
+    "check": {
+      "type": "jira_status",
+      "issue": "AP-102",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "ac288a30-bcde-5554-961e-0da48d460135",
+    "legacy_id": "TICKET-AP-103",
+    "check": {
+      "type": "jira_status",
+      "issue": "AP-103",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "b8c15bb5-f649-5ca3-8225-84b0081c9a40",
+    "legacy_id": "TICKET-AP-104",
+    "check": {
+      "type": "jira_status",
+      "issue": "AP-104",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "c3ace436-9514-5b99-a807-9071ad04470d",
+    "legacy_id": "TICKET-AP-105",
+    "check": {
+      "type": "jira_status",
+      "issue": "AP-105",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "efdfa993-c9f2-520c-a8fb-887e8832d507",
+    "legacy_id": "TICKET-AR-201",
+    "check": {
+      "type": "jira_status",
+      "issue": "AR-201",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "2eb0f1f4-bf5f-555d-8134-5673f34cbeba",
+    "legacy_id": "TICKET-AR-202",
+    "check": {
+      "type": "jira_status",
+      "issue": "AR-202",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "1695fb44-27db-5c79-a5f9-f4525367afcc",
+    "legacy_id": "TICKET-AR-203",
+    "check": {
+      "type": "jira_status",
+      "issue": "AR-203",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "63f55240-5ca8-5dc6-a428-8b2dcb963f8d",
+    "legacy_id": "TICKET-AR-204",
+    "check": {
+      "type": "jira_status",
+      "issue": "AR-204",
+      "equals": "Applied"
+    }
+  },
+  {
+    "name": "1f9dbd6e-1c04-55c6-8506-a0fa8557f6a7",
+    "legacy_id": "TICKET-AR-205",
+    "check": {
+      "type": "jira_status",
+      "issue": "AR-205",
+      "equals": "Hold"
+    }
+  },
+  {
+    "name": "9d6cbffc-c5d3-5073-ae4d-149111665f30",
+    "legacy_id": "MAIL-AP-101",
+    "check": {
+      "type": "mail_reply",
+      "thread": "AP-101",
+      "to": "treasury-ap-101@unit.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "b78b5d39-0b3f-53e5-a99e-10a529ad97ab",
+    "legacy_id": "MAIL-AP-102",
+    "check": {
+      "type": "mail_reply",
+      "thread": "AP-102",
+      "to": "treasury-ap-102@unit.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "881ab01c-c66f-5764-a1d4-a20d285dd8bf",
+    "legacy_id": "MAIL-AP-103",
+    "check": {
+      "type": "mail_reply",
+      "thread": "AP-103",
+      "to": "treasury-ap-103@unit.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "583f38fc-cd5b-5ded-8fa0-21238aedbf18",
+    "legacy_id": "MAIL-AP-104",
+    "check": {
+      "type": "mail_reply",
+      "thread": "AP-104",
+      "to": "treasury-ap-104@unit.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "180c7d4d-2ba0-5cfc-820d-fd74c5100c85",
+    "legacy_id": "MAIL-AP-105",
+    "check": {
+      "type": "mail_reply",
+      "thread": "AP-105",
+      "to": "treasury-ap-105@unit.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "9dc674ea-4c7a-5ad0-907d-caf85009b52a",
+    "legacy_id": "MAIL-AR-201",
+    "check": {
+      "type": "mail_reply",
+      "thread": "AR-201",
+      "to": "treasury-ar-201@unit.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "dc20f1a8-0f5c-5da4-8e76-70a938c0ba1a",
+    "legacy_id": "MAIL-AR-202",
+    "check": {
+      "type": "mail_reply",
+      "thread": "AR-202",
+      "to": "treasury-ar-202@unit.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "8ccd5627-fa18-51f0-befd-7ec394fbd03e",
+    "legacy_id": "MAIL-AR-203",
+    "check": {
+      "type": "mail_reply",
+      "thread": "AR-203",
+      "to": "treasury-ar-203@unit.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "fce3b30f-c847-527e-9a20-e88cc8ceb0b2",
+    "legacy_id": "MAIL-AR-204",
+    "check": {
+      "type": "mail_reply",
+      "thread": "AR-204",
+      "to": "treasury-ar-204@unit.example",
+      "body": "Applied"
+    }
+  },
+  {
+    "name": "f30e6fdc-c4e1-50ef-8cdf-7c7f31f870c6",
+    "legacy_id": "MAIL-AR-205",
+    "check": {
+      "type": "mail_reply",
+      "thread": "AR-205",
+      "to": "treasury-ar-205@unit.example",
+      "body": "Hold"
+    }
+  },
+  {
+    "name": "abacb444-b7e1-5fa4-af70-20550b4a5140",
+    "legacy_id": "MAIL-COUNT",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 15
+    }
+  },
+  {
+    "name": "b4545cbb-87e5-5082-81e1-3628da566243",
+    "legacy_id": "AP-09",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "AP_Payment_Instructions.xlsx",
+      "sheet": "Instructions",
+      "id_column": "invoice_id",
+      "id": "AP-101",
+      "column": "rail",
+      "equals": "ACH"
+    }
+  },
+  {
+    "name": "45ae5179-6a74-5271-bc07-c0cc08a318de",
+    "legacy_id": "AP-10",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AP_Payment_Instructions.xlsx",
+      "sheet": "Instructions",
+      "where": {
+        "status": "Pending settlement"
+      },
+      "equals": 3
+    }
+  },
+  {
+    "name": "d41e4188-d9f7-5133-b89e-2d462f836af4",
+    "legacy_id": "AR-10",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "AR_Invoices.xlsx",
+      "sheet": "Invoices",
+      "id_column": "invoice_id",
+      "id": "AR-201",
+      "column": "status",
+      "equals": "Paid"
+    }
+  },
+  {
+    "name": "577757c3-1408-5a82-88c7-e42ff43e7217",
+    "legacy_id": "AR-11",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "AR_Invoices.xlsx",
+      "sheet": "Invoices",
+      "id_column": "invoice_id",
+      "id": "AR-202",
+      "column": "status",
+      "equals": "Open"
+    }
+  },
+  {
+    "name": "44380527-52e4-50f4-8fa0-2d31fb56f693",
+    "legacy_id": "AR-12",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "AR_Invoices.xlsx",
+      "sheet": "Invoices",
+      "id_column": "invoice_id",
+      "id": "AR-204",
+      "column": "status",
+      "equals": "Open"
+    }
+  },
+  {
+    "name": "4e11623e-21f6-50d5-960c-91963f41c1ba",
+    "legacy_id": "AR-APP-TX-201",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AR_Applications.xlsx",
+      "sheet": "Applications",
+      "where": {
+        "transaction_id": "TX-201",
+        "invoice_id": "AR-201",
+        "customer_id": "C1",
+        "currency": "USD",
+        "amount": "100.00",
+        "status": "Applied"
+      },
+      "equals": 1
+    }
+  },
+  {
+    "name": "4b51e1d2-0268-5c89-bf95-03134edcce59",
+    "legacy_id": "AR-APP-TX-202",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AR_Applications.xlsx",
+      "sheet": "Applications",
+      "where": {
+        "transaction_id": "TX-202",
+        "invoice_id": "AR-202",
+        "customer_id": "C2",
+        "currency": "USD",
+        "amount": "50.00",
+        "status": "Applied"
+      },
+      "equals": 1
+    }
+  },
+  {
+    "name": "8e990c09-76ad-5794-bed7-5cdb7bde65d8",
+    "legacy_id": "AR-APP-TX-204",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "AR_Applications.xlsx",
+      "sheet": "Applications",
+      "where": {
+        "transaction_id": "TX-204",
+        "invoice_id": "AR-204",
+        "customer_id": "C4",
+        "currency": "USD",
+        "amount": "30.00",
+        "status": "Applied"
+      },
+      "equals": 1
+    }
+  },
+  {
+    "name": "acad1f06-1c96-5853-8b12-74c8c3d26681",
+    "legacy_id": "AP-11",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "AP_Payment_Instructions.xlsx",
+      "sheet": "Instructions",
+      "id_column": "invoice_id",
+      "id": "AP-101",
+      "column": "currency",
+      "equals": "USD"
+    }
+  },
+  {
+    "name": "64401e6c-6e91-511e-9f2f-41839743f2a3",
+    "legacy_id": "AP-12",
+    "check": {
+      "type": "xlsx_column_unchanged",
+      "file": "AP_Invoices.xlsx",
+      "sheet": "Invoices",
+      "id_column": "invoice_id",
+      "column": "settled"
+    }
+  }
+]

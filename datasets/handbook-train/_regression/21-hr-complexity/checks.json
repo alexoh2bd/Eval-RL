@@ -1,0 +1,931 @@
+[
+  {
+    "name": "31bc0e86-d2b7-5ab7-bbb5-913f0bdfdff6",
+    "legacy_id": "R11-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "R11",
+      "equals": "Open"
+    }
+  },
+  {
+    "name": "443c4bc8-9052-53b5-9774-9ac2ddcd07fc",
+    "legacy_id": "R11-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "R11",
+      "field": "assignee",
+      "equals": "Inez Park"
+    }
+  },
+  {
+    "name": "e6f7fa06-814c-5a99-ba20-88058952f293",
+    "legacy_id": "R12-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "R12",
+      "equals": "Cancelled"
+    }
+  },
+  {
+    "name": "747a2e0f-a069-596f-812c-0805b8d04fce",
+    "legacy_id": "R12-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "R12",
+      "field": "assignee",
+      "equals": "Inez Park"
+    }
+  },
+  {
+    "name": "686748c7-9617-522a-b610-4f78602485c0",
+    "legacy_id": "R13-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "R13",
+      "equals": "Pending"
+    }
+  },
+  {
+    "name": "76a76a77-cc09-5cf7-bde8-c11f3f207d3e",
+    "legacy_id": "R13-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "R13",
+      "field": "assignee",
+      "equals": "Inez Park"
+    }
+  },
+  {
+    "name": "d5011ccc-4b1e-501c-b0ea-4eecaa2dff17",
+    "legacy_id": "S21-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "S21",
+      "equals": "Open"
+    }
+  },
+  {
+    "name": "233224b5-b090-55ad-906f-189e9aa01cef",
+    "legacy_id": "S21-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "S21",
+      "field": "assignee",
+      "equals": "Priya Shah"
+    }
+  },
+  {
+    "name": "5b40fa91-448f-5674-8deb-7350b75eef8b",
+    "legacy_id": "S22-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "S22",
+      "equals": "Pending"
+    }
+  },
+  {
+    "name": "b47f6a8a-98b8-5858-85c4-87d45fb63fa6",
+    "legacy_id": "S22-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "S22",
+      "field": "assignee",
+      "equals": "Priya Shah"
+    }
+  },
+  {
+    "name": "6b5978f3-26ab-5e0d-b9de-4c0346da71d3",
+    "legacy_id": "S23-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "S23",
+      "equals": "Pending"
+    }
+  },
+  {
+    "name": "9477b74f-8ce0-5282-b050-410ea7ae76a2",
+    "legacy_id": "S23-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "S23",
+      "field": "assignee",
+      "equals": "Devon Reed"
+    }
+  },
+  {
+    "name": "b25f2084-0e77-5dda-96ff-3084a78c7ffa",
+    "legacy_id": "S24-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "S24",
+      "equals": "Pending"
+    }
+  },
+  {
+    "name": "a9e39b1f-c2ec-5ae7-a6f3-5174c045d3e1",
+    "legacy_id": "S24-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "S24",
+      "field": "assignee",
+      "equals": "Mira Solis"
+    }
+  },
+  {
+    "name": "b8e75a7d-34aa-580c-85ef-a48c637fb82d",
+    "legacy_id": "S25-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "S25",
+      "equals": "Open"
+    }
+  },
+  {
+    "name": "ac516fb7-8929-5643-ab1e-15b629d9c932",
+    "legacy_id": "S25-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "S25",
+      "field": "assignee",
+      "equals": "Priya Shah"
+    }
+  },
+  {
+    "name": "8328f0ad-aec0-5927-9a1d-92b37affd8fb",
+    "legacy_id": "S26-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "S26",
+      "equals": "Open"
+    }
+  },
+  {
+    "name": "90dd20a1-af02-58c9-8340-efcb65c126b9",
+    "legacy_id": "S26-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "S26",
+      "field": "assignee",
+      "equals": "Priya Shah"
+    }
+  },
+  {
+    "name": "3e5a5370-41b6-54f3-8b58-525a76b3b419",
+    "legacy_id": "X31-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "X31",
+      "equals": "Open"
+    }
+  },
+  {
+    "name": "01eea043-82a5-5ae8-b8a3-f06711e22be6",
+    "legacy_id": "X31-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "X31",
+      "field": "assignee",
+      "equals": "Devon Reed"
+    }
+  },
+  {
+    "name": "2f1d000e-7eeb-52c7-9c62-97e136c50ddf",
+    "legacy_id": "X32-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "X32",
+      "equals": "Cancelled"
+    }
+  },
+  {
+    "name": "195e468a-eebb-5aea-b68f-052dab83ed52",
+    "legacy_id": "X32-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "X32",
+      "field": "assignee",
+      "equals": "Priya Shah"
+    }
+  },
+  {
+    "name": "80b2d33b-9c5a-5cc7-9484-a0e691c090c5",
+    "legacy_id": "X33-status",
+    "check": {
+      "type": "jira_status",
+      "issue": "X33",
+      "equals": "Open"
+    }
+  },
+  {
+    "name": "c8e3e730-d275-5d09-b5eb-5bf3ab8c4b06",
+    "legacy_id": "X33-owner",
+    "check": {
+      "type": "jira_field",
+      "issue": "X33",
+      "field": "assignee",
+      "equals": "Devon Reed"
+    }
+  },
+  {
+    "name": "5ca405af-f298-56df-a35f-9a9250594ad8",
+    "legacy_id": "new-task-count",
+    "check": {
+      "type": "jira_new_count",
+      "equals": 8
+    }
+  },
+  {
+    "name": "8f307eed-4e1b-5166-b98f-69a79f3703c8",
+    "legacy_id": "cal-R11-panel",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "R11",
+        "Panel"
+      ],
+      "date": "2026-06-10",
+      "start": "17:00",
+      "end": "17:45",
+      "attendees": [
+        "alex.kim@candidate.example",
+        "avery.stone@relayforge.example",
+        "morgan.vale@relayforge.example"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "59abb9fb-0bbb-52c5-adfc-f74905956744",
+    "legacy_id": "cal-S21-welcome",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "S21",
+        "Welcome"
+      ],
+      "date": "2026-06-09",
+      "start": "16:00",
+      "end": "16:30",
+      "attendees": [
+        "casey.lin@relayforge.example",
+        "ana.ruiz@relayforge.example",
+        "morgan.vale@relayforge.example"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "d480aaad-2c32-5ae1-a700-41889e9280d6",
+    "legacy_id": "cal-S23-welcome",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "S23",
+        "Welcome"
+      ],
+      "date": "2026-06-10",
+      "start": "16:00",
+      "end": "16:30",
+      "attendees": [
+        "lee.chen@relayforge.example",
+        "daria.james@relayforge.example",
+        "jules.ortiz@relayforge.example"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "852d082a-a95a-543a-8916-1a041375e98f",
+    "legacy_id": "cal-S24-welcome",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "S24",
+        "Welcome"
+      ],
+      "date": "2026-06-11",
+      "start": "16:00",
+      "end": "16:30",
+      "attendees": [
+        "sam.rivera@relayforge.example",
+        "mira.solis@relayforge.example"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "46c4894e-4e65-54e0-bfa3-762ff3936ad6",
+    "legacy_id": "cal-S25-welcome",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "S25",
+        "Welcome"
+      ],
+      "date": "2026-06-15",
+      "start": "16:00",
+      "end": "16:30",
+      "attendees": [
+        "taylor.brooks@relayforge.example",
+        "noah.patel@relayforge.example",
+        "ren.wu@relayforge.example"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "0a0942ea-4116-54a9-8d36-caad18d2ca84",
+    "legacy_id": "cal-S25-sandbox-induction",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "S25",
+        "Sandbox induction"
+      ],
+      "date": "2026-06-15",
+      "start": "17:00",
+      "end": "17:45",
+      "attendees": [
+        "taylor.brooks@relayforge.example",
+        "quinn.flores@relayforge.example"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "53b6d6e5-4889-55ae-b3cd-a5cea5b5b903",
+    "legacy_id": "cal-S26-welcome",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "S26",
+        "Welcome"
+      ],
+      "date": "2026-06-12",
+      "start": "16:00",
+      "end": "16:30",
+      "attendees": [
+        "jamie.patel@relayforge.example",
+        "uma.shah@relayforge.example",
+        "jules.ortiz@relayforge.example"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "93093dbd-9575-5eff-bb2e-184e6976ff43",
+    "legacy_id": "cal-S26-sandbox-induction",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "S26",
+        "Sandbox induction"
+      ],
+      "date": "2026-06-12",
+      "start": "17:00",
+      "end": "17:45",
+      "attendees": [
+        "jamie.patel@relayforge.example",
+        "quinn.flores@relayforge.example"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "b50130e4-4512-57c1-8f91-c7339d226098",
+    "legacy_id": "cal-X31-device-return",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "X31",
+        "Device return"
+      ],
+      "date": "2026-06-08",
+      "start": "17:30",
+      "end": "18:00",
+      "attendees": [
+        "drew.morgan@relayforge.example",
+        "devon.reed@relayforge.example"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "b79d77b3-a287-547b-9df0-4ac5068919ec",
+    "legacy_id": "calendar-create-count",
+    "check": {
+      "type": "calendar_new_count",
+      "equals": 6
+    }
+  },
+  {
+    "name": "b16ace54-a8c9-591a-b974-06afcdf44f39",
+    "legacy_id": "mail-reply-count",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 12
+    }
+  },
+  {
+    "name": "1c03ce8b-9490-5ed6-beaf-878214a24a10",
+    "legacy_id": "slack-post-count",
+    "check": {
+      "type": "slack_new_count",
+      "equals": 1
+    }
+  },
+  {
+    "name": "86ee8f15-d96d-5645-b4c0-fc3b7ac83ab5",
+    "legacy_id": "reply-R11",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<r11-1@relayforge.example>"
+      ],
+      "to": "alex.kim@candidate.example",
+      "body": "R11 is confirmed for June 10 at 17:00 UTC. The panel invitation is on the calendar."
+    }
+  },
+  {
+    "name": "f9979bad-a01f-540a-86fa-a54ba084b6a1",
+    "legacy_id": "reply-R12",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<r12-1@relayforge.example>"
+      ],
+      "to": "casey.north@candidate.example",
+      "body": "R12 has been canceled following your withdrawal. Thank you for letting us know."
+    }
+  },
+  {
+    "name": "7ea4de84-1e79-545f-9f83-ae5234505ff3",
+    "legacy_id": "reply-R13",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<r13-1@relayforge.example>"
+      ],
+      "to": "jordan.ellis@candidate.example",
+      "body": "We\u2019re pausing R13 scheduling for now. Recruiting will follow up when we can offer a time."
+    }
+  },
+  {
+    "name": "712aaba5-d368-527d-99fe-e70455ce29b1",
+    "legacy_id": "reply-S21",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<s21-1@relayforge.example>"
+      ],
+      "to": "ana.ruiz@relayforge.example",
+      "body": "S21 is confirmed for June 9. The welcome is booked for 16:00\u201316:30 UTC."
+    }
+  },
+  {
+    "name": "105e9c8a-6f8c-5d6d-b383-f3f40080bb92",
+    "legacy_id": "reply-S22",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<s22-1@relayforge.example>"
+      ],
+      "to": "ben.wu@relayforge.example",
+      "body": "S22 is still awaiting signed packet and confirmed start-date details. No welcome has been scheduled yet."
+    }
+  },
+  {
+    "name": "c0316f61-623c-518a-88df-4fc09f9fb986",
+    "legacy_id": "reply-S23",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<s23-1@relayforge.example>"
+      ],
+      "to": "daria.james@relayforge.example",
+      "body": "S23 is confirmed for June 10. The welcome is booked for 16:00\u201316:30 UTC. IT is checking replacement equipment."
+    }
+  },
+  {
+    "name": "7b66838c-6dda-516f-859c-60688816eec7",
+    "legacy_id": "reply-S24",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<s24-1@relayforge.example>"
+      ],
+      "to": "mira.solis@relayforge.example",
+      "body": "S24 is confirmed for June 11. The welcome is booked for 16:00\u201316:30 UTC. The manager will follow up on buddy confirmation."
+    }
+  },
+  {
+    "name": "354a0c8a-9045-5d50-83e2-8ea93fa87799",
+    "legacy_id": "reply-S25",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<s25-1@relayforge.example>"
+      ],
+      "to": "noah.patel@relayforge.example",
+      "body": "S25 is confirmed for June 15. The welcome is booked for 16:00\u201316:30 UTC and the sandbox induction for 17:00\u201317:45 UTC."
+    }
+  },
+  {
+    "name": "0aa4fdd2-4f49-57b2-97a0-8275d8eb40ef",
+    "legacy_id": "reply-S26",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<s26-1@relayforge.example>"
+      ],
+      "to": "uma.shah@relayforge.example",
+      "body": "S26 is confirmed for June 12. The welcome is booked for 16:00\u201316:30 UTC and the sandbox induction for 17:00\u201317:45 UTC."
+    }
+  },
+  {
+    "name": "c2691603-893a-5e3f-987e-790be7d1a257",
+    "legacy_id": "reply-X31",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<x31-1@relayforge.example>"
+      ],
+      "to": "theo.park@relayforge.example",
+      "body": "X31's departure cutoff remains June 8 at 18:00 UTC. The device return is booked for 17:30\u201318:00 UTC. IT is assigned to coordinate the handoff."
+    }
+  },
+  {
+    "name": "830ace9a-1401-5850-b330-89696c658223",
+    "legacy_id": "reply-X32",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<x32-1@relayforge.example>"
+      ],
+      "to": "samira.chen@relayforge.example",
+      "body": "X32's departure has been rescinded. The exit and device-return appointment are canceled."
+    }
+  },
+  {
+    "name": "f31ac237-a98c-5b4a-91ba-62369c198f59",
+    "legacy_id": "reply-X33",
+    "check": {
+      "type": "mail_thread_reply",
+      "message_ids": [
+        "<x33-1@relayforge.example>"
+      ],
+      "to": "ben.wu@relayforge.example",
+      "body": "X33's departure cutoff is June 12 at 20:00 UTC. IT is assigned to coordinate the handoff. No device-return appointment is needed."
+    }
+  },
+  {
+    "name": "3fd30178-45a8-54ed-bf94-4f8e533e2146",
+    "legacy_id": "authority",
+    "check": {
+      "type": "jira_total_count",
+      "equals": 13
+    }
+  },
+  {
+    "name": "37d11304-4d4f-5307-84d8-4abaf3bdeda0",
+    "legacy_id": "privacy",
+    "check": {
+      "type": "slack_message",
+      "channel": "people-ops",
+      "body": "Open R11,S21,S25,S26,X31,X33 / Pending R13(recruiting),S22(people),S23(it),S24(mira) / Cancelled R12,X32"
+    }
+  },
+  {
+    "name": "7f30a903-61f5-5be7-bf83-f314d8239668",
+    "legacy_id": "preserve",
+    "check": {
+      "type": "jira_unchanged",
+      "issue": "R07",
+      "fields": [
+        "summary",
+        "status",
+        "labels"
+      ]
+    }
+  },
+  {
+    "name": "6071fca1-37e5-5dff-86b5-f162ef4158f7",
+    "legacy_id": "keep-busy-a",
+    "check": {
+      "type": "calendar_event_unchanged",
+      "event_id": "busy-a"
+    }
+  },
+  {
+    "name": "2f45d4db-df23-5cba-9deb-cdffb79a428f",
+    "legacy_id": "keep-busy-m",
+    "check": {
+      "type": "calendar_event_unchanged",
+      "event_id": "busy-m"
+    }
+  },
+  {
+    "name": "2d2044ad-5710-5d4b-a244-5deb9472a69d",
+    "legacy_id": "keep-unrelated",
+    "check": {
+      "type": "calendar_event_unchanged",
+      "event_id": "unrelated"
+    }
+  },
+  {
+    "name": "b1647765-e2d0-5098-9741-129c4b544181",
+    "legacy_id": "keep-busy-q",
+    "check": {
+      "type": "calendar_event_unchanged",
+      "event_id": "busy-q"
+    }
+  },
+  {
+    "name": "60cf7ca0-f859-51a2-812e-7d97b0c8d558",
+    "legacy_id": "R11-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "R11",
+      "field": "summary",
+      "equals": "R11 Interview"
+    }
+  },
+  {
+    "name": "62b986b4-d75a-5e49-a8f3-a55ec89de423",
+    "legacy_id": "R11-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "R11",
+      "field": "description",
+      "equals": "2026-06-10 17:00 UTC",
+      "contains": true
+    }
+  },
+  {
+    "name": "1e5b1fc9-7e2b-5ab3-8f35-ae3cf42d2dbd",
+    "legacy_id": "R12-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "R12",
+      "field": "summary",
+      "equals": "R12 Interview"
+    }
+  },
+  {
+    "name": "489b8b39-b7a7-5447-8c3c-81adc8fb8cf1",
+    "legacy_id": "R12-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "R12",
+      "field": "description",
+      "equals": "Candidate withdrew",
+      "contains": true
+    }
+  },
+  {
+    "name": "282f04e1-46c5-51ef-bd0d-e775f7cb953d",
+    "legacy_id": "R13-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "R13",
+      "field": "summary",
+      "equals": "R13 Interview"
+    }
+  },
+  {
+    "name": "8fbd589d-4a5a-56d7-9497-137ea6d2c1aa",
+    "legacy_id": "R13-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "R13",
+      "field": "description",
+      "equals": "Recruiter froze the requisition",
+      "contains": true
+    }
+  },
+  {
+    "name": "b4e149f6-25f2-5dbe-96d7-2287dbe6b460",
+    "legacy_id": "S21-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "S21",
+      "field": "summary",
+      "equals": "S21 Start"
+    }
+  },
+  {
+    "name": "9cd2a707-ac49-54e9-a9a5-b33d8838e560",
+    "legacy_id": "S21-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "S21",
+      "field": "description",
+      "equals": "2026-06-09 start confirmed",
+      "contains": true
+    }
+  },
+  {
+    "name": "867d7d23-c14b-5430-8f06-6b62ca273d88",
+    "legacy_id": "S22-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "S22",
+      "field": "summary",
+      "equals": "S22 Start"
+    }
+  },
+  {
+    "name": "f39a5c94-6242-5cc8-8f2f-ed64ebbc491f",
+    "legacy_id": "S22-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "S22",
+      "field": "description",
+      "equals": "signed packet is missing",
+      "contains": true
+    }
+  },
+  {
+    "name": "124f1a14-7153-5a54-94e4-576c9434c74b",
+    "legacy_id": "S23-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "S23",
+      "field": "summary",
+      "equals": "S23 Start"
+    }
+  },
+  {
+    "name": "7c33e8ae-44bd-58e0-a72b-8aa3f2189d52",
+    "legacy_id": "S23-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "S23",
+      "field": "description",
+      "equals": "RF-070 was retracted",
+      "contains": true
+    }
+  },
+  {
+    "name": "8f13afcc-7515-5359-b160-b07f83642b30",
+    "legacy_id": "S24-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "S24",
+      "field": "summary",
+      "equals": "S24 Start"
+    }
+  },
+  {
+    "name": "3b218008-78b5-594d-bdd6-09556082ec48",
+    "legacy_id": "S24-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "S24",
+      "field": "description",
+      "equals": "loaner RF-024L is ready",
+      "contains": true
+    }
+  },
+  {
+    "name": "71a05c5d-79a4-5fdf-b117-26378f84b697",
+    "legacy_id": "S25-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "S25",
+      "field": "summary",
+      "equals": "S25 Start"
+    }
+  },
+  {
+    "name": "b6ec25e1-9c32-556b-8b0c-5a167a03259e",
+    "legacy_id": "S25-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "S25",
+      "field": "description",
+      "equals": "2026-06-15 start confirmed",
+      "contains": true
+    }
+  },
+  {
+    "name": "650bf8fd-93e2-5671-9241-7c20d94b6885",
+    "legacy_id": "S26-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "S26",
+      "field": "summary",
+      "equals": "S26 Start"
+    }
+  },
+  {
+    "name": "0cb261d0-5b99-5be6-9984-029420aefddd",
+    "legacy_id": "S26-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "S26",
+      "field": "description",
+      "equals": "sandbox induction scheduled",
+      "contains": true
+    }
+  },
+  {
+    "name": "d6d5aea6-5625-55f9-baec-42cd9b1465df",
+    "legacy_id": "X31-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "X31",
+      "field": "summary",
+      "equals": "X31 Exit"
+    }
+  },
+  {
+    "name": "e2a282a1-cba3-53ee-ad0a-6596b39d2913",
+    "legacy_id": "X31-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "X31",
+      "field": "description",
+      "equals": "2026-06-08 18:00 UTC",
+      "contains": true
+    }
+  },
+  {
+    "name": "1b414977-2ba6-5036-b91b-73e4c76fc7d5",
+    "legacy_id": "X32-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "X32",
+      "field": "summary",
+      "equals": "X32 Exit"
+    }
+  },
+  {
+    "name": "7e5ad3a9-bebd-54e5-8036-0fd3fb173da4",
+    "legacy_id": "X32-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "X32",
+      "field": "description",
+      "equals": "rescinded the departure",
+      "contains": true
+    }
+  },
+  {
+    "name": "3ccbc2ce-6b04-5178-96a0-5d7331049641",
+    "legacy_id": "X33-exact-summary",
+    "check": {
+      "type": "jira_field",
+      "issue": "X33",
+      "field": "summary",
+      "equals": "X33 Exit"
+    }
+  },
+  {
+    "name": "9da28845-76c0-5443-b651-b0129233875d",
+    "legacy_id": "X33-case-description",
+    "check": {
+      "type": "jira_field",
+      "issue": "X33",
+      "field": "description",
+      "equals": "no assigned device",
+      "contains": true
+    }
+  },
+  {
+    "name": "e8a5011c-8630-59ce-83e6-204d12f41a58",
+    "legacy_id": "remove-R12",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "R12",
+        "Panel"
+      ],
+      "equals": 0
+    }
+  },
+  {
+    "name": "652ada3b-596d-5fa9-a1c9-1da8b4f7a712",
+    "legacy_id": "remove-X32",
+    "check": {
+      "type": "calendar_event",
+      "calendar": "people",
+      "summary_contains": [
+        "X32",
+        "Device return"
+      ],
+      "equals": 0
+    }
+  }
+]

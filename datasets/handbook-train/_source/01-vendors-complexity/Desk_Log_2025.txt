@@ -1,0 +1,6 @@
+Treasury desk log · closed year 2025
+These notes are archival. They do not govern the 8 June 2026 vendor-change queue.
+
+2025-11-03  Closed last year's paper remittance batch. No open 2026 tickets were created from this log.
+2025-12-18  Archived the old vendor phone list. Current bank-account changes use Vendors.xlsx Sheet1.
+2026-01-09  Reminder: travel-card disputes go to the AP desk, not the vendor-change queue.

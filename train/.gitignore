@@ -1,0 +1,4 @@
+# Keep the isolated uv environment, test cache and experiment outputs local.
+.venv/
+.pytest_cache/
+runs/

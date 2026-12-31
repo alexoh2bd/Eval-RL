@@ -1,0 +1,45 @@
+{
+  "timeZone": "UTC",
+  "events": {
+    "EVT-STANDUP": {
+      "id": "EVT-STANDUP",
+      "summary": "Ops standup",
+      "start": {
+        "dateTime": "2026-06-08T10:30:00Z",
+        "timeZone": "UTC"
+      },
+      "end": {
+        "dateTime": "2026-06-08T10:45:00Z",
+        "timeZone": "UTC"
+      },
+      "attendees": [
+        {
+          "email": "ops@unit.example"
+        }
+      ],
+      "created": "2026-06-08T07:00:00Z",
+      "updated": "2026-06-08T07:00:00Z",
+      "eventType": "default"
+    },
+    "EVT-HVAC": {
+      "id": "EVT-HVAC",
+      "summary": "HVAC inspection",
+      "start": {
+        "dateTime": "2026-06-09T13:00:00Z",
+        "timeZone": "UTC"
+      },
+      "end": {
+        "dateTime": "2026-06-09T14:00:00Z",
+        "timeZone": "UTC"
+      },
+      "attendees": [
+        {
+          "email": "facilities@unit.example"
+        }
+      ],
+      "created": "2026-06-08T07:00:00Z",
+      "updated": "2026-06-08T07:00:00Z",
+      "eventType": "default"
+    }
+  }
+}

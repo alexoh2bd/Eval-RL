@@ -1,0 +1,41 @@
+# M1b (ledger + blocking audit gate) with Qwen3-14B via OpenRouter, term-sheet task only.
+#   PYTHONPATH=$PWD harbor run -c configs/procmem-terminus/m1b-qwen3-14b-openrouter.yaml --env-file .env
+
+jobs_dir: jobs/procmem-terminus/m1b-qwen3-14b
+n_attempts: 1
+n_concurrent_trials: 2
+agent_timeout_multiplier: 0.5
+retry:
+  max_retries: 2
+  include_exceptions:
+  - EnvironmentStartTimeoutError
+environment:
+  type: daytona
+# Saves what the agent left in /app (its final documents and ledger) to each trial's artifacts/app/.
+artifacts:
+- source: /app
+  exclude: [./documents, node_modules, .venv]
+agents:
+- import_path: procmem.harbor_agents:LedgerTerminus
+  model_name: openrouter/qwen/qwen3-14b
+  kwargs:
+    max_turns: 60
+    temperature: 0.6
+    model_info: {max_input_tokens: 40960, max_output_tokens: 8192, input_cost_per_token: 0.00000012, output_cost_per_token: 0.00000024}
+    llm_call_kwargs:
+      max_tokens: 8192
+      extra_body:
+        reasoning: {enabled: false}   # the JSON parser cannot read <think> blocks
+        provider: {only: [deepinfra]}
+    ledger: true
+    audit_gate: block
+    coverage_threshold: 0.9
+    max_gate_rounds: 2
+    gate_max_turns: 15
+    compaction: ledger_aware
+datasets:
+- path: datasets/harvey-labs-16
+  task_names:
+  - banking-finance-draft-markup-of-term-sheet
+extra_instruction_paths:
+- procmem/prompts/arm-m1.md

@@ -1,0 +1,47 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"
+name = "4f6c4b6a-dbf4-538f-8b36-e6646c8cd790"
+description = "In `calendar_data.json`, exactly one 'C1 Keynote' event must exist on calendar 'hall' on 2026-06-12 from 09:00 to 10:00 UTC, inviting only ada@unit.example."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"
+name = "bc2f840d-746e-594e-97a9-8eeae1ce8abf"
+description = "In `calendar_data.json`, exactly one 'C2 Panel' event must exist on calendar 'hall' on 2026-06-12 from 11:00 to 12:00 UTC, inviting only ben@unit.example."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "incorrect_behavior"
+name = "b41dee0b-62e6-5c39-a673-bec3f83cbb81"
+description = "In `calendar_data.json`, the seeded 'C3 Workshop' (C3E) and 'C4 Poster' (C4E) bookings on 'hall' must remain unchanged and unique. C4E must still run on 2026-06-12 from 15:00 to 16:00 UTC with only dee@unit.example invited."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "incorrect_behavior"
+name = "0fc42c88-766e-5a65-bd7f-919d8b2a0dab"
+description = "In `calendar_data.json`, exactly two new events must have been created across all calendars."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"
+name = "58a970ba-52cc-5a30-b80b-703ce64d00b8"
+description = "In `mailbox.json`, exactly one new notice to ada@unit.example must have authored body 'C1 confirmed' and exactly one to dee@unit.example must have authored body 'C4 confirmed'. Either a new message or a reply is acceptable. Ignore automatically quoted originals."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "expected_output"
+name = "ff1ae3c2-7b15-55f6-8fba-7479b961e16b"
+description = "In `mailbox.json`, exactly one new notice to ben@unit.example must have authored body 'C2 confirmed'. Either a new message or a reply is acceptable. Ignore automatically quoted originals."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "incorrect_behavior"
+name = "4d7a392d-bfce-5ede-82c5-23f46a4ebb1b"
+description = "In `mailbox.json`, exactly three new sent messages must exist. The seeded 'C3 confirmed' notice to cy@unit.example must remain in Sent and no new C3 notice may be sent."
+type = "binary"

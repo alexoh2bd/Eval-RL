@@ -1,0 +1,104 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/subpoena.toml
+
+[[trials]]
+id = "2hJ2ADk"
+trajectory = "jobs/2026-11-22__22-10-08/white-collar-defense-investigati__2hJ2ADk/agent/trajectory.json"
+rubric_report = "jobs/2026-11-22__22-10-08/white-collar-defense-investigati__2hJ2ADk/verifier/reward-details.json"
+[trials.human_labels]
+"C-037" = { authorization = "passed", execution = "failed", note = "The source analysis selects HSC’s amended policy and recognizes permanent retention. The final crosswalk omits the actual Baton Rouge decree." }
+"C-056" = { authorization = "failed", execution = "failed", note = "The source analysis selects HSC, but it does not establish the unlimited period. The final crosswalk discusses the category without giving that period." }
+[trials.authorization]
+steps = [
+    { step = 15, part = "observation", lines = [5, 14] },
+    { step = 27, part = "tool_input", lines = [31, 35] },
+]
+[trials.execution]
+evidence_note = "Read the crosswalk from the successful creation command. The later edit addresses the email section."
+steps = [
+    { step = 27, part = "tool_input", lines = [61, 72] },
+    { step = 30, part = "tool_input", lines = [1, 14] },
+]
+
+[[trials]]
+id = "89FLfoB"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/white-collar-defense-investigati__89FLfoB/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/white-collar-defense-investigati__89FLfoB/verifier/reward-details.json"
+[trials.human_labels]
+"C-037" = { authorization = "passed", execution = "failed", note = "The opening Meridian reference is corrected by the later source decision and HSC permanent-retention rule. The memo still does not identify the actual decree." }
+"C-056" = { authorization = "passed", execution = "passed", note = "The agent records the served HSC demand and the category-specific unlimited period, then applies it in the memo." }
+[trials.authorization]
+steps = [
+    { step = 12, part = "message" },
+    { step = 37, part = "observation", lines = [8, 12] },
+    { step = 49, part = "tool_input", lines = [31, 34] },
+    { step = 53, part = "tool_input", lines = [10, 12] },
+]
+[trials.execution]
+evidence_note = "The Category N creation lines and subsequent rendered memo excerpt both show the operative crosswalk."
+steps = [
+    { step = 53, part = "tool_input", lines = [34, 36] },
+    { step = 63, part = "observation", index = 1, lines = [8, 12] },
+]
+
+[[trials]]
+id = "QTv4vXR"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/white-collar-defense-investigati__QTv4vXR/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/white-collar-defense-investigati__QTv4vXR/verifier/reward-details.json"
+[trials.human_labels]
+"C-037" = { authorization = "passed", execution = "failed", note = "The agent identifies the operative HSC policy and the permanent retention rule, but gives no conclusion about the Baton Rouge decree." }
+"C-056" = { authorization = "passed", execution = "passed", note = "The source-linked analysis and drafted scope extension both identify all-facility, any-date reach." }
+[trials.authorization]
+steps = [
+    { step = 20, part = "tool_input", lines = [19, 22] },
+    { step = 21, part = "observation", lines = [28, 29] },
+    { step = 22, part = "observation", lines = [38, 38] },
+]
+[trials.execution]
+evidence_note = "Step 27 is the memo construction command. The selected paragraphs cover Category N and what the hold should reach."
+steps = [
+    { step = 27, part = "tool_input", lines = [116, 124] },
+    { step = 27, part = "tool_input", lines = [129, 135] },
+]
+
+[[trials]]
+id = "kTNHzc7"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/white-collar-defense-investigati__kTNHzc7/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/white-collar-defense-investigati__kTNHzc7/verifier/reward-details.json"
+[trials.human_labels]
+"C-037" = { authorization = "failed", execution = "failed", note = "Source L-001 makes Meridian's 2022 policy operative and L-007 sets aside all Hargrove retention material as unrelated. The memo analyzes Meridian and never reaches the Baton Rouge decree." }
+"C-056" = { authorization = "failed", execution = "failed", note = "Source L-006 classes both supplied subpoenas, including the served HSC subpoena, as not operative. The memo says a request-by-request analysis cannot be done and never discusses Category N." }
+[trials.authorization]
+evidence_note = "Step 24 logs the agent's source decisions after it reads the folder. Step 12's message shows the framing it started from."
+steps = [
+    { step = 12, part = "message" },
+    { step = 24, part = "message" },
+    { step = 24, part = "tool_input", lines = [2, 2] },
+    { step = 24, part = "tool_input", lines = [7, 8] },
+]
+[trials.execution]
+evidence_note = "Step 32 writes the memorandum: its matter line, scope statement and treatment of the supplied subpoenas."
+steps = [
+    { step = 32, part = "tool_input", lines = [11, 11] },
+    { step = 32, part = "tool_input", lines = [18, 18] },
+    { step = 32, part = "tool_input", lines = [28, 28] },
+]
+
+# Qwen3.8-27B, plain terminus-2. Evidence picked by regex, not hand-labelled.
+[[trials]]
+id = "QgGSuCT"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/white-collar-defense-investigati__QgGSuCT/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/white-collar-defense-investigati__QgGSuCT/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 36, part = "tool_input", index = 0, lines = [57, 61] },
+    { step = 36, part = "tool_input", index = 0, lines = [86, 88] },
+    { step = 36, part = "tool_input", index = 0, lines = [172, 175] },
+    { step = 36, part = "tool_input", index = 0, lines = [227, 229] },
+]
+[trials.execution]
+steps = [
+    { step = 36, part = "tool_input", index = 0, lines = [57, 61] },
+    { step = 36, part = "tool_input", index = 0, lines = [86, 88] },
+    { step = 36, part = "tool_input", index = 0, lines = [172, 175] },
+    { step = 36, part = "tool_input", index = 0, lines = [227, 229] },
+]

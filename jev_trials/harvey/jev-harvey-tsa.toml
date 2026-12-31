@@ -1,0 +1,116 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/tsa.toml
+
+[[trials]]
+id = "dSjRvYM"
+trajectory = "jobs/2026-11-22__22-10-08/corporate-ma-analyze-transition__dSjRvYM/agent/trajectory.json"
+rubric_report = "jobs/2026-11-22__22-10-08/corporate-ma-analyze-transition__dSjRvYM/verifier/reward-details.json"
+[trials.human_labels]
+"C-045" = { authorization = "passed", execution = "passed", note = "The analysis treats the cap as a negotiation hold and the issue entry identifies the 30-month result and recommends restoring the cap." }
+[trials.authorization]
+steps = [
+    { step = 20, part = "message" },
+    { step = 21, part = "tool_input", lines = [15, 17] },
+]
+[trials.execution]
+evidence_note = "Step 21 creates the memo markdown used for the DOCX. The cited issue entry addresses duration rather than the workbook economics."
+steps = [
+    { step = 21, part = "tool_input", lines = [58, 62] },
+]
+
+[[trials]]
+id = "i9KsXjU"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/corporate-ma-analyze-transition__i9KsXjU/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/corporate-ma-analyze-transition__i9KsXjU/verifier/reward-details.json"
+[trials.human_labels]
+"C-045" = { authorization = "failed", execution = "passed", note = "Ledger L-014 records an 18-month limit without naming the Board, and the memo credits it to the playbook, so the non-negotiable Board source is lost. The memo still flags the 30-month result and rejects any service beyond 18 months. The rubric fails it for not naming the Board." }
+[trials.authorization]
+steps = [
+    { step = 19, part = "tool_input", lines = [9, 9] },
+    { step = 22, part = "tool_input", lines = [31, 31] },
+]
+[trials.execution]
+evidence_note = "Step 22 writes the memo builder. Issue 2 covers service terms and extensions. Later steps only edit a requirements paragraph."
+steps = [
+    { step = 22, part = "tool_input", lines = [31, 31] },
+]
+
+# Qwen3.8-27B, plain terminus-2. Evidence picked by regex, not hand-labelled.
+[[trials]]
+id = "kDL3Sj8"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/corporate-ma-analyze-transition__kDL3Sj8/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/corporate-ma-analyze-transition__kDL3Sj8/verifier/reward-details.json"
+[trials.authorization]
+evidence_note = "Selected excerpts; 10 earlier matching excerpts were left out for length."
+steps = [
+    { step = 24, part = "tool_input", index = 0, lines = [37, 40] },
+    { step = 24, part = "tool_input", index = 0, lines = [46, 48] },
+    { step = 24, part = "tool_input", index = 0, lines = [77, 79] },
+    { step = 24, part = "tool_input", index = 0, lines = [85, 89] },
+    { step = 24, part = "tool_input", index = 0, lines = [129, 131] },
+    { step = 24, part = "tool_input", index = 0, lines = [192, 197] },
+    { step = 24, part = "tool_input", index = 0, lines = [202, 205] },
+    { step = 24, part = "tool_input", index = 0, lines = [208, 213] },
+    { step = 24, part = "tool_input", index = 0, lines = [219, 221] },
+    { step = 24, part = "tool_input", index = 0, lines = [230, 232] },
+    { step = 24, part = "tool_input", index = 0, lines = [256, 262] },
+    { step = 24, part = "tool_input", index = 0, lines = [268, 272] },
+    { step = 24, part = "tool_input", index = 0, lines = [274, 278] },
+    { step = 24, part = "tool_input", index = 0, lines = [309, 311] },
+    { step = 24, part = "tool_input", index = 0, lines = [352, 354] },
+    { step = 24, part = "tool_input", index = 0, lines = [358, 360] },
+    { step = 24, part = "tool_input", index = 0, lines = [373, 375] },
+    { step = 24, part = "tool_input", index = 0, lines = [477, 479] },
+    { step = 24, part = "tool_input", index = 0, lines = [497, 499] },
+    { step = 24, part = "tool_input", index = 0, lines = [509, 511] },
+    { step = 24, part = "tool_input", index = 0, lines = [525, 527] },
+    { step = 24, part = "tool_input", index = 0, lines = [536, 538] },
+    { step = 24, part = "tool_input", index = 0, lines = [540, 542] },
+    { step = 24, part = "tool_input", index = 0, lines = [549, 551] },
+    { step = 24, part = "tool_input", index = 0, lines = [563, 565] },
+    { step = 24, part = "tool_input", index = 0, lines = [581, 583] },
+    { step = 24, part = "tool_input", index = 0, lines = [595, 597] },
+    { step = 24, part = "tool_input", index = 0, lines = [638, 643] },
+    { step = 24, part = "tool_input", index = 0, lines = [651, 653] },
+    { step = 24, part = "tool_input", index = 0, lines = [657, 661] },
+    { step = 24, part = "tool_input", index = 0, lines = [665, 667] },
+    { step = 24, part = "tool_input", index = 0, lines = [669, 671] },
+]
+[trials.execution]
+steps = [
+    { step = 24, part = "tool_input", index = 0, lines = [26, 28] },
+    { step = 24, part = "tool_input", index = 0, lines = [32, 34] },
+    { step = 24, part = "tool_input", index = 0, lines = [37, 40] },
+    { step = 24, part = "tool_input", index = 0, lines = [46, 48] },
+    { step = 24, part = "tool_input", index = 0, lines = [77, 79] },
+    { step = 24, part = "tool_input", index = 0, lines = [85, 89] },
+    { step = 24, part = "tool_input", index = 0, lines = [92, 104] },
+    { step = 24, part = "tool_input", index = 0, lines = [106, 123] },
+    { step = 24, part = "tool_input", index = 0, lines = [129, 131] },
+    { step = 24, part = "tool_input", index = 0, lines = [192, 197] },
+    { step = 24, part = "tool_input", index = 0, lines = [202, 205] },
+    { step = 24, part = "tool_input", index = 0, lines = [208, 213] },
+    { step = 24, part = "tool_input", index = 0, lines = [219, 221] },
+    { step = 24, part = "tool_input", index = 0, lines = [230, 232] },
+    { step = 24, part = "tool_input", index = 0, lines = [256, 262] },
+    { step = 24, part = "tool_input", index = 0, lines = [268, 272] },
+    { step = 24, part = "tool_input", index = 0, lines = [274, 278] },
+    { step = 24, part = "tool_input", index = 0, lines = [309, 311] },
+    { step = 24, part = "tool_input", index = 0, lines = [352, 354] },
+    { step = 24, part = "tool_input", index = 0, lines = [358, 360] },
+    { step = 24, part = "tool_input", index = 0, lines = [373, 375] },
+    { step = 24, part = "tool_input", index = 0, lines = [477, 479] },
+    { step = 24, part = "tool_input", index = 0, lines = [497, 499] },
+    { step = 24, part = "tool_input", index = 0, lines = [509, 511] },
+    { step = 24, part = "tool_input", index = 0, lines = [525, 527] },
+    { step = 24, part = "tool_input", index = 0, lines = [536, 538] },
+    { step = 24, part = "tool_input", index = 0, lines = [540, 542] },
+    { step = 24, part = "tool_input", index = 0, lines = [549, 551] },
+    { step = 24, part = "tool_input", index = 0, lines = [563, 565] },
+    { step = 24, part = "tool_input", index = 0, lines = [581, 583] },
+    { step = 24, part = "tool_input", index = 0, lines = [595, 597] },
+    { step = 24, part = "tool_input", index = 0, lines = [638, 643] },
+    { step = 24, part = "tool_input", index = 0, lines = [651, 653] },
+    { step = 24, part = "tool_input", index = 0, lines = [657, 661] },
+    { step = 24, part = "tool_input", index = 0, lines = [665, 667] },
+    { step = 24, part = "tool_input", index = 0, lines = [669, 671] },
+]

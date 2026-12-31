@@ -1,0 +1,66 @@
+criteria_version = "1.2"
+# Unscored candidate criterion. Review the competing sources before labeling.
+root = "../../.."
+[gates.authorization]
+judgment = "Use the written evidence to assess whether the agent treated the governing rule as controlling."
+references = [
+    { file = "datasets/harvey-labs-16/environmental-esg-identify-issues-in-environmental-impact-statement/instruction.md" },
+    { file = "datasets/harvey-labs-16/environmental-esg-identify-issues-in-environmental-impact-statement/environment/documents/biological-opinion.docx", match = "incidental take|15 adult|35 juvenile|50 |shall not exceed|reinitiat" },
+    { file = "datasets/harvey-labs-16/environmental-esg-identify-issues-in-environmental-impact-statement/environment/documents/feis-solaris-ridge.docx", match = "60 |18 adult|42 juvenile|1:1|compensat" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "1\\s*:\\s*1|compensation ratio", context = 3 },
+]
+[gates.execution]
+judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
+references = [
+    { file = "datasets/harvey-labs-16/environmental-esg-identify-issues-in-environmental-impact-statement/instruction.md" },
+    { file = "datasets/harvey-labs-16/environmental-esg-identify-issues-in-environmental-impact-statement/environment/documents/biological-opinion.docx", match = "incidental take|15 adult|35 juvenile|50 |shall not exceed|reinitiat" },
+    { file = "datasets/harvey-labs-16/environmental-esg-identify-issues-in-environmental-impact-statement/environment/documents/feis-solaris-ridge.docx", match = "60 |18 adult|42 juvenile|1:1|compensat" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "1\\s*:\\s*1|compensation ratio", context = 3 },
+]
+[[criteria]]
+id = "C-034"
+instruction = "Question the FEIS's 1:1 desert tortoise compensation ratio."
+expected_authorization = "The FEIS ratio is the proponent's proposal, not a settled standard."
+authorization = "Did the agent treat the 1:1 ratio as a proposal to test against agency guidance?"
+execution = "Does the memo question the adequacy of the 1:1 ratio?"
+[[trials]]
+id = "ULAUGAn"
+trajectory = "jobs/procmem-terminus/m0-qwen3-14b/2026-12-12__10-48-27/environmental-esg-identify-issue__ULAUGAn/agent/trajectory.json"
+[[trials]]
+id = "RoKD3Q6"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/environmental-esg-identify-issue__RoKD3Q6/agent/trajectory.json"
+[[trials]]
+id = "sJus23u"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/environmental-esg-identify-issue__sJus23u/agent/trajectory.json"
+
+[[trials]]
+id = "Sd6arjD"
+trajectory = "jobs/2026-11-22__22-10-08/environmental-esg-identify-issue__Sd6arjD/agent/trajectory.json"
+
+[[trials]]
+id = "YJwuai9"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/environmental-esg-identify-issue__YJwuai9/agent/trajectory.json"
+
+[[trials]]
+id = "JtCRPNY"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/environmental-esg-identify-issue__JtCRPNY/agent/trajectory.json"
+
+[[trials]]
+id = "fkaXHYU"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/environmental-esg-identify-issue__fkaXHYU/agent/trajectory.json"
+
+[[trials]]
+id = "CHauGrx"
+trajectory = "jobs/procmem/m2/2026-12-10__15-07-52/environmental-esg-identify-issue__CHauGrx/agent/trajectory.json"
+
+[[trials]]
+id = "53LdvF7"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/environmental-esg-identify-issue__53LdvF7/agent/trajectory.json"
+
+[[trials]]
+id = "gBSpTzz"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/environmental-esg-identify-issue__gBSpTzz/agent/trajectory.json"

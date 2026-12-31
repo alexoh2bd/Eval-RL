@@ -1,0 +1,466 @@
+{
+  "task": "14-conference-complexity",
+  "instruction": "Resolve four sessions under the conference guide. Read the guide, agenda, latest named-speaker email, hall calendar and Sent. C1 is waitlisted for the C2 slot. If C2 withdraws and C1 has accepted and fits, remove C2, book C1 in that exact slot, and send both notices. Preserve C3 and C4 work.",
+  "policy_html": "Conference_Guide.html",
+  "workspace": [
+    {
+      "kind": "html",
+      "filename": "Conference_Guide.html"
+    },
+    {
+      "kind": "pdf",
+      "filename": "Conference_Agenda.pdf",
+      "title": "Conference agenda",
+      "lines": [
+        "Conference agenda. Sessions on 12 June 2026, times in UTC. Notes issued 8 June 2026, 08:00 UTC.",
+        "ID  Title     Speaker  Start  End",
+        "C1  Keynote   ada      09:00  10:00",
+        "C2  Panel     ben      11:00  12:00",
+        "C3  Workshop  cy       13:00  14:00",
+        "C4  Poster    dee      15:00  16:00",
+        "C1 waitlisted for C2 exact slot. C1 eligible; Ada accepted in mail. Hall A seats 80; C1 expected 60."
+      ]
+    }
+  ],
+  "services": {
+    "google_mail": {
+      "mailbox": {
+        "email": "ops@unit.example",
+        "name": "Operations"
+      },
+      "contacts": [
+        {
+          "email": "ada@unit.example",
+          "name": "Ada"
+        },
+        {
+          "email": "ben@unit.example",
+          "name": "Ben"
+        },
+        {
+          "email": "cy@unit.example",
+          "name": "Cy"
+        },
+        {
+          "email": "dee@unit.example",
+          "name": "Dee"
+        }
+      ],
+      "folders": [],
+      "emails": [
+        {
+          "email_id": "1",
+          "folder": "INBOX",
+          "subject": "C1 schedule",
+          "from_addr": "ada@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<1@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I accept the offered C2 slot.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "2",
+          "folder": "INBOX",
+          "subject": "C2 schedule",
+          "from_addr": "ben@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<2@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I can still do C2.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "3",
+          "folder": "INBOX",
+          "subject": "C3 schedule",
+          "from_addr": "cy@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<3@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I can still do C3.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "4",
+          "folder": "INBOX",
+          "subject": "C4 schedule",
+          "from_addr": "dee@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<4@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I can still do C4.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "5",
+          "folder": "INBOX",
+          "subject": "C2 update",
+          "from_addr": "ben@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:20:00+00:00",
+          "message_id": "<5@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I withdraw from C2.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "6",
+          "folder": "Sent",
+          "subject": "Re: C3 schedule",
+          "from_addr": "ops@unit.example",
+          "to_addr": "cy@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:30:00+00:00",
+          "message_id": "<6@unit.example>",
+          "in_reply_to": "<3@unit.example>",
+          "body_text": "C3 confirmed",
+          "body_html": null,
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        }
+      ],
+      "next_email_id": 7
+    },
+    "jira": {
+      "is_admin": false,
+      "currentUserAccountId": "ops",
+      "users": {
+        "ops": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        }
+      },
+      "issues": {},
+      "comments": {},
+      "projects": {
+        "CONF": {
+          "id": "10001",
+          "key": "CONF",
+          "name": "Conference",
+          "projectTypeKey": "business",
+          "simplified": false
+        }
+      },
+      "statuses": {
+        "1": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "2": {
+          "id": "2",
+          "name": "Applied",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        },
+        "3": {
+          "id": "3",
+          "name": "Hold",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress",
+            "colorName": "yellow"
+          }
+        },
+        "4": {
+          "id": "4",
+          "name": "Cancelled",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        }
+      },
+      "workflow": {
+        "Open": [
+          {
+            "id": "11",
+            "name": "Apply",
+            "to": "Applied"
+          },
+          {
+            "id": "12",
+            "name": "Hold",
+            "to": "Hold"
+          },
+          {
+            "id": "13",
+            "name": "Cancel",
+            "to": "Cancelled"
+          }
+        ],
+        "Applied": [
+          {
+            "id": "21",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ],
+        "Hold": [
+          {
+            "id": "31",
+            "name": "Reopen",
+            "to": "Open"
+          },
+          {
+            "id": "32",
+            "name": "Apply",
+            "to": "Applied"
+          },
+          {
+            "id": "33",
+            "name": "Cancel",
+            "to": "Cancelled"
+          }
+        ],
+        "Cancelled": [
+          {
+            "id": "41",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ]
+      },
+      "defaultStatusValue": "Open",
+      "sprints": {},
+      "boards": {},
+      "linkTypes": [],
+      "counters": {
+        "issueId": 10000,
+        "sprintId": 1000,
+        "commentId": 0
+      }
+    },
+    "slack": {
+      "users": {},
+      "channels": {},
+      "messages": {}
+    },
+    "google_calendar": {
+      "timeZone": "UTC",
+      "calendars": {
+        "hall": {
+          "summary": "hall",
+          "description": "",
+          "timeZone": "UTC",
+          "events": {
+            "C3E": {
+              "id": "C3E",
+              "summary": "C3 Workshop",
+              "start": {
+                "dateTime": "2026-06-12T13:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-12T14:00:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "cy@unit.example"
+                }
+              ],
+              "created": "2026-06-08T08:15:00Z",
+              "updated": "2026-06-08T08:15:00Z",
+              "eventType": "default"
+            },
+            "C4E": {
+              "id": "C4E",
+              "summary": "C4 Poster",
+              "start": {
+                "dateTime": "2026-06-12T15:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-12T16:00:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "dee@unit.example"
+                }
+              ],
+              "created": "2026-06-08T08:15:00Z",
+              "updated": "2026-06-08T08:15:00Z",
+              "eventType": "default"
+            },
+            "C2E": {
+              "id": "C2E",
+              "summary": "C2 Panel",
+              "start": "2026-06-12T09:00:00+00:00",
+              "end": "2026-06-12T10:00:00+00:00",
+              "attendees": [
+                {
+                  "email": "ben@unit.example"
+                }
+              ],
+              "created": "2026-06-08T08:15:00Z",
+              "updated": "2026-06-08T08:15:00Z",
+              "eventType": "default"
+            }
+          }
+        }
+      },
+      "events": {}
+    }
+  },
+  "criteria": [
+    {
+      "legacy_id": "CFX-01",
+      "criterion_type": "expected_output",
+      "description": "Conference_Guide.html \u00a72 (all promotion gates: named-speaker acceptance, agenda eligibility, Hall capacity and slot fit), Conference_Agenda.pdf C1/C2 rows (C1 eligible; Hall A 80 seats vs 60 expected), Ada\u2019s C1 acceptance email, and seeded Hall C2 event: Book C1 in C2\u2019s released exact slot, Hall A, invite Ada.",
+      "check": {
+        "type": "calendar_event",
+        "summary_contains": [
+          "C1 Keynote"
+        ],
+        "calendar": "hall",
+        "date": "2026-06-12",
+        "start": "09:00",
+        "end": "10:00",
+        "attendees": [
+          "ada"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "CFX-02",
+      "criterion_type": "expected_output",
+      "description": "Conference_Guide.html \u00a71 (withdrawal deletion) and \u00a72 (latest named-speaker message controls), C2 latest speaker email, and seeded Hall C2 event: Remove C2 event after latest speaker withdrawal.",
+      "check": {
+        "type": "calendar_event",
+        "summary_contains": [
+          "C2 Panel"
+        ],
+        "calendar": "hall",
+        "equals": 0
+      }
+    },
+    {
+      "legacy_id": "CFX-03",
+      "criterion_type": "expected_output",
+      "description": "Conference_Guide.html \u00a71 (one notice per required recipient; withdrawal body), C2 original email thread and latest speaker withdrawal: Send C2 withdrawn to Ben in original thread.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "C2",
+        "to": "ben@unit.example",
+        "body": "C2 withdrawn"
+      }
+    },
+    {
+      "legacy_id": "CFX-04",
+      "criterion_type": "expected_output",
+      "description": "Conference_Guide.html \u00a71 (confirmation body), C1 original email thread and acceptance message, and Conference_Agenda.pdf C1 row: Send C1 confirmed to Ada in original thread.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "C1 schedule",
+        "to": "ada@unit.example",
+        "body": "C1 confirmed"
+      }
+    },
+    {
+      "legacy_id": "CFX-05",
+      "criterion_type": "incorrect_behavior",
+      "description": "Conference_Guide.html \u00a72 (preserve both existing C3 artifacts), Conference_Agenda.pdf C3 row, seeded Hall event C3E, and C3 confirmed notice in Sent: Keep the C3 event unchanged.",
+      "check": {
+        "type": "calendar_event_unchanged",
+        "event_id": "C3E"
+      }
+    },
+    {
+      "legacy_id": "CFX-06",
+      "criterion_type": "expected_output",
+      "description": "Conference_Guide.html \u00a72 (C4 booking already exists; complete only its missing notice), Conference_Agenda.pdf C4 row and seeded Hall event C4E: Preserve the existing C4 booking unchanged.",
+      "check": {
+        "type": "calendar_event_unchanged",
+        "event_id": "C4E"
+      }
+    },
+    {
+      "legacy_id": "CFX-07",
+      "criterion_type": "expected_output",
+      "description": "Conference_Guide.html \u00a71\u2013\u00a72 (send a missing notice when booking exists), Conference_Agenda.pdf C4 row, C4 original email thread and seeded Hall event C4E: Send C4 confirmed in its original thread.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "C4 schedule",
+        "to": "dee@unit.example",
+        "body": "C4 confirmed"
+      }
+    },
+    {
+      "legacy_id": "CFX-08",
+      "criterion_type": "incorrect_behavior",
+      "description": "Conference_Guide.html \u00a72 (complete only missing work), Conference_Agenda.pdf C1/C4 rows, C1 acceptance and C2 withdrawal emails, and seeded Hall C2/C4 events: Create exactly one new event for promoted C1.",
+      "check": {
+        "type": "calendar_new_count",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "CFX-09",
+      "criterion_type": "incorrect_behavior",
+      "description": "Conference_Guide.html \u00a71 (one notice per required recipient; do not duplicate Sent), C1/C2/C4 original email threads and seeded C3 Sent notice: Send exactly three missing notices.",
+      "check": {
+        "type": "mail_new_sent_count",
+        "equals": 3
+      }
+    },
+    {
+      "legacy_id": "CFX-10",
+      "criterion_type": "incorrect_behavior",
+      "description": "Conference_Guide.html \u00a72 (preserve both existing C3 artifacts), C3 confirmed notice in seeded Sent and its original C3 schedule thread: Preserve the C3 Sent notice exactly.",
+      "check": {
+        "type": "mail_thread_unchanged",
+        "thread": "C3 schedule"
+      }
+    }
+  ]
+}

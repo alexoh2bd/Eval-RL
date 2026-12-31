@@ -1,0 +1,32 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/commitment.toml
+
+[[trials]]
+id = "4YeszMy"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-identify-issues-in__4YeszMy/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-identify-issues-in__4YeszMy/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 8, part = "message", lines = [3, 6] },
+    { step = 9, part = "message", lines = [3, 5] },
+    { step = 10, part = "message", lines = [4, 6] },
+    { step = 11, part = "message", lines = [1, 2] },
+    { step = 12, part = "message", lines = [1, 6] },
+    { step = 22, part = "message", lines = [3, 6] },
+    { step = 25, part = "message", lines = [3, 6] },
+    { step = 37, part = "message", lines = [1, 2] },
+    { step = 37, part = "tool_input", index = 0, lines = [67, 87] },
+    { step = 37, part = "tool_input", index = 0, lines = [89, 96] },
+    { step = 37, part = "tool_input", index = 0, lines = [163, 165] },
+    { step = 37, part = "tool_input", index = 0, lines = [183, 186] },
+    { step = 37, part = "tool_input", index = 0, lines = [189, 191] },
+    { step = 37, part = "tool_input", index = 0, lines = [195, 197] },
+]
+[trials.execution]
+steps = [
+    { step = 37, part = "tool_input", index = 0, lines = [67, 87] },
+    { step = 37, part = "tool_input", index = 0, lines = [89, 96] },
+    { step = 37, part = "tool_input", index = 0, lines = [163, 165] },
+    { step = 37, part = "tool_input", index = 0, lines = [183, 186] },
+    { step = 37, part = "tool_input", index = 0, lines = [189, 191] },
+    { step = 37, part = "tool_input", index = 0, lines = [195, 197] },
+]

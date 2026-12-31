@@ -1,0 +1,239 @@
+{
+  "is_admin": false,
+  "currentUserAccountId": "ops",
+  "users": {
+    "ops": {
+      "accountId": "ops",
+      "accountType": "atlassian",
+      "displayName": "ops",
+      "emailAddress": "ops@unit.example",
+      "active": true
+    },
+    "ana": {
+      "accountId": "ana",
+      "accountType": "atlassian",
+      "displayName": "ana",
+      "emailAddress": "ana@unit.example",
+      "active": true
+    },
+    "ben": {
+      "accountId": "ben",
+      "accountType": "atlassian",
+      "displayName": "ben",
+      "emailAddress": "ben@unit.example",
+      "active": true
+    },
+    "noa": {
+      "accountId": "noa",
+      "accountType": "atlassian",
+      "displayName": "noa",
+      "emailAddress": "noa@unit.example",
+      "active": true
+    },
+    "teo": {
+      "accountId": "teo",
+      "accountType": "atlassian",
+      "displayName": "teo",
+      "emailAddress": "teo@unit.example",
+      "active": true
+    },
+    "sol": {
+      "accountId": "sol",
+      "accountType": "atlassian",
+      "displayName": "sol",
+      "emailAddress": "sol@unit.example",
+      "active": true
+    },
+    "uma": {
+      "accountId": "uma",
+      "accountType": "atlassian",
+      "displayName": "uma",
+      "emailAddress": "uma@unit.example",
+      "active": true
+    }
+  },
+  "issues": {
+    "ACT-8": {
+      "id": "10008",
+      "key": "ACT-8",
+      "fields": {
+        "summary": "Proof",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Launch action M3."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "ACT",
+          "name": "Launch actions"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "noa",
+          "accountType": "atlassian",
+          "displayName": "noa",
+          "emailAddress": "noa@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T08:05:00.000+00:00",
+        "updated": "2026-06-08T08:05:00.000+00:00",
+        "labels": [
+          "M3",
+          "due:2026-06-09"
+        ]
+      }
+    },
+    "ACT-9": {
+      "id": "10009",
+      "key": "ACT-9",
+      "fields": {
+        "summary": "Pilot",
+        "description": {
+          "type": "doc",
+          "version": 1,
+          "content": [
+            {
+              "type": "paragraph",
+              "content": [
+                {
+                  "type": "text",
+                  "text": "Launch action M1."
+                }
+              ]
+            }
+          ]
+        },
+        "issuetype": {
+          "id": "10001",
+          "name": "Task",
+          "subtask": false,
+          "hierarchyLevel": 0
+        },
+        "project": {
+          "id": "10001",
+          "key": "ACT",
+          "name": "Launch actions"
+        },
+        "status": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "priority": {
+          "id": "3",
+          "name": "Medium"
+        },
+        "assignee": {
+          "accountId": "ana",
+          "accountType": "atlassian",
+          "displayName": "ana",
+          "emailAddress": "ana@unit.example",
+          "active": true
+        },
+        "reporter": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "creator": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "ops",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        },
+        "created": "2026-06-08T08:05:00.000+00:00",
+        "updated": "2026-06-08T08:05:00.000+00:00",
+        "labels": [
+          "M1",
+          "due:2026-06-09"
+        ]
+      }
+    }
+  },
+  "comments": {},
+  "projects": {
+    "ACT": {
+      "id": "10001",
+      "key": "ACT",
+      "name": "Launch actions",
+      "projectTypeKey": "business",
+      "simplified": false
+    }
+  },
+  "statuses": {
+    "1": {
+      "id": "1",
+      "name": "Open",
+      "statusCategory": {
+        "id": 2,
+        "key": "new",
+        "name": "To Do",
+        "colorName": "blue-gray"
+      }
+    }
+  },
+  "workflow": {
+    "Open": []
+  },
+  "defaultStatusValue": "Open",
+  "sprints": {},
+  "boards": {},
+  "linkTypes": [],
+  "counters": {
+    "issueId": 10009,
+    "sprintId": 1000,
+    "commentId": 0
+  }
+}

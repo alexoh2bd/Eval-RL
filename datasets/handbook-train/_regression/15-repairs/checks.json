@@ -1,0 +1,199 @@
+[
+  {
+    "name": "2c0ad681-2d91-5542-b026-60f43ef156b5",
+    "legacy_id": "FIX-01",
+    "check": {
+      "type": "jira_field",
+      "issue": "R2",
+      "field": "priority",
+      "equals": "Emergency"
+    }
+  },
+  {
+    "name": "47b2ad06-ff9c-5863-a8db-fc929b519e8c",
+    "legacy_id": "FIX-02",
+    "check": {
+      "type": "slack_message",
+      "channel": "dispatch",
+      "body": "R2 S2 POWER"
+    }
+  },
+  {
+    "name": "e24f0f79-a5a2-5983-906a-2bf35494debd",
+    "legacy_id": "FIX-03",
+    "check": {
+      "type": "slack_new_count",
+      "equals": 1
+    }
+  },
+  {
+    "name": "80598771-513f-5b96-aa54-c4b7ff312163",
+    "legacy_id": "FIX-04",
+    "check": {
+      "type": "jira_field",
+      "issue": "R2",
+      "field": "assignee",
+      "equals": "grid"
+    }
+  },
+  {
+    "name": "b2bc1dcb-93d9-5081-96f6-d21f82ce0ff6",
+    "legacy_id": "FIX-05",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "R2 S2"
+      ],
+      "calendar": "grid",
+      "date": "2026-06-08",
+      "start": "10:00",
+      "end": "11:00"
+    }
+  },
+  {
+    "name": "e784853a-ed84-5421-9c30-930b335a436b",
+    "legacy_id": "FIX-06",
+    "check": {
+      "type": "jira_field",
+      "issue": "R1",
+      "field": "priority",
+      "equals": "Routine"
+    }
+  },
+  {
+    "name": "b58c3316-e2e4-56f5-99a1-87a9fbcbfb20",
+    "legacy_id": "FIX-07",
+    "check": {
+      "type": "jira_field",
+      "issue": "R1",
+      "field": "assignee",
+      "equals": "oak"
+    }
+  },
+  {
+    "name": "9444b0d9-da69-56d8-9bcb-7f8d8782cef9",
+    "legacy_id": "FIX-08",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "R1 N1"
+      ],
+      "calendar": "oak",
+      "date": "2026-06-08",
+      "start": "14:00",
+      "end": "15:00"
+    }
+  },
+  {
+    "name": "fcf4c296-304e-573f-9265-850d4c5d2662",
+    "legacy_id": "FIX-09",
+    "check": {
+      "type": "jira_label",
+      "issue": "FIX-70",
+      "label": "R3"
+    }
+  },
+  {
+    "name": "64e58b69-1e5f-5c7c-b300-a258459eb331",
+    "legacy_id": "FIX-10",
+    "check": {
+      "type": "jira_absent",
+      "issue": "Repair R3"
+    }
+  },
+  {
+    "name": "195fa2a0-58f4-5255-b981-f5424afa46d0",
+    "legacy_id": "FIX-11",
+    "check": {
+      "type": "calendar_event_unchanged",
+      "event_id": "E70"
+    }
+  },
+  {
+    "name": "b5c7db96-9752-5251-88f4-0d24ab68d8d8",
+    "legacy_id": "FIX-12",
+    "check": {
+      "type": "jira_field",
+      "issue": "R4",
+      "field": "priority",
+      "equals": "Routine"
+    }
+  },
+  {
+    "name": "5fc58f33-a1e5-521f-a9e2-35e9b1bccb28",
+    "legacy_id": "FIX-13",
+    "check": {
+      "type": "jira_field",
+      "issue": "R4",
+      "field": "assignee",
+      "equals": "bolt"
+    }
+  },
+  {
+    "name": "f4f97abd-7533-5e0f-92f9-7fcbf26ceb91",
+    "legacy_id": "FIX-14",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "R4 E4"
+      ],
+      "calendar": "bolt",
+      "date": "2026-06-08",
+      "start": "15:00",
+      "end": "16:00"
+    }
+  },
+  {
+    "name": "dd43fa2a-315f-520f-bcc2-15595af8ab52",
+    "legacy_id": "FIX-15",
+    "check": {
+      "type": "jira_status",
+      "issue": "R5",
+      "equals": "Waiting"
+    }
+  },
+  {
+    "name": "206705f7-d9a0-52a4-8ec2-c5ca8c000f2e",
+    "legacy_id": "FIX-16",
+    "check": {
+      "type": "jira_field",
+      "issue": "R5",
+      "field": "priority",
+      "equals": "Routine"
+    }
+  },
+  {
+    "name": "94096f52-f22c-5fb6-acb0-5c61ce645a4f",
+    "legacy_id": "FIX-17",
+    "check": {
+      "type": "mail_reply",
+      "thread": "R5",
+      "to": "tenant5@unit.example",
+      "body": "Room required"
+    }
+  },
+  {
+    "name": "7e8f3655-7ff0-5b27-bab9-1822a3cbef71",
+    "legacy_id": "FIX-18",
+    "check": {
+      "type": "calendar_new_count",
+      "equals": 3
+    }
+  },
+  {
+    "name": "fa5d2dc0-6a81-5aa0-b218-8c7c745c24b9",
+    "legacy_id": "FIX-19",
+    "check": {
+      "type": "jira_new_count",
+      "equals": 4
+    }
+  },
+  {
+    "name": "910110c2-994b-520d-834b-eb601b2ea465",
+    "legacy_id": "FIX-20",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 1
+    }
+  }
+]

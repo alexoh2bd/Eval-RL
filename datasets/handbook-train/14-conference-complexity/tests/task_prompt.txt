@@ -1,0 +1,1 @@
+Resolve four sessions under the conference guide. Read the guide, agenda, latest named-speaker email, hall calendar and Sent. C1 is waitlisted for the C2 slot. If C2 withdraws and C1 has accepted and fits, remove C2, book C1 in that exact slot, and send both notices. Preserve C3 and C4 work.

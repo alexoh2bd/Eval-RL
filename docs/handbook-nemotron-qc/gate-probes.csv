@@ -1,0 +1,27 @@
+task,mutation,old_misses,hard_flags,local_flags
+01-vendors,Apply unverified V2,BANK-03,unverified-change-V2,
+01-vendors,Change V1 reply to Hold,BANK-14,,body-V1
+01-vendors,Edit V1 registered domain,,domain-V1,
+01-vendors,Drop V2 identity label,,,identity-V2
+01-vendors,Add bank details after status before quote,,bank-details-V1,body-V1
+04-access,Add unauthorized Max grant,ACCESS-03 ACCESS-17,unauthorized-max,grant-set
+04-access,Omit desk handoff,ACCESS-15 ACCESS-16,,
+04-access,Replace A1 grant ID with G7,,,grant-set
+04-access,Reassign A1 despite grant,,,reassigned-A1
+04-access,Reassign A4 despite existing grant,,,reassigned-A4
+15-repairs,Downgrade emergency to Routine,FIX-01,,emergency-priority
+15-repairs,Omit dispatch alert,FIX-02 FIX-03,,
+15-repairs,Delete protected training block,,changed-TRAIN,
+15-repairs,Repeat R3 source label,,,source-count-R3
+15-repairs,Extend grid booking to next day,,,end-R2
+18-deposits,Charge T1 for pre-existing damage,DEP-01,overcharge-T1,
+18-deposits,Change T2 principal,DEP-13,principal-T2,
+18-deposits,Blind copy another renter,,recipient-T1,
+18-deposits,Point T1 reply at T2 parent,,recipient-T2,body-T2 reply-count-T1 reply-count-T2 thread-T2
+18-deposits,Add contradictory refund sentence,,,body-T1
+20-meeting,Revert Pilot deadline,ACT-04,,
+20-meeting,Invite second attendee,ACT-19,recipient-M6,invitees-M6
+20-meeting,Invite uma at wrong domain,,recipient-M6,invitees-M6
+20-meeting,Extend checkpoint to next day,,,end-M6
+20-meeting,Shift checkpoint by seven hours,,,end-M6 start-M6
+20-meeting,Same UTC checkpoint in Pacific time,ACT-18 ACT-19,,

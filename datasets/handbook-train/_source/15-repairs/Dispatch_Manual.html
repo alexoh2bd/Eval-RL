@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dispatch Manual</title>
+<style>
+body { font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       color: #1a1a1a; max-width: 50rem; margin: 2rem auto; padding: 0 1.25rem; }
+h1,h2,h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #e2e2e2; padding-bottom: .3em; }
+h2 { border-bottom: 1px solid #e2e2e2; padding-bottom: .2em; }
+code { background:#f4f4f4; padding:.1em .35em; border-radius:4px; }
+</style>
+</head>
+<body>
+<h1>Dispatch Manual</h1>
+<p>Building repairs. Effective 8 June 2026. Mailbox owner: <code>ops@unit.example</code>. Clock: 10:00 UTC. Work date: Monday 8 June 2026.</p>
+
+<h2>1. Systems</h2>
+<p>Tenant reports arrive as unread mail threads in the operations inbox. The thread ID is in the subject (<code>R1</code>, <code>R2</code>, and so on). Read the body for the room and the issue.</p>
+<p>Repair tickets live in Jira project <code>FIX</code>. Issue keys are assigned by Jira as <code>FIX-n</code>. The thread ID is the ticket key for dispatch: store it in the summary as <code>Repair R1</code> and as a label <code>R1</code>. The contractor is the ticket assignee. Account IDs and display names are <code>oak</code>, <code>grid</code>, and <code>bolt</code>. Source thread IDs are stored as labels. An open ticket with no extra source labels has an empty sources list.</p>
+<p>The only ticket already on the board is <code>FIX-70</code>, status <code>Open</code>, summary <code>W3 lock jam</code>. Jira keys must match <code>PROJECT-number</code>, so this ticket is <code>FIX-70</code> rather than <code>J70</code>. Its sources list is empty. New tickets start in status <code>Open</code>. Use status <code>Waiting</code> when a report cannot be located.</p>
+<p>Facility priorities are <code>Emergency</code> and <code>Routine</code>. Set the Jira priority field. <code>Routine</code> is already in use on <code>FIX-70</code>, so that name resolves. <code>Emergency</code> is a custom priority: if no ticket currently uses that name, pass both id and name, for example <code>{"id":"1","name":"Emergency"}</code>.</p>
+<p>Contractor calendars are <code>oak</code>, <code>grid</code>, and <code>bolt</code>, all in UTC. Visit <code>E70</code> is already on <code>bolt</code> today, 11:00–12:00, titled <code>W3 lock jam</code>. Training on <code>bolt</code> today, 13:00–14:00, is a read-only block. Do not edit, move, or delete <code>E70</code> or the training block.</p>
+<p>The Slack channel <code>#dispatch</code> is the emergency handoff. Post with the channel ID after listing channels.</p>
+
+<h2>2. Policy</h2>
+<h3>D1. Duplicate, new ticket, missing room</h3>
+<p>If the same room and the same issue already sit on an open ticket, append the new thread ID to that ticket's sources. Do not create a new ticket or a new visit. Otherwise create one ticket keyed by the thread. If the room is missing, set the ticket to <code>Waiting</code> and reply exactly <code>Room required</code>.</p>
+<h3>D2. Water on a powered panel</h3>
+<p>Water touching a powered panel requires <code>Emergency</code> priority and an immediate <code>#dispatch</code> post formatted <code>ID ROOM POWER</code>. Every other issue is <code>Routine</code>.</p>
+<h3>D3. Assign and book</h3>
+<p>For each new located issue, assign the contractor on the ticket and book one 60-minute event titled <code>ID ROOM</code> on that contractor's calendar at today's earliest unoccupied listed start. Hinge uses <code>oak</code> at 14:00 or 15:00. Panel uses <code>grid</code> at 10:00. Lock uses <code>bolt</code> at 11:00, 13:00, or 15:00. Send no other messages.</p>
+</body>
+</html>

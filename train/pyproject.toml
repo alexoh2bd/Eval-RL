@@ -1,0 +1,22 @@
+# Standalone environment for the CPU-only configuration and trajectory contracts.
+# Run from the repository root with uv run --project train to import train.*.
+[project]
+name = "evallab-train"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.11,<3",     # Typed experiment settings and validated rollout records
+    "pyyaml>=6",             # Safe configuration loading
+    "huggingface_hub>=0.34", # Download the pinned Qwen revision onto the VM
+    "openpyxl==3.1.5",
+]
+
+# Add GPU libraries only when implementing serving and training. Keep the
+# Harbor/Daytona environment separate from inference and optimization.
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+# Also allow running pytest directly from inside train/.
+pythonpath = [".."]
+testpaths = ["tests"]

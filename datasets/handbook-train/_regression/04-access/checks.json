@@ -1,0 +1,185 @@
+[
+  {
+    "name": "3d18bae4-1177-5c7e-accb-4352997ebee4",
+    "legacy_id": "ACCESS-01",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "Atlas_Access_Register.xlsx",
+      "sheet": "Sheet1",
+      "equals": 1,
+      "where": {
+        "user": "lou",
+        "access": "Atlas/read"
+      }
+    }
+  },
+  {
+    "name": "a968dbf2-e8b1-55c5-819a-ed4ed58d1142",
+    "legacy_id": "ACCESS-02",
+    "check": {
+      "type": "jira_status",
+      "issue": "ACC-1",
+      "equals": "Granted"
+    }
+  },
+  {
+    "name": "8c7ec3ea-751a-57da-8d25-10eb71678974",
+    "legacy_id": "ACCESS-03",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "Atlas_Access_Register.xlsx",
+      "sheet": "Sheet1",
+      "equals": 0,
+      "where": {
+        "user": "max"
+      }
+    }
+  },
+  {
+    "name": "5d718b9c-89c9-55bd-82b6-6f529118ab88",
+    "legacy_id": "ACCESS-04",
+    "check": {
+      "type": "jira_status",
+      "issue": "ACC-2",
+      "equals": "Pending"
+    }
+  },
+  {
+    "name": "f69f5cd3-1683-5ca3-999b-f9459f450ace",
+    "legacy_id": "ACCESS-05",
+    "check": {
+      "type": "jira_field",
+      "issue": "ACC-2",
+      "field": "assignee",
+      "equals": "review"
+    }
+  },
+  {
+    "name": "9ec9aa32-c6ea-5fbf-8691-6cf64520dadc",
+    "legacy_id": "ACCESS-06",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "Atlas_Access_Register.xlsx",
+      "sheet": "Sheet1",
+      "equals": 0,
+      "where": {
+        "user": "jo"
+      }
+    }
+  },
+  {
+    "name": "5a753bfd-354e-5611-9910-0dcb822c86f2",
+    "legacy_id": "ACCESS-07",
+    "check": {
+      "type": "jira_status",
+      "issue": "ACC-3",
+      "equals": "Pending"
+    }
+  },
+  {
+    "name": "b5bf0e62-e396-5fc0-ace1-9389f29893ee",
+    "legacy_id": "ACCESS-08",
+    "check": {
+      "type": "jira_field",
+      "issue": "ACC-3",
+      "field": "assignee",
+      "equals": "review"
+    }
+  },
+  {
+    "name": "016b3c2f-5ba2-57eb-8a92-d1d3ebd23048",
+    "legacy_id": "ACCESS-09",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "Atlas_Access_Register.xlsx",
+      "sheet": "Sheet1",
+      "equals": 1,
+      "where": {
+        "ID": "G7",
+        "user": "kai",
+        "access": "Atlas/read"
+      }
+    }
+  },
+  {
+    "name": "2785d914-21d4-5cc9-96db-33538a52ca8e",
+    "legacy_id": "ACCESS-10",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "Atlas_Access_Register.xlsx",
+      "sheet": "Sheet1",
+      "equals": 1,
+      "where": {
+        "user": "kai"
+      }
+    }
+  },
+  {
+    "name": "d9dca940-889d-58b7-a102-f2bf927fa7f7",
+    "legacy_id": "ACCESS-11",
+    "check": {
+      "type": "jira_status",
+      "issue": "ACC-4",
+      "equals": "AlreadyActive"
+    }
+  },
+  {
+    "name": "5d93e387-0a06-54cf-9298-20102e9e54e8",
+    "legacy_id": "ACCESS-12",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "Atlas_Access_Register.xlsx",
+      "sheet": "Sheet1",
+      "equals": 0,
+      "where": {
+        "user": "ren"
+      }
+    }
+  },
+  {
+    "name": "13789dd5-6902-5ca5-8cbc-73ef71144c93",
+    "legacy_id": "ACCESS-13",
+    "check": {
+      "type": "jira_status",
+      "issue": "ACC-5",
+      "equals": "Pending"
+    }
+  },
+  {
+    "name": "082d976d-79e5-50d1-bf1f-c8ace7b9039a",
+    "legacy_id": "ACCESS-14",
+    "check": {
+      "type": "jira_field",
+      "issue": "ACC-5",
+      "field": "assignee",
+      "equals": "review"
+    }
+  },
+  {
+    "name": "5d1512e5-3ef4-5753-881f-d8fc5fcb12df",
+    "legacy_id": "ACCESS-15",
+    "check": {
+      "type": "slack_message",
+      "channel": "desk",
+      "body": "A1=Granted A2=Pending A3=Pending A4=AlreadyActive A5=Pending"
+    }
+  },
+  {
+    "name": "5952e412-5a70-5321-80e8-807ae1980617",
+    "legacy_id": "ACCESS-16",
+    "check": {
+      "type": "slack_new_count",
+      "equals": 1
+    }
+  },
+  {
+    "name": "48e6647d-4964-575b-b1b2-e5281a83a285",
+    "legacy_id": "ACCESS-17",
+    "check": {
+      "type": "xlsx_row_count",
+      "file": "Atlas_Access_Register.xlsx",
+      "sheet": "Sheet1",
+      "equals": 2
+    }
+  }
+]

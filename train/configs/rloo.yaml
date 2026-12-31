@@ -1,0 +1,5 @@
+# Step 3. Future RLOO experiment for config.TrainConfig and algorithms.rloo.
+# Start from the complete smoke.yaml and set training.algorithm to rloo.
+# Keep at least two valid attempts per scenario for the leave-one-out mean.
+# Check that one optimization step consumes one fresh batch of rollout groups.
+# This file is documentation only until the RLOO experiment is implemented.

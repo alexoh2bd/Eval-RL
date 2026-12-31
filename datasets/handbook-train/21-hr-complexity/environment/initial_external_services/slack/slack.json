@@ -1,0 +1,513 @@
+{
+  "users": {
+    "UOPS": {
+      "id": "UOPS",
+      "team_id": "T_RELAY",
+      "name": "people",
+      "deleted": false,
+      "real_name": "people",
+      "profile": {
+        "real_name": "people",
+        "display_name": "people",
+        "email": "people-ops@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "URECRUITING": {
+      "id": "URECRUITING",
+      "team_id": "T_RELAY",
+      "name": "inez",
+      "deleted": false,
+      "real_name": "inez",
+      "profile": {
+        "real_name": "inez",
+        "display_name": "inez",
+        "email": "inez.park@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UPEOPLE": {
+      "id": "UPEOPLE",
+      "team_id": "T_RELAY",
+      "name": "priya",
+      "deleted": false,
+      "real_name": "priya",
+      "profile": {
+        "real_name": "priya",
+        "display_name": "priya",
+        "email": "priya.shah@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UIT": {
+      "id": "UIT",
+      "team_id": "T_RELAY",
+      "name": "devon",
+      "deleted": false,
+      "real_name": "devon",
+      "profile": {
+        "real_name": "devon",
+        "display_name": "devon",
+        "email": "devon.reed@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UANA": {
+      "id": "UANA",
+      "team_id": "T_RELAY",
+      "name": "ana",
+      "deleted": false,
+      "real_name": "ana",
+      "profile": {
+        "real_name": "ana",
+        "display_name": "ana",
+        "email": "ana.ruiz@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UBEN": {
+      "id": "UBEN",
+      "team_id": "T_RELAY",
+      "name": "ben",
+      "deleted": false,
+      "real_name": "ben",
+      "profile": {
+        "real_name": "ben",
+        "display_name": "ben",
+        "email": "ben.wu@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UDARIA": {
+      "id": "UDARIA",
+      "team_id": "T_RELAY",
+      "name": "daria",
+      "deleted": false,
+      "real_name": "daria",
+      "profile": {
+        "real_name": "daria",
+        "display_name": "daria",
+        "email": "daria.james@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UMIRA": {
+      "id": "UMIRA",
+      "team_id": "T_RELAY",
+      "name": "mira",
+      "deleted": false,
+      "real_name": "mira",
+      "profile": {
+        "real_name": "mira",
+        "display_name": "mira",
+        "email": "mira.solis@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UNOAH": {
+      "id": "UNOAH",
+      "team_id": "T_RELAY",
+      "name": "noah",
+      "deleted": false,
+      "real_name": "noah",
+      "profile": {
+        "real_name": "noah",
+        "display_name": "noah",
+        "email": "noah.patel@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "USAMIRA": {
+      "id": "USAMIRA",
+      "team_id": "T_RELAY",
+      "name": "samira",
+      "deleted": false,
+      "real_name": "samira",
+      "profile": {
+        "real_name": "samira",
+        "display_name": "samira",
+        "email": "samira.chen@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UTHEO": {
+      "id": "UTHEO",
+      "team_id": "T_RELAY",
+      "name": "theo",
+      "deleted": false,
+      "real_name": "theo",
+      "profile": {
+        "real_name": "theo",
+        "display_name": "theo",
+        "email": "theo.park@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UUMA": {
+      "id": "UUMA",
+      "team_id": "T_RELAY",
+      "name": "uma",
+      "deleted": false,
+      "real_name": "uma",
+      "profile": {
+        "real_name": "uma",
+        "display_name": "uma",
+        "email": "uma.shah@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UAVERY": {
+      "id": "UAVERY",
+      "team_id": "T_RELAY",
+      "name": "avery",
+      "deleted": false,
+      "real_name": "avery",
+      "profile": {
+        "real_name": "avery",
+        "display_name": "avery",
+        "email": "avery.stone@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UMORGAN": {
+      "id": "UMORGAN",
+      "team_id": "T_RELAY",
+      "name": "morgan",
+      "deleted": false,
+      "real_name": "morgan",
+      "profile": {
+        "real_name": "morgan",
+        "display_name": "morgan",
+        "email": "morgan.vale@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UQUINN": {
+      "id": "UQUINN",
+      "team_id": "T_RELAY",
+      "name": "quinn",
+      "deleted": false,
+      "real_name": "quinn",
+      "profile": {
+        "real_name": "quinn",
+        "display_name": "quinn",
+        "email": "quinn.flores@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UREN": {
+      "id": "UREN",
+      "team_id": "T_RELAY",
+      "name": "ren",
+      "deleted": false,
+      "real_name": "ren",
+      "profile": {
+        "real_name": "ren",
+        "display_name": "ren",
+        "email": "ren.wu@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UJULES": {
+      "id": "UJULES",
+      "team_id": "T_RELAY",
+      "name": "jules",
+      "deleted": false,
+      "real_name": "jules",
+      "profile": {
+        "real_name": "jules",
+        "display_name": "jules",
+        "email": "jules.ortiz@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "ULEE": {
+      "id": "ULEE",
+      "team_id": "T_RELAY",
+      "name": "lee",
+      "deleted": false,
+      "real_name": "lee",
+      "profile": {
+        "real_name": "lee",
+        "display_name": "lee",
+        "email": "lee.chen@relayforge.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    }
+  },
+  "channels": {
+    "CHIRING": {
+      "id": "CHIRING",
+      "name": "hiring-desk",
+      "is_channel": true,
+      "is_private": false,
+      "is_member": true,
+      "members": [
+        "UOPS",
+        "URECRUITING",
+        "UPEOPLE",
+        "UIT",
+        "UANA",
+        "UBEN",
+        "UDARIA",
+        "UMIRA",
+        "UNOAH",
+        "USAMIRA",
+        "UTHEO",
+        "UUMA",
+        "UAVERY",
+        "UMORGAN",
+        "UQUINN",
+        "UREN",
+        "UJULES",
+        "ULEE"
+      ],
+      "context_team_id": "T_RELAY",
+      "is_group": false
+    },
+    "CIT": {
+      "id": "CIT",
+      "name": "it-dispatch",
+      "is_channel": false,
+      "is_private": true,
+      "is_member": true,
+      "members": [
+        "UOPS",
+        "URECRUITING",
+        "UPEOPLE",
+        "UIT",
+        "UANA",
+        "UBEN",
+        "UDARIA",
+        "UMIRA",
+        "UNOAH",
+        "USAMIRA",
+        "UTHEO",
+        "UUMA",
+        "UAVERY",
+        "UMORGAN",
+        "UQUINN",
+        "UREN",
+        "UJULES",
+        "ULEE"
+      ],
+      "context_team_id": "T_RELAY",
+      "is_group": true
+    },
+    "CPEOPLE": {
+      "id": "CPEOPLE",
+      "name": "people-ops",
+      "is_channel": false,
+      "is_private": true,
+      "is_member": true,
+      "members": [
+        "UOPS",
+        "URECRUITING",
+        "UPEOPLE",
+        "UIT",
+        "UANA",
+        "UBEN",
+        "UDARIA",
+        "UMIRA",
+        "UNOAH",
+        "USAMIRA",
+        "UTHEO",
+        "UUMA",
+        "UAVERY",
+        "UMORGAN",
+        "UQUINN",
+        "UREN",
+        "UJULES",
+        "ULEE"
+      ],
+      "context_team_id": "T_RELAY",
+      "is_group": true
+    }
+  },
+  "messages": {
+    "CHIRING": [
+      {
+        "type": "message",
+        "user": "URECRUITING",
+        "text": "R11 open. Avery Stone and Morgan Vale are panelists; use the first candidate-approved slot when both are free.",
+        "ts": "1780906100.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "URECRUITING",
+        "text": "R11 panel assignments are confirmed.",
+        "ts": "1780906150.000002",
+        "thread_ts": "1780906100.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "URECRUITING",
+        "text": "R13 requisition frozen. Do not schedule until reopened.",
+        "ts": "1780907000.000002",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "URECRUITING",
+        "text": "The freeze remains in effect at cutoff.",
+        "ts": "1780907050.000002",
+        "thread_ts": "1780907000.000002",
+        "team": "T_RELAY"
+      }
+    ],
+    "CIT": [
+      {
+        "type": "message",
+        "user": "UIT",
+        "text": "S23 RF-418 due June 12. RF-070 loaner is ready.",
+        "ts": "1780906500.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UIT",
+        "text": "Correction: S23 RF-070 failed setup. No replacement ready today.",
+        "ts": "1780907400.000002",
+        "team": "T_RELAY",
+        "thread_ts": "1780906500.000001"
+      },
+      {
+        "type": "message",
+        "user": "UIT",
+        "text": "S21 RF-021 ready. S24 RF-024 delayed; RF-024L loaner ready.",
+        "ts": "1780907600.000004",
+        "team": "T_RELAY"
+      }
+    ],
+    "CPEOPLE": [
+      {
+        "type": "message",
+        "user": "UANA",
+        "text": "For S21 I nominate Morgan Vale as buddy.",
+        "ts": "1780906000.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UMORGAN",
+        "text": "I accept as S21 buddy for June 9.",
+        "ts": "1780906050.000001",
+        "thread_ts": "1780906000.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UDARIA",
+        "text": "For S23 I nominate Jules Ortiz as buddy.",
+        "ts": "1780906100.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UJULES",
+        "text": "I accept as S23 buddy for June 10.",
+        "ts": "1780906150.000001",
+        "thread_ts": "1780906100.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UNOAH",
+        "text": "For S25 I nominate Ren Wu as buddy.",
+        "ts": "1780906200.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UREN",
+        "text": "I accept as S25 buddy for June 10.",
+        "ts": "1780906250.000001",
+        "thread_ts": "1780906200.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UREN",
+        "text": "I can still join Taylor on June 15.",
+        "ts": "1780906300.000001",
+        "thread_ts": "1780906200.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UUMA",
+        "text": "For S26 I nominate Jules Ortiz as buddy.",
+        "ts": "1780906350.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UJULES",
+        "text": "I accept as S26 buddy for June 12.",
+        "ts": "1780906400.000001",
+        "thread_ts": "1780906350.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UMIRA",
+        "text": "For S24 I nominate Morgan Vale as buddy.",
+        "ts": "1780906450.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UMIRA",
+        "text": "S24 buddy has not accepted.",
+        "ts": "1780906500.000001",
+        "thread_ts": "1780906450.000001",
+        "team": "T_RELAY"
+      },
+      {
+        "type": "message",
+        "user": "UPEOPLE",
+        "text": "S25 confirmed June 15. Recheck buddy date and retain sandbox induction.",
+        "ts": "1780906600.000001",
+        "team": "T_RELAY"
+      }
+    ]
+  }
+}

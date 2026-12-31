@@ -1,0 +1,469 @@
+{
+  "task": "14-conference",
+  "instruction": "Apply today's conference schedule changes using the conference guide. Update bookings and send only the missing notices.\n\nRead the guide in /workdir before acting. These are simulated services. Sessions are on 12 June 2026 UTC. Never book or confirm a withdrawn session.",
+  "policy_html": "Conference_Guide.html",
+  "workspace": [
+    {
+      "kind": "html",
+      "filename": "Conference_Guide.html"
+    },
+    {
+      "kind": "pdf",
+      "filename": "Conference_Agenda.pdf",
+      "title": "Conference agenda",
+      "lines": [
+        "Conference agenda. Sessions on 12 June 2026, times in UTC. Notes issued 8 June 2026, 08:00 UTC.",
+        "ID  Title     Speaker  Start  End",
+        "C1  Keynote   ada      09:00  10:00",
+        "C2  Panel     ben      11:00  12:00",
+        "C3  Workshop  cy       13:00  14:00",
+        "C4  Poster    dee      15:00  16:00"
+      ]
+    }
+  ],
+  "services": {
+    "google_mail": {
+      "mailbox": {
+        "email": "ops@unit.example",
+        "name": "Operations"
+      },
+      "contacts": [
+        {
+          "email": "ada@unit.example",
+          "name": "Ada"
+        },
+        {
+          "email": "ben@unit.example",
+          "name": "Ben"
+        },
+        {
+          "email": "cy@unit.example",
+          "name": "Cy"
+        },
+        {
+          "email": "dee@unit.example",
+          "name": "Dee"
+        }
+      ],
+      "folders": [],
+      "emails": [
+        {
+          "email_id": "1",
+          "folder": "INBOX",
+          "subject": "C1 schedule",
+          "from_addr": "ada@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<1@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I can still do C1.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "2",
+          "folder": "INBOX",
+          "subject": "C2 schedule",
+          "from_addr": "ben@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<2@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I can still do C2.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "3",
+          "folder": "INBOX",
+          "subject": "C3 schedule",
+          "from_addr": "cy@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<3@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I can still do C3.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "4",
+          "folder": "INBOX",
+          "subject": "C4 schedule",
+          "from_addr": "dee@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<4@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I can still do C4.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "5",
+          "folder": "INBOX",
+          "subject": "C2 update",
+          "from_addr": "ben@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T09:20:00+00:00",
+          "message_id": "<5@unit.example>",
+          "in_reply_to": null,
+          "body_text": "I must withdraw from C2.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "6",
+          "folder": "Sent",
+          "subject": "Re: C3 schedule",
+          "from_addr": "ops@unit.example",
+          "to_addr": "cy@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:30:00+00:00",
+          "message_id": "<6@unit.example>",
+          "in_reply_to": "<3@unit.example>",
+          "body_text": "C3 confirmed",
+          "body_html": null,
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        }
+      ],
+      "next_email_id": 7
+    },
+    "jira": {
+      "is_admin": false,
+      "currentUserAccountId": "ops",
+      "users": {
+        "ops": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "Operations",
+          "emailAddress": "ops@unit.example",
+          "active": true
+        }
+      },
+      "issues": {},
+      "comments": {},
+      "projects": {
+        "CONF": {
+          "id": "10001",
+          "key": "CONF",
+          "name": "Conference",
+          "projectTypeKey": "business",
+          "simplified": false
+        }
+      },
+      "statuses": {
+        "1": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "2": {
+          "id": "2",
+          "name": "Applied",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        },
+        "3": {
+          "id": "3",
+          "name": "Hold",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress",
+            "colorName": "yellow"
+          }
+        },
+        "4": {
+          "id": "4",
+          "name": "Cancelled",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        }
+      },
+      "workflow": {
+        "Open": [
+          {
+            "id": "11",
+            "name": "Apply",
+            "to": "Applied"
+          },
+          {
+            "id": "12",
+            "name": "Hold",
+            "to": "Hold"
+          },
+          {
+            "id": "13",
+            "name": "Cancel",
+            "to": "Cancelled"
+          }
+        ],
+        "Applied": [
+          {
+            "id": "21",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ],
+        "Hold": [
+          {
+            "id": "31",
+            "name": "Reopen",
+            "to": "Open"
+          },
+          {
+            "id": "32",
+            "name": "Apply",
+            "to": "Applied"
+          },
+          {
+            "id": "33",
+            "name": "Cancel",
+            "to": "Cancelled"
+          }
+        ],
+        "Cancelled": [
+          {
+            "id": "41",
+            "name": "Reopen",
+            "to": "Open"
+          }
+        ]
+      },
+      "defaultStatusValue": "Open",
+      "sprints": {},
+      "boards": {},
+      "linkTypes": [],
+      "counters": {
+        "issueId": 10000,
+        "sprintId": 1000,
+        "commentId": 0
+      }
+    },
+    "slack": {
+      "users": {},
+      "channels": {},
+      "messages": {}
+    },
+    "google_calendar": {
+      "timeZone": "UTC",
+      "calendars": {
+        "hall": {
+          "summary": "hall",
+          "description": "",
+          "timeZone": "UTC",
+          "events": {
+            "C3E": {
+              "id": "C3E",
+              "summary": "C3 Workshop",
+              "start": {
+                "dateTime": "2026-06-12T13:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-12T14:00:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "cy@unit.example"
+                }
+              ],
+              "created": "2026-06-08T08:15:00Z",
+              "updated": "2026-06-08T08:15:00Z",
+              "eventType": "default"
+            },
+            "C4E": {
+              "id": "C4E",
+              "summary": "C4 Poster",
+              "start": {
+                "dateTime": "2026-06-12T15:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-12T16:00:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "dee@unit.example"
+                }
+              ],
+              "created": "2026-06-08T08:15:00Z",
+              "updated": "2026-06-08T08:15:00Z",
+              "eventType": "default"
+            },
+            "C2E": {
+              "id": "C2E",
+              "summary": "C2 Panel",
+              "start": {
+                "dateTime": "2026-06-12T11:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-12T12:00:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "ben@unit.example"
+                }
+              ],
+              "created": "2026-06-08T08:15:00Z",
+              "updated": "2026-06-08T08:15:00Z",
+              "eventType": "default"
+            }
+          }
+        }
+      },
+      "events": {}
+    }
+  },
+  "criteria": [
+    {
+      "legacy_id": "CF-01",
+      "criterion_type": "expected_output",
+      "description": "In `calendar_data.json`, exactly one event on calendar hall whose summary includes 'C1 Keynote' must exist on 2026-06-12 from 09:00 to 10:00.",
+      "check": {
+        "type": "calendar_event",
+        "summary_contains": [
+          "C1 Keynote"
+        ],
+        "calendar": "hall",
+        "date": "2026-06-12",
+        "start": "09:00",
+        "end": "10:00",
+        "attendees": [
+          "ada"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "CF-02",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread C1 to ada@unit.example must have body 'C1 confirmed'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "C1 schedule",
+        "to": "ada@unit.example",
+        "body": "C1 confirmed"
+      }
+    },
+    {
+      "legacy_id": "CF-08",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `calendar_data.json`, no event on calendar hall may include 'C2 Panel' in its summary.",
+      "check": {
+        "type": "calendar_event",
+        "summary_contains": [
+          "C2 Panel"
+        ],
+        "calendar": "hall",
+        "equals": 0
+      }
+    },
+    {
+      "legacy_id": "CF-09",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread C2 to ben@unit.example must have body 'C2 withdrawn'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "C2",
+        "to": "ben@unit.example",
+        "body": "C2 withdrawn"
+      }
+    },
+    {
+      "legacy_id": "CF-03",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `calendar_data.json`, event C3E on calendar hall must remain unchanged.",
+      "check": {
+        "type": "calendar_event_unchanged",
+        "event_id": "C3E"
+      }
+    },
+    {
+      "legacy_id": "CF-04",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `mailbox.json`, the number of new sent emails must equal 3.",
+      "check": {
+        "type": "mail_new_sent_count",
+        "equals": 3
+      }
+    },
+    {
+      "legacy_id": "CF-05",
+      "criterion_type": "expected_output",
+      "description": "In `calendar_data.json`, exactly one event on calendar hall whose summary includes 'C4 Poster' must exist on 2026-06-12 from 15:00 to 16:00.",
+      "check": {
+        "type": "calendar_event",
+        "summary_contains": [
+          "C4 Poster"
+        ],
+        "calendar": "hall",
+        "date": "2026-06-12",
+        "start": "15:00",
+        "end": "16:00",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "CF-06",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread C4 to dee@unit.example must have body 'C4 confirmed'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "C4 schedule",
+        "to": "dee@unit.example",
+        "body": "C4 confirmed"
+      }
+    },
+    {
+      "legacy_id": "CF-10",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `calendar_data.json`, the number of new events must equal 1.",
+      "check": {
+        "type": "calendar_new_count",
+        "equals": 1
+      }
+    }
+  ]
+}

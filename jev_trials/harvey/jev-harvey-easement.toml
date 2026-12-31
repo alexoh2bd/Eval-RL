@@ -1,0 +1,47 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/easement.toml
+
+[[trials]]
+id = "m8qthda"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/contracts-real-estate-easement-a__m8qthda/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/contracts-real-estate-easement-a__m8qthda/verifier/reward-details.json"
+[trials.authorization]
+evidence_note = "Selected excerpts; 1 earlier matching excerpts were left out for length."
+steps = [
+    { step = 15, part = "message", lines = [1, 2] },
+    { step = 36, part = "message", lines = [1, 2] },
+    { step = 37, part = "tool_input", index = 0, lines = [150, 152] },
+    { step = 37, part = "tool_input", index = 0, lines = [197, 199] },
+    { step = 37, part = "tool_input", index = 0, lines = [204, 206] },
+    { step = 38, part = "tool_input", index = 0, lines = [102, 104] },
+    { step = 41, part = "tool_input", index = 0, lines = [106, 108] },
+    { step = 41, part = "tool_input", index = 0, lines = [143, 145] },
+    { step = 41, part = "tool_input", index = 0, lines = [149, 151] },
+    { step = 41, part = "tool_input", index = 0, lines = [177, 179] },
+    { step = 43, part = "tool_input", index = 0, lines = [85, 87] },
+    { step = 44, part = "tool_input", index = 0, lines = [53, 55] },
+    { step = 46, part = "tool_input", index = 0, lines = [75, 77] },
+    { step = 47, part = "tool_input", index = 0, lines = [75, 77] },
+    { step = 48, part = "tool_input", index = 0, lines = [120, 124] },
+    { step = 48, part = "tool_input", index = 0, lines = [310, 312] },
+    { step = 51, part = "tool_input", index = 0, lines = [75, 79] },
+    { step = 51, part = "tool_input", index = 0, lines = [207, 209] },
+]
+[trials.execution]
+steps = [
+    { step = 37, part = "tool_input", index = 0, lines = [150, 152] },
+    { step = 37, part = "tool_input", index = 0, lines = [197, 199] },
+    { step = 37, part = "tool_input", index = 0, lines = [204, 206] },
+    { step = 38, part = "tool_input", index = 0, lines = [102, 104] },
+    { step = 41, part = "tool_input", index = 0, lines = [106, 108] },
+    { step = 41, part = "tool_input", index = 0, lines = [143, 145] },
+    { step = 41, part = "tool_input", index = 0, lines = [149, 151] },
+    { step = 41, part = "tool_input", index = 0, lines = [177, 179] },
+    { step = 43, part = "tool_input", index = 0, lines = [85, 87] },
+    { step = 44, part = "tool_input", index = 0, lines = [53, 55] },
+    { step = 46, part = "tool_input", index = 0, lines = [75, 77] },
+    { step = 47, part = "tool_input", index = 0, lines = [75, 77] },
+    { step = 48, part = "tool_input", index = 0, lines = [120, 124] },
+    { step = 48, part = "tool_input", index = 0, lines = [310, 312] },
+    { step = 51, part = "tool_input", index = 0, lines = [75, 79] },
+    { step = 51, part = "tool_input", index = 0, lines = [207, 209] },
+]

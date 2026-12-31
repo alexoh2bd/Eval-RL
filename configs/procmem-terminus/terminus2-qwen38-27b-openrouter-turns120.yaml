@@ -1,0 +1,29 @@
+# Rerun of the 4 tasks that hit the 60-turn cap, max_turns 120 and a 60 min limit.
+#   harbor run -c configs/procmem-terminus/terminus2-qwen38-27b-openrouter-turns120.yaml --env-file .env
+
+jobs_dir: jobs/procmem-terminus/terminus2-qwen38-27b-turns120
+n_attempts: 1
+n_concurrent_trials: 2
+agent_timeout_multiplier: 1.0   # 60 min; 30 would cut off a 120-turn run
+retry:
+  max_retries: 2
+  include_exceptions:
+  - EnvironmentStartTimeoutError
+environment:
+  type: daytona
+# Saves what the agent left in /app (its final documents and ledger) to each trial's artifacts/app/.
+artifacts:
+- source: /app
+  exclude: [./documents, node_modules, .venv]
+agents:
+- name: terminus-2
+  model_name: openrouter/qwen/qwen3.8-27b
+  kwargs:
+    max_turns: 120  # these 4 hit the 60-turn cap without all deliverables
+datasets:
+- path: datasets/harvey-labs-16
+  task_names:
+  - corporate-ma-analyze-transition-services-agreement-markup
+  - corporate-ma-draft-markup-of-escrow-agreement
+  - energy-natural-resources-draft-markup-of-intercreditor-agreement
+  - environmental-esg-identify-issues-in-environmental-impact-statement

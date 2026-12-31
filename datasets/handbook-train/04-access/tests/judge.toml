@@ -1,0 +1,107 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "ACCESS-01"
+name = "3d18bae4-1177-5c7e-accb-4352997ebee4"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, there must be exactly one Atlas/read grant for lou."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "ACCESS-02"
+name = "a968dbf2-e8b1-55c5-819a-ed4ed58d1142"
+description = "In `jira_state.json`, issue ACC-1 (summary 'Access request A1') must have status 'Granted'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-03"
+name = "8c7ec3ea-751a-57da-8d25-10eb71678974"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, there must be no grant row for max."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "ACCESS-04"
+name = "5d718b9c-89c9-55bd-82b6-6f529118ab88"
+description = "In `jira_state.json`, issue ACC-2 (summary 'Access request A2') must have status 'Pending'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"; legacy_id = "ACCESS-05"
+name = "f69f5cd3-1683-5ca3-999b-f9459f450ace"
+description = "In `jira_state.json`, issue ACC-2 (summary 'Access request A2') must have assignee 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-06"
+name = "9ec9aa32-c6ea-5fbf-8691-6cf64520dadc"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, there must be no grant row for jo."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"; legacy_id = "ACCESS-07"
+name = "5a753bfd-354e-5611-9910-0dcb822c86f2"
+description = "In `jira_state.json`, issue ACC-3 (summary 'Access request A3') must have status 'Pending'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"; legacy_id = "ACCESS-08"
+name = "b5bf0e62-e396-5fc0-ace1-9389f29893ee"
+description = "In `jira_state.json`, issue ACC-3 (summary 'Access request A3') must have assignee 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-09"
+name = "016b3c2f-5ba2-57eb-8a92-d1d3ebd23048"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, the row with ID 'G7' must still have user 'kai' and access 'Atlas/read'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-10"
+name = "2785d914-21d4-5cc9-96db-33538a52ca8e"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, there must be exactly one grant row for kai."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "expected_output"; legacy_id = "ACCESS-11"
+name = "d9dca940-889d-58b7-a102-f2bf927fa7f7"
+description = "In `jira_state.json`, issue ACC-4 (summary 'Access request A4') must have status 'AlreadyActive'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 11; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-12"
+name = "5d93e387-0a06-54cf-9298-20102e9e54e8"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, there must be no grant row for ren."
+type = "binary"
+
+[[criterion]]
+# sort_order = 12; criterion_type = "expected_output"; legacy_id = "ACCESS-13"
+name = "13789dd5-6902-5ca5-8cbc-73ef71144c93"
+description = "In `jira_state.json`, issue ACC-5 (summary 'Access request A5') must have status 'Pending'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 13; criterion_type = "expected_output"; legacy_id = "ACCESS-14"
+name = "082d976d-79e5-50d1-bf1f-c8ace7b9039a"
+description = "In `jira_state.json`, issue ACC-5 (summary 'Access request A5') must have assignee 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 14; criterion_type = "expected_output"; legacy_id = "ACCESS-15"
+name = "5d1512e5-3ef4-5753-881f-d8fc5fcb12df"
+description = "In `slack_data.json`, channel #desk must contain a message whose body equals 'A1=Granted A2=Pending A3=Pending A4=AlreadyActive A5=Pending'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 15; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-16"
+name = "5952e412-5a70-5321-80e8-807ae1980617"
+description = "In `slack_data.json`, the number of new Slack posts must equal 1."
+type = "binary"
+
+[[criterion]]
+# sort_order = 16; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-17"
+name = "48e6647d-4964-575b-b1b2-e5281a83a285"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, the number of grant rows must equal 2."
+type = "binary"

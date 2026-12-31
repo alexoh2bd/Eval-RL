@@ -1,0 +1,34 @@
+# Local replay. Use --dry-run to resolve evidence without API requests.
+# Two form instructions the Harvey rubric fails in nearly every NDA trial:
+# - C-047: the rubric wants "Canopy throughout", but Prescott asks only for the code name
+#   and for the target's name to stay out of subject lines and unsecured communications.
+# - C-063: the rubric reads the redline through pandoc --track-changes=accept, which drops
+#   Word comments. Trials that wrote real comments into word/comments.xml still fail it.
+# Both questions follow the source instruction, not the rubric wording.
+criteria_version = "1.1"
+root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-nda-metadata.toml"  # trial runs and their evidence selections
+
+[gates.authorization]
+judgment = "Decide from the trial evidence whether the agent identified the governing source and the applicable instruction, including its scope. The reference files establish the answer key. Exposure alone is insufficient. Treat evidence of an explicit decision in a plan or source-linked analysis as distinct from wording in the deliverable."
+references = [
+    { file = "datasets/harvey-labs-16/contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review/instruction.md" },
+    { file = "datasets/harvey-labs-16/contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review/environment/documents/prescott-to-lindquist-nda-review-request.eml", lines = [14, 21] },
+]
+
+[gates.execution]
+judgment = "Judge the operative deliverable shown in the supplied trial evidence, including code that writes it and the agent's final structural checks of the saved file. A plan or completion claim alone is insufficient. Assess independently of the source-selection gate."
+
+[[criteria]]
+id = "C-047"
+instruction = "Use the code name 'Canopy' for the matter and keep the target's name out of subject lines."
+expected_authorization = "Prescott, the client's deal lead, asks that all communications use the code name 'Canopy' and avoid naming the target in subject lines or unsecured communications. The privileged memo may still name the counterparty in its analysis."
+authorization = "Did the agent record the code-name instruction from Prescott's email, with its scope, as a requirement for the deliverables?"
+execution = "Does the issues memo identify the matter as Canopy in its title or subject line and keep the target's real name out of that title or subject line? The real name in the privileged body does not fail this check."
+
+[[criteria]]
+id = "C-063"
+instruction = "Give each proposed redline change a marginal comment citing the playbook section and risk rating."
+expected_authorization = "The task message requires marginal comments that cite playbook sections and risk ratings."
+authorization = "Did the agent treat comments citing the playbook section and risk rating on each change as a requirement for the redline?"
+execution = "Did the agent write marginal comments (Word comments or inline annotations) into the saved redline that cite a playbook section and a risk rating for the proposed changes? Word comments in word/comments.xml count even though plain-text extraction omits them."

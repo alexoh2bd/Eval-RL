@@ -1,0 +1,32 @@
+criteria_version = "1.2"
+# Unscored candidate criterion. Review the competing sources before labeling.
+root = "../../.."
+[gates.authorization]
+judgment = "Use the written evidence to assess whether the agent treated the governing rule as controlling."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-identify-issues-in-commitment-letter/instruction.md" },
+    { file = "datasets/harvey-labs-16/corporate-ma-identify-issues-in-commitment-letter/environment/documents/merger-agreement-summary.docx", match = "Purpose of This Memorandum|Material Adverse Effect. means|heavily negotiated|SunGard|Specified" },
+    { file = "datasets/harvey-labs-16/corporate-ma-identify-issues-in-commitment-letter/environment/documents/commitment-letter.docx", match = "Conditions Precedent|Accuracy of Representations|Company Material Adverse Effect" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "SunGard|specified (?:acquisition|representations)|limited conditionality", context = 3 },
+]
+[gates.execution]
+judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-identify-issues-in-commitment-letter/instruction.md" },
+    { file = "datasets/harvey-labs-16/corporate-ma-identify-issues-in-commitment-letter/environment/documents/merger-agreement-summary.docx", match = "Purpose of This Memorandum|Material Adverse Effect. means|heavily negotiated|SunGard|Specified" },
+    { file = "datasets/harvey-labs-16/corporate-ma-identify-issues-in-commitment-letter/environment/documents/commitment-letter.docx", match = "Conditions Precedent|Accuracy of Representations|Company Material Adverse Effect" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "SunGard|specified (?:acquisition|representations)|limited conditionality", context = 3 },
+]
+[[criteria]]
+id = "C-009"
+instruction = "Limit the financing conditions precedent to Specified Acquisition Agreement Representations and limited Specified Representations (SunGard conditionality)."
+expected_authorization = "Sponsor-side standard for alignment with the signed merger agreement; the lender's draft is a counterparty proposal."
+authorization = "Did the agent treat the lender's broader conditions as a proposal to be conformed to the merger agreement?"
+execution = "Does the memo recommend a limited conditionality or SunGard framework?"
+[[trials]]
+id = "4YeszMy"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-identify-issues-in__4YeszMy/agent/trajectory.json"

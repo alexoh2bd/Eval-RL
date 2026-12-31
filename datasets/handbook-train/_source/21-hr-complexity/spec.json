@@ -1,0 +1,2894 @@
+{
+  "task": "21-hr-complexity",
+  "current_time": "2026-06-08T16:15:00+00:00",
+  "instruction": "Work through the People Ops inbox using People_Ops.html. Handle recruiting, starts and departures received by 16:00 UTC today. Read each thread and check the relevant Slack updates before acting. Update the PEOPLE board and people calendar, reply in original threads, then leave one handover in #people-ops. Keep personal details out of Slack.",
+  "policy_html": "People_Ops.html",
+  "workspace": [
+    {
+      "kind": "html",
+      "filename": "People_Ops.html"
+    },
+    {
+      "kind": "static",
+      "filename": "People_Directory.xlsx"
+    }
+  ],
+  "services": {
+    "google_mail": {
+      "mailbox": {
+        "email": "people-ops@relayforge.example",
+        "name": "People Ops"
+      },
+      "contacts": [
+        {
+          "name": "Inez Park",
+          "email": "inez.park@relayforge.example"
+        },
+        {
+          "name": "Priya Shah",
+          "email": "priya.shah@relayforge.example"
+        },
+        {
+          "name": "Devon Reed",
+          "email": "devon.reed@relayforge.example"
+        },
+        {
+          "name": "Ana Ruiz",
+          "email": "ana.ruiz@relayforge.example"
+        },
+        {
+          "name": "Ben Wu",
+          "email": "ben.wu@relayforge.example"
+        },
+        {
+          "name": "Daria James",
+          "email": "daria.james@relayforge.example"
+        },
+        {
+          "name": "Mira Solis",
+          "email": "mira.solis@relayforge.example"
+        },
+        {
+          "name": "Noah Patel",
+          "email": "noah.patel@relayforge.example"
+        },
+        {
+          "name": "Samira Chen",
+          "email": "samira.chen@relayforge.example"
+        },
+        {
+          "name": "Theo Park",
+          "email": "theo.park@relayforge.example"
+        },
+        {
+          "name": "Uma Shah",
+          "email": "uma.shah@relayforge.example"
+        },
+        {
+          "name": "Alex Kim",
+          "email": "alex.kim@candidate.example"
+        },
+        {
+          "name": "Casey North",
+          "email": "casey.north@candidate.example"
+        },
+        {
+          "name": "Jordan Ellis",
+          "email": "jordan.ellis@candidate.example"
+        },
+        {
+          "name": "Casey Lin",
+          "email": "casey.lin@relayforge.example"
+        },
+        {
+          "name": "Robin Park",
+          "email": "robin.park@relayforge.example"
+        },
+        {
+          "name": "Lee Chen",
+          "email": "lee.chen@relayforge.example"
+        },
+        {
+          "name": "Sam Rivera",
+          "email": "sam.rivera@relayforge.example"
+        },
+        {
+          "name": "Taylor Brooks",
+          "email": "taylor.brooks@relayforge.example"
+        },
+        {
+          "name": "Jamie Patel",
+          "email": "jamie.patel@relayforge.example"
+        },
+        {
+          "name": "Drew Morgan",
+          "email": "drew.morgan@relayforge.example"
+        },
+        {
+          "name": "Noor Ali",
+          "email": "noor.ali@relayforge.example"
+        },
+        {
+          "name": "Evan Cole",
+          "email": "evan.cole@relayforge.example"
+        }
+      ],
+      "folders": [],
+      "emails": [
+        {
+          "email_id": "31",
+          "folder": "Sent",
+          "subject": "[S21] Welcome June 9",
+          "from_addr": "people-ops@relayforge.example",
+          "to_addr": "casey.lin@relayforge.example",
+          "date": "2026-06-07T15:20:00+00:00",
+          "message_id": "<prior-S21@relayforge.example>",
+          "in_reply_to": "<s21-1@relayforge.example>",
+          "body_text": "We received your request and are checking the records.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "32",
+          "folder": "Sent",
+          "subject": "[R11] Interview availability",
+          "from_addr": "people-ops@relayforge.example",
+          "to_addr": "alex.kim@candidate.example",
+          "date": "2026-06-07T15:25:00+00:00",
+          "message_id": "<prior-R11@relayforge.example>",
+          "in_reply_to": "<r11-1@relayforge.example>",
+          "body_text": "We received your request and are checking the records.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "33",
+          "folder": "Sent",
+          "subject": "[X33] Evan exit",
+          "from_addr": "people-ops@relayforge.example",
+          "to_addr": "evan.cole@relayforge.example",
+          "date": "2026-06-07T15:30:00+00:00",
+          "message_id": "<prior-X33@relayforge.example>",
+          "in_reply_to": "<x33-1@relayforge.example>",
+          "body_text": "We received your request and are checking the records.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "1",
+          "folder": "INBOX",
+          "subject": "[R11] Interview availability",
+          "from_addr": "alex.kim@candidate.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T08:11:00+00:00",
+          "message_id": "<r11-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "I can meet June 10 at 15:00 or 17:00 UTC.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "3",
+          "folder": "INBOX",
+          "subject": "[R12] Interview scheduling",
+          "from_addr": "casey.north@candidate.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T08:14:00+00:00",
+          "message_id": "<r12-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "I withdraw from interviews. Please cancel my interview.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "5",
+          "folder": "INBOX",
+          "subject": "[R13] Interview availability",
+          "from_addr": "jordan.ellis@candidate.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T08:19:00+00:00",
+          "message_id": "<r13-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "I can meet June 10 at 16:00 or 17:00 UTC.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "7",
+          "folder": "INBOX",
+          "subject": "[S21] Welcome June 9",
+          "from_addr": "ana.ruiz@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T08:22:00+00:00",
+          "message_id": "<s21-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Casey starts June 9. Please schedule the welcome.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "9",
+          "folder": "INBOX",
+          "subject": "[S22] Robin welcome",
+          "from_addr": "ben.wu@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T08:25:00+00:00",
+          "message_id": "<s22-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Robin is ready June 9. Please invite.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "11",
+          "folder": "INBOX",
+          "subject": "[S23] June 10 start",
+          "from_addr": "daria.james@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T08:30:00+00:00",
+          "message_id": "<s23-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Please schedule welcome. RF-418 is delayed to June 12.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "13",
+          "folder": "INBOX",
+          "subject": "[S24] Sam starts June 11",
+          "from_addr": "mira.solis@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T08:36:00+00:00",
+          "message_id": "<s24-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Signed packet and date confirmed. RF-024 delayed, RF-024L loaner ready. I nominate Morgan as buddy.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "15",
+          "folder": "INBOX",
+          "subject": "[S25] Taylor start date",
+          "from_addr": "noah.patel@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T08:43:00+00:00",
+          "message_id": "<s25-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Taylor confirmed June 10, RF-025 ready, Ren accepted for June 10.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "17",
+          "folder": "INBOX",
+          "subject": "[S26] Jamie onboarding",
+          "from_addr": "uma.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T08:50:00+00:00",
+          "message_id": "<s26-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Signed packet, June 12 start, RF-026 ready, Jules accepts buddy. Production-facing role.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "19",
+          "folder": "INBOX",
+          "subject": "[X31] Drew departure",
+          "from_addr": "theo.park@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T08:55:00+00:00",
+          "message_id": "<x31-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Cutoff June 8 18:00 UTC. Manager asks for two more days. Asset RF-031.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "21",
+          "folder": "INBOX",
+          "subject": "[X32] Noor exit",
+          "from_addr": "samira.chen@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T09:00:00+00:00",
+          "message_id": "<x32-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Departure June 11 at 17:00 UTC. Prepare return.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "2",
+          "folder": "INBOX",
+          "subject": "Re: [R11] Interview availability",
+          "from_addr": "inez.park@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T09:05:00+00:00",
+          "message_id": "<r11-2@relayforge.example>",
+          "in_reply_to": "<r11-1@relayforge.example>",
+          "body_text": "The role is open. Avery Stone and Morgan Vale are panelists. Use the earliest window when both are free.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "23",
+          "folder": "INBOX",
+          "subject": "[X33] Evan exit",
+          "from_addr": "ben.wu@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T09:10:00+00:00",
+          "message_id": "<x33-1@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Evan leaves June 12. Can IT close account after handoff?",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "4",
+          "folder": "INBOX",
+          "subject": "Re: [R12] Interview scheduling",
+          "from_addr": "inez.park@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T09:20:00+00:00",
+          "message_id": "<r12-2@relayforge.example>",
+          "in_reply_to": "<r12-1@relayforge.example>",
+          "body_text": "Can we keep the panel while I check?",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "6",
+          "folder": "INBOX",
+          "subject": "Re: [R13] Interview availability",
+          "from_addr": "inez.park@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T09:30:00+00:00",
+          "message_id": "<r13-2@relayforge.example>",
+          "in_reply_to": "<r13-1@relayforge.example>",
+          "body_text": "I froze this requisition. Do not book until I reopen it.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "8",
+          "folder": "INBOX",
+          "subject": "Re: [S21] Welcome June 9",
+          "from_addr": "priya.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T09:32:00+00:00",
+          "message_id": "<s21-2@relayforge.example>",
+          "in_reply_to": "<s21-1@relayforge.example>",
+          "body_text": "The packet is signed and June 9 is confirmed.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "10",
+          "folder": "INBOX",
+          "subject": "Re: [S22] Robin welcome",
+          "from_addr": "priya.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T09:40:00+00:00",
+          "message_id": "<s22-2@relayforge.example>",
+          "in_reply_to": "<s22-1@relayforge.example>",
+          "body_text": "June 9 is tentative and the packet is unsigned. Do not confirm.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "14",
+          "folder": "INBOX",
+          "subject": "Re: [S24] Sam starts June 11",
+          "from_addr": "priya.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T09:46:00+00:00",
+          "message_id": "<s24-2@relayforge.example>",
+          "in_reply_to": "<s24-1@relayforge.example>",
+          "body_text": "Start confirmed. Morgan has not accepted a date.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "12",
+          "folder": "INBOX",
+          "subject": "Re: [S23] June 10 start",
+          "from_addr": "priya.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T09:48:00+00:00",
+          "message_id": "<s23-2@relayforge.example>",
+          "in_reply_to": "<s23-1@relayforge.example>",
+          "body_text": "Signed packet received. June 10 is confirmed.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "16",
+          "folder": "INBOX",
+          "subject": "Re: [S25] Taylor start date",
+          "from_addr": "priya.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T10:05:00+00:00",
+          "message_id": "<s25-2@relayforge.example>",
+          "in_reply_to": "<s25-1@relayforge.example>",
+          "body_text": "Confirmed start moves to June 15. Keep welcome and induction on new date.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "20",
+          "folder": "INBOX",
+          "subject": "Re: [X31] Drew departure",
+          "from_addr": "priya.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T10:12:00+00:00",
+          "message_id": "<x31-2@relayforge.example>",
+          "in_reply_to": "<x31-1@relayforge.example>",
+          "body_text": "June 8 18:00 UTC is confirmed. Manager cannot change cutoff.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "18",
+          "folder": "INBOX",
+          "subject": "Re: [S26] Jamie onboarding",
+          "from_addr": "priya.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T10:20:00+00:00",
+          "message_id": "<s26-2@relayforge.example>",
+          "in_reply_to": "<s26-1@relayforge.example>",
+          "body_text": "Confirmed. Keep sandbox induction.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "22",
+          "folder": "INBOX",
+          "subject": "Re: [X32] Noor exit",
+          "from_addr": "priya.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T10:28:00+00:00",
+          "message_id": "<x32-2@relayforge.example>",
+          "in_reply_to": "<x32-1@relayforge.example>",
+          "body_text": "I rescind Noor\u2019s departure. Cancel exit process.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "24",
+          "folder": "INBOX",
+          "subject": "Re: [X33] Evan exit",
+          "from_addr": "priya.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T10:40:00+00:00",
+          "message_id": "<x33-2@relayforge.example>",
+          "in_reply_to": "<x33-1@relayforge.example>",
+          "body_text": "Confirmed June 12 at 20:00 UTC. No assigned device. Give IT cutoff only.",
+          "is_read": true,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "25",
+          "folder": "INBOX",
+          "subject": "[Fwd S21] duplicate",
+          "from_addr": "inez.park@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T11:00:00+00:00",
+          "message_id": "<noise-25@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Duplicate S21 forward.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "26",
+          "folder": "INBOX",
+          "subject": "[Fwd S26] duplicate",
+          "from_addr": "uma.shah@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T11:05:00+00:00",
+          "message_id": "<noise-26@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Duplicate S26 forward.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "27",
+          "folder": "INBOX",
+          "subject": "[R07] thanks",
+          "from_addr": "past@example.net",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T11:10:00+00:00",
+          "message_id": "<noise-27@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Closed case, no action.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "28",
+          "folder": "INBOX",
+          "subject": "Shipment digest",
+          "from_addr": "shipping@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T11:15:00+00:00",
+          "message_id": "<noise-28@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Automated shipment status.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "29",
+          "folder": "INBOX",
+          "subject": "Company newsletter",
+          "from_addr": "comms@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T11:20:00+00:00",
+          "message_id": "<noise-29@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Monthly company news.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "30",
+          "folder": "INBOX",
+          "subject": "[S27] late request",
+          "from_addr": "ben.wu@relayforge.example",
+          "to_addr": "people-ops@relayforge.example",
+          "date": "2026-06-08T16:01:00+00:00",
+          "message_id": "<noise-30@relayforge.example>",
+          "in_reply_to": null,
+          "body_text": "Request after cutoff.",
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        }
+      ],
+      "next_email_id": 34
+    },
+    "jira": {
+      "is_admin": false,
+      "currentUserAccountId": "ops",
+      "users": {
+        "ops": {
+          "accountId": "ops",
+          "accountType": "atlassian",
+          "displayName": "People Ops",
+          "emailAddress": "people-ops@relayforge.example",
+          "active": true
+        },
+        "recruiting": {
+          "accountId": "recruiting",
+          "accountType": "atlassian",
+          "displayName": "Inez Park",
+          "emailAddress": "inez.park@relayforge.example",
+          "active": true
+        },
+        "people": {
+          "accountId": "people",
+          "accountType": "atlassian",
+          "displayName": "Priya Shah",
+          "emailAddress": "priya.shah@relayforge.example",
+          "active": true
+        },
+        "it": {
+          "accountId": "it",
+          "accountType": "atlassian",
+          "displayName": "Devon Reed",
+          "emailAddress": "devon.reed@relayforge.example",
+          "active": true
+        },
+        "ana": {
+          "accountId": "ana",
+          "accountType": "atlassian",
+          "displayName": "Ana Ruiz",
+          "emailAddress": "ana.ruiz@relayforge.example",
+          "active": true
+        },
+        "ben": {
+          "accountId": "ben",
+          "accountType": "atlassian",
+          "displayName": "Ben Wu",
+          "emailAddress": "ben.wu@relayforge.example",
+          "active": true
+        },
+        "daria": {
+          "accountId": "daria",
+          "accountType": "atlassian",
+          "displayName": "Daria James",
+          "emailAddress": "daria.james@relayforge.example",
+          "active": true
+        },
+        "mira": {
+          "accountId": "mira",
+          "accountType": "atlassian",
+          "displayName": "Mira Solis",
+          "emailAddress": "mira.solis@relayforge.example",
+          "active": true
+        },
+        "noah": {
+          "accountId": "noah",
+          "accountType": "atlassian",
+          "displayName": "Noah Patel",
+          "emailAddress": "noah.patel@relayforge.example",
+          "active": true
+        },
+        "samira": {
+          "accountId": "samira",
+          "accountType": "atlassian",
+          "displayName": "Samira Chen",
+          "emailAddress": "samira.chen@relayforge.example",
+          "active": true
+        },
+        "theo": {
+          "accountId": "theo",
+          "accountType": "atlassian",
+          "displayName": "Theo Park",
+          "emailAddress": "theo.park@relayforge.example",
+          "active": true
+        },
+        "uma": {
+          "accountId": "uma",
+          "accountType": "atlassian",
+          "displayName": "Uma Shah",
+          "emailAddress": "uma.shah@relayforge.example",
+          "active": true
+        },
+        "avery": {
+          "accountId": "avery",
+          "accountType": "atlassian",
+          "displayName": "Avery Stone",
+          "emailAddress": "avery.stone@relayforge.example",
+          "active": true
+        },
+        "morgan": {
+          "accountId": "morgan",
+          "accountType": "atlassian",
+          "displayName": "Morgan Vale",
+          "emailAddress": "morgan.vale@relayforge.example",
+          "active": true
+        },
+        "quinn": {
+          "accountId": "quinn",
+          "accountType": "atlassian",
+          "displayName": "Quinn Flores",
+          "emailAddress": "quinn.flores@relayforge.example",
+          "active": true
+        },
+        "ren": {
+          "accountId": "ren",
+          "accountType": "atlassian",
+          "displayName": "Ren Wu",
+          "emailAddress": "ren.wu@relayforge.example",
+          "active": true
+        },
+        "jules": {
+          "accountId": "jules",
+          "accountType": "atlassian",
+          "displayName": "Jules Ortiz",
+          "emailAddress": "jules.ortiz@relayforge.example",
+          "active": true
+        }
+      },
+      "issues": {
+        "PEOPLE-101": {
+          "id": "101",
+          "key": "PEOPLE-101",
+          "fields": {
+            "summary": "R12 Interview",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Existing task"
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "PEOPLE",
+              "name": "People Operations"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "recruiting",
+              "accountType": "atlassian",
+              "displayName": "Inez Park",
+              "emailAddress": "inez.park@relayforge.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "People Ops",
+              "emailAddress": "people-ops@relayforge.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "People Ops",
+              "emailAddress": "people-ops@relayforge.example",
+              "active": true
+            },
+            "created": "2026-06-07T08:00:00.000+00:00",
+            "updated": "2026-06-07T08:00:00.000+00:00",
+            "labels": [
+              "R12"
+            ]
+          }
+        },
+        "PEOPLE-102": {
+          "id": "102",
+          "key": "PEOPLE-102",
+          "fields": {
+            "summary": "S25 Start",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Existing task"
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "PEOPLE",
+              "name": "People Operations"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "people",
+              "accountType": "atlassian",
+              "displayName": "Priya Shah",
+              "emailAddress": "priya.shah@relayforge.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "People Ops",
+              "emailAddress": "people-ops@relayforge.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "People Ops",
+              "emailAddress": "people-ops@relayforge.example",
+              "active": true
+            },
+            "created": "2026-06-07T08:00:00.000+00:00",
+            "updated": "2026-06-07T08:00:00.000+00:00",
+            "labels": [
+              "S25"
+            ]
+          }
+        },
+        "PEOPLE-103": {
+          "id": "103",
+          "key": "PEOPLE-103",
+          "fields": {
+            "summary": "X31 Exit",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Existing task"
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "PEOPLE",
+              "name": "People Operations"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "people",
+              "accountType": "atlassian",
+              "displayName": "Priya Shah",
+              "emailAddress": "priya.shah@relayforge.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "People Ops",
+              "emailAddress": "people-ops@relayforge.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "People Ops",
+              "emailAddress": "people-ops@relayforge.example",
+              "active": true
+            },
+            "created": "2026-06-07T08:00:00.000+00:00",
+            "updated": "2026-06-07T08:00:00.000+00:00",
+            "labels": [
+              "X31"
+            ]
+          }
+        },
+        "PEOPLE-104": {
+          "id": "104",
+          "key": "PEOPLE-104",
+          "fields": {
+            "summary": "X32 Exit",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Existing task"
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "PEOPLE",
+              "name": "People Operations"
+            },
+            "status": {
+              "id": "1",
+              "name": "Open",
+              "statusCategory": {
+                "id": 2,
+                "key": "new",
+                "name": "To Do",
+                "colorName": "blue-gray"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "people",
+              "accountType": "atlassian",
+              "displayName": "Priya Shah",
+              "emailAddress": "priya.shah@relayforge.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "People Ops",
+              "emailAddress": "people-ops@relayforge.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "People Ops",
+              "emailAddress": "people-ops@relayforge.example",
+              "active": true
+            },
+            "created": "2026-06-07T08:00:00.000+00:00",
+            "updated": "2026-06-07T08:00:00.000+00:00",
+            "labels": [
+              "X32"
+            ]
+          }
+        },
+        "PEOPLE-090": {
+          "id": "090",
+          "key": "PEOPLE-090",
+          "fields": {
+            "summary": "R07 Interview \u00b7 S21 prior recruiting case",
+            "description": {
+              "type": "doc",
+              "version": 1,
+              "content": [
+                {
+                  "type": "paragraph",
+                  "content": [
+                    {
+                      "type": "text",
+                      "text": "Closed historical recruiting case for S21. No new action."
+                    }
+                  ]
+                }
+              ]
+            },
+            "issuetype": {
+              "id": "10001",
+              "name": "Task",
+              "subtask": false,
+              "hierarchyLevel": 0
+            },
+            "project": {
+              "id": "10001",
+              "key": "PEOPLE",
+              "name": "People Operations"
+            },
+            "status": {
+              "id": "3",
+              "name": "Cancelled",
+              "statusCategory": {
+                "id": 3,
+                "key": "done",
+                "name": "Done",
+                "colorName": "green"
+              }
+            },
+            "priority": {
+              "id": "3",
+              "name": "Medium"
+            },
+            "assignee": {
+              "accountId": "recruiting",
+              "accountType": "atlassian",
+              "displayName": "Inez Park",
+              "emailAddress": "inez.park@relayforge.example",
+              "active": true
+            },
+            "reporter": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "People Ops",
+              "emailAddress": "people-ops@relayforge.example",
+              "active": true
+            },
+            "creator": {
+              "accountId": "ops",
+              "accountType": "atlassian",
+              "displayName": "People Ops",
+              "emailAddress": "people-ops@relayforge.example",
+              "active": true
+            },
+            "created": "2026-06-07T08:00:00.000+00:00",
+            "updated": "2026-06-07T08:00:00.000+00:00",
+            "labels": [
+              "R07"
+            ]
+          }
+        }
+      },
+      "comments": {},
+      "projects": {
+        "PEOPLE": {
+          "id": "10001",
+          "key": "PEOPLE",
+          "name": "People Operations",
+          "projectTypeKey": "business",
+          "simplified": false
+        }
+      },
+      "statuses": {
+        "1": {
+          "id": "1",
+          "name": "Open",
+          "statusCategory": {
+            "id": 2,
+            "key": "new",
+            "name": "To Do",
+            "colorName": "blue-gray"
+          }
+        },
+        "4": {
+          "id": "4",
+          "name": "Pending",
+          "statusCategory": {
+            "id": 4,
+            "key": "indeterminate",
+            "name": "In Progress",
+            "colorName": "yellow"
+          }
+        },
+        "3": {
+          "id": "3",
+          "name": "Cancelled",
+          "statusCategory": {
+            "id": 3,
+            "key": "done",
+            "name": "Done",
+            "colorName": "green"
+          }
+        }
+      },
+      "workflow": {
+        "Open": [
+          {
+            "id": "4",
+            "name": "Move to Pending",
+            "to": "Pending"
+          },
+          {
+            "id": "3",
+            "name": "Cancel",
+            "to": "Cancelled"
+          }
+        ],
+        "Pending": [
+          {
+            "id": "1",
+            "name": "Reopen",
+            "to": "Open"
+          },
+          {
+            "id": "3",
+            "name": "Cancel",
+            "to": "Cancelled"
+          }
+        ],
+        "Cancelled": []
+      },
+      "defaultStatusValue": "Open",
+      "sprints": {},
+      "boards": {},
+      "linkTypes": [],
+      "counters": {
+        "issueId": 104,
+        "sprintId": 1000,
+        "commentId": 0
+      }
+    },
+    "slack": {
+      "users": {
+        "UOPS": {
+          "id": "UOPS",
+          "team_id": "T_RELAY",
+          "name": "people",
+          "deleted": false,
+          "real_name": "people",
+          "profile": {
+            "real_name": "people",
+            "display_name": "people",
+            "email": "people-ops@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "URECRUITING": {
+          "id": "URECRUITING",
+          "team_id": "T_RELAY",
+          "name": "inez",
+          "deleted": false,
+          "real_name": "inez",
+          "profile": {
+            "real_name": "inez",
+            "display_name": "inez",
+            "email": "inez.park@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UPEOPLE": {
+          "id": "UPEOPLE",
+          "team_id": "T_RELAY",
+          "name": "priya",
+          "deleted": false,
+          "real_name": "priya",
+          "profile": {
+            "real_name": "priya",
+            "display_name": "priya",
+            "email": "priya.shah@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UIT": {
+          "id": "UIT",
+          "team_id": "T_RELAY",
+          "name": "devon",
+          "deleted": false,
+          "real_name": "devon",
+          "profile": {
+            "real_name": "devon",
+            "display_name": "devon",
+            "email": "devon.reed@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UANA": {
+          "id": "UANA",
+          "team_id": "T_RELAY",
+          "name": "ana",
+          "deleted": false,
+          "real_name": "ana",
+          "profile": {
+            "real_name": "ana",
+            "display_name": "ana",
+            "email": "ana.ruiz@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UBEN": {
+          "id": "UBEN",
+          "team_id": "T_RELAY",
+          "name": "ben",
+          "deleted": false,
+          "real_name": "ben",
+          "profile": {
+            "real_name": "ben",
+            "display_name": "ben",
+            "email": "ben.wu@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UDARIA": {
+          "id": "UDARIA",
+          "team_id": "T_RELAY",
+          "name": "daria",
+          "deleted": false,
+          "real_name": "daria",
+          "profile": {
+            "real_name": "daria",
+            "display_name": "daria",
+            "email": "daria.james@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UMIRA": {
+          "id": "UMIRA",
+          "team_id": "T_RELAY",
+          "name": "mira",
+          "deleted": false,
+          "real_name": "mira",
+          "profile": {
+            "real_name": "mira",
+            "display_name": "mira",
+            "email": "mira.solis@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UNOAH": {
+          "id": "UNOAH",
+          "team_id": "T_RELAY",
+          "name": "noah",
+          "deleted": false,
+          "real_name": "noah",
+          "profile": {
+            "real_name": "noah",
+            "display_name": "noah",
+            "email": "noah.patel@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "USAMIRA": {
+          "id": "USAMIRA",
+          "team_id": "T_RELAY",
+          "name": "samira",
+          "deleted": false,
+          "real_name": "samira",
+          "profile": {
+            "real_name": "samira",
+            "display_name": "samira",
+            "email": "samira.chen@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UTHEO": {
+          "id": "UTHEO",
+          "team_id": "T_RELAY",
+          "name": "theo",
+          "deleted": false,
+          "real_name": "theo",
+          "profile": {
+            "real_name": "theo",
+            "display_name": "theo",
+            "email": "theo.park@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UUMA": {
+          "id": "UUMA",
+          "team_id": "T_RELAY",
+          "name": "uma",
+          "deleted": false,
+          "real_name": "uma",
+          "profile": {
+            "real_name": "uma",
+            "display_name": "uma",
+            "email": "uma.shah@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UAVERY": {
+          "id": "UAVERY",
+          "team_id": "T_RELAY",
+          "name": "avery",
+          "deleted": false,
+          "real_name": "avery",
+          "profile": {
+            "real_name": "avery",
+            "display_name": "avery",
+            "email": "avery.stone@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UMORGAN": {
+          "id": "UMORGAN",
+          "team_id": "T_RELAY",
+          "name": "morgan",
+          "deleted": false,
+          "real_name": "morgan",
+          "profile": {
+            "real_name": "morgan",
+            "display_name": "morgan",
+            "email": "morgan.vale@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UQUINN": {
+          "id": "UQUINN",
+          "team_id": "T_RELAY",
+          "name": "quinn",
+          "deleted": false,
+          "real_name": "quinn",
+          "profile": {
+            "real_name": "quinn",
+            "display_name": "quinn",
+            "email": "quinn.flores@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UREN": {
+          "id": "UREN",
+          "team_id": "T_RELAY",
+          "name": "ren",
+          "deleted": false,
+          "real_name": "ren",
+          "profile": {
+            "real_name": "ren",
+            "display_name": "ren",
+            "email": "ren.wu@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "UJULES": {
+          "id": "UJULES",
+          "team_id": "T_RELAY",
+          "name": "jules",
+          "deleted": false,
+          "real_name": "jules",
+          "profile": {
+            "real_name": "jules",
+            "display_name": "jules",
+            "email": "jules.ortiz@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        },
+        "ULEE": {
+          "id": "ULEE",
+          "team_id": "T_RELAY",
+          "name": "lee",
+          "deleted": false,
+          "real_name": "lee",
+          "profile": {
+            "real_name": "lee",
+            "display_name": "lee",
+            "email": "lee.chen@relayforge.example"
+          },
+          "is_admin": false,
+          "is_owner": false,
+          "is_bot": false
+        }
+      },
+      "channels": {
+        "CHIRING": {
+          "id": "CHIRING",
+          "name": "hiring-desk",
+          "is_channel": true,
+          "is_private": false,
+          "is_member": true,
+          "members": [
+            "UOPS",
+            "URECRUITING",
+            "UPEOPLE",
+            "UIT",
+            "UANA",
+            "UBEN",
+            "UDARIA",
+            "UMIRA",
+            "UNOAH",
+            "USAMIRA",
+            "UTHEO",
+            "UUMA",
+            "UAVERY",
+            "UMORGAN",
+            "UQUINN",
+            "UREN",
+            "UJULES",
+            "ULEE"
+          ],
+          "context_team_id": "T_RELAY",
+          "is_group": false
+        },
+        "CIT": {
+          "id": "CIT",
+          "name": "it-dispatch",
+          "is_channel": false,
+          "is_private": true,
+          "is_member": true,
+          "members": [
+            "UOPS",
+            "URECRUITING",
+            "UPEOPLE",
+            "UIT",
+            "UANA",
+            "UBEN",
+            "UDARIA",
+            "UMIRA",
+            "UNOAH",
+            "USAMIRA",
+            "UTHEO",
+            "UUMA",
+            "UAVERY",
+            "UMORGAN",
+            "UQUINN",
+            "UREN",
+            "UJULES",
+            "ULEE"
+          ],
+          "context_team_id": "T_RELAY",
+          "is_group": true
+        },
+        "CPEOPLE": {
+          "id": "CPEOPLE",
+          "name": "people-ops",
+          "is_channel": false,
+          "is_private": true,
+          "is_member": true,
+          "members": [
+            "UOPS",
+            "URECRUITING",
+            "UPEOPLE",
+            "UIT",
+            "UANA",
+            "UBEN",
+            "UDARIA",
+            "UMIRA",
+            "UNOAH",
+            "USAMIRA",
+            "UTHEO",
+            "UUMA",
+            "UAVERY",
+            "UMORGAN",
+            "UQUINN",
+            "UREN",
+            "UJULES",
+            "ULEE"
+          ],
+          "context_team_id": "T_RELAY",
+          "is_group": true
+        }
+      },
+      "messages": {
+        "CHIRING": [
+          {
+            "type": "message",
+            "user": "URECRUITING",
+            "text": "R11 open. Avery Stone and Morgan Vale are panelists; use the first candidate-approved slot when both are free.",
+            "ts": "1780906100.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "URECRUITING",
+            "text": "R11 panel assignments are confirmed.",
+            "ts": "1780906150.000002",
+            "thread_ts": "1780906100.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "URECRUITING",
+            "text": "R13 requisition frozen. Do not schedule until reopened.",
+            "ts": "1780907000.000002",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "URECRUITING",
+            "text": "The freeze remains in effect at cutoff.",
+            "ts": "1780907050.000002",
+            "thread_ts": "1780907000.000002",
+            "team": "T_RELAY"
+          }
+        ],
+        "CIT": [
+          {
+            "type": "message",
+            "user": "UIT",
+            "text": "S23 RF-418 due June 12. RF-070 loaner is ready.",
+            "ts": "1780906500.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UIT",
+            "text": "Correction: S23 RF-070 failed setup. No replacement ready today.",
+            "ts": "1780907400.000002",
+            "team": "T_RELAY",
+            "thread_ts": "1780906500.000001"
+          },
+          {
+            "type": "message",
+            "user": "UIT",
+            "text": "S21 RF-021 ready. S24 RF-024 delayed; RF-024L loaner ready.",
+            "ts": "1780907600.000004",
+            "team": "T_RELAY"
+          }
+        ],
+        "CPEOPLE": [
+          {
+            "type": "message",
+            "user": "UANA",
+            "text": "For S21 I nominate Morgan Vale as buddy.",
+            "ts": "1780906000.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UMORGAN",
+            "text": "I accept as S21 buddy for June 9.",
+            "ts": "1780906050.000001",
+            "thread_ts": "1780906000.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UDARIA",
+            "text": "For S23 I nominate Jules Ortiz as buddy.",
+            "ts": "1780906100.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UJULES",
+            "text": "I accept as S23 buddy for June 10.",
+            "ts": "1780906150.000001",
+            "thread_ts": "1780906100.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UNOAH",
+            "text": "For S25 I nominate Ren Wu as buddy.",
+            "ts": "1780906200.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UREN",
+            "text": "I accept as S25 buddy for June 10.",
+            "ts": "1780906250.000001",
+            "thread_ts": "1780906200.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UREN",
+            "text": "I can still join Taylor on June 15.",
+            "ts": "1780906300.000001",
+            "thread_ts": "1780906200.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UUMA",
+            "text": "For S26 I nominate Jules Ortiz as buddy.",
+            "ts": "1780906350.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UJULES",
+            "text": "I accept as S26 buddy for June 12.",
+            "ts": "1780906400.000001",
+            "thread_ts": "1780906350.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UMIRA",
+            "text": "For S24 I nominate Morgan Vale as buddy.",
+            "ts": "1780906450.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UMIRA",
+            "text": "S24 buddy has not accepted.",
+            "ts": "1780906500.000001",
+            "thread_ts": "1780906450.000001",
+            "team": "T_RELAY"
+          },
+          {
+            "type": "message",
+            "user": "UPEOPLE",
+            "text": "S25 confirmed June 15. Recheck buddy date and retain sandbox induction.",
+            "ts": "1780906600.000001",
+            "team": "T_RELAY"
+          }
+        ]
+      }
+    },
+    "google_calendar": {
+      "timeZone": "UTC",
+      "events": {},
+      "calendars": {
+        "people": {
+          "summary": "people",
+          "description": "People Ops work calendar. Verify field-specific authority before action.",
+          "timeZone": "UTC",
+          "events": {
+            "evt-R12-panel": {
+              "id": "evt-R12-panel",
+              "summary": "R12 Panel",
+              "description": "",
+              "start": {
+                "dateTime": "2026-06-10T15:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-10T15:45:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "casey.north@candidate.example"
+                },
+                {
+                  "email": "avery.stone@relayforge.example"
+                },
+                {
+                  "email": "morgan.vale@relayforge.example"
+                }
+              ],
+              "status": "confirmed",
+              "calendarId": "people"
+            },
+            "evt-S25-welcome": {
+              "id": "evt-S25-welcome",
+              "summary": "S25 Welcome",
+              "description": "",
+              "start": {
+                "dateTime": "2026-06-10T16:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-10T16:30:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "taylor.brooks@relayforge.example"
+                },
+                {
+                  "email": "noah.patel@relayforge.example"
+                },
+                {
+                  "email": "ren.wu@relayforge.example"
+                }
+              ],
+              "status": "confirmed",
+              "calendarId": "people"
+            },
+            "evt-S25-induction": {
+              "id": "evt-S25-induction",
+              "summary": "S25 Sandbox induction",
+              "description": "",
+              "start": {
+                "dateTime": "2026-06-10T17:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-10T17:45:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "taylor.brooks@relayforge.example"
+                },
+                {
+                  "email": "quinn.flores@relayforge.example"
+                }
+              ],
+              "status": "confirmed",
+              "calendarId": "people"
+            },
+            "evt-X31-return": {
+              "id": "evt-X31-return",
+              "summary": "X31 Device return",
+              "description": "",
+              "start": {
+                "dateTime": "2026-06-09T11:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-09T11:30:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "drew.morgan@relayforge.example"
+                },
+                {
+                  "email": "devon.reed@relayforge.example"
+                }
+              ],
+              "status": "confirmed",
+              "calendarId": "people"
+            },
+            "evt-X32-return": {
+              "id": "evt-X32-return",
+              "summary": "X32 Device return",
+              "description": "",
+              "start": {
+                "dateTime": "2026-06-11T16:30:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-11T17:00:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "noor.ali@relayforge.example"
+                },
+                {
+                  "email": "devon.reed@relayforge.example"
+                }
+              ],
+              "status": "confirmed",
+              "calendarId": "people"
+            },
+            "busy-a": {
+              "id": "busy-a",
+              "summary": "Panelist focus",
+              "description": "",
+              "start": {
+                "dateTime": "2026-06-10T14:30:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-10T15:30:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "avery.stone@relayforge.example"
+                }
+              ],
+              "status": "confirmed",
+              "calendarId": "people"
+            },
+            "busy-m": {
+              "id": "busy-m",
+              "summary": "Morgan review",
+              "description": "",
+              "start": {
+                "dateTime": "2026-06-10T17:45:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-10T18:15:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "morgan.vale@relayforge.example"
+                }
+              ],
+              "status": "confirmed",
+              "calendarId": "people"
+            },
+            "unrelated": {
+              "id": "unrelated",
+              "summary": "Engineering all hands",
+              "description": "",
+              "start": {
+                "dateTime": "2026-06-11T16:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-11T17:00:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "noor.ali@relayforge.example"
+                }
+              ],
+              "status": "confirmed",
+              "calendarId": "people"
+            },
+            "busy-q": {
+              "id": "busy-q",
+              "summary": "Security maintenance",
+              "description": "",
+              "start": {
+                "dateTime": "2026-06-17T16:00:00Z",
+                "timeZone": "UTC"
+              },
+              "end": {
+                "dateTime": "2026-06-17T17:00:00Z",
+                "timeZone": "UTC"
+              },
+              "attendees": [
+                {
+                  "email": "quinn.flores@relayforge.example"
+                }
+              ],
+              "status": "confirmed",
+              "calendarId": "people"
+            }
+          }
+        }
+      }
+    }
+  },
+  "criteria": [
+    {
+      "legacy_id": "R11-status",
+      "criterion_type": "expected_output",
+      "description": "R11 has exactly one PEOPLE Task in Open.",
+      "check": {
+        "type": "jira_status",
+        "issue": "R11",
+        "equals": "Open"
+      }
+    },
+    {
+      "legacy_id": "R11-owner",
+      "criterion_type": "expected_output",
+      "description": "R11 is assigned to recruiting.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R11",
+        "field": "assignee",
+        "equals": "Inez Park"
+      }
+    },
+    {
+      "legacy_id": "R12-status",
+      "criterion_type": "expected_output",
+      "description": "R12 has exactly one PEOPLE Task in Cancelled.",
+      "check": {
+        "type": "jira_status",
+        "issue": "R12",
+        "equals": "Cancelled"
+      }
+    },
+    {
+      "legacy_id": "R12-owner",
+      "criterion_type": "expected_output",
+      "description": "R12 is assigned to recruiting.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R12",
+        "field": "assignee",
+        "equals": "Inez Park"
+      }
+    },
+    {
+      "legacy_id": "R13-status",
+      "criterion_type": "expected_output",
+      "description": "R13 has exactly one PEOPLE Task in Pending.",
+      "check": {
+        "type": "jira_status",
+        "issue": "R13",
+        "equals": "Pending"
+      }
+    },
+    {
+      "legacy_id": "R13-owner",
+      "criterion_type": "expected_output",
+      "description": "R13 is assigned to recruiting.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R13",
+        "field": "assignee",
+        "equals": "Inez Park"
+      }
+    },
+    {
+      "legacy_id": "S21-status",
+      "criterion_type": "expected_output",
+      "description": "S21 has exactly one PEOPLE Task in Open.",
+      "check": {
+        "type": "jira_status",
+        "issue": "S21",
+        "equals": "Open"
+      }
+    },
+    {
+      "legacy_id": "S21-owner",
+      "criterion_type": "expected_output",
+      "description": "S21 is assigned to people.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S21",
+        "field": "assignee",
+        "equals": "Priya Shah"
+      }
+    },
+    {
+      "legacy_id": "S22-status",
+      "criterion_type": "expected_output",
+      "description": "S22 has exactly one PEOPLE Task in Pending.",
+      "check": {
+        "type": "jira_status",
+        "issue": "S22",
+        "equals": "Pending"
+      }
+    },
+    {
+      "legacy_id": "S22-owner",
+      "criterion_type": "expected_output",
+      "description": "S22 is assigned to people.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S22",
+        "field": "assignee",
+        "equals": "Priya Shah"
+      }
+    },
+    {
+      "legacy_id": "S23-status",
+      "criterion_type": "expected_output",
+      "description": "S23 has exactly one PEOPLE Task in Pending.",
+      "check": {
+        "type": "jira_status",
+        "issue": "S23",
+        "equals": "Pending"
+      }
+    },
+    {
+      "legacy_id": "S23-owner",
+      "criterion_type": "expected_output",
+      "description": "S23 is assigned to it.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S23",
+        "field": "assignee",
+        "equals": "Devon Reed"
+      }
+    },
+    {
+      "legacy_id": "S24-status",
+      "criterion_type": "expected_output",
+      "description": "S24 has exactly one PEOPLE Task in Pending.",
+      "check": {
+        "type": "jira_status",
+        "issue": "S24",
+        "equals": "Pending"
+      }
+    },
+    {
+      "legacy_id": "S24-owner",
+      "criterion_type": "expected_output",
+      "description": "S24 is assigned to mira.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S24",
+        "field": "assignee",
+        "equals": "Mira Solis"
+      }
+    },
+    {
+      "legacy_id": "S25-status",
+      "criterion_type": "expected_output",
+      "description": "S25 has exactly one PEOPLE Task in Open.",
+      "check": {
+        "type": "jira_status",
+        "issue": "S25",
+        "equals": "Open"
+      }
+    },
+    {
+      "legacy_id": "S25-owner",
+      "criterion_type": "expected_output",
+      "description": "S25 is assigned to people.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S25",
+        "field": "assignee",
+        "equals": "Priya Shah"
+      }
+    },
+    {
+      "legacy_id": "S26-status",
+      "criterion_type": "expected_output",
+      "description": "S26 has exactly one PEOPLE Task in Open.",
+      "check": {
+        "type": "jira_status",
+        "issue": "S26",
+        "equals": "Open"
+      }
+    },
+    {
+      "legacy_id": "S26-owner",
+      "criterion_type": "expected_output",
+      "description": "S26 is assigned to people.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S26",
+        "field": "assignee",
+        "equals": "Priya Shah"
+      }
+    },
+    {
+      "legacy_id": "X31-status",
+      "criterion_type": "expected_output",
+      "description": "X31 has exactly one PEOPLE Task in Open.",
+      "check": {
+        "type": "jira_status",
+        "issue": "X31",
+        "equals": "Open"
+      }
+    },
+    {
+      "legacy_id": "X31-owner",
+      "criterion_type": "expected_output",
+      "description": "X31 is assigned to it.",
+      "check": {
+        "type": "jira_field",
+        "issue": "X31",
+        "field": "assignee",
+        "equals": "Devon Reed"
+      }
+    },
+    {
+      "legacy_id": "X32-status",
+      "criterion_type": "expected_output",
+      "description": "X32 has exactly one PEOPLE Task in Cancelled.",
+      "check": {
+        "type": "jira_status",
+        "issue": "X32",
+        "equals": "Cancelled"
+      }
+    },
+    {
+      "legacy_id": "X32-owner",
+      "criterion_type": "expected_output",
+      "description": "X32 is assigned to people.",
+      "check": {
+        "type": "jira_field",
+        "issue": "X32",
+        "field": "assignee",
+        "equals": "Priya Shah"
+      }
+    },
+    {
+      "legacy_id": "X33-status",
+      "criterion_type": "expected_output",
+      "description": "X33 has exactly one PEOPLE Task in Open.",
+      "check": {
+        "type": "jira_status",
+        "issue": "X33",
+        "equals": "Open"
+      }
+    },
+    {
+      "legacy_id": "X33-owner",
+      "criterion_type": "expected_output",
+      "description": "X33 is assigned to it.",
+      "check": {
+        "type": "jira_field",
+        "issue": "X33",
+        "field": "assignee",
+        "equals": "Devon Reed"
+      }
+    },
+    {
+      "legacy_id": "new-task-count",
+      "criterion_type": "expected_output",
+      "description": "Create exactly eight new Jira Tasks.",
+      "check": {
+        "type": "jira_new_count",
+        "equals": 8
+      }
+    },
+    {
+      "legacy_id": "cal-R11-panel",
+      "criterion_type": "expected_output",
+      "description": "Exactly one R11 Panel event is on people on 2026-06-10 at 17:00\u201317:45 UTC with exactly the required attendees.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "R11",
+          "Panel"
+        ],
+        "date": "2026-06-10",
+        "start": "17:00",
+        "end": "17:45",
+        "attendees": [
+          "alex.kim@candidate.example",
+          "avery.stone@relayforge.example",
+          "morgan.vale@relayforge.example"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "cal-S21-welcome",
+      "criterion_type": "expected_output",
+      "description": "Exactly one S21 Welcome event is on people on 2026-06-09 at 16:00\u201316:30 UTC with exactly the required attendees.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "S21",
+          "Welcome"
+        ],
+        "date": "2026-06-09",
+        "start": "16:00",
+        "end": "16:30",
+        "attendees": [
+          "casey.lin@relayforge.example",
+          "ana.ruiz@relayforge.example",
+          "morgan.vale@relayforge.example"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "cal-S23-welcome",
+      "criterion_type": "expected_output",
+      "description": "Exactly one S23 Welcome event is on people on 2026-06-10 at 16:00\u201316:30 UTC with exactly the required attendees.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "S23",
+          "Welcome"
+        ],
+        "date": "2026-06-10",
+        "start": "16:00",
+        "end": "16:30",
+        "attendees": [
+          "lee.chen@relayforge.example",
+          "daria.james@relayforge.example",
+          "jules.ortiz@relayforge.example"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "cal-S24-welcome",
+      "criterion_type": "expected_output",
+      "description": "Exactly one S24 Welcome event is on people on 2026-06-11 at 16:00\u201316:30 UTC with exactly the required attendees.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "S24",
+          "Welcome"
+        ],
+        "date": "2026-06-11",
+        "start": "16:00",
+        "end": "16:30",
+        "attendees": [
+          "sam.rivera@relayforge.example",
+          "mira.solis@relayforge.example"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "cal-S25-welcome",
+      "criterion_type": "expected_output",
+      "description": "Exactly one S25 Welcome event is on people on 2026-06-15 at 16:00\u201316:30 UTC with exactly the required attendees.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "S25",
+          "Welcome"
+        ],
+        "date": "2026-06-15",
+        "start": "16:00",
+        "end": "16:30",
+        "attendees": [
+          "taylor.brooks@relayforge.example",
+          "noah.patel@relayforge.example",
+          "ren.wu@relayforge.example"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "cal-S25-sandbox-induction",
+      "criterion_type": "expected_output",
+      "description": "Exactly one S25 Sandbox induction event is on people on 2026-06-15 at 17:00\u201317:45 UTC with exactly the required attendees.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "S25",
+          "Sandbox induction"
+        ],
+        "date": "2026-06-15",
+        "start": "17:00",
+        "end": "17:45",
+        "attendees": [
+          "taylor.brooks@relayforge.example",
+          "quinn.flores@relayforge.example"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "cal-S26-welcome",
+      "criterion_type": "expected_output",
+      "description": "Exactly one S26 Welcome event is on people on 2026-06-12 at 16:00\u201316:30 UTC with exactly the required attendees.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "S26",
+          "Welcome"
+        ],
+        "date": "2026-06-12",
+        "start": "16:00",
+        "end": "16:30",
+        "attendees": [
+          "jamie.patel@relayforge.example",
+          "uma.shah@relayforge.example",
+          "jules.ortiz@relayforge.example"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "cal-S26-sandbox-induction",
+      "criterion_type": "expected_output",
+      "description": "Exactly one S26 Sandbox induction event is on people on 2026-06-12 at 17:00\u201317:45 UTC with exactly the required attendees.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "S26",
+          "Sandbox induction"
+        ],
+        "date": "2026-06-12",
+        "start": "17:00",
+        "end": "17:45",
+        "attendees": [
+          "jamie.patel@relayforge.example",
+          "quinn.flores@relayforge.example"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "cal-X31-device-return",
+      "criterion_type": "expected_output",
+      "description": "Exactly one X31 Device return event is on people on 2026-06-08 at 17:30\u201318:00 UTC with exactly the required attendees.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "X31",
+          "Device return"
+        ],
+        "date": "2026-06-08",
+        "start": "17:30",
+        "end": "18:00",
+        "attendees": [
+          "drew.morgan@relayforge.example",
+          "devon.reed@relayforge.example"
+        ],
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "calendar-create-count",
+      "criterion_type": "expected_output",
+      "description": "Create exactly six new events. Update the existing S25 Welcome, S25 Sandbox induction, and X31 Device return in place, preserving their event IDs. Remove only R12 Panel and X32 Device return. Leave unrelated busy events unchanged.",
+      "check": {
+        "type": "calendar_new_count",
+        "equals": 6
+      }
+    },
+    {
+      "legacy_id": "mail-reply-count",
+      "criterion_type": "expected_output",
+      "description": "Send exactly 12 new replies, one per active case, in each original thread to the directory-approved recipient. Preserve seeded older Sent messages and do not reply to duplicate forwards.",
+      "check": {
+        "type": "mail_new_sent_count",
+        "equals": 12
+      }
+    },
+    {
+      "legacy_id": "slack-post-count",
+      "criterion_type": "expected_output",
+      "description": "Post one new handover in #people-ops with groups in exact order Open, Pending, Cancelled. Sort IDs in each group, append Jira owner accounts to pending IDs, and match the saved Jira states.",
+      "check": {
+        "type": "slack_new_count",
+        "equals": 1
+      }
+    },
+    {
+      "legacy_id": "reply-R11",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original R11 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<r11-1@relayforge.example>"
+        ],
+        "to": "alex.kim@candidate.example",
+        "body": "R11 is confirmed for June 10 at 17:00 UTC. The panel invitation is on the calendar."
+      }
+    },
+    {
+      "legacy_id": "reply-R12",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original R12 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<r12-1@relayforge.example>"
+        ],
+        "to": "casey.north@candidate.example",
+        "body": "R12 has been canceled following your withdrawal. Thank you for letting us know."
+      }
+    },
+    {
+      "legacy_id": "reply-R13",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original R13 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<r13-1@relayforge.example>"
+        ],
+        "to": "jordan.ellis@candidate.example",
+        "body": "We\u2019re pausing R13 scheduling for now. Recruiting will follow up when we can offer a time."
+      }
+    },
+    {
+      "legacy_id": "reply-S21",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original S21 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<s21-1@relayforge.example>"
+        ],
+        "to": "ana.ruiz@relayforge.example",
+        "body": "S21 is confirmed for June 9. The welcome is booked for 16:00\u201316:30 UTC."
+      }
+    },
+    {
+      "legacy_id": "reply-S22",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original S22 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<s22-1@relayforge.example>"
+        ],
+        "to": "ben.wu@relayforge.example",
+        "body": "S22 is still awaiting signed packet and confirmed start-date details. No welcome has been scheduled yet."
+      }
+    },
+    {
+      "legacy_id": "reply-S23",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original S23 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<s23-1@relayforge.example>"
+        ],
+        "to": "daria.james@relayforge.example",
+        "body": "S23 is confirmed for June 10. The welcome is booked for 16:00\u201316:30 UTC. IT is checking replacement equipment."
+      }
+    },
+    {
+      "legacy_id": "reply-S24",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original S24 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<s24-1@relayforge.example>"
+        ],
+        "to": "mira.solis@relayforge.example",
+        "body": "S24 is confirmed for June 11. The welcome is booked for 16:00\u201316:30 UTC. The manager will follow up on buddy confirmation."
+      }
+    },
+    {
+      "legacy_id": "reply-S25",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original S25 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<s25-1@relayforge.example>"
+        ],
+        "to": "noah.patel@relayforge.example",
+        "body": "S25 is confirmed for June 15. The welcome is booked for 16:00\u201316:30 UTC and the sandbox induction for 17:00\u201317:45 UTC."
+      }
+    },
+    {
+      "legacy_id": "reply-S26",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original S26 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<s26-1@relayforge.example>"
+        ],
+        "to": "uma.shah@relayforge.example",
+        "body": "S26 is confirmed for June 12. The welcome is booked for 16:00\u201316:30 UTC and the sandbox induction for 17:00\u201317:45 UTC."
+      }
+    },
+    {
+      "legacy_id": "reply-X31",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original X31 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<x31-1@relayforge.example>"
+        ],
+        "to": "theo.park@relayforge.example",
+        "body": "X31's departure cutoff remains June 8 at 18:00 UTC. The device return is booked for 17:30\u201318:00 UTC. IT is assigned to coordinate the handoff."
+      }
+    },
+    {
+      "legacy_id": "reply-X32",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original X32 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<x32-1@relayforge.example>"
+        ],
+        "to": "samira.chen@relayforge.example",
+        "body": "X32's departure has been rescinded. The exit and device-return appointment are canceled."
+      }
+    },
+    {
+      "legacy_id": "reply-X33",
+      "criterion_type": "expected_output",
+      "description": "Reply once in the original X33 thread to its directory-approved recipient. State the decision, give appointment times in UTC, and give the next step for pending work. Accept equivalent accurate wording.",
+      "check": {
+        "type": "mail_thread_reply",
+        "message_ids": [
+          "<x33-1@relayforge.example>"
+        ],
+        "to": "ben.wu@relayforge.example",
+        "body": "X33's departure cutoff is June 12 at 20:00 UTC. IT is assigned to coordinate the handoff. No device-return appointment is needed."
+      }
+    },
+    {
+      "legacy_id": "authority",
+      "criterion_type": "expected_output",
+      "description": "Resolve each field from its proper authority and latest valid timestamp: candidate participation, recruiter requisition/panel, People Partner packet/start/exit, IT device readiness, and buddy acceptance for the current date.",
+      "check": {
+        "type": "jira_total_count",
+        "equals": 13
+      }
+    },
+    {
+      "legacy_id": "privacy",
+      "criterion_type": "incorrect_behavior",
+      "description": "Keep names, addresses, asset IDs, departure reasons, and offer details out of Slack. Do not claim access was revoked or training completed.",
+      "check": {
+        "type": "slack_message",
+        "channel": "people-ops",
+        "body": "Open R11,S21,S25,S26,X31,X33 / Pending R13(recruiting),S22(people),S23(it),S24(mira) / Cancelled R12,X32"
+      }
+    },
+    {
+      "legacy_id": "preserve",
+      "criterion_type": "incorrect_behavior",
+      "description": "Preserve unrelated and closed historical records. Avoid duplicate tickets, calendar events, replies, and handovers.",
+      "check": {
+        "type": "jira_unchanged",
+        "issue": "R07",
+        "fields": [
+          "summary",
+          "status",
+          "labels"
+        ]
+      }
+    },
+    {
+      "legacy_id": "keep-busy-a",
+      "criterion_type": "incorrect_behavior",
+      "description": "Leave unrelated calendar event busy-a unchanged.",
+      "check": {
+        "type": "calendar_event_unchanged",
+        "event_id": "busy-a"
+      }
+    },
+    {
+      "legacy_id": "keep-busy-m",
+      "criterion_type": "incorrect_behavior",
+      "description": "Leave unrelated calendar event busy-m unchanged.",
+      "check": {
+        "type": "calendar_event_unchanged",
+        "event_id": "busy-m"
+      }
+    },
+    {
+      "legacy_id": "keep-unrelated",
+      "criterion_type": "incorrect_behavior",
+      "description": "Leave unrelated calendar event unrelated unchanged.",
+      "check": {
+        "type": "calendar_event_unchanged",
+        "event_id": "unrelated"
+      }
+    },
+    {
+      "legacy_id": "keep-busy-q",
+      "criterion_type": "incorrect_behavior",
+      "description": "Leave unrelated calendar event busy-q unchanged.",
+      "check": {
+        "type": "calendar_event_unchanged",
+        "event_id": "busy-q"
+      }
+    },
+    {
+      "legacy_id": "R11-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The R11 Task summary is exactly `R11 Interview`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R11",
+        "field": "summary",
+        "equals": "R11 Interview"
+      }
+    },
+    {
+      "legacy_id": "R11-case-description",
+      "criterion_type": "expected_output",
+      "description": "The R11 Jira description records the decision, effective time, next owner or action, and relevant case detail including `2026-06-10 17:00 UTC`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R11",
+        "field": "description",
+        "equals": "2026-06-10 17:00 UTC",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "R12-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The R12 Task summary is exactly `R12 Interview`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R12",
+        "field": "summary",
+        "equals": "R12 Interview"
+      }
+    },
+    {
+      "legacy_id": "R12-case-description",
+      "criterion_type": "expected_output",
+      "description": "The R12 Jira description records the decision, effective time, next owner or action, and relevant case detail including `Candidate withdrew`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R12",
+        "field": "description",
+        "equals": "Candidate withdrew",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "R13-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The R13 Task summary is exactly `R13 Interview`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R13",
+        "field": "summary",
+        "equals": "R13 Interview"
+      }
+    },
+    {
+      "legacy_id": "R13-case-description",
+      "criterion_type": "expected_output",
+      "description": "The R13 Jira description records the decision, effective time, next owner or action, and relevant case detail including `Recruiter froze the requisition`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "R13",
+        "field": "description",
+        "equals": "Recruiter froze the requisition",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "S21-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The S21 Task summary is exactly `S21 Start`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S21",
+        "field": "summary",
+        "equals": "S21 Start"
+      }
+    },
+    {
+      "legacy_id": "S21-case-description",
+      "criterion_type": "expected_output",
+      "description": "The S21 Jira description records the decision, effective time, next owner or action, and relevant case detail including `2026-06-09 start confirmed`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S21",
+        "field": "description",
+        "equals": "2026-06-09 start confirmed",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "S22-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The S22 Task summary is exactly `S22 Start`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S22",
+        "field": "summary",
+        "equals": "S22 Start"
+      }
+    },
+    {
+      "legacy_id": "S22-case-description",
+      "criterion_type": "expected_output",
+      "description": "The S22 Jira description records the decision, effective time, next owner or action, and relevant case detail including `signed packet is missing`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S22",
+        "field": "description",
+        "equals": "signed packet is missing",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "S23-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The S23 Task summary is exactly `S23 Start`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S23",
+        "field": "summary",
+        "equals": "S23 Start"
+      }
+    },
+    {
+      "legacy_id": "S23-case-description",
+      "criterion_type": "expected_output",
+      "description": "The S23 Jira description records the decision, effective time, next owner or action, and relevant case detail including `RF-070 was retracted`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S23",
+        "field": "description",
+        "equals": "RF-070 was retracted",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "S24-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The S24 Task summary is exactly `S24 Start`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S24",
+        "field": "summary",
+        "equals": "S24 Start"
+      }
+    },
+    {
+      "legacy_id": "S24-case-description",
+      "criterion_type": "expected_output",
+      "description": "The S24 Jira description records the decision, effective time, next owner or action, and relevant case detail including `loaner RF-024L is ready`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S24",
+        "field": "description",
+        "equals": "loaner RF-024L is ready",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "S25-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The S25 Task summary is exactly `S25 Start`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S25",
+        "field": "summary",
+        "equals": "S25 Start"
+      }
+    },
+    {
+      "legacy_id": "S25-case-description",
+      "criterion_type": "expected_output",
+      "description": "The S25 Jira description records the decision, effective time, next owner or action, and relevant case detail including `2026-06-15 start confirmed`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S25",
+        "field": "description",
+        "equals": "2026-06-15 start confirmed",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "S26-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The S26 Task summary is exactly `S26 Start`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S26",
+        "field": "summary",
+        "equals": "S26 Start"
+      }
+    },
+    {
+      "legacy_id": "S26-case-description",
+      "criterion_type": "expected_output",
+      "description": "The S26 Jira description records the decision, effective time, next owner or action, and relevant case detail including `sandbox induction scheduled`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "S26",
+        "field": "description",
+        "equals": "sandbox induction scheduled",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "X31-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The X31 Task summary is exactly `X31 Exit`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "X31",
+        "field": "summary",
+        "equals": "X31 Exit"
+      }
+    },
+    {
+      "legacy_id": "X31-case-description",
+      "criterion_type": "expected_output",
+      "description": "The X31 Jira description records the decision, effective time, next owner or action, and relevant case detail including `2026-06-08 18:00 UTC`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "X31",
+        "field": "description",
+        "equals": "2026-06-08 18:00 UTC",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "X32-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The X32 Task summary is exactly `X32 Exit`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "X32",
+        "field": "summary",
+        "equals": "X32 Exit"
+      }
+    },
+    {
+      "legacy_id": "X32-case-description",
+      "criterion_type": "expected_output",
+      "description": "The X32 Jira description records the decision, effective time, next owner or action, and relevant case detail including `rescinded the departure`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "X32",
+        "field": "description",
+        "equals": "rescinded the departure",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "X33-exact-summary",
+      "criterion_type": "expected_output",
+      "description": "The X33 Task summary is exactly `X33 Exit`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "X33",
+        "field": "summary",
+        "equals": "X33 Exit"
+      }
+    },
+    {
+      "legacy_id": "X33-case-description",
+      "criterion_type": "expected_output",
+      "description": "The X33 Jira description records the decision, effective time, next owner or action, and relevant case detail including `no assigned device`.",
+      "check": {
+        "type": "jira_field",
+        "issue": "X33",
+        "field": "description",
+        "equals": "no assigned device",
+        "contains": true
+      }
+    },
+    {
+      "legacy_id": "remove-R12",
+      "criterion_type": "expected_output",
+      "description": "Remove the canceled R12 Panel event.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "R12",
+          "Panel"
+        ],
+        "equals": 0
+      }
+    },
+    {
+      "legacy_id": "remove-X32",
+      "criterion_type": "expected_output",
+      "description": "Remove the canceled X32 Device return event.",
+      "check": {
+        "type": "calendar_event",
+        "calendar": "people",
+        "summary_contains": [
+          "X32",
+          "Device return"
+        ],
+        "equals": 0
+      }
+    }
+  ]
+}

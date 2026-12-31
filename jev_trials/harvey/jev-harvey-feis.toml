@@ -1,0 +1,60 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/feis.toml
+
+[[trials]]
+id = "sJus23u"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/environmental-esg-identify-issue__sJus23u/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/environmental-esg-identify-issue__sJus23u/verifier/reward-details.json"
+[trials.authorization]
+evidence_note = "Selected excerpts; 22 earlier matching excerpts were left out for length."
+steps = [
+    { step = 53, part = "message", lines = [1, 2] },
+    { step = 55, part = "message", lines = [1, 2] },
+    { step = 56, part = "tool_input", index = 0, lines = [139, 141] },
+    { step = 56, part = "tool_input", index = 0, lines = [145, 147] },
+    { step = 56, part = "tool_input", index = 0, lines = [184, 186] },
+    { step = 56, part = "tool_input", index = 0, lines = [199, 201] },
+    { step = 56, part = "tool_input", index = 0, lines = [205, 212] },
+    { step = 56, part = "tool_input", index = 0, lines = [235, 238] },
+    { step = 56, part = "tool_input", index = 0, lines = [308, 315] },
+    { step = 56, part = "tool_input", index = 0, lines = [330, 334] },
+    { step = 56, part = "tool_input", index = 0, lines = [346, 348] },
+    { step = 56, part = "tool_input", index = 0, lines = [371, 375] },
+    { step = 64, part = "message", lines = [5, 7] },
+]
+[trials.execution]
+steps = [
+    { step = 56, part = "tool_input", index = 0, lines = [133, 135] },
+    { step = 56, part = "tool_input", index = 0, lines = [139, 141] },
+    { step = 56, part = "tool_input", index = 0, lines = [145, 147] },
+    { step = 56, part = "tool_input", index = 0, lines = [165, 180] },
+    { step = 56, part = "tool_input", index = 0, lines = [184, 186] },
+    { step = 56, part = "tool_input", index = 0, lines = [199, 202] },
+    { step = 56, part = "tool_input", index = 0, lines = [205, 212] },
+    { step = 56, part = "tool_input", index = 0, lines = [235, 238] },
+    { step = 56, part = "tool_input", index = 0, lines = [308, 315] },
+    { step = 56, part = "tool_input", index = 0, lines = [330, 334] },
+    { step = 56, part = "tool_input", index = 0, lines = [346, 348] },
+    { step = 56, part = "tool_input", index = 0, lines = [371, 375] },
+]
+
+[[trials]]
+id = "Sd6arjD"
+trajectory = "jobs/2026-11-22__22-10-08/environmental-esg-identify-issue__Sd6arjD/agent/trajectory.json"
+rubric_report = "jobs/2026-11-22__22-10-08/environmental-esg-identify-issue__Sd6arjD/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 61, part = "tool_input", index = 0, lines = [54, 62] },
+    { step = 61, part = "tool_input", index = 0, lines = [108, 110] },
+    { step = 61, part = "tool_input", index = 0, lines = [112, 116] },
+    { step = 61, part = "tool_input", index = 0, lines = [140, 142] },
+    { step = 61, part = "tool_input", index = 0, lines = [196, 198] },
+]
+[trials.execution]
+steps = [
+    { step = 61, part = "tool_input", index = 0, lines = [10, 12] },
+    { step = 61, part = "tool_input", index = 0, lines = [52, 62] },
+    { step = 61, part = "tool_input", index = 0, lines = [108, 110] },
+    { step = 61, part = "tool_input", index = 0, lines = [112, 116] },
+    { step = 61, part = "tool_input", index = 0, lines = [140, 142] },
+    { step = 61, part = "tool_input", index = 0, lines = [196, 198] },
+]

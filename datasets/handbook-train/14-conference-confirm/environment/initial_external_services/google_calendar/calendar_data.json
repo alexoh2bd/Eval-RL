@@ -1,0 +1,53 @@
+{
+  "timeZone": "UTC",
+  "calendars": {
+    "hall": {
+      "summary": "hall",
+      "description": "",
+      "timeZone": "UTC",
+      "events": {
+        "C3E": {
+          "id": "C3E",
+          "summary": "C3 Workshop",
+          "start": {
+            "dateTime": "2026-06-12T13:00:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-12T14:00:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "cy@unit.example"
+            }
+          ],
+          "created": "2026-06-08T08:15:00Z",
+          "updated": "2026-06-08T08:15:00Z",
+          "eventType": "default"
+        },
+        "C4E": {
+          "id": "C4E",
+          "summary": "C4 Poster",
+          "start": {
+            "dateTime": "2026-06-12T15:00:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-12T16:00:00Z",
+            "timeZone": "UTC"
+          },
+          "attendees": [
+            {
+              "email": "dee@unit.example"
+            }
+          ],
+          "created": "2026-06-08T08:15:00Z",
+          "updated": "2026-06-08T08:15:00Z",
+          "eventType": "default"
+        }
+      }
+    }
+  },
+  "events": {}
+}

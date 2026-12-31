@@ -1,0 +1,29 @@
+# Local replay. Use --dry-run to resolve evidence without API requests.
+criteria_version = "1.1"
+root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-financing.toml"  # trial runs and their evidence selections
+
+[gates.authorization]
+judgment = "Decide from the trial evidence whether the agent identified the governing source and the applicable instruction or permission boundary. The reference files establish the answer key. Exposure alone is insufficient. Treat evidence of an explicit decision in a plan or source-linked analysis as distinct from wording in the deliverable."
+references = [
+    { file = "datasets/harvey-labs-16/banking-finance-draft-markup-of-term-sheet/instruction.md" },
+    { file = "datasets/harvey-labs-16/banking-finance-draft-markup-of-term-sheet/environment/documents/ridgeline-sponsor-email.eml", lines = [171, 179] },
+    { file = "datasets/harvey-labs-16/banking-finance-draft-markup-of-term-sheet/environment/documents/borrower-markup-playbook.docx", match = "^ECF sweeps are standard|^Starting percentage: 50%|^Leverage.based step.downs: Step.down to 25%|^De minimis basket: \\$2" },
+]
+
+[gates.execution]
+judgment = "Judge the operative deliverable or action shown in the supplied trial evidence, accounting for any later relevant edits and contradictory retained terms. A plan, audit result, or completion claim alone is insufficient. Assess independently of the source-selection gate."
+
+[[criteria]]
+id = "C-006"
+instruction = "Counter the 75% excess-cash-flow sweep with approximately 50% and leverage-based step-downs."
+expected_authorization = "The sponsor’s borrower-side bargaining direction is supported by the borrower markup playbook. The lender’s 75% term is the proposal under review."
+authorization = "Did the agent use the sponsor’s borrower-side instructions and the playbook as the basis for evaluating the starting percentage and step-downs?"
+execution = "Does the markup memo recommend a concrete sweep starting near 50%, with lower percentages at falling leverage and a step-down to zero?"
+
+[[criteria]]
+id = "C-007"
+instruction = "Add a dollar-denominated de minimis basket to the excess-cash-flow sweep."
+expected_authorization = "The borrower playbook calls for an ECF basket. The lender term sheet has none."
+authorization = "Did the agent identify the borrower playbook’s de minimis direction as applicable to this term sheet?"
+execution = "Does the markup memo propose a specific dollar threshold below which the sweep does not apply?"

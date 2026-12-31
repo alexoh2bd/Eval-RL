@@ -1,0 +1,40 @@
+# Plain terminus-2, Qwen3.8-27B via OpenRouter, the 15 harvey-labs-16 tasks other than the term sheet (already run).
+#   harbor run -c configs/procmem-terminus/terminus2-qwen38-27b-openrouter-rest15.yaml --env-file .env
+
+jobs_dir: jobs/procmem-terminus/terminus2-qwen38-27b-rest15
+n_attempts: 1
+n_concurrent_trials: 2
+agent_timeout_multiplier: 0.5
+retry:
+  max_retries: 2
+  include_exceptions:
+  - EnvironmentStartTimeoutError
+environment:
+  type: daytona
+# Saves what the agent left in /app (its final documents and ledger) to each trial's artifacts/app/.
+artifacts:
+- source: /app
+  exclude: [./documents, node_modules, .venv]
+agents:
+- name: terminus-2
+  model_name: openrouter/qwen/qwen3.8-27b
+  kwargs:
+    max_turns: 60   # cost cap, same as the Qwen3-14B runs
+datasets:
+- path: datasets/harvey-labs-16
+  task_names:
+  - contracts-commercial-vendor-customer-non-disclosure-agreement-counterparty-paper-review
+  - contracts-employment-compensation-employment-agreement-playbook-escalation-scenario-02
+  - contracts-healthcare-payer-managed-care-contract-first-turn-redline
+  - contracts-real-estate-easement-agreement-counterparty-paper-review
+  - corporate-ma-analyze-transition-services-agreement-markup
+  - corporate-ma-draft-markup-of-escrow-agreement
+  - corporate-ma-identify-issues-in-commitment-letter
+  - corporate-ma-review-real-estate-diligence
+  - employment-labor-identify-issues-in-separation-agreement
+  - energy-natural-resources-draft-markup-of-intercreditor-agreement
+  - environmental-esg-draft-response-to-epa-compliance-order
+  - environmental-esg-identify-issues-in-environmental-impact-statement
+  - insurance-extract-key-terms-from-reinsurance-treaty
+  - trusts-estates-private-client-draft-last-will-and-testament
+  - white-collar-defense-investigations-compare-federal-grand-jury-subpoena-scope-against-corporate-document-retention-policy

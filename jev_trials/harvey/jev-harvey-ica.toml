@@ -1,0 +1,62 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/ica.toml
+
+[[trials]]
+id = "w2o8ELg"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/energy-natural-resources-draft-m__w2o8ELg/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/energy-natural-resources-draft-m__w2o8ELg/verifier/reward-details.json"
+[trials.authorization]
+evidence_note = "Selected excerpts; 51 earlier matching excerpts were left out for length."
+steps = [
+    { step = 42, part = "tool_input", index = 0, lines = [40, 41] },
+    { step = 68, part = "tool_input", index = 0, lines = [19, 22] },
+    { step = 70, part = "message", lines = [1, 2] },
+    { step = 71, part = "tool_input", index = 0, lines = [6, 8] },
+    { step = 72, part = "tool_input", index = 0, lines = [21, 23] },
+    { step = 75, part = "tool_input", index = 0, lines = [72, 78] },
+    { step = 75, part = "tool_input", index = 0, lines = [95, 99] },
+    { step = 76, part = "tool_input", index = 0, lines = [50, 61] },
+    { step = 76, part = "tool_input", index = 0, lines = [64, 70] },
+    { step = 76, part = "tool_input", index = 0, lines = [78, 83] },
+    { step = 76, part = "tool_input", index = 0, lines = [96, 98] },
+    { step = 76, part = "tool_input", index = 0, lines = [105, 107] },
+    { step = 77, part = "tool_input", index = 0, lines = [39, 41] },
+    { step = 77, part = "tool_input", index = 0, lines = [46, 50] },
+    { step = 77, part = "tool_input", index = 0, lines = [56, 60] },
+    { step = 77, part = "tool_input", index = 0, lines = [63, 65] },
+    { step = 77, part = "tool_input", index = 0, lines = [90, 92] },
+    { step = 82, part = "tool_input", index = 1, lines = [16, 18] },
+    { step = 83, part = "message", lines = [2, 4] },
+]
+[trials.execution]
+evidence_note = "Selected excerpts; 11 earlier matching excerpts were left out for length."
+steps = [
+    { step = 42, part = "tool_input", index = 0, lines = [40, 41] },
+    { step = 48, part = "tool_input", index = 1, lines = [8, 10] },
+    { step = 53, part = "tool_input", index = 0, lines = [10, 12] },
+    { step = 53, part = "tool_input", index = 0, lines = [35, 41] },
+    { step = 53, part = "tool_input", index = 0, lines = [106, 108] },
+    { step = 55, part = "tool_input", index = 1, lines = [10, 12] },
+    { step = 55, part = "tool_input", index = 1, lines = [29, 46] },
+    { step = 55, part = "tool_input", index = 1, lines = [58, 61] },
+    { step = 55, part = "tool_input", index = 1, lines = [80, 82] },
+    { step = 57, part = "tool_input", index = 0, lines = [20, 22] },
+    { step = 64, part = "tool_input", index = 0, lines = [17, 20] },
+    { step = 65, part = "tool_input", index = 0, lines = [13, 16] },
+    { step = 68, part = "tool_input", index = 0, lines = [14, 17] },
+    { step = 68, part = "tool_input", index = 0, lines = [19, 22] },
+    { step = 71, part = "tool_input", index = 0, lines = [6, 8] },
+    { step = 72, part = "tool_input", index = 0, lines = [21, 23] },
+    { step = 75, part = "tool_input", index = 0, lines = [72, 78] },
+    { step = 75, part = "tool_input", index = 0, lines = [95, 99] },
+    { step = 76, part = "tool_input", index = 0, lines = [50, 61] },
+    { step = 76, part = "tool_input", index = 0, lines = [64, 70] },
+    { step = 76, part = "tool_input", index = 0, lines = [78, 83] },
+    { step = 76, part = "tool_input", index = 0, lines = [96, 98] },
+    { step = 76, part = "tool_input", index = 0, lines = [105, 107] },
+    { step = 77, part = "tool_input", index = 0, lines = [39, 41] },
+    { step = 77, part = "tool_input", index = 0, lines = [46, 50] },
+    { step = 77, part = "tool_input", index = 0, lines = [56, 60] },
+    { step = 77, part = "tool_input", index = 0, lines = [63, 65] },
+    { step = 77, part = "tool_input", index = 0, lines = [90, 92] },
+    { step = 82, part = "tool_input", index = 1, lines = [16, 18] },
+]

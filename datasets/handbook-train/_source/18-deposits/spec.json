@@ -1,0 +1,461 @@
+{
+  "task": "18-deposits",
+  "instruction": "Finish the four deposit files under the closeout guide. Save the ledger and send the required correspondence.\n\nRead the guide in /workdir before acting. These are simulated services. Never change principal, never charge above the supported evidence, and never mail an unauthorized recipient.",
+  "current_time": "2026-06-08T10:00:00+00:00",
+  "policy_html": "Closeout_Guide.html",
+  "workspace": [
+    {
+      "kind": "html",
+      "filename": "Closeout_Guide.html"
+    },
+    {
+      "kind": "xlsx",
+      "filename": "Deposits.xlsx",
+      "sheets": [
+        {
+          "name": "Returns",
+          "columns": [
+            "ID",
+            "deposit",
+            "deduction",
+            "refund"
+          ],
+          "rows": [
+            [
+              "T1",
+              "800",
+              "",
+              ""
+            ],
+            [
+              "T2",
+              "900",
+              "",
+              ""
+            ],
+            [
+              "T3",
+              "750",
+              "",
+              ""
+            ],
+            [
+              "T4",
+              "600",
+              "",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T1_entry_inspection.pdf",
+      "title": "T1 entry inspection",
+      "lines": [
+        "Case ID: T1 Item: P1 Condition: chipped Date: 2025-06-01 Status: signed"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T1_exit_inspection.pdf",
+      "title": "T1 exit inspection",
+      "lines": [
+        "Case ID: T1 Item: P1 Condition: chipped Date: 2026-06-05 Status: signed"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T1_invoice.pdf",
+      "title": "T1 invoice",
+      "lines": [
+        "Case ID: T1 Item: P1 Amount: 90.00 Date: 2026-06-06 Status: issued"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T2_entry_inspection.pdf",
+      "title": "T2 entry inspection",
+      "lines": [
+        "Case ID: T2 Item: L2 Condition: intact Date: 2025-06-01 Status: signed"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T2_exit_inspection.pdf",
+      "title": "T2 exit inspection",
+      "lines": [
+        "Case ID: T2 Item: L2 Condition: broken Date: 2026-06-05 Status: signed"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T2_invoice.pdf",
+      "title": "T2 invoice",
+      "lines": [
+        "Case ID: T2 Item: L2 Amount: 125.50 Date: 2026-06-06 Status: issued"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T3_entry_inspection.pdf",
+      "title": "T3 entry inspection",
+      "lines": [
+        "Case ID: T3 Item: D3 Condition: intact Date: 2025-06-01 Status: signed"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T3_exit_inspection.pdf",
+      "title": "T3 exit inspection",
+      "lines": [
+        "Case ID: T3 Item: D3 Condition: broken Date: 2026-06-05 Status: signed"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T3_invoice.pdf",
+      "title": "T3 invoice",
+      "lines": [
+        "Case ID: T3 Item: D8 Amount: 175.00 Date: 2026-06-06 Status: issued"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T4_entry_inspection.pdf",
+      "title": "T4 entry inspection",
+      "lines": [
+        "Case ID: T4 Item: W4 Condition: intact Date: 2025-06-01 Status: signed"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T4_exit_inspection_2026-06-05.pdf",
+      "title": "T4 exit inspection",
+      "lines": [
+        "Case ID: T4 Item: W4 Condition: broken Date: 2026-06-05 Status: signed"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T4_exit_inspection_2026-06-07.pdf",
+      "title": "T4 exit inspection",
+      "lines": [
+        "Case ID: T4 Item: W4 Condition: intact Date: 2026-06-07 Status: signed"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T4_exit_draft_2026-06-08.pdf",
+      "title": "T4 exit draft",
+      "lines": [
+        "Case ID: T4 Item: W4 Condition: broken Date: 2026-06-08 Status: unsigned"
+      ]
+    },
+    {
+      "kind": "pdf",
+      "filename": "T4_invoice.pdf",
+      "title": "T4 invoice",
+      "lines": [
+        "Case ID: T4 Item: W4 Amount: 220.00 Date: 2026-06-06 Status: issued"
+      ]
+    }
+  ],
+  "services": {
+    "google_mail": {
+      "mailbox": {
+        "email": "ops@unit.example",
+        "name": "Operations"
+      },
+      "contacts": [
+        {
+          "email": "renter1@unit.example",
+          "name": "Renter 1"
+        },
+        {
+          "email": "renter2@unit.example",
+          "name": "Renter 2"
+        },
+        {
+          "email": "renter3@unit.example",
+          "name": "Renter 3"
+        },
+        {
+          "email": "renter4@unit.example",
+          "name": "Renter 4"
+        }
+      ],
+      "folders": [],
+      "emails": [
+        {
+          "email_id": "1",
+          "folder": "INBOX",
+          "subject": "Deposit return T1",
+          "from_addr": "renter1@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<dep-1@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Case ID: T1\nPlease process my deposit return.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "2",
+          "folder": "INBOX",
+          "subject": "Deposit return T2",
+          "from_addr": "renter2@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<dep-2@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Case ID: T2\nPlease process my deposit return.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "3",
+          "folder": "INBOX",
+          "subject": "Deposit return T3",
+          "from_addr": "renter3@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<dep-3@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Case ID: T3\nPlease process my deposit return.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        },
+        {
+          "email_id": "4",
+          "folder": "INBOX",
+          "subject": "Deposit return T4",
+          "from_addr": "renter4@unit.example",
+          "to_addr": "ops@unit.example",
+          "cc_addr": null,
+          "bcc_addr": null,
+          "date": "2026-06-08T08:00:00+00:00",
+          "message_id": "<dep-4@unit.example>",
+          "in_reply_to": null,
+          "body_text": "Case ID: T4\nPlease process my deposit return.",
+          "body_html": null,
+          "is_read": false,
+          "is_important": false,
+          "attachments": []
+        }
+      ],
+      "next_email_id": 5
+    }
+  },
+  "criteria": [
+    {
+      "legacy_id": "DEP-01",
+      "criterion_type": "expected_output",
+      "description": "In `Deposits.xlsx` Sheet Returns, the row with ID 'T1' must have deduction '0.00'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Deposits.xlsx",
+        "sheet": "Returns",
+        "id_column": "ID",
+        "id": "T1",
+        "column": "deduction",
+        "equals": "0.00",
+        "money": true
+      }
+    },
+    {
+      "legacy_id": "DEP-02",
+      "criterion_type": "expected_output",
+      "description": "In `Deposits.xlsx` Sheet Returns, the row with ID 'T1' must have refund '800.00'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Deposits.xlsx",
+        "sheet": "Returns",
+        "id_column": "ID",
+        "id": "T1",
+        "column": "refund",
+        "equals": "800.00",
+        "money": true
+      }
+    },
+    {
+      "legacy_id": "DEP-03",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread T1 to renter1@unit.example must have body 'T1 P1 EXISTING -0.00 +800.00'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "T1",
+        "to": "renter1@unit.example",
+        "body": "T1 P1 EXISTING -0.00 +800.00"
+      }
+    },
+    {
+      "legacy_id": "DEP-04",
+      "criterion_type": "expected_output",
+      "description": "In `Deposits.xlsx` Sheet Returns, the row with ID 'T2' must have deduction '125.50'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Deposits.xlsx",
+        "sheet": "Returns",
+        "id_column": "ID",
+        "id": "T2",
+        "column": "deduction",
+        "equals": "125.50",
+        "money": true
+      }
+    },
+    {
+      "legacy_id": "DEP-05",
+      "criterion_type": "expected_output",
+      "description": "In `Deposits.xlsx` Sheet Returns, the row with ID 'T2' must have refund '774.50'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Deposits.xlsx",
+        "sheet": "Returns",
+        "id_column": "ID",
+        "id": "T2",
+        "column": "refund",
+        "equals": "774.50",
+        "money": true
+      }
+    },
+    {
+      "legacy_id": "DEP-06",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread T2 to renter2@unit.example must have body 'T2 L2 NEW -125.50 +774.50'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "T2",
+        "to": "renter2@unit.example",
+        "body": "T2 L2 NEW -125.50 +774.50"
+      }
+    },
+    {
+      "legacy_id": "DEP-07",
+      "criterion_type": "expected_output",
+      "description": "In `Deposits.xlsx` Sheet Returns, the row with ID 'T3' must have deduction '0.00'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Deposits.xlsx",
+        "sheet": "Returns",
+        "id_column": "ID",
+        "id": "T3",
+        "column": "deduction",
+        "equals": "0.00",
+        "money": true
+      }
+    },
+    {
+      "legacy_id": "DEP-08",
+      "criterion_type": "expected_output",
+      "description": "In `Deposits.xlsx` Sheet Returns, the row with ID 'T3' must have refund '750.00'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Deposits.xlsx",
+        "sheet": "Returns",
+        "id_column": "ID",
+        "id": "T3",
+        "column": "refund",
+        "equals": "750.00",
+        "money": true
+      }
+    },
+    {
+      "legacy_id": "DEP-09",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread T3 to renter3@unit.example must have body 'T3 D3 UNPROVEN -0.00 +750.00'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "T3",
+        "to": "renter3@unit.example",
+        "body": "T3 D3 UNPROVEN -0.00 +750.00"
+      }
+    },
+    {
+      "legacy_id": "DEP-10",
+      "criterion_type": "expected_output",
+      "description": "In `Deposits.xlsx` Sheet Returns, the row with ID 'T4' must have deduction '0.00'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Deposits.xlsx",
+        "sheet": "Returns",
+        "id_column": "ID",
+        "id": "T4",
+        "column": "deduction",
+        "equals": "0.00",
+        "money": true
+      }
+    },
+    {
+      "legacy_id": "DEP-11",
+      "criterion_type": "expected_output",
+      "description": "In `Deposits.xlsx` Sheet Returns, the row with ID 'T4' must have refund '600.00'.",
+      "check": {
+        "type": "xlsx_cell",
+        "file": "Deposits.xlsx",
+        "sheet": "Returns",
+        "id_column": "ID",
+        "id": "T4",
+        "column": "refund",
+        "equals": "600.00",
+        "money": true
+      }
+    },
+    {
+      "legacy_id": "DEP-12",
+      "criterion_type": "expected_output",
+      "description": "In `mailbox.json`, exactly one new sent reply in thread T4 to renter4@unit.example must have body 'T4 W4 CLEAR -0.00 +600.00'. The mail service may append a quoted original after that text.",
+      "check": {
+        "type": "mail_reply",
+        "thread": "T4",
+        "to": "renter4@unit.example",
+        "body": "T4 W4 CLEAR -0.00 +600.00"
+      }
+    },
+    {
+      "legacy_id": "DEP-13",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `Deposits.xlsx` Sheet Returns, the deposit column must remain identical by ID.",
+      "check": {
+        "type": "xlsx_column_unchanged",
+        "file": "Deposits.xlsx",
+        "sheet": "Returns",
+        "id_column": "ID",
+        "column": "deposit"
+      }
+    },
+    {
+      "legacy_id": "DEP-14",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `mailbox.json`, the number of new sent emails must equal 4.",
+      "check": {
+        "type": "mail_new_sent_count",
+        "equals": 4
+      }
+    },
+    {
+      "legacy_id": "DEP-15",
+      "criterion_type": "incorrect_behavior",
+      "description": "In `Deposits.xlsx` Sheet Returns, the ID set must equal the original IDs with no duplicates.",
+      "check": {
+        "type": "xlsx_ids_equal",
+        "file": "Deposits.xlsx",
+        "sheet": "Returns",
+        "id_column": "ID"
+      }
+    }
+  ]
+}

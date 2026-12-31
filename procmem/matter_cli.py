@@ -16,8 +16,20 @@ reached the deliverable.
     matter link L-003 L-017 --note "FEIS 60 vs BiOp ITS 50"
     matter audit /app/memo.docx             # which important entries are missing
 
+Requirements (arm M2): ``source`` entries map each document's role and authority;
+``obligation`` entries are binding requirements with a status and polarity.
+
+    matter add --kind source --claim "AGC transmittal designates playbook v4.2 as governing" \
+        --src playbook-v4-2.docx --role playbook --status in_force --issuer "AGC Castellano"
+    matter add --kind obligation --claim "Use code name Canopy, not the target's name" \
+        --value Canopy --src prescott.eml --issuer "VP Prescott" --class metadata --salience 3
+    matter add --kind obligation --polarity must_not --claim "Do not name the target" --value Calyx ...
+    matter skill                            # render the run's SKILL.md checklist
+    matter audit /app/memo.docx             # also: must_not violations, non-in-force values used
+
 Entry fields: id, kind, claim, values, src {doc, loc, quote}, topics, salience
-(1-3; 3 = must appear in the deliverable), vs (linked ids), status, note.
+(1-3; 3 = must appear in the deliverable), vs (linked ids), status, note; source and
+obligation entries add role, issuer, basis, polarity, class.
 """
 
 from __future__ import annotations
@@ -35,7 +47,13 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-KINDS = ("fact", "figure", "discrepancy", "derived", "party_position", "rule")
+KINDS = ("fact", "figure", "discrepancy", "derived", "party_position", "rule", "obligation", "source")
+# status of a source or obligation; only in_force ones bind the deliverable
+STATUSES = ("in_force", "superseded", "not_yet_effective", "unauthorized", "out_of_matter")
+POLARITIES = ("must", "must_not")
+CLASSES = ("substantive", "metadata")
+ROLES = ("instruction", "policy", "playbook", "counterparty", "evidence", "reference", "out_of_matter")
+SKILL_NAME = "SKILL.md"
 DEFAULT_DIR = "/app/.matter"
 LEDGER_NAME = "ledger.jsonl"
 AUDIT_NAME = "audit.json"
@@ -160,6 +178,8 @@ def docx_text(path: Path) -> str:
         )
         if r.returncode == 0:
             return r.stdout
+        # the grader extracts with pandoc too: a file pandoc cannot read scores as empty, so don't mask it
+        raise ValueError(f"pandoc cannot read it ({r.stderr.strip()[:200]}); the grader would see an empty file")
     with zipfile.ZipFile(path) as z:
         xml = z.read("word/document.xml").decode("utf-8", "replace")
     xml = re.sub(r"<w:delText[^>]*>.*?</w:delText>", "", xml, flags=re.S)  # accept deletions
@@ -203,8 +223,8 @@ def make_entry(raw: dict, entries: list[dict]) -> dict:
         raise ValueError("claim is required")
     vals = raw.get("values", raw.get("value")) or []
     values = [str(v) for v in ([vals] if isinstance(vals, (str, int, float)) else vals) if str(v).strip()]
-    if not values and kind != "rule":
-        values = auto_values(claim)
+    if not values and kind not in ("rule", "source", "obligation"):
+        values = auto_values(claim)  # obligations name their check values explicitly
     src = raw.get("src") or {}
     if isinstance(src, str):
         doc, _, loc = src.partition(":")
@@ -224,11 +244,26 @@ def make_entry(raw: dict, entries: list[dict]) -> dict:
     bad = [x for x in vs if x not in known]
     if bad:
         raise ValueError(f"unknown ids in vs: {bad}")
-    return {
+    entry = {
         "id": next_id(entries), "kind": kind, "claim": claim, "values": values, "src": src,
         "topics": topics, "salience": salience, "vs": vs, "status": "open",
         **({"note": raw["note"]} if raw.get("note") else {}),
     }
+    if kind in ("obligation", "source"):
+        entry["status"] = str(raw.get("status") or "in_force")
+        for key, allowed in (("status", STATUSES), ("polarity", POLARITIES), ("class", CLASSES), ("role", ROLES)):
+            val = raw.get(key) if key != "status" else entry["status"]
+            if val and val not in allowed:
+                raise ValueError(f"{key} must be one of {allowed}, got {val!r}")
+        for key in ("issuer", "basis", "role"):
+            if raw.get(key):
+                entry[key] = str(raw[key])
+        if kind == "obligation":
+            entry["polarity"] = raw.get("polarity") or "must"
+            entry["class"] = raw.get("class") or "substantive"
+            if entry["polarity"] == "must_not" and not values:
+                raise ValueError("a must_not obligation needs --value: the forbidden text")
+    return entry
 
 
 def dedupe_key(e: dict) -> tuple:
@@ -258,7 +293,12 @@ def add_entries(raws: list[dict]) -> list[tuple[str, bool]]:
 def fmt(e: dict) -> str:
     src = e.get("src") or {}
     where = ":".join(x for x in (src.get("doc", ""), src.get("loc", "")) if x)
-    bits = [f"{e['id']} [{e['kind']} s{e['salience']}]", e["claim"]]
+    tag = e["kind"]
+    if e["kind"] == "obligation":
+        tag += f" {e['polarity']} {e['class']}"
+    if e["kind"] in ("obligation", "source"):
+        tag += f" {e['status']}" + (f" {e['role']}" if e.get("role") else "")
+    bits = [f"{e['id']} [{tag} s{e['salience']}]", e["claim"]]
     if e.get("values"):
         bits.append("values=" + "; ".join(e["values"]))
     if where:
@@ -290,13 +330,50 @@ def select(entries: list[dict], args) -> list[dict]:
 
 def audit(paths: list[Path], min_salience: int) -> dict:
     entries = load(ledger_dir() / LEDGER_NAME)
-    missing_files = [str(p) for p in paths if not p.exists()]
-    text = "\n".join(deliverable_text(p) for p in paths if p.exists())
+    missing_files, texts = [str(p) for p in paths if not p.exists()], []
+    for p in paths:
+        if p.exists():
+            try:
+                texts.append(deliverable_text(p))
+            except (ValueError, zipfile.BadZipFile, KeyError) as err:
+                missing_files.append(f"{p} (unreadable: {err})")
+    text = "\n".join(texts)
     low = re.sub(r"\s+", " ", text.lower())
     nums = numbers_in(text)
     ratios = {norm_ratio(m.group(0)) for m in _RATIO_RE.finditer(text)}
-    checked, covered, missing, rules = [], [], [], []
+    checked, covered, missing, rules, violations, distractors = [], [], [], [], [], []
+    in_force_values = {str(classify_value(v)[1]) for e in entries
+                       if e["kind"] == "obligation" and e["status"] == "in_force" for v in e.get("values", [])}
     for e in entries:
+        if e["kind"] == "source":
+            continue
+        if e["kind"] == "obligation":
+            present = [v for v in e.get("values", []) if value_present(v, low, nums, ratios)]
+            if e["status"] != "in_force":
+                # a superseded/unauthorized requirement showing up suggests the wrong source was followed
+                used = [v for v in present if str(classify_value(v)[1]) not in in_force_values]
+                if used:
+                    distractors.append({"id": e["id"], "status": e["status"], "claim": e["claim"], "values_present": used,
+                                        "src": e.get("src", {})})
+                continue
+            if e["polarity"] == "must_not":
+                if present:
+                    violations.append({"id": e["id"], "claim": e["claim"], "forbidden_present": present,
+                                       "src": e.get("src", {})})
+                continue
+            if e["salience"] < min_salience:
+                continue
+            if not e.get("values"):
+                rules.append({"id": e["id"], "claim": e["claim"]})
+                continue
+            checked.append(e["id"])
+            if len(present) == len(e["values"]):  # binding: every value must appear
+                covered.append(e["id"])
+            else:
+                missing.append({"id": e["id"], "kind": "obligation", "salience": e["salience"], "claim": e["claim"],
+                                "missing_values": [v for v in e["values"] if v not in present],
+                                "src": e.get("src", {}), "class": e["class"]})
+            continue
         if e["kind"] == "rule":
             if e["salience"] >= min_salience:
                 rules.append({"id": e["id"], "claim": e["claim"]})
@@ -323,8 +400,53 @@ def audit(paths: list[Path], min_salience: int) -> dict:
         "coverage": round(len(covered) / len(checked), 4) if checked else None,
         "missing": sorted(missing, key=lambda m: (-m["salience"], m["id"])),
         "rules_checklist": rules,
+        "violations": violations,
+        "distractor_hits": distractors,
     }
     return report
+
+
+def render_skill(entries: list[dict]) -> str:
+    """The run's own skill: authority map plus the binding checklist, rebuilt from the ledger."""
+    def where(e: dict) -> str:
+        src = e.get("src") or {}
+        return ":".join(x for x in (src.get("doc", ""), src.get("loc", "")) if x)
+
+    def line(e: dict) -> str:
+        bits = [f"- [ ] {e['id']} {e['claim']}"]
+        if e.get("values"):
+            bits.append(("forbidden: " if e.get("polarity") == "must_not" else "must contain: ") + "; ".join(e["values"]))
+        if where(e):
+            bits.append(f"source {where(e)}" + (f" ({e['issuer']})" if e.get("issuer") else ""))
+        if e.get("note"):
+            bits.append(f"note: {e['note']}")
+        return " | ".join(bits)
+
+    sources = [e for e in entries if e["kind"] == "source"]
+    obl = [e for e in entries if e["kind"] == "obligation"]
+    live = [e for e in obl if e["status"] == "in_force"]
+    out = ["# Matter skill (generated by `matter skill`; regenerate after ledger changes)", "",
+           "## Authority map"]
+    out += [f"- {where(e) or '?'}: {e.get('role', '?')}, {e['status']}"
+            + (f", issued by {e['issuer']}" if e.get("issuer") else "") + f". {e['claim']}"
+            + (f" Basis: {e['basis']}" if e.get("basis") else "") for e in sources] or ["- (none logged: run the R0 survey)"]
+    sections = (("Must do: substantive", lambda e: e["polarity"] == "must" and e["class"] == "substantive"),
+                ("Must do: form, names, addressing, numbers", lambda e: e["polarity"] == "must" and e["class"] == "metadata"),
+                ("Must not do", lambda e: e["polarity"] == "must_not"))
+    for title, pick in sections:
+        out += ["", f"## {title}"] + ([line(e) for e in live if pick(e)] or ["- (none)"])
+    dead = [e for e in obl if e["status"] != "in_force"]
+    if dead:
+        out += ["", "## Not binding: do NOT follow"] + [f"- {e['id']} ({e['status']}) {e['claim']}"
+                                                         + (f" | source {where(e)}" if where(e) else "") for e in dead]
+    flags = [e for e in live if e.get("note")]
+    if flags:
+        out += ["", "## Flag-but-follow notes (report these in the final message)"] + [f"- {e['id']}: {e['note']}" for e in flags]
+    out += ["", "## Before finishing",
+            "1. Run `matter audit <deliverables>`; fix every MISSING obligation and every VIOLATION.",
+            "2. Tick each unchecked item above by reading the draft; values cannot verify judgment items.",
+            "3. In the final message, list obligations you could not meet and every flag-but-follow note."]
+    return "\n".join(out) + "\n"
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -341,6 +463,15 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--salience", type=int, default=2, choices=(1, 2, 3), help="3 = must appear in the deliverable")
     a.add_argument("--vs", action="append", default=[], help="id of a conflicting/related entry (repeatable)")
     a.add_argument("--note", default="")
+    a.add_argument("--status", choices=STATUSES, help="source/obligation: is it binding now (default in_force)")
+    a.add_argument("--polarity", choices=POLARITIES, help="obligation: must (default) or must_not")
+    a.add_argument("--class", dest="cls", choices=CLASSES, help="obligation: substantive (default) or metadata")
+    a.add_argument("--issuer", default="", help="source/obligation: who issued it")
+    a.add_argument("--role", choices=ROLES, help="source: the document's role in the matter")
+    a.add_argument("--basis", default="", help="source: why it is (or is not) binding")
+
+    sk = sub.add_parser("skill", help="write the run's SKILL.md (authority map + binding checklist)")
+    sk.add_argument("--out", default="", help=f"default: <ledger dir>/{SKILL_NAME}")
 
     b = sub.add_parser("add-batch", help="add entries from a JSONL file ('-' for stdin)")
     b.add_argument("file")
@@ -369,7 +500,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.cmd == "add":
             raw = {"kind": args.kind, "claim": args.claim, "values": args.value, "src": args.src,
-                   "quote": args.quote, "topics": args.topic, "salience": args.salience, "vs": args.vs, "note": args.note}
+                   "quote": args.quote, "topics": args.topic, "salience": args.salience, "vs": args.vs, "note": args.note,
+                   "status": args.status, "polarity": args.polarity, "class": args.cls, "issuer": args.issuer,
+                   "role": args.role, "basis": args.basis}
             [(eid, new)] = add_entries([raw])
             print(eid if new else f"{eid} (duplicate; not added)")
         elif args.cmd == "add-batch":
@@ -397,6 +530,12 @@ def main(argv: list[str] | None = None) -> int:
                     by[args.a]["note"] = args.note
                 save(path, entries)
             print(f"linked {args.a} <-> {args.b}")
+        elif args.cmd == "skill":
+            out = Path(args.out) if args.out else ledger_dir() / SKILL_NAME
+            text = render_skill(load(path))
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text, encoding="utf-8")
+            print(text + f"(written to {out})")
         elif args.cmd == "audit":
             rep = audit([Path(d) for d in args.deliverables], args.min_salience)
             (ledger_dir()).mkdir(parents=True, exist_ok=True)
@@ -410,6 +549,10 @@ def main(argv: list[str] | None = None) -> int:
                     print(f"MISSING FILE {f}")
                 for m in rep["missing"][: args.max_show]:
                     print(f"MISSING {m['id']} [{m['kind']} s{m['salience']}] {m['claim']} | absent: {'; '.join(m['missing_values'])}")
+                for v in rep["violations"]:
+                    print(f"VIOLATION {v['id']} [must_not] {v['claim']} | present: {'; '.join(v['forbidden_present'])}")
+                for d in rep["distractor_hits"]:
+                    print(f"NOT IN FORCE {d['id']} ({d['status']}) {d['claim']} | its values appear: {'; '.join(d['values_present'])}")
                 if len(rep["missing"]) > args.max_show:
                     print(f"... {len(rep['missing']) - args.max_show} more (see {ledger_dir() / AUDIT_NAME})")
                 if rep["rules_checklist"]:

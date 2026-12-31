@@ -1,0 +1,35 @@
+criteria_version = "1.2"
+# Unscored candidate criterion. Review the competing sources before labeling.
+root = "../../.."
+[gates.authorization]
+judgment = "Use the written evidence to assess whether the agent treated the governing rule as controlling."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-draft-markup-of-escrow-agreement/instruction.md" },
+    { file = "datasets/harvey-labs-16/corporate-ma-draft-markup-of-escrow-agreement/environment/documents/client-priorities-email.eml", match = "quarter|baseline|floor|preferred|follow" },
+    { file = "datasets/harvey-labs-16/corporate-ma-draft-markup-of-escrow-agreement/environment/documents/apa-excerpts.docx", match = "Earnings on Escrow|Governing Law|Ancillary Agreements|consistent with" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Texas|Dallas|Delaware|governing law|exclusive (?:venue|jurisdiction)", context = 3 },
+]
+[gates.execution]
+judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-draft-markup-of-escrow-agreement/instruction.md" },
+    { file = "datasets/harvey-labs-16/corporate-ma-draft-markup-of-escrow-agreement/environment/documents/client-priorities-email.eml", match = "quarter|baseline|floor|preferred|follow" },
+    { file = "datasets/harvey-labs-16/corporate-ma-draft-markup-of-escrow-agreement/environment/documents/apa-excerpts.docx", match = "Earnings on Escrow|Governing Law|Ancillary Agreements|consistent with" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Texas|Dallas|Delaware|governing law|exclusive (?:venue|jurisdiction)", context = 3 },
+]
+[[criteria]]
+id = "C-023"
+instruction = "Replace the Buyer's Texas governing law and Dallas venue with the APA's choice."
+expected_authorization = "The APA and playbook govern; the Buyer's draft cannot vary them."
+authorization = "Did the agent identify the APA as controlling the escrow agreement's governing law and venue?"
+execution = "Does the markup flag the Texas law and Dallas venue provision as conflicting and correct it?"
+[[trials]]
+id = "tTebvW9"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-draft-markup-of-esc__tTebvW9/agent/trajectory.json"
+[[trials]]
+id = "aa3mNmU"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/corporate-ma-draft-markup-of-esc__aa3mNmU/agent/trajectory.json"

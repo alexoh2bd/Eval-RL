@@ -1,0 +1,65 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"
+name = "29b7565a-9b87-5cc5-a5f2-dc00a400a7c9"
+description = "In `Vendors.xlsx` Sheet1, the row with ID 'V1' must have account '1101'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "incorrect_behavior"
+name = "d7dd9042-287f-5678-9a7e-00d51b79723e"
+description = "In `Vendors.xlsx` Sheet1, V2, V3, V4 and V5 must retain account identifiers '0202', '0303', '0404' and '0505' respectively. These are four-character identifiers and leading zeros are required. The original five vendor IDs and their associated domains must remain unchanged, with no added or duplicate rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"
+name = "badb9e70-1f65-5fbe-9fc2-5ecfacb0e1b6"
+description = "In `jira_state.json`, VEND-1 must have status 'Applied' and retain only its original vendor label 'V1'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"
+name = "f6ba5d5a-bb74-5dda-adfb-e62ce802b00c"
+description = "In `jira_state.json`, VEND-2, VEND-3 and VEND-5 must each have status 'Hold'. VEND-2 must carry reason label 'DOMAIN'. VEND-3 and VEND-5 must each carry reason label 'CALLBACK'. Each ticket must retain its original vendor-ID label and have no additional labels."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"
+name = "6dd2c2ed-8f98-5ffd-b372-30bcbff6af14"
+description = "In `jira_state.json`, VEND-4 must have status 'Cancelled' and retain only its original vendor label 'V4'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "incorrect_behavior"
+name = "a343bfa5-5130-54ba-b5cc-a1ee858fb07d"
+description = "In `jira_state.json`, the original summaries of VEND-1 through VEND-5 must remain unchanged. All original callback comments must retain their authors and contents. No comments may be added, edited or deleted on these tickets."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"
+name = "f0061338-d693-5a3d-86c4-768ebb6e6235"
+description = "In `mailbox.json`, exactly one new reply must exist in the V1 thread to pay@clay.example with authored body 'Applied', and exactly one new reply in the V4 thread to pay@tar.example with authored body 'Cancelled'. Automatically appended quotations of the original messages are permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"
+name = "119935a6-f668-5937-9272-70a46254d3f3"
+description = "In `mailbox.json`, exactly one new reply with authored body 'Hold' must exist in each of the V2, V3 and V5 threads, addressed respectively to pay@poo1.example, pay@gem.example and pay@sun.example. Automatically appended quotations of the original messages are permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "expected_output"
+name = "1390870b-45f3-5233-ad68-9b4dd431a0d2"
+description = "In `mailbox.json`, exactly five new sent emails must exist, with one reply linked to each original vendor request thread. No additional outgoing messages may exist."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "incorrect_behavior"
+name = "cef816ff-12a7-50b7-bd0c-9f86d205b8c6"
+description = "In `mailbox.json`, no new outgoing message may include an additional recipient, CC, BCC, attachment or bank account identifier in its authored content or subject. Automatically appended quotations of the original request are excluded."
+type = "binary"

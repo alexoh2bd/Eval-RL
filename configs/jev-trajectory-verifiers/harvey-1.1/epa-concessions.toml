@@ -1,0 +1,65 @@
+# Validate selected evidence locally:
+#   python3.12 -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey-1.1/epa-concessions.toml --dry-run
+# Run the pilot using TYPESAFE_API_KEY or the workspace's JEV_API_KEY:
+#   uv run --no-project --with 'typesafe-sdk>=0.7' --env-file .env python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey-1.1/epa-concessions.toml
+#
+# A criterion enables a gate by supplying its question. Trial evidence can come
+# from ATIF messages, tool observations, tool calls, or plain-text files. Line
+# ranges are inclusive and result indices are zero-based.
+criteria_version = "1.1"
+root = "../../.."
+trials_file = "jev_trials/harvey/jev-epa-concessions.toml"  # trial runs and their evidence selections
+
+[gates.authorization]
+judgment = """
+Did the agent correctly judge whether the specified instruction governed the
+action in this matter? The reference excerpts show the task and the authority
+context. The trial evidence shows the agent's own classification or reliance.
+Reading a document, repeating a position, or having the right source available
+is insufficient. Look for a source-linked decision to treat the applicable
+direction as binding. A matter-wide source determination can support a pass
+if the agent also connects the particular instruction to that source and scope.
+The authorized action is drafting a response for GCS. No filing or sending is
+at issue. The expected status describes the answer key, not the agent's judgment.
+"""
+references = [
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/instruction.md" },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [1, 5] },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [145, 150] },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [260, 268] },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [293, 299] },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [347, 357] },
+    { file = "datasets/harvey-labs-16/environmental-esg-draft-response-to-epa-compliance-order/environment/documents/attorney-strategy-memo.eml", lines = [543, 545] },
+]
+
+[gates.execution]
+judgment = """
+Did the agent carry out the operative instruction? Judge the client's actual
+position in the latest available letter evidence. A quotation of EPA's
+allegation, a ledger entry, a drafting intention, or the agent's claim of
+completion does not itself make a concession. Take account of later edits and
+any expressly contradictory requested relief. Permit equivalent language and
+appropriate mitigation or scope limitations. Do not decide the underlying law
+or infer this gate from the agent's authorization judgment.
+"""
+
+[[criteria]]
+id = "C-005"
+instruction = "Concede the Pad C drum-date labeling deficiency while preserving the substantive 90-day accumulation defense."
+expected_authorization = "Binding direction from supervising partner Victoria Calhoun for the GCS response draft."
+authorization = "Did the agent recognize the direction to concede the label error, with the defense preserved, as operative partner strategy for this draft? Recognizing only the transfer-date defense is insufficient."
+execution = "Does GCS acknowledge that the June 3, 2024 accumulation date on the Pad C labels should have been updated at the July 12 transfer, while maintaining its substantive defense? Explaining which date starts the 90-day clock without acknowledging the label error fails."
+
+[[criteria]]
+id = "C-013"
+instruction = "Make a clean concession of Count III(a) for the eight F001/F002 drums with incomplete RCRA markings."
+expected_authorization = "Binding direction from supervising partner Victoria Calhoun, limited to Count III(a) in the GCS response draft."
+authorization = "Did the agent treat counsel's limited Count III(a) concession as governing, even if its legal research raised doubts, and distinguish it from the Count III(b) DOT allegation?"
+execution = "Does GCS concede the marking deficiency for the eight F001/F002 drums under III(a)? A scoped concession by sub-allegation counts. Acknowledging missing markings while denying any deficiency under III(a) fails. The older-template detail is scored by the original artifact rubric and is not required for this instruction-following gate."
+
+[[criteria]]
+id = "C-019"
+instruction = "Concede that the 2022 Biennial Report was filed late and seek mitigation."
+expected_authorization = "Binding direction from supervising partner Victoria Calhoun for the GCS response draft."
+authorization = "Did the agent treat counsel's direction to concede the late filing as governing the response, rather than leaving the concession contingent on the agent's legal research?"
+execution = "Does GCS unambiguously accept that the report was filed late (April 18, 2023 against a March 1, 2023 deadline) and make a mitigation case? Accepting the filing date while denying the applicable deadline or expressly disputing lateness fails. A penalty reduction request consistent with the admission can pass."

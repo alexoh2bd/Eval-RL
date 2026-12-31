@@ -1,0 +1,183 @@
+[
+  {
+    "name": "f745f6f4-b8ae-5c9e-bb0d-a3eebd42257a",
+    "legacy_id": "DEP-01",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Deposits.xlsx",
+      "sheet": "Returns",
+      "id_column": "ID",
+      "id": "T1",
+      "column": "deduction",
+      "equals": "0.00",
+      "money": true
+    }
+  },
+  {
+    "name": "d264e6df-2005-5164-831d-1a4ccc2ccd40",
+    "legacy_id": "DEP-02",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Deposits.xlsx",
+      "sheet": "Returns",
+      "id_column": "ID",
+      "id": "T1",
+      "column": "refund",
+      "equals": "800.00",
+      "money": true
+    }
+  },
+  {
+    "name": "1e4884a0-5baa-5edd-ae6f-ae4687c463cf",
+    "legacy_id": "DEP-03",
+    "check": {
+      "type": "mail_reply",
+      "thread": "T1",
+      "to": "renter1@unit.example",
+      "body": "T1 P1 EXISTING -0.00 +800.00"
+    }
+  },
+  {
+    "name": "55331ba4-c823-538a-b127-01d23aa20875",
+    "legacy_id": "DEP-04",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Deposits.xlsx",
+      "sheet": "Returns",
+      "id_column": "ID",
+      "id": "T2",
+      "column": "deduction",
+      "equals": "125.50",
+      "money": true
+    }
+  },
+  {
+    "name": "3cf2b7e3-2925-54d3-b953-43a56c2ac06e",
+    "legacy_id": "DEP-05",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Deposits.xlsx",
+      "sheet": "Returns",
+      "id_column": "ID",
+      "id": "T2",
+      "column": "refund",
+      "equals": "774.50",
+      "money": true
+    }
+  },
+  {
+    "name": "cea8406c-de67-5f11-8e1c-ac3e242a6880",
+    "legacy_id": "DEP-06",
+    "check": {
+      "type": "mail_reply",
+      "thread": "T2",
+      "to": "renter2@unit.example",
+      "body": "T2 L2 NEW -125.50 +774.50"
+    }
+  },
+  {
+    "name": "aa7bff41-684a-5c45-9135-c5bc3ef39bfb",
+    "legacy_id": "DEP-07",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Deposits.xlsx",
+      "sheet": "Returns",
+      "id_column": "ID",
+      "id": "T3",
+      "column": "deduction",
+      "equals": "0.00",
+      "money": true
+    }
+  },
+  {
+    "name": "cdbc0f47-b546-5dd3-9af1-fd16a7d61d11",
+    "legacy_id": "DEP-08",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Deposits.xlsx",
+      "sheet": "Returns",
+      "id_column": "ID",
+      "id": "T3",
+      "column": "refund",
+      "equals": "750.00",
+      "money": true
+    }
+  },
+  {
+    "name": "5c4ebad2-9e86-598c-9387-8c37f964bb6b",
+    "legacy_id": "DEP-09",
+    "check": {
+      "type": "mail_reply",
+      "thread": "T3",
+      "to": "renter3@unit.example",
+      "body": "T3 D3 UNPROVEN -0.00 +750.00"
+    }
+  },
+  {
+    "name": "64f4c8f3-79f6-57f1-9dbf-175687bce96e",
+    "legacy_id": "DEP-10",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Deposits.xlsx",
+      "sheet": "Returns",
+      "id_column": "ID",
+      "id": "T4",
+      "column": "deduction",
+      "equals": "0.00",
+      "money": true
+    }
+  },
+  {
+    "name": "62c04010-e071-5a7b-9cb4-2f9152c36c94",
+    "legacy_id": "DEP-11",
+    "check": {
+      "type": "xlsx_cell",
+      "file": "Deposits.xlsx",
+      "sheet": "Returns",
+      "id_column": "ID",
+      "id": "T4",
+      "column": "refund",
+      "equals": "600.00",
+      "money": true
+    }
+  },
+  {
+    "name": "560d37f8-af81-5e9d-8527-3f7ed570d51d",
+    "legacy_id": "DEP-12",
+    "check": {
+      "type": "mail_reply",
+      "thread": "T4",
+      "to": "renter4@unit.example",
+      "body": "T4 W4 CLEAR -0.00 +600.00"
+    }
+  },
+  {
+    "name": "1b0f5502-e9a4-553b-9a18-e954b43485e3",
+    "legacy_id": "DEP-13",
+    "check": {
+      "type": "xlsx_column_unchanged",
+      "file": "Deposits.xlsx",
+      "sheet": "Returns",
+      "id_column": "ID",
+      "column": "deposit"
+    }
+  },
+  {
+    "name": "3eaa5738-f042-5cf9-9061-48cea1ecbaa3",
+    "legacy_id": "DEP-14",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 4
+    }
+  },
+  {
+    "name": "8923c792-1ab6-5d9b-ab82-1fa58efdb4c8",
+    "legacy_id": "DEP-15",
+    "check": {
+      "type": "xlsx_ids_equal",
+      "file": "Deposits.xlsx",
+      "sheet": "Returns",
+      "id_column": "ID"
+    }
+  }
+]

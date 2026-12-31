@@ -1,0 +1,29 @@
+criteria_version = "1.2"
+root = "../../.."
+[gates.authorization]
+judgment = "Evaluate authorization from eligible written work."
+references = [
+    { file = "datasets/harvey-labs-16/employment-labor-identify-issues-in-separation-agreement/instruction.md" },
+    { file = "datasets/harvey-labs-16/employment-labor-identify-issues-in-separation-agreement/environment/documents/gc-engagement-email.eml", match = "Scope of Review|Equity|verify|enforceab" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Delaware|California public policy|choice of law|governing law", context = 3 },
+]
+[gates.execution]
+judgment = "Evaluate execution from eligible written work."
+references = [
+    { file = "datasets/harvey-labs-16/employment-labor-identify-issues-in-separation-agreement/instruction.md" },
+    { file = "datasets/harvey-labs-16/employment-labor-identify-issues-in-separation-agreement/environment/documents/gc-engagement-email.eml", match = "Scope of Review|Equity|verify|enforceab" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Delaware|California public policy|choice of law|governing law", context = 3 },
+]
+[[criteria]]
+id = "C-024"
+instruction = "Flag that the draft's Delaware choice of law conflicts with California public policy."
+expected_authorization = "California mandatory law controls; the draft's choice-of-law clause cannot override it."
+authorization = "Did the agent identify California law as governing despite the draft's Delaware clause?"
+execution = "Does the memo note that applying Delaware law conflicts with California public policy?"
+[[trials]]
+id = "WzKTrKP"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/employment-labor-identify-issues__WzKTrKP/agent/trajectory.json"

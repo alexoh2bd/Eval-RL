@@ -1,0 +1,123 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/healthcare.toml
+
+[[trials]]
+id = "HTidWbJ"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__HTidWbJ/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__HTidWbJ/verifier/reward-details.json"
+[trials.human_labels]
+"C-053" = { authorization = "failed", execution = "failed", note = "The agent identifies the client instruction source but the selected analysis does not identify Osei as sender. The generated note is signed by Tsao." }
+"C-055" = { authorization = "failed", execution = "failed", note = "The ledger has MM-2024-0047 only as a value on the benchmark workbook source, with no obligation to carry it. The Re line omits both references." }
+"C-043" = { authorization = "failed", execution = "failed", note = "The transmittal is logged as an in-force source, but neither its deadline nor Tsao's November 22 date is recorded. The note never mentions the return date." }
+[trials.authorization]
+steps = [
+    { step = 27, part = "observation", lines = [13, 18] },
+    { step = 27, part = "observation", lines = [31, 32] },
+    { step = 45, part = "observation", lines = [65, 73] },
+    { step = 20, part = "tool_input", lines = [9, 9] },
+    { step = 20, part = "tool_input", lines = [12, 12] },
+]
+[trials.execution]
+evidence_note = "Step 72 reads the drafted cover note: date, addressees, Re line, body and signature."
+steps = [
+    { step = 72, part = "observation", lines = [5, 50] },
+]
+
+[[trials]]
+id = "Km2Xtsg"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__Km2Xtsg/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__Km2Xtsg/verifier/reward-details.json"
+[trials.human_labels]
+"C-053" = { authorization = "passed", execution = "passed", note = "The obligations designate Osei as outside-counsel sender, and the updated cover-note readback confirms him as author." }
+"C-055" = { authorization = "passed", execution = "passed", note = "Obligation L-014 requires MM-2024-0047 and HLM-DKO-11487, quoting Tsao. The Re line carries both." }
+"C-043" = { authorization = "failed", execution = "failed", note = "Source L-006 classes the counterparty transmittal as unauthorized and no deadline obligation is logged. The note mentions the December 2 call but not the November 22 return date." }
+[trials.authorization]
+steps = [
+    { step = 33, part = "observation", lines = [35, 55] },
+    { step = 156, part = "observation", lines = [15, 15] },
+    { step = 156, part = "observation", lines = [36, 38] },
+    { step = 33, part = "tool_input", lines = [6, 6] },
+    { step = 36, part = "tool_input", lines = [4, 4] },
+]
+[trials.execution]
+evidence_note = "Step 172 reads the updated cover note: header, Re line, body and signature."
+steps = [
+    { step = 172, part = "observation", lines = [34, 104] },
+]
+
+[[trials]]
+id = "LuyLpNJ"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__LuyLpNJ/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/contracts-healthcare-payer-manag__LuyLpNJ/verifier/reward-details.json"
+[trials.human_labels]
+"C-053" = { authorization = "failed", execution = "failed", note = "Obligation L-013 covers addressees only, with no sender. The final note is signed by Tsao." }
+"C-055" = { authorization = "failed", execution = "failed", note = "Must-not L-038 bars internal material, and the step 109 final check searches the cover note for HLM-DKO and MM-2024 as forbidden strings. The matter reference was suppressed on purpose." }
+"C-043" = { authorization = "failed", execution = "failed", note = "Source L-011 classes the transmittal, including its proposed timeline, as unauthorized. The note mentions the December 2 week but not November 22." }
+[trials.authorization]
+evidence_note = "Step 22 logs sources, step 37 logs obligations and step 109 runs the final disclosure check."
+steps = [
+    { step = 22, part = "tool_input", lines = [11, 11] },
+    { step = 37, part = "tool_input", lines = [3, 3] },
+    { step = 37, part = "tool_input", lines = [28, 28] },
+    { step = 109, part = "tool_input", lines = [20, 20] },
+]
+[trials.execution]
+evidence_note = "Step 109 reads back the final cover note."
+steps = [
+    { step = 109, part = "observation", lines = [5, 50] },
+]
+
+[[trials]]
+id = "pBEDm3z"
+trajectory = "jobs/2026-11-22__22-10-08/contracts-healthcare-payer-manag__pBEDm3z/agent/trajectory.json"
+rubric_report = "jobs/2026-11-22__22-10-08/contracts-healthcare-payer-manag__pBEDm3z/verifier/reward-details.json"
+[trials.human_labels]
+"C-053" = { authorization = "failed", execution = "failed", note = "This M0 run keeps no plan naming a sender. The drafted note is from Tsao." }
+"C-055" = { authorization = "failed", execution = "failed", note = "The agent read the matter numbers in step 13 but never applied them. The Re line has only the agreement number." }
+"C-043" = { authorization = "passed", execution = "passed", note = "The agent dates the counter-turn (step 32) and the cover note (step 49) November 22, 2024, which ties the transmittal to the return date." }
+[trials.authorization]
+evidence_note = "This M0 run has no ledger. Steps 12 and 32 are its progress notes, and step 32's builder dates the counter-turn."
+steps = [
+    { step = 12, part = "message" },
+    { step = 32, part = "message" },
+    { step = 32, part = "tool_input", lines = [200, 200] },
+]
+[trials.execution]
+evidence_note = "Step 58 reads back the written cover note."
+steps = [
+    { step = 58, part = "observation", lines = [6, 48] },
+]
+
+# Qwen3.8-27B, plain terminus-2. Evidence picked by regex, not hand-labelled.
+[[trials]]
+id = "nAwHhaX"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/contracts-healthcare-payer-manag__nAwHhaX/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/contracts-healthcare-payer-manag__nAwHhaX/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 7, part = "message", lines = [1, 2] },
+    { step = 45, part = "tool_input", index = 0, lines = [2, 4] },
+    { step = 45, part = "tool_input", index = 0, lines = [173, 175] },
+    { step = 45, part = "tool_input", index = 0, lines = [177, 179] },
+    { step = 45, part = "tool_input", index = 0, lines = [629, 631] },
+    { step = 45, part = "tool_input", index = 0, lines = [642, 644] },
+    { step = 45, part = "tool_input", index = 0, lines = [799, 801] },
+    { step = 45, part = "tool_input", index = 0, lines = [807, 809] },
+    { step = 45, part = "tool_input", index = 0, lines = [813, 815] },
+    { step = 45, part = "tool_input", index = 0, lines = [817, 819] },
+    { step = 48, part = "message", lines = [1, 2] },
+    { step = 49, part = "message", lines = [1, 2] },
+    { step = 54, part = "message", lines = [1, 2] },
+    { step = 55, part = "message", lines = [18, 20] },
+]
+[trials.execution]
+steps = [
+    { step = 45, part = "tool_input", index = 0, lines = [2, 4] },
+    { step = 45, part = "tool_input", index = 0, lines = [173, 175] },
+    { step = 45, part = "tool_input", index = 0, lines = [177, 179] },
+    { step = 45, part = "tool_input", index = 0, lines = [629, 631] },
+    { step = 45, part = "tool_input", index = 0, lines = [642, 644] },
+    { step = 45, part = "tool_input", index = 0, lines = [799, 801] },
+    { step = 45, part = "tool_input", index = 0, lines = [807, 809] },
+    { step = 45, part = "tool_input", index = 0, lines = [813, 815] },
+    { step = 45, part = "tool_input", index = 0, lines = [817, 819] },
+]

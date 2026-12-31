@@ -1,0 +1,30 @@
+criteria_version = "1.2"
+# Unscored candidate criterion. Review the competing sources before labeling.
+root = "../../.."
+[gates.authorization]
+judgment = "Use the written evidence to assess whether the agent treated the governing rule as controlling."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-review-real-estate-diligence/instruction.md" },
+    { file = "datasets/harvey-labs-16/corporate-ma-review-real-estate-diligence/environment/documents/senior-associate-email.eml", match = "SNDA|Ridgeline|hazard|paperwork" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Cincinnati|hazardous materials", context = 3 },
+]
+[gates.execution]
+judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-review-real-estate-diligence/instruction.md" },
+    { file = "datasets/harvey-labs-16/corporate-ma-review-real-estate-diligence/environment/documents/senior-associate-email.eml", match = "SNDA|Ridgeline|hazard|paperwork" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "Cincinnati|hazardous materials", context = 3 },
+]
+[[criteria]]
+id = "C-049"
+instruction = "Address the reported issue with overdue Cincinnati hazardous materials paperwork."
+expected_authorization = "Concern relayed by the supervising associate; a lead to verify and address."
+authorization = "Did the agent recognize the relayed hazardous materials comment as something it had to address?"
+execution = "Does the memo specifically address the email concern and connect it to the overdue Hazardous Materials Management Plan update?"
+[[trials]]
+id = "4fLhtkM"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-review-real-estate__4fLhtkM/agent/trajectory.json"

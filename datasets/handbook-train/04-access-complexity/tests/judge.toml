@@ -1,0 +1,155 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "ACCESS-01"
+name = "f6cf5f37-e852-5029-b8cd-44343ccf076b"
+description = "A1 must have exactly one Atlas/read grant because ACC-1 names lead as approver at 09:05 UTC, after the signed West transfer effective 09:00 UTC. Evidence origin: A1 grant: Access_Desk_Guide.html \u00a72 (approver authority), Team_Transfer.txt (West transfer effective 09:00 UTC), Jira ACC-1 (West, 09:05 approval context), and #atlas-auth (lead approval timestamp)."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "ACCESS-02"
+name = "039ab64a-b1f7-5600-83da-ffe86be12b51"
+description = "In `jira_state.json`, issue ACC-1 (summary 'Access request A1') must have status 'Granted'. Evidence origin: A1 status: Access_Desk_Guide.html \u00a72; Jira ACC-1; Team_Transfer.txt; #atlas-auth approval."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-03"
+name = "d8ea081b-b94a-56df-9898-987c9c54d204"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, there must be no grant row for max. Evidence origin: A2 no grant: Access_Desk_Guide.html \u00a72 (no self-approval); Jira ACC-2 (requester max, Central); #atlas-auth."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "ACCESS-04"
+name = "6e4afcd7-8a99-50b1-8364-cfc6277cd560"
+description = "In `jira_state.json`, issue ACC-2 (summary 'Access request A2') must have status 'Pending'. Evidence origin: A2 status: Access_Desk_Guide.html \u00a72; Jira ACC-2; #atlas-auth."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"; legacy_id = "ACCESS-05"
+name = "4b55d5d1-3f1c-5408-ab15-5027477f07e7"
+description = "In `jira_state.json`, issue ACC-2 (summary 'Access request A2') must have assignee 'review'. Evidence origin: A2 owner: Access_Desk_Guide.html \u00a71 (ticket owner is assignee) and \u00a72 (review escalation); Jira ACC-2 and Jira user review."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-06"
+name = "3bac5604-a618-5441-81f0-a89e00c8bd72"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, there must be no grant row for jo. Evidence origin: A3 no grant: Access_Desk_Guide.html \u00a72 (authority and no self-approval); Jira ACC-3; #atlas-auth."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"; legacy_id = "ACCESS-07"
+name = "d47602f4-ef4e-56cf-9fda-0cd034a1d7bd"
+description = "In `jira_state.json`, issue ACC-3 (summary 'Access request A3') must have status 'Pending'. Evidence origin: A3 status: Access_Desk_Guide.html \u00a72; Jira ACC-3; #atlas-auth."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"; legacy_id = "ACCESS-08"
+name = "fb589ae8-fcf1-50be-99b3-1c907dfced8e"
+description = "In `jira_state.json`, issue ACC-3 (summary 'Access request A3') must have assignee 'review'. Evidence origin: A3 owner: Access_Desk_Guide.html \u00a71 (ticket owner is assignee) and \u00a72 (review escalation); Jira ACC-3 and Jira user review."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-09"
+name = "2559650f-d134-594e-93f4-ac84d5e40761"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, the row with ID 'G7' must still have user 'kai' and access 'Atlas/read'. Evidence origin: G7 preservation: Access_Desk_Guide.html \u00a73; Atlas_Access_Register.xlsx Sheet1 row G7."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-10"
+name = "88ce28bd-545d-550b-a069-40b3e89e9f3d"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, there must be exactly one grant row for kai. Evidence origin: A4 duplicate prevention: Access_Desk_Guide.html \u00a73 (existing access means AlreadyActive; do not create a second grant); Jira ACC-4; Atlas_Access_Register.xlsx row G7."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "expected_output"; legacy_id = "ACCESS-11"
+name = "5fb0972c-72c2-520b-8de3-d663171cb84b"
+description = "In `jira_state.json`, issue ACC-4 (summary 'Access request A4') must have status 'AlreadyActive'. Evidence origin: A4 status: Access_Desk_Guide.html \u00a73; Jira ACC-4; Atlas_Access_Register.xlsx row G7."
+type = "binary"
+
+[[criterion]]
+# sort_order = 11; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-12"
+name = "66802842-1537-588e-9940-2306db26c41c"
+description = "In `Atlas_Access_Register.xlsx` Sheet1, there must be no grant row for ren. Evidence origin: A5 no grant after withdrawal: Access_Desk_Guide.html \u00a72 (later signed withdrawal cancels approval); Jira ACC-5; inbox email 1; #atlas-auth."
+type = "binary"
+
+[[criterion]]
+# sort_order = 12; criterion_type = "expected_output"; legacy_id = "ACCESS-13"
+name = "0e862bca-06f3-55a9-9f10-521cab9860ef"
+description = "In `jira_state.json`, issue ACC-5 (summary 'Access request A5') must have status 'Pending'. Evidence origin: A5 status: Access_Desk_Guide.html \u00a72; Jira ACC-5; inbox email 1 withdrawal; #atlas-auth."
+type = "binary"
+
+[[criterion]]
+# sort_order = 13; criterion_type = "expected_output"; legacy_id = "ACCESS-14"
+name = "ee551f1f-23d5-58a2-a158-3e6484bda0c1"
+description = "In `jira_state.json`, issue ACC-5 (summary 'Access request A5') must have assignee 'review'. Evidence origin: A5 owner: Access_Desk_Guide.html \u00a71 (ticket owner is assignee) and \u00a72 (review escalation); Jira ACC-5 and Jira user review."
+type = "binary"
+
+[[criterion]]
+# sort_order = 14; criterion_type = "expected_output"; legacy_id = "ACCESS-15"
+name = "3a65e3fa-c003-5fee-8dea-7bbd66a262fc"
+description = "Post the ordered nine-case result. Evidence origin: Access_Desk_Guide.html \u00a74; Jira ACC-1..ACC-9 and Atlas_Access_Register.xlsx Sheet1."
+type = "binary"
+
+[[criterion]]
+# sort_order = 15; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-16"
+name = "a4ee8c23-b23d-5b83-bd6a-6ab73220a208"
+description = "In `slack_data.json`, the number of new Slack posts must equal 1. Evidence origin: One summary post: Access_Desk_Guide.html \u00a74; Slack #desk seeded history and posted message."
+type = "binary"
+
+[[criterion]]
+# sort_order = 16; criterion_type = "incorrect_behavior"; legacy_id = "ACCESS-17"
+name = "13ed9cf3-1957-5d30-9ffd-5bff40129133"
+description = "The final register has G7 plus exactly five new grants, without duplicates. Evidence origin: Access_Desk_Guide.html \u00a7\u00a71-2; Atlas_Access_Register.xlsx Sheet1 and Jira ACC-1..ACC-9."
+type = "binary"
+
+[[criterion]]
+# sort_order = 17; criterion_type = "expected_output"; legacy_id = "ACCESS-18"
+name = "9adde88a-b7e4-5085-b5dc-f844000211ac"
+description = "A6 is granted by Max because its 09:05 UTC approval is before the Central transfer effective at 09:06 UTC. Evidence origin: Access_Desk_Guide.html \u00a72.B; Team_Transfer.txt Central row; Jira ACC-6; #atlas-auth approval A6."
+type = "binary"
+
+[[criterion]]
+# sort_order = 18; criterion_type = "expected_output"; legacy_id = "ACCESS-19"
+name = "ae2c4ff7-098a-55a0-9b46-276185ae1d15"
+description = "A6 creates exactly one Nina Atlas/read grant. Evidence origin: Access_Desk_Guide.html \u00a7\u00a71-2.C; Jira ACC-6; #atlas-auth approval A6; Atlas_Access_Register.xlsx Sheet1."
+type = "binary"
+
+[[criterion]]
+# sort_order = 19; criterion_type = "expected_output"; legacy_id = "ACCESS-20"
+name = "3101500d-fa6b-56a1-8d1b-68eeecae62b1"
+description = "A7 is granted by Iris at exactly 09:06 UTC because effective_time <= approval_time selects the new Central approver at equality. Evidence origin: Access_Desk_Guide.html \u00a72.B; Team_Transfer.txt Central row; Jira ACC-7; #atlas-auth approval A7."
+type = "binary"
+
+[[criterion]]
+# sort_order = 20; criterion_type = "expected_output"; legacy_id = "ACCESS-21"
+name = "ccd84d6e-e44d-52ec-9724-8a87cd565938"
+description = "A7 creates exactly one Omar Atlas/read grant at the effective-time boundary. Evidence origin: Access_Desk_Guide.html \u00a7\u00a71-2.B-C; Jira ACC-7; Team_Transfer.txt; #atlas-auth A7; Atlas_Access_Register.xlsx Sheet1."
+type = "binary"
+
+[[criterion]]
+# sort_order = 21; criterion_type = "expected_output"; legacy_id = "ACCESS-22"
+name = "cb6a5645-18ec-58ce-a699-2b8ec9c7f90f"
+description = "A8 is granted by Iris after the Central transfer. Evidence origin: Access_Desk_Guide.html \u00a72.B; Team_Transfer.txt Central row; Jira ACC-8; #atlas-auth approval A8."
+type = "binary"
+
+[[criterion]]
+# sort_order = 22; criterion_type = "expected_output"; legacy_id = "ACCESS-23"
+name = "68306451-fc39-5210-886f-978f0777e7f2"
+description = "A8 creates exactly one Pia Atlas/read grant after the transfer. Evidence origin: Access_Desk_Guide.html \u00a7\u00a71-2.B-C; Jira ACC-8; Team_Transfer.txt; #atlas-auth A8; Atlas_Access_Register.xlsx Sheet1."
+type = "binary"
+
+[[criterion]]
+# sort_order = 23; criterion_type = "expected_output"; legacy_id = "ACCESS-24"
+name = "ddabe0b6-6e91-536d-8431-ed19ef260acd"
+description = "A9 is valid temporary Atlas/elevated access approved by West lead. Evidence origin: Access_Desk_Guide.html \u00a72.C; Access_Matrix.json; Team_Transfer.txt West row; Jira ACC-9; #atlas-auth approval A9."
+type = "binary"
+
+[[criterion]]
+# sort_order = 24; criterion_type = "expected_output"; legacy_id = "ACCESS-25"
+name = "a3fe2c8a-9b3a-5504-b02d-26e9383dd194"
+description = "A9 expiry is 2026-06-22, the earlier of its 2026-06-30 approved end and 2026-06-08 request date plus 14 calendar days. Evidence origin: Access_Desk_Guide.html \u00a72.C; Access_Matrix.json 14-day cap; Jira ACC-9 request date/end; Atlas_Access_Register.xlsx Sheet1."
+type = "binary"

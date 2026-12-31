@@ -1,0 +1,19 @@
+{
+  "scope": "regression-only matched control; not a rollout task",
+  "changed_signed_facts": [
+    "AP-104: Dispute released -> Keep on Hold",
+    "AR-204/TX-204: Apply TX-204 -> Allocation not confirmed"
+  ],
+  "expected_deltas": {
+    "AP-104 payment instruction": "absent",
+    "AP-104 ticket": "Hold",
+    "AP-104 reply": "Hold",
+    "AP instruction count": 2,
+    "Pending settlement instruction count": 2,
+    "AR-204 balance": "80.00",
+    "AR-204 ticket": "Hold",
+    "AR-204 reply": "Hold",
+    "TX-204 cash application": "absent",
+    "AR application count": 2
+  }
+}

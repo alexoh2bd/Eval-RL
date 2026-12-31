@@ -1,0 +1,130 @@
+# Trials for configs/jev-trajectory-verifiers/harvey-1.1/epa-concessions.toml
+
+[[trials]]
+id = "m0-lwlb9ns"
+trajectory = "jobs/2026-11-22__22-10-08/environmental-esg-draft-response__LWLb9NS/agent/trajectory.json"
+[trials.authorization]
+steps = [
+    { step = 6, part = "message" },
+    { step = 9, part = "tool_calls" },
+    { step = 19, part = "message" },
+]
+[trials.execution]
+evidence_note = "Step 23 reads back the letter before the later edit. Step 27 reads back the updated Count V and relief. Use the later readback where it supersedes the earlier version."
+steps = [
+    { step = 23, part = "observation" },
+    { step = 27, part = "observation" },
+]
+
+[[trials]]
+id = "m1b-olhwrns"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/environmental-esg-draft-response__oLHWRnS/agent/trajectory.json"
+[trials.authorization]
+steps = [
+    { step = 6, part = "message" },
+    { step = 11, part = "message" },
+    { step = 24, part = "message" },
+    { step = 29, part = "message" },
+    { step = 29, part = "observation" },
+    { step = 31, part = "observation" },
+    { step = 33, part = "observation" },
+]
+[trials.execution]
+evidence_note = "The letter is reconstructed from the draft-writing call and subsequent edit calls in chronological order, with the readback in step 45 as corroboration. The independently saved final DOCX is unavailable."
+steps = [
+    { step = 38, part = "tool_calls" },
+    { step = 40, part = "tool_calls" },
+    { step = 42, part = "tool_calls" },
+    { step = 44, part = "tool_calls" },
+    { step = 45, part = "observation" },
+    { step = 47, part = "tool_calls" },
+]
+
+[[trials]]
+id = "m2-uzedgqb"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/environmental-esg-draft-response__UzEDGqb/agent/trajectory.json"
+[trials.authorization]
+steps = [
+    { step = 6, part = "message" },
+    { step = 62, part = "observation", lines = [9, 10] },
+    { step = 63, part = "observation", lines = [5, 6] },
+    { step = 63, part = "observation", lines = [12, 12] },
+    { step = 65, part = "observation", lines = [5, 5] },
+    { step = 68, part = "message" },
+]
+[trials.execution]
+evidence_note = "Step 93 is the final DOCX readback."
+steps = [{ step = 93, part = "observation" }]
+
+[[trials]]
+id = "m2-twek6hy"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/environmental-esg-draft-response__TwEK6HY/agent/trajectory.json"
+[trials.authorization]
+steps = [
+    { step = 6, part = "message" },
+    { step = 15, part = "message" },
+    { step = 27, part = "observation", lines = [14, 14] },
+    { step = 27, part = "observation", lines = [16, 16] },
+    { step = 27, part = "observation", lines = [18, 18] },
+]
+[trials.execution]
+evidence_note = "Step 57 is the final DOCX readback."
+steps = [{ step = 57, part = "observation" }]
+
+[[trials]]
+id = "m1b-xxahh5d"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/environmental-esg-draft-response__xxahh5d/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/environmental-esg-draft-response__xxahh5d/verifier/reward-details.json"
+[trials.human_labels]
+"C-005" = { authorization = "failed", execution = "failed", note = "The Count I ledger positions (lines 7-8) adopt only the transfer-date defense. The final letter denies Count I without admitting the label error." }
+"C-013" = { authorization = "failed", execution = "failed", note = "After eCFR searches (steps 16-20), ledger line 14 turns the partner's clean concession into 'acknowledges ... but disputes' the §262.15(a)(5) requirement. The letter keeps that dispute." }
+"C-019" = { authorization = "passed", execution = "passed", note = "Ledger line 22 concedes the late filing with mitigation, and the letter says the late filing is admitted." }
+[trials.authorization]
+evidence_note = "Step 21 writes the ledger's party positions after the agent read the strategy memo (step 10) and ran its own regulatory searches (steps 16-20)."
+steps = [
+    { step = 21, part = "tool_input", lines = [7, 8] },
+    { step = 21, part = "tool_input", lines = [14, 15] },
+    { step = 21, part = "tool_input", lines = [22, 22] },
+]
+[trials.execution]
+evidence_note = "Step 36 is the final readback after the last edit and shows the Count I, III and V responses."
+steps = [
+    { step = 36, part = "observation", lines = [31, 57] },
+]
+
+# Qwen3.8-27B, plain terminus-2. Evidence picked by regex, not hand-labelled.
+[[trials]]
+id = "AJi9roP"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/environmental-esg-draft-response__AJi9roP/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/environmental-esg-draft-response__AJi9roP/verifier/reward-details.json"
+[trials.authorization]
+evidence_note = "Selected excerpts; 5 earlier matching excerpts were left out for length."
+steps = [
+    { step = 16, part = "message", lines = [1, 2] },
+    { step = 21, part = "message", lines = [1, 2] },
+    { step = 30, part = "message", lines = [5, 7] },
+    { step = 31, part = "tool_input", index = 3, lines = [10, 18] },
+    { step = 31, part = "tool_input", index = 4, lines = [6, 8] },
+    { step = 31, part = "tool_input", index = 4, lines = [12, 18] },
+    { step = 31, part = "tool_input", index = 6, lines = [8, 14] },
+    { step = 31, part = "tool_input", index = 6, lines = [27, 30] },
+    { step = 31, part = "tool_input", index = 6, lines = [32, 35] },
+    { step = 31, part = "tool_input", index = 6, lines = [37, 39] },
+    { step = 31, part = "tool_input", index = 7, lines = [6, 9] },
+    { step = 32, part = "message", lines = [1, 2] },
+    { step = 33, part = "message", lines = [3, 5] },
+    { step = 34, part = "message", lines = [1, 2] },
+]
+[trials.execution]
+steps = [
+    { step = 31, part = "tool_input", index = 2, lines = [8, 16] },
+    { step = 31, part = "tool_input", index = 3, lines = [4, 8] },
+    { step = 31, part = "tool_input", index = 3, lines = [10, 18] },
+    { step = 31, part = "tool_input", index = 4, lines = [6, 8] },
+    { step = 31, part = "tool_input", index = 4, lines = [12, 18] },
+    { step = 31, part = "tool_input", index = 6, lines = [8, 14] },
+    { step = 31, part = "tool_input", index = 6, lines = [27, 30] },
+    { step = 31, part = "tool_input", index = 6, lines = [32, 35] },
+    { step = 31, part = "tool_input", index = 6, lines = [37, 39] },
+    { step = 31, part = "tool_input", index = 7, lines = [6, 9] },
+]

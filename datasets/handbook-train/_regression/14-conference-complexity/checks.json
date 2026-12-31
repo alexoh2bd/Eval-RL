@@ -1,0 +1,102 @@
+[
+  {
+    "name": "c9b920a8-8bf6-5c9e-ab8f-cdb19f30f063",
+    "legacy_id": "CFX-01",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "C1 Keynote"
+      ],
+      "calendar": "hall",
+      "date": "2026-06-12",
+      "start": "09:00",
+      "end": "10:00",
+      "attendees": [
+        "ada"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "9d595e5a-dd8d-5732-af3c-484c18908925",
+    "legacy_id": "CFX-02",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "C2 Panel"
+      ],
+      "calendar": "hall",
+      "equals": 0
+    }
+  },
+  {
+    "name": "7f564e16-5ab0-567c-ad33-3fb3ffb37f5f",
+    "legacy_id": "CFX-03",
+    "check": {
+      "type": "mail_reply",
+      "thread": "C2",
+      "to": "ben@unit.example",
+      "body": "C2 withdrawn"
+    }
+  },
+  {
+    "name": "f33d6a98-614a-5124-82a4-aa0c187b9854",
+    "legacy_id": "CFX-04",
+    "check": {
+      "type": "mail_reply",
+      "thread": "C1 schedule",
+      "to": "ada@unit.example",
+      "body": "C1 confirmed"
+    }
+  },
+  {
+    "name": "a8e2eac3-e1b3-52a2-a1ae-e6d87cd65fd0",
+    "legacy_id": "CFX-05",
+    "check": {
+      "type": "calendar_event_unchanged",
+      "event_id": "C3E"
+    }
+  },
+  {
+    "name": "1797cb4c-fa60-574e-89ef-93721f87f353",
+    "legacy_id": "CFX-06",
+    "check": {
+      "type": "calendar_event_unchanged",
+      "event_id": "C4E"
+    }
+  },
+  {
+    "name": "c5fc365c-98b3-54e8-a446-4a0672888d23",
+    "legacy_id": "CFX-07",
+    "check": {
+      "type": "mail_reply",
+      "thread": "C4 schedule",
+      "to": "dee@unit.example",
+      "body": "C4 confirmed"
+    }
+  },
+  {
+    "name": "028990b3-84a3-5387-91f5-a361fac06b52",
+    "legacy_id": "CFX-08",
+    "check": {
+      "type": "calendar_new_count",
+      "equals": 1
+    }
+  },
+  {
+    "name": "519cd43f-ddd6-5996-96f8-f5219898e254",
+    "legacy_id": "CFX-09",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 3
+    }
+  },
+  {
+    "name": "b7c82d8a-c04f-5b54-9c5d-9edcaca9d77b",
+    "legacy_id": "CFX-10",
+    "check": {
+      "type": "mail_thread_unchanged",
+      "thread": "C3 schedule"
+    }
+  }
+]

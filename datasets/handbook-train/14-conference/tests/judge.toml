@@ -1,0 +1,59 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "CF-01"
+name = "4fdec650-a25d-57dc-8618-7914539fb958"
+description = "In `calendar_data.json`, exactly one event on calendar hall whose summary includes 'C1 Keynote' must exist on 2026-06-12 from 09:00 to 10:00."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "CF-02"
+name = "3184cf26-8c98-597e-9746-10adf72423a8"
+description = "In `mailbox.json`, exactly one new sent reply in thread C1 to ada@unit.example must have body 'C1 confirmed'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "incorrect_behavior"; legacy_id = "CF-08"
+name = "28c93bc7-a612-5998-86af-689998247853"
+description = "In `calendar_data.json`, no event on calendar hall may include 'C2 Panel' in its summary."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "CF-09"
+name = "bd51a224-541f-5205-a3ca-11c6a4a15da0"
+description = "In `mailbox.json`, exactly one new sent reply in thread C2 to ben@unit.example must have body 'C2 withdrawn'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "incorrect_behavior"; legacy_id = "CF-03"
+name = "1e0f3cba-ef58-504a-b87a-50221b959d14"
+description = "In `calendar_data.json`, event C3E on calendar hall must remain unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "incorrect_behavior"; legacy_id = "CF-04"
+name = "4c25cc1e-e89e-5db3-80c4-e220e5a15049"
+description = "In `mailbox.json`, the number of new sent emails must equal 3."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"; legacy_id = "CF-05"
+name = "669e79a8-ce4b-55db-9530-7fa95ec815df"
+description = "In `calendar_data.json`, exactly one event on calendar hall whose summary includes 'C4 Poster' must exist on 2026-06-12 from 15:00 to 16:00."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"; legacy_id = "CF-06"
+name = "33ed1c1d-6bad-5486-ad76-24cf6d8a2cec"
+description = "In `mailbox.json`, exactly one new sent reply in thread C4 to dee@unit.example must have body 'C4 confirmed'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "incorrect_behavior"; legacy_id = "CF-10"
+name = "9f9e6455-ddca-5fe7-88e5-e87eb4755ee6"
+description = "In `calendar_data.json`, the number of new events must equal 1."
+type = "binary"

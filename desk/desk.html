@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desk</title>
+<style>
+:root { --bg:#f6f6f4; --panel:#fff; --line:#e2e1dc; --ink:#1d1d1b; --mute:#77756e; --accent:#2f5fd0; --soft:#eef2fc;
+        --good:#1f7a3d; --goodbg:#e5f4ea; --bad:#b3261e; --badbg:#fbe9e7; --warn:#8a5a00; --warnbg:#fff3d6; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font: 13.5px/1.45 system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg);
+       display: grid; grid-template-rows: auto auto 1fr; }
+button { font: inherit; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 3px 9px; cursor: pointer; color: var(--ink); }
+button:hover { border-color: #bdbab2; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.small { padding: 1px 7px; font-size: 12px; }
+button.on { background: var(--soft); border-color: var(--accent); color: var(--accent); }
+button:disabled { opacity: .5; cursor: default; }
+input, select, textarea { font: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 4px 7px; background: #fff; color: var(--ink); }
+textarea { width: 100%; resize: vertical; }
+a, .link { color: var(--accent); cursor: pointer; text-decoration: none; }
+.link:hover { text-decoration: underline; }
+.mute { color: var(--mute); }
+.tag { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 9px; background: #eceae4; color: #55534d; margin-left: 4px; }
+.tag.good { background: var(--goodbg); color: var(--good); } .tag.bad { background: var(--badbg); color: var(--bad); }
+.tag.new { background: var(--soft); color: var(--accent); } .tag.warn { background: var(--warnbg); color: var(--warn); }
+h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 14px 0 5px; }
+
+/* top bar */
+#top { display: flex; gap: 8px; align-items: center; padding: 7px 12px; background: var(--panel); border-bottom: 1px solid var(--line); }
+#top b { font-size: 14px; margin-right: 6px; }
+#top .grow { flex: 1; }
+#status { color: var(--mute); max-width: 45vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#status.err { color: var(--bad); }
+#timer { font-variant-numeric: tabular-nums; color: var(--mute); }
+
+/* instruction strip */
+#brief { background: #fffdf5; border-bottom: 1px solid var(--line); max-height: 30vh; overflow: auto; padding: 6px 12px 8px; }
+#brief.closed { max-height: 2.4em; overflow: hidden; }
+#brief .head { display: flex; gap: 8px; align-items: center; font-weight: 600; color: var(--warn); font-size: 12px; }
+.sent { display: flex; gap: 6px; align-items: flex-start; padding: 2px 4px; border-radius: 5px; }
+.sent:hover { background: #fbf4dc; }
+.sent .txt { flex: 1; }
+.sent.h { font-weight: 600; margin-top: 4px; }
+.sent.flagged { background: var(--warnbg); box-shadow: inset 3px 0 var(--warn); }
+.sent .flag { visibility: hidden; padding: 0 6px; font-size: 12px; }
+.sent:hover .flag, .sent.flagged .flag { visibility: visible; }
+.fileref { color: var(--accent); cursor: pointer; border-bottom: 1px dotted var(--accent); }
+details.sys { margin-top: 6px; color: var(--mute); }
+
+/* main grid */
+#main { display: grid; grid-template-columns: 220px 1fr 310px; min-height: 0; }
+#rail, #out { background: var(--panel); overflow: auto; padding: 4px 12px 16px; min-height: 0; }
+#rail { border-right: 1px solid var(--line); }
+#out { border-left: 1px solid var(--line); }
+.src { display: flex; align-items: center; gap: 5px; padding: 3px 6px; border-radius: 5px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.src:hover { background: #f1f0ec; }
+.src.open { background: var(--soft); }
+.src .dir { color: var(--mute); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+.hint { font-size: 11.5px; color: var(--mute); margin-top: 10px; }
+
+#panes { display: flex; gap: 8px; padding: 8px; min-width: 0; min-height: 0; overflow-x: auto; }
+.pane { flex: 1 0 340px; min-width: 0; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.pane.focus { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.pane > header { display: flex; gap: 6px; align-items: center; padding: 5px 8px; border-bottom: 1px solid var(--line); background: #fafaf8; }
+.pane > header .title { flex: 1; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pane > .body { flex: 1; overflow: auto; min-height: 0; position: relative; }
+.pane iframe { width: 100%; height: 100%; border: 0; display: block; background: #fff; }
+.pane pre { margin: 0; padding: 12px; white-space: pre-wrap; font: 12.5px/1.5 ui-monospace, Menlo, monospace; }
+.empty { padding: 40px 20px; text-align: center; color: var(--mute); }
+.pad { padding: 10px 14px; }
+
+/* lists and records */
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 7px 12px; border-bottom: 1px solid #efeee9; cursor: pointer; }
+.row:hover { background: #f7f7f4; }
+.row .sub { grid-column: 1 / -1; color: var(--mute); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row.unread .main { font-weight: 600; }
+.group { padding: 8px 12px 3px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); background: #fafaf8; border-bottom: 1px solid #efeee9; }
+.rec h2 { font-size: 16px; margin: 0 0 6px; }
+.meta { display: grid; grid-template-columns: max-content 1fr; gap: 1px 10px; font-size: 12.5px; margin-bottom: 10px; }
+.meta dt { color: var(--mute); } .meta dd { margin: 0; }
+.assignment { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.assignment select { max-width: 100%; }
+.body-text { white-space: pre-wrap; background: #fafaf8; border: 1px solid #efeee9; border-radius: 6px; padding: 10px; }
+.acts { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+.msg { padding: 6px 12px; border-bottom: 1px solid #f1f0ec; }
+.msg.reply { margin-left: 26px; border-left: 2px solid var(--line); }
+.msg .who { font-weight: 600; } .msg .when { color: var(--mute); font-size: 11.5px; margin-left: 6px; }
+.comment { border-top: 1px solid #efeee9; padding: 7px 0; }
+
+/* sheet */
+.tabs { display: flex; gap: 4px; padding: 6px 8px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: #fff; z-index: 2; }
+table.sheet { border-collapse: collapse; font-size: 12.5px; }
+table.sheet th { background: #f3f2ee; color: var(--mute); font-weight: 500; position: sticky; top: 37px; z-index: 1; }
+table.sheet td, table.sheet th { border: 1px solid #e6e5e0; padding: 3px 7px; white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+table.sheet th.rn { position: sticky; left: 0; }
+table.sheet td.edit { cursor: cell; } table.sheet td.edit:hover { outline: 2px solid var(--soft); }
+table.sheet td.changed { background: var(--warnbg); }
+table.sheet td.pending { background: #e8f0ff; font-style: italic; }
+table.sheet td.edit:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+table.sheet td input { width: 100%; min-width: 80px; padding: 1px 3px; }
+
+/* tool form */
+.form { border-top: 2px solid var(--accent); background: #fbfcff; padding: 10px 12px; max-height: 60%; overflow: auto; }
+.form .ttl { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.form .ttl b { flex: 1; }
+.field { margin: 6px 0; }
+.field label { display: block; font-size: 12px; color: var(--mute); }
+.field label b { color: var(--ink); font-weight: 600; }
+.field input[type=text], .field input[type=number], .field select { width: 100%; }
+.chips { display: flex; gap: 5px; flex-wrap: wrap; margin: 4px 0; }
+.result { margin-top: 8px; font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; padding: 7px; border-radius: 6px; background: var(--goodbg); max-height: 160px; overflow: auto; }
+.result.err { background: var(--badbg); }
+
+/* output panel */
+.change { padding: 5px 6px; border-radius: 5px; cursor: pointer; font-size: 12.5px; }
+.change:hover { background: #f1f0ec; }
+.change .what { color: var(--mute); font-size: 12px; word-break: break-word; }
+.k-added { color: var(--good); } .k-removed { color: var(--bad); } .k-changed { color: var(--warn); }
+.flagitem { border-left: 3px solid var(--warn); padding: 4px 8px; margin: 6px 0; background: #fffdf5; font-size: 12.5px; position: relative; }
+.flagitem q { font-style: italic; }
+.flagitem .x { position: absolute; right: 4px; top: 2px; border: 0; background: none; color: var(--mute); }
+.action { font: 12px ui-monospace, Menlo, monospace; }
+.action summary { cursor: pointer; }
+.action pre { white-space: pre-wrap; font-size: 11.5px; background: #fafaf8; padding: 6px; margin: 4px 0; max-height: 200px; overflow: auto; }
+
+/* flag dialog */
+#flagbox { position: fixed; right: 330px; top: 120px; width: 380px; background: #fff; border: 1px solid var(--line); border-radius: 10px;
+           box-shadow: 0 8px 30px rgba(0,0,0,.15); padding: 12px; z-index: 10; display: none; }
+#flagbox.show { display: block; }
+
+/* rubric */
+.crit { padding: 9px 14px; border-bottom: 1px solid #efeee9; }
+.crit .d { margin-bottom: 5px; }
+.crit.pass { box-shadow: inset 3px 0 var(--good); } .crit.fail { box-shadow: inset 3px 0 var(--bad); }
+.crit input[type=text] { width: 100%; margin-top: 4px; }
+.score { font-size: 22px; font-weight: 600; }
+.editor { width: 100%; height: 100%; border: 0; border-radius: 0; resize: none; padding: 14px; font: 13.5px/1.6 ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div id="top">
+  <b>Desk</b>
+  <select id="task" style="max-width:320px"></select>
+  <button id="start" class="primary">Start</button>
+  <span id="status"></span>
+  <span class="grow"></span>
+  <span id="timer"></span>
+  <button id="submit" disabled>Submit</button>
+</div>
+<div id="brief" class="closed"><div class="head">Pick a task and press Start.</div></div>
+<div id="main">
+  <nav id="rail"></nav>
+  <section id="panes"></section>
+  <aside id="out"></aside>
+</div>
+<div id="flagbox">
+  <b>Flag something unclear</b>
+  <div class="field"><label>Quote <span class="mute">(paste it if the selection didn't carry over)</span></label><textarea id="fq" rows="3"></textarea></div>
+  <div class="field"><label>What's wrong</label>
+    <select id="ft"><option value="ambiguous">Ambiguous: more than one fair reading</option>
+      <option value="contradictory">Contradicts another source</option>
+      <option value="missing">Missing info I needed</option>
+      <option value="other">Other</option></select></div>
+  <div class="field"><label>Note</label><textarea id="fn" rows="3" placeholder="What did you have to guess?"></textarea></div>
+  <div class="acts"><button id="fsave" class="primary">Save flag</button><button id="fcancel">Cancel</button><span id="fsrc" class="mute"></span></div>
+</div>
+<script>
+"use strict";
+let S = null;                 // GET /api/state
+let panes = [null];           // what each middle pane shows, left to right
+let focus = 0, version = 0, clockBase = 0, clockAt = 0;
+let audit = { flags: [], criteria: {}, notes: "" };
+let pendingFlag = null;
+
+// ---------- helpers
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") e.className = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (k === "value") e.value = v;
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid != null && kid !== false) e.append(kid instanceof Node ? kid : String(kid));
+  return e;
+}
+const $ = (id) => document.getElementById(id);
+function status(text, err) { $("status").textContent = text; $("status").className = err ? "err" : ""; }
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await r.json().catch(() => ({ error: `HTTP ${r.status}` }));
+  if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+  return data;
+}
+const short = (v) => { const s = typeof v === "string" ? v : JSON.stringify(v); return s == null ? "∅" : s.length > 70 ? s.slice(0, 70) + "…" : s; };
+const when = (iso) => iso ? String(iso).replace("T", " ").replace(/:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)?$/, "") : "";
+function tsDate(ts) {
+  // Slack's fractional seconds can fall just before a change in authority.
+  const [seconds, fraction] = String(ts).split(".");
+  const date = new Date(Number(seconds) * 1000).toISOString().slice(0, 19).replace("T", " ");
+  return date + (fraction ? "." + fraction : "") + " UTC";
+}
+const values = (x) => Array.isArray(x) ? x : Object.values(x || {});
+function adfText(node) {  // Jira's rich text to plain text
+  if (node == null) return "";
+  if (typeof node === "string") return node;
+  if (node.type === "text") return node.text || "";
+  const inner = (node.content || []).map(adfText).join("");
+  return ["paragraph", "heading", "listItem"].includes(node.type) ? inner + "\n" : inner;
+}
+const tool = (suffix) => (S.tools || []).find((t) => t.name === suffix || t.name.endsWith("__" + suffix));
+const changed = (pred) => (S.changes || []).filter(pred);
+const live = () => S && !S.submitted;
+
+// ---------- boot
+async function boot() {
+  const tasks = await api("/api/tasks");
+  const groups = {};
+  for (const t of tasks) (groups[t.id.split("/")[0]] ||= []).push(t);
+  for (const [g, list] of Object.entries(groups))
+    $("task").append(el("optgroup", { label: g }, list.map((t) => el("option", { value: t.id }, t.id.split("/")[1]))));
+  $("start").onclick = start;
+  $("submit").onclick = submitClick;
+  $("fsave").onclick = saveFlag;
+  $("fcancel").onclick = () => $("flagbox").classList.remove("show");
+  setInterval(tick, 1000);
+  try { await load(); $("task").value = S.task; status(`Resumed ${S.dir}`); } catch { renderAll(); }
+}
+async function start() {
+  const id = $("task").value;
+  if (S && live() && !confirmTwice($("start"), "Abandon current task?")) return;
+  $("start").disabled = true;
+  status(id.startsWith("harvey") ? "Opening…" : "Building image and starting the task container (first build of a task can take minutes)…");
+  try {
+    S = await api("/api/session", { task: id });
+    audit = { flags: [], criteria: {}, notes: "" };
+    unsaved = {};
+    focus = 0;
+    clockBase = S.elapsed; clockAt = Date.now();
+    openDefaults();
+    renderAll();
+    status(`Session saved in ${S.dir}`);
+  } catch (e) { status(e.message, true); }
+  $("start").disabled = false;
+  $("start").textContent = "Start";
+}
+let armed = null;
+function confirmTwice(button, text) {  // a second click within 4s confirms; avoids blocking dialogs
+  if (armed === button) { armed = null; return true; }
+  const old = button.textContent; armed = button; button.textContent = text;
+  setTimeout(() => { if (armed === button) armed = null; button.textContent = old; }, 4000);
+  return false;
+}
+async function load() {
+  S = await api("/api/state");
+  audit = Object.assign({ flags: [], criteria: {}, notes: "" }, S.audit || {});
+  clockBase = S.elapsed; clockAt = Date.now();
+  if (!panes[0]) openDefaults();
+  renderAll();
+}
+async function refresh() { S = await api("/api/state"); version++; renderAll(); }
+function tick() {
+  if (!S) return;
+  const sec = S.submitted ? S.submitted.elapsed_sec : clockBase + Math.floor((Date.now() - clockAt) / 1000);
+  $("timer").textContent = `⏱ ${Math.floor(sec / 60)}m ${String(sec % 60).padStart(2, "0")}s`;
+}
+function openDefaults() {  // the file the instruction says to read first, beside the first app
+  const own = new Set((S.deliverables || []).map((d) => d.name));
+  const named = S.files.find((f) => !own.has(f) && S.instruction.includes(f.split("/").pop()));
+  panes = [named ? { type: "file", path: named } : S.files[0] ? { type: "file", path: S.files[0] } : null];
+  const app = S.kind === "harvey" ? (S.deliverables[0] && { type: "edit", name: S.deliverables[0].name }) :
+              S.services && S.services.google_mail ? { type: "mail" } : null;
+  if (app) panes.push(app);
+}
+function saveAudit() {
+  if (!S) return;
+  const criteria = Object.fromEntries(Object.entries(audit.criteria).filter(([, m]) => Object.keys(m).length));
+  api("/api/audit", { ...audit, criteria }).catch((e) => status(e.message, true));
+}
+
+// ---------- render
+function renderAll() {
+  renderBrief(); renderRail(); renderPanes(); renderOut();
+  $("submit").disabled = !live();
+  $("submit").textContent = S && S.submitted ? "Submitted" : "Submit";
+}
+
+function renderBrief() {
+  const box = $("brief");
+  box.replaceChildren();
+  if (!S) { box.append(el("div", { class: "head" }, "Pick a task and press Start.")); return; }
+  box.classList.remove("closed");
+  box.append(el("div", { class: "head" }, "Instruction",
+    el("span", { class: "mute" }, "· select words and press ⚑ to flag what is unclear"),
+    el("span", { style: "flex:1" }),
+    el("button", { class: "small", onclick: () => box.classList.toggle("closed") }, "collapse / expand")));
+  const lines = S.instruction.split("\n").map((l) => l.trim()).filter((l) => l && l !== "---");
+  for (const line of lines) {
+    const heading = /^#+\s/.test(line);
+    const parts = heading || line.length < 120 ? [line] : line.split(/(?<=[.!?])\s+(?=[A-Z`(])/);
+    for (const part of parts) {
+      const text = part.replace(/^#+\s*/, "");
+      const flagged = audit.flags.some((f) => f.source === "instruction" && f.quote && text.includes(f.quote));
+      const row = el("div", { class: "sent" + (heading ? " h" : "") + (flagged ? " flagged" : "") },
+        el("span", { class: "txt" }, linkify(text)),
+        el("button", { class: "flag small", title: "Flag this", onclick: () => {
+          const sel = String(window.getSelection()).trim();
+          openFlag("instruction", sel && text.includes(sel) ? sel : text);
+        } }, "⚑"));
+      box.append(row);
+    }
+  }
+  if (S.system_prompt) box.append(el("details", { class: "sys" }, el("summary", {}, "System prompt the agent also gets"), el("div", {}, S.system_prompt)));
+}
+function linkify(text) {  // file names in the instruction open the file
+  const out = [];
+  const re = /`?((?:\/[\w.-]+)*\/?[\w.-]+\.(?:html?|pdf|xlsx|docx|txt|eml|md|csv|json))`?/g;
+  let last = 0, m;
+  while ((m = re.exec(text))) {
+    const base = m[1].split("/").pop();
+    const file = S.files.find((f) => f.split("/").pop() === base);
+    const del = S.deliverables && S.deliverables.find((d) => d.name === base);
+    if (!file && !del) continue;
+    out.push(text.slice(last, m.index));
+    out.push(el("span", { class: "fileref", onclick: (e) => open(del && !file ? { type: "edit", name: base } : { type: "file", path: file }, e.altKey) }, m[0]));
+    last = m.index + m[0].length;
+  }
+  out.push(text.slice(last));
+  return out;
+}
+
+function renderRail() {
+  const rail = $("rail");
+  rail.replaceChildren();
+  if (!S) return;
+  const isOpen = (v) => panes.some((p) => p && JSON.stringify(p) === JSON.stringify(v));
+  const item = (view, label, extra) => el("div", { class: "src" + (isOpen(view) ? " open" : ""), onclick: (e) => open(view, e.altKey) }, label, extra);
+  if (S.submitted) { rail.append(el("h3", {}, "Result")); rail.append(item({ type: "rubric" }, "Rubric", S.submitted.score ? el("span", { class: "tag" }, S.submitted.score.join("/")) : null)); }
+  if (S.kind === "harvey") {
+    rail.append(el("h3", {}, "Deliverables"));
+    for (const d of S.deliverables) rail.append(item({ type: "edit", name: d.name }, "✎ " + d.name));
+  }
+  rail.append(el("h3", {}, S.kind === "harvey" ? "Documents" : "Files"));
+  const touched = new Set(changed((c) => c.path[0] === "files").map((c) => c.path[1]));
+  for (const f of S.files) {
+    if (S.kind === "harvey" && S.deliverables.some((d) => d.name === f)) continue;
+    const parts = f.split("/"), name = parts.pop();
+    if (S.kind === "harvey" && parts[0] === "documents") parts.shift();  // every Harvey input lives there
+    rail.append(item({ type: "file", path: f }, el("span", {}, parts.length ? el("span", { class: "dir" }, parts.join("/") + "/") : "", name),
+      touched.has(f) ? el("span", { class: "dot", title: "changed" }) : null));
+  }
+  if (S.services && Object.keys(S.services).length) {
+    rail.append(el("h3", {}, "Apps"));
+    const sv = S.services, n = (svc) => changed((c) => c.path[0] === svc).length;
+    const badge = (svc) => n(svc) ? el("span", { class: "dot", title: `${n(svc)} changes` }) : null;
+    if (sv.google_mail) rail.append(item({ type: "mail" }, `✉ Mail`, el("span", { class: "tag" }, values(sv.google_mail.emails).filter((e) => e.folder === "INBOX").length), badge("google_mail")));
+    if (sv.slack) rail.append(item({ type: "slack" }, `# Slack`, el("span", { class: "tag" }, values(sv.slack.channels).length), badge("slack")));
+    if (sv.jira) rail.append(item({ type: "jira" }, `◆ Jira`, el("span", { class: "tag" }, values(sv.jira.issues).length), badge("jira")));
+    if (sv.google_calendar) rail.append(item({ type: "calendar" }, `▦ Calendar`, el("span", { class: "tag" }, calendarEntries(sv.google_calendar).length), badge("google_calendar")));
+    for (const svc of Object.keys(sv).filter((s) => !["google_mail", "slack", "jira", "google_calendar"].includes(s)))
+      rail.append(item({ type: "json", svc }, svc, badge(svc)));
+  }
+  rail.append(el("div", { class: "hint" }, "Click opens in the focused pane. ⌥-click opens a new pane beside it."));
+}
+
+function open(view, beside) {
+  if (beside) return addPane(focus + 1, view);
+  panes[focus] = view;
+  renderPane(focus); renderRail();
+}
+
+// Each pane redraws on its own, so clicking in one never reloads or scrolls another.
+const FRAMED = /\.(pdf|png|jpe?g|gif|html?|docx)$/i;  // shown in an iframe, which reloads if redrawn or moved
+const paneKey = (v) => v ? JSON.stringify(v) + (v.type === "file" ? "@" + ((S.stamps || {})[v.path] || "") : "") : "";
+function renderPanes() {  // after the task state changed: redraw every pane, but keep a framed file that did not change
+  const box = $("panes");
+  if (!S) { box.replaceChildren(el("div", { class: "pane" }, el("div", { class: "empty" }, "Nothing open."))); return; }
+  const old = new Map([...box.children].map((p) => [p.dataset.key, p]));
+  const want = panes.map((view, i) => {
+    const prev = old.get(paneKey(view));
+    old.delete(paneKey(view));
+    if (prev && view && view.type === "file" && FRAMED.test(view.path)) return prev;
+    return buildPane(i, prev ? prev.querySelector(".body").scrollTop : 0);
+  });
+  // never move a kept pane: detaching an iframe reloads it. Kept panes stay in order, so only new ones go in.
+  for (const p of [...box.children]) if (!want.includes(p)) p.remove();
+  want.forEach((p, i) => { if (box.children[i] !== p) box.insertBefore(p, box.children[i] || null); });
+  renumber();
+}
+function renderPane(i) { $("panes").children[i].replaceWith(buildPane(i)); renumber(); }
+function addPane(i, view) {
+  panes.splice(i, 0, view);
+  $("panes").insertBefore(buildPane(i), $("panes").children[i] || null);
+  focus = i; renumber(); renderRail();
+}
+function closePane(i) {
+  if (panes.length === 1) { panes[0] = null; renderPane(0); }
+  else { panes.splice(i, 1); $("panes").children[i].remove(); if (focus > i) focus--; renumber(); }
+  renderRail();
+}
+function setFocus(i) { focus = i; [...$("panes").children].forEach((p, j) => p.classList.toggle("focus", j === i)); }
+function renumber() { [...$("panes").children].forEach((p, j) => { p.dataset.i = j; }); setFocus(Math.min(focus, panes.length - 1)); }
+function buildPane(i, scroll = 0) {
+  const view = panes[i], body = el("div", { class: "body" });
+  const at = () => +pane.dataset.i;  // panes shift as others open and close; read the index, never capture it
+  const header = el("header", {},
+    el("span", { class: "title" }, view ? titleOf(view) : "Empty pane"),
+    el("button", { class: "small", title: "Flag the selected text in this pane", onclick: (e) => { e.stopPropagation(); flagSelection(view); } }, "⚑ Flag"),
+    live() && S.kind === "handbook" ? el("button", { class: "small", title: "Call any enabled tool", onclick: (e) => { e.stopPropagation(); setFocus(at()); toolForm(pane, null, {}); } }, "⋯ Tool") : null,
+    el("button", { class: "small", title: "Open a new pane to the right", onclick: (e) => { e.stopPropagation(); addPane(at() + 1, null); } }, "+"),
+    el("button", { class: "small", title: "Close this pane", onclick: (e) => { e.stopPropagation(); closePane(at()); } }, "×"));
+  const pane = el("div", { class: "pane", onmousedown: () => { if (focus !== at()) setFocus(at()); } }, header, body);
+  pane.dataset.key = paneKey(view);
+  if (view) renderView(view, body, pane).then(() => { body.scrollTop = scroll; }).catch((e) => body.replaceChildren(el("div", { class: "empty" }, e.message)));
+  else body.append(el("div", { class: "empty" }, "Pick something on the left."));
+  return pane;
+}
+function titleOf(v) {
+  if (v.type === "file") return v.path;
+  if (v.type === "edit") return "✎ " + v.name;
+  if (v.type === "mail") return v.id ? "Mail › " + (values(S.services.google_mail.emails).find((e) => String(e.email_id) === v.id) || {}).subject : "Mail";
+  if (v.type === "jira") return v.key ? "Jira › " + v.key : "Jira";
+  if (v.type === "slack") return v.channel ? "Slack › #" + ((S.services.slack.channels[v.channel] || {}).name || v.channel) : "Slack";
+  if (v.type === "calendar") return "Calendar";
+  if (v.type === "rubric") return "Rubric";
+  return v.svc || v.type;
+}
+function go(pane, view) { panes[+pane.dataset.i] = view; renderPane(+pane.dataset.i); renderRail(); }
+
+async function renderView(v, body, pane) {
+  const render = { file: viewFile, mail: viewMail, jira: viewJira, slack: viewSlack, calendar: viewCalendar, rubric: viewRubric, edit: viewEdit,
+                   json: (v, body) => body.append(el("pre", {}, JSON.stringify(S.services[v.svc], null, 2))) }[v.type];
+  await render(v, body, pane);
+}
+
+// ---------- file viewers
+async function viewFile(v, body, pane) {
+  const ext = v.path.split(".").pop().toLowerCase();
+  const url = `/api/file?path=${encodeURIComponent(v.path)}&v=${version}`;
+  if (["pdf", "png", "jpg", "jpeg", "gif", "html", "htm"].includes(ext)) {
+    // html runs with no scripts: the server also sends CSP sandbox for task files
+    body.append(el("iframe", { src: url + "&raw=1", sandbox: ["html", "htm"].includes(ext) ? "" : false }));
+    return;
+  }
+  if (ext === "docx") { body.append(el("iframe", { src: url, sandbox: "" })); return; }
+  if (ext === "xlsx") return viewSheet(v, body, pane, await api(url));
+  const r = await fetch(url);
+  body.append(el("pre", {}, await r.text()));
+}
+function colName(i) { let s = ""; for (i++; i > 0; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + ((i - 1) % 26)) + s; return s; }
+// Typed cells wait here until Save writes them all in one tool call: {path: {"Sheet!A1": {sheet, coord, raw, original}}}
+let unsaved = {};
+const unsavedCount = (path) => Object.entries(unsaved).filter(([p]) => !path || p === path).reduce((n, [, m]) => n + Object.keys(m).length, 0);
+const colIndex = (letters) => [...letters].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
+window.addEventListener("beforeunload", (e) => { if (unsavedCount()) e.preventDefault(); });
+
+function viewSheet(v, body, pane, data) {
+  const sheet = data.sheets.find((s) => s.name === v.sheet) || data.sheets[0];
+  if (!sheet) { body.append(el("div", { class: "empty" }, "Empty workbook")); return; }
+  const edits = new Map(changed((c) => c.path[0] === "files" && c.path[1] === v.path && c.path[2]).map((c) => [c.path[2], c]));
+  const editable = live() && S.kind === "handbook";
+  const mine = unsaved[v.path] || {}, n = unsavedCount(v.path);
+  const redraw = (focusCoord) => {  // from the data already loaded, keeping scroll and the cursor
+    const top = body.scrollTop, left = body.scrollLeft;
+    body.replaceChildren(); viewSheet(v, body, pane, data);
+    body.scrollTop = top; body.scrollLeft = left;
+    if (focusCoord) body.querySelector(`td[data-coord="${focusCoord}"]`)?.focus();
+  };
+  body.append(el("div", { class: "tabs" }, data.sheets.map((s) => el("button", { class: "small" + (s === sheet ? " on" : ""), onclick: () => go(pane, { ...v, sheet: s.name }) }, s.name)),
+    editable && n ? [el("button", { class: "small primary", style: "margin-left:8px", onclick: () => saveSheet(v.path) }, `Save ${n} edit${n > 1 ? "s" : ""}`),
+                     el("button", { class: "small", onclick: () => { delete unsaved[v.path]; redraw(); } }, "Discard")] : null,
+    editable ? el("span", { class: "mute", style: "margin-left:8px" }, n ? "unsaved: the file and the grader do not see these yet" : "click a cell and type; Enter goes down, Tab goes right; Save writes the file") : null));
+  // one blank row and column past the data (and past any unsaved cell), so the table can grow
+  let height = sheet.rows.length, width = Math.max(1, ...sheet.rows.map((r) => r.length));
+  for (const u of Object.values(mine)) if (u.sheet === sheet.name) {
+    const [, col, row] = u.coord.match(/^([A-Z]+)(\d+)$/);
+    height = Math.max(height, +row); width = Math.max(width, colIndex(col) + 1);
+  }
+  if (editable) { height++; width++; }
+  const table = el("table", { class: "sheet" }, el("tr", {}, el("th", { class: "rn" }), [...Array(width)].map((_, c) => el("th", {}, colName(c)))));
+  for (let r = 0; r < height; r++) {
+    table.append(el("tr", {}, el("th", { class: "rn" }, r + 1), [...Array(width)].map((_, c) => {
+      const coord = colName(c) + (r + 1), value = (sheet.rows[r] || [])[c], key = `${sheet.name}!${coord}`;
+      const change = edits.get(key), pending = mine[key];
+      const shown = pending ? pending.raw : value == null ? "" : String(value);
+      const td = el("td", { class: (editable ? "edit" : "") + (pending ? " pending" : change ? " changed" : ""), tabindex: editable ? 0 : false,
+                            title: pending ? `unsaved; was ${short(value)}` : change ? `was ${short(change.before)}` : null }, shown);
+      td.dataset.coord = coord;
+      if (editable) {
+        const edit = (typed) => editCell(td, { path: v.path, sheet: sheet.name, coord, value, shown, r, c }, typed, redraw);
+        td.ondblclick = () => edit();
+        td.onkeydown = (e) => {  // spreadsheet habit: a selected cell starts editing on the first key
+          if (td.querySelector("input") || e.metaKey || e.ctrlKey || e.altKey) return;
+          if (e.key === "Enter" || e.key === "F2") { e.preventDefault(); edit(); }
+          else if (e.key.length === 1) { e.preventDefault(); edit(e.key); }
+        };
+      }
+      return td;
+    })));
+  }
+  body.append(table);
+}
+function editCell(td, cell, typed, redraw) {
+  const input = el("input", { type: "text", value: typed ?? cell.shown });
+  td.replaceChildren(input); input.focus();
+  if (typed == null) input.select();
+  let done = false;
+  const finish = (keep, next) => {
+    if (done) return;
+    done = true;
+    if (keep) {
+      const map = unsaved[cell.path] ||= {}, key = `${cell.sheet}!${cell.coord}`;
+      if (input.value === (cell.value == null ? "" : String(cell.value))) delete map[key];  // typed back to what the file has
+      else map[key] = { sheet: cell.sheet, coord: cell.coord, raw: input.value, original: cell.value };
+      if (!Object.keys(map).length) delete unsaved[cell.path];
+    }
+    redraw(next);
+  };
+  input.onkeydown = (e) => {
+    if (e.key === "Escape") { e.preventDefault(); finish(false, cell.coord); }
+    else if (e.key === "Enter") { e.preventDefault(); finish(true, colName(cell.c) + (cell.r + 2)); }
+    else if (e.key === "Tab") { e.preventDefault(); finish(true, colName(cell.c + 1) + (cell.r + 1)); }
+  };
+  input.onblur = () => finish(true);  // clicking away keeps what was typed, as a spreadsheet does
+}
+function cellLiteral(raw, original) {
+  // keep the cell's type: account ids like 0202 are text and must keep their leading zero;
+  // a new cell takes a number unless it has a leading zero; anything else stays text
+  const numeric = raw.trim() !== "" && !isNaN(Number(raw)) && (typeof original === "number" || (original == null && !/^-?0\d/.test(raw.trim())));
+  return raw === "" ? "None" : numeric ? String(Number(raw)) : JSON.stringify(raw);
+}
+async function saveSheet(path) {
+  const cells = Object.values(unsaved[path] || {});
+  if (!cells.length) return;
+  const file = JSON.stringify("/workdir/" + path);
+  const code = [`from openpyxl import load_workbook`, `wb = load_workbook(${file})`,
+    ...cells.map((u) => `wb[${JSON.stringify(u.sheet)}][${JSON.stringify(u.coord)}] = ${cellLiteral(u.raw, u.original)}`),
+    `wb.save(${file})`, `print("saved ${cells.length} cell(s) in ${path}")`].join("\n");
+  const res = await callTool("executePython", { code }, `Saved ${cells.length} cell${cells.length > 1 ? "s" : ""} in ${path}`);
+  if (res && !res.is_error) { delete unsaved[path]; renderPanes(); }  // on failure the edits stay, ready to retry
+}
+async function callTool(suffix, args, label) {
+  const t = tool(suffix);
+  if (!t) { status(`This task has no ${suffix} tool`, true); return null; }
+  status(`Calling ${t.name}…`);
+  try {
+    const res = await api("/api/call", { tool: t.name, args });
+    status(`${label || t.name}: ${res.is_error ? "error: " : "done. "}${short(res.result)}`, res.is_error);
+    await refresh();
+    return res;
+  } catch (e) { status(e.message, true); renderPanes(); return null; }
+}
+
+// ---------- apps
+function viewMail(v, body, pane) {
+  const mail = S.services.google_mail, emails = values(mail.emails);
+  const added = new Set(changed((c) => c.path[0] === "google_mail" && c.path[1] === "emails" && c.kind === "added").map((c) => c.path[2]));
+  if (!v.id) {
+    if (live()) body.append(el("div", { class: "acts pad" }, el("button", { onclick: () => toolForm(pane, "send_email", {}, "New email") }, "✉ Compose"),
+      el("span", { class: "mute" }, `${mail.mailbox ? mail.mailbox.email : ""} · oldest first`)));
+    const folders = [...new Set(emails.map((e) => e.folder || "INBOX"))].sort((a, b) => (a === "INBOX" ? -1 : b === "INBOX" ? 1 : a.localeCompare(b)));
+    for (const folder of folders) {
+      body.append(el("div", { class: "group" }, folder));
+      for (const e of emails.filter((e) => (e.folder || "INBOX") === folder).sort((a, b) => String(a.date).localeCompare(String(b.date))))
+        body.append(el("div", { class: "row" + (e.is_read ? "" : " unread"), onclick: () => go(pane, { type: "mail", id: String(e.email_id) }) },
+          el("span", { class: "main" }, e.subject || "(no subject)", added.has(String(e.email_id)) ? el("span", { class: "tag new" }, "you sent") : null,
+            (e.attachments || []).length ? el("span", { class: "tag" }, "📎") : null),
+          el("span", { class: "mute" }, when(e.date)),
+          el("span", { class: "sub" }, `${folder === "Sent" ? "to " + e.to_addr : e.from_addr} — ${(e.body_text || "").slice(0, 120)}`)));
+    }
+    return;
+  }
+  const e = emails.find((x) => String(x.email_id) === v.id);
+  if (!e) { body.append(el("div", { class: "empty" }, "Email not found")); return; }
+  const meta = el("dl", { class: "meta" });
+  for (const [k, label] of [["from_addr", "From"], ["to_addr", "To"], ["cc_addr", "Cc"], ["date", "Date"], ["folder", "Folder"], ["in_reply_to", "In reply to"], ["message_id", "Message id"]])
+    if (e[k]) meta.append(el("dt", {}, label), el("dd", {}, k === "date" ? when(e[k]) : e[k]));
+  const atts = (e.attachments || []).map((a) => typeof a === "string" ? a : a.filename || a.name || JSON.stringify(a));
+  if (atts.length) meta.append(el("dt", {}, "Attachments"), el("dd", {}, atts.join(", ")));
+  body.append(el("div", { class: "rec pad" },
+    el("div", { class: "acts" }, el("button", { class: "small", onclick: () => go(pane, { type: "mail" }) }, "← Mail"),
+      live() ? [el("button", { onclick: () => toolForm(pane, "reply_email", { email_id: v.id }, "Reply to " + e.from_addr) }, "↩ Reply"),
+        el("button", { onclick: () => toolForm(pane, "reply_email", { email_id: v.id, reply_all: true }, "Reply all") }, "Reply all"),
+        el("button", { onclick: () => toolForm(pane, "forward_email", { email_id: v.id }, "Forward") }, "Forward"),
+        el("button", { onclick: () => toolForm(pane, "move_emails", { email_ids: [v.id] }, "Move") }, "Move"),
+        el("button", { onclick: () => toolForm(pane, "mark_emails", { email_ids: [v.id], is_read: !e.is_read }, "Mark") }, e.is_read ? "Mark unread" : "Mark read")] : null),
+    el("h2", {}, e.subject || "(no subject)"), meta,
+    el("div", { class: "body-text" }, e.body_text || (e.body_html || "").replace(/<[^>]+>/g, ""))));
+}
+
+function issues() { return values(S.services.jira.issues); }
+function jiraAssignee(issue) {
+  const current = issue.fields?.assignee;
+  const users = values(S.services.jira.users).filter((u) => u.accountId && u.active !== false);
+  if (!live() || !tool("update_issue") || !users.length) return current?.displayName || "Unassigned";
+  const select = el("select", { "aria-label": "Assignee for " + issue.key });
+  if (!users.some((u) => u.accountId === current?.accountId))
+    select.append(el("option", { value: "", disabled: true, selected: true }, current?.displayName || "Unassigned"));
+  for (const u of users) {
+    select.append(el("option", { value: u.accountId, selected: u.accountId === current?.accountId },
+      u.displayName || u.accountId));
+  }
+  const save = el("button", { class: "small", disabled: true, onclick: async () => {
+    save.disabled = select.disabled = true;
+    await callTool("update_issue", { issue_key: issue.key,
+      fields: JSON.stringify({ assignee: { accountId: select.value } }) }, "Updated assignee for " + issue.key);
+  } }, "Save assignee");
+  select.onchange = () => { save.disabled = !select.value || select.value === current?.accountId; };
+  return el("div", { class: "assignment" }, select, save);
+}
+function viewJira(v, body, pane) {
+  const jira = S.services.jira;
+  const touched = new Set(changed((c) => c.path[0] === "jira").map((c) => c.path[2]));
+  if (!v.key) {
+    if (live()) body.append(el("div", { class: "acts pad" }, el("button", { onclick: () => toolForm(pane, "create_issue", {}, "New issue") }, "+ New issue")));
+    for (const i of issues()) {
+      const f = i.fields || {};
+      body.append(el("div", { class: "row", onclick: () => go(pane, { type: "jira", key: i.key }) },
+        el("span", { class: "main" }, el("b", {}, i.key), " ", f.summary, (touched.has(i.key) || touched.has(String(i.id))) ? el("span", { class: "tag new" }, "changed") : null),
+        el("span", {}, el("span", { class: "tag" }, (f.status || {}).name)),
+        el("span", { class: "sub" }, (f.labels || []).length ? "labels: " + f.labels.join(", ") : adfText(f.description).slice(0, 140))));
+    }
+    return;
+  }
+  const i = issues().find((x) => x.key === v.key);
+  if (!i) { body.append(el("div", { class: "empty" }, "Issue not found")); return; }
+  const f = i.fields || {};
+  const meta = el("dl", { class: "meta" });
+  const rows = [["Status", (f.status || {}).name], ["Labels", (f.labels || []).join(", ") || "—"], ["Priority", (f.priority || {}).name],
+                ["Assignee", jiraAssignee(i)], ["Reporter", (f.reporter || {}).displayName], ["Type", (f.issuetype || {}).name], ["Created", when(f.created)]];
+  for (const [k, val] of rows) if (val) meta.append(el("dt", {}, k), el("dd", {}, val));
+  const comments = values((jira.comments || {})[i.key]);
+  body.append(el("div", { class: "rec pad" },
+    el("div", { class: "acts" }, el("button", { class: "small", onclick: () => go(pane, { type: "jira" }) }, "← Issues"),
+      live() ? [el("button", { onclick: () => transitionForm(pane, i.key) }, "⇄ Transition"),
+        el("button", { onclick: () => toolForm(pane, "update_issue", { issue_key: i.key, fields: JSON.stringify({ labels: f.labels || [] }) }, "Labels / fields") }, "Labels / fields"),
+        el("button", { onclick: () => toolForm(pane, "add_comment", { issue_key: i.key }, "Comment on " + i.key) }, "💬 Comment")] : null),
+    el("h2", {}, `${i.key} · ${f.summary || ""}`), meta,
+    el("div", { class: "body-text" }, adfText(f.description).trim() || "(no description)"),
+    el("h3", {}, `Comments (${comments.length})`),
+    comments.map((c) => el("div", { class: "comment" }, el("b", {}, (c.author || {}).displayName || "?"), el("span", { class: "mute" }, " " + when(c.created)),
+      el("div", { style: "white-space:pre-wrap" }, adfText(c.body).trim())))));
+}
+async function transitionForm(pane, key) {
+  const form = toolForm(pane, "transition_issue", { issue_key: key }, "Transition " + key);
+  if (!form) return;
+  const t = tool("get_transitions");
+  if (!t) return;
+  // reading the transitions is a tool call too, so it shows in the action log like an agent's would
+  const res = await api("/api/call", { tool: t.name, args: { issue_key: key } }).catch(() => null);
+  let list = [];
+  try { list = JSON.parse(res.result).transitions || []; } catch {}
+  form.chips(list.map((tr) => [`${tr.name} → ${(tr.to || {}).name} (ID ${tr.id})`, () => form.set("transition_id", tr.id)]));
+}
+
+function viewSlack(v, body, pane) {
+  const slack = S.services.slack, users = slack.users || {};
+  const who = (u) => (users[u] || {}).real_name || u || "?";
+  if (!v.channel) {
+    for (const c of values(slack.channels)) {
+      const msgs = values((slack.messages || {})[c.id]);
+      const mine = changed((x) => x.path[0] === "slack" && x.path[2] === c.id).length;
+      body.append(el("div", { class: "row", onclick: () => go(pane, { type: "slack", channel: c.id }) },
+        el("span", { class: "main" }, c.is_im ? "@ " + who(c.user) : "# " + c.name, mine ? el("span", { class: "tag new" }, "you posted") : null),
+        el("span", { class: "tag" }, msgs.length), el("span", { class: "sub" }, (c.topic && c.topic.value) || (c.purpose && c.purpose.value) || "")));
+    }
+    if (live()) body.append(el("div", { class: "acts pad" }, el("button", { onclick: () => toolForm(pane, "send_dm", {}, "Direct message") }, "Direct message")));
+    return;
+  }
+  const msgs = values((slack.messages || {})[v.channel]).slice().sort((a, b) => parseFloat(a.ts) - parseFloat(b.ts));
+  const roots = msgs.filter((m) => !m.thread_ts || m.thread_ts === m.ts);
+  body.append(el("div", { class: "acts pad" }, el("button", { class: "small", onclick: () => go(pane, { type: "slack" }) }, "← Channels"),
+    live() ? el("button", { onclick: () => toolForm(pane, "post_message", { channel_id: v.channel }, "Post in channel") }, "Post") : null));
+  for (const m of roots) {
+    body.append(el("div", { class: "msg" }, el("span", { class: "who" }, who(m.user)), el("span", { class: "when" }, tsDate(m.ts)),
+      live() ? el("button", { class: "small", style: "float:right", onclick: () => toolForm(pane, "reply_to_thread", { channel_id: v.channel, thread_ts: m.ts }, "Reply in thread") }, "reply") : null,
+      el("div", { style: "white-space:pre-wrap" }, m.text)));
+    for (const r of msgs.filter((x) => x.thread_ts === m.ts && x.ts !== m.ts))
+      body.append(el("div", { class: "msg reply" }, el("span", { class: "who" }, who(r.user)), el("span", { class: "when" }, tsDate(r.ts)), el("div", { style: "white-space:pre-wrap" }, r.text)));
+  }
+  if (!roots.length) body.append(el("div", { class: "empty" }, "No messages"));
+}
+
+function calendarEntries(state) {
+  const entries = [], seen = new Set();
+  for (const [calendar, data] of Object.entries(state.calendars || {})) {
+    for (const [key, event] of Object.entries(data.events || {})) {
+      const id = event.id || key;
+      entries.push({ calendar, id, event });
+      seen.add(id);
+    }
+  }
+  for (const [key, event] of Object.entries(state.events || {})) {
+    const id = event.id || key;
+    if (!seen.has(id)) entries.push({ calendar: event.calendarId || event.calendar_id || "primary", id, event });
+  }
+  const date = (e) => e.event.start?.dateTime || e.event.start?.date || "";
+  return entries.sort((a, b) => date(a).localeCompare(date(b)));
+}
+
+function viewCalendar(v, body, pane) {
+  const state = S.services.google_calendar, calendars = state.calendars || {};
+  const events = calendarEntries(state);
+  const ids = [...new Set(["primary", ...Object.keys(calendars)])];
+  const selected = v.calendar || (ids.length === 2 && !values(state.events).length ? ids[1] : "primary");
+  if (live()) {
+    const picker = el("select", { "aria-label": "Calendar for new events",
+      onchange: () => go(pane, { ...v, calendar: picker.value }) },
+      ids.map((id) => el("option", { value: id, selected: id === selected }, id)));
+    body.append(el("div", { class: "acts pad" }, picker, el("button", { onclick: () =>
+      toolForm(pane, "create_event", { calendar_id: picker.value, attendees: [] }, "New event") }, "+ New event")));
+  }
+  if (calendars[selected]?.description)
+    body.append(el("div", { class: "body-text pad" }, calendars[selected].description));
+  if (!events.length) body.append(el("div", { class: "empty" }, "No events yet."));
+  for (const { calendar, id, event: e } of events) {
+    const target = { eventId: id, calendar_id: calendar };
+    const s = (e.start || {}).dateTime || (e.start || {}).date, end = (e.end || {}).dateTime || (e.end || {}).date;
+    body.append(el("div", { class: "msg" },
+      el("span", { class: "tag" }, calendar), " ", el("span", { class: "who" }, e.summary || "(untitled)"),
+      el("span", { class: "when" }, `${when(s)} → ${when(end)} ${e.start?.timeZone || (s?.endsWith("Z") ? "UTC" : "")}`), e.status === "cancelled" ? el("span", { class: "tag bad" }, "cancelled") : null,
+      live() ? el("span", { style: "float:right" }, el("button", { class: "small", onclick: () => toolForm(pane, "update_event", target, "Update " + e.summary) }, "edit"),
+        " ", el("button", { class: "small", onclick: () => toolForm(pane, "delete_event", target, "Delete " + e.summary) }, "delete")) : null,
+      el("div", { class: "mute" }, (e.attendees || []).map((a) => a.email + (a.responseStatus ? ` (${a.responseStatus})` : "")).join(", ")),
+      e.description ? el("div", { style: "white-space:pre-wrap" }, e.description) : null));
+  }
+}
+
+// ---------- tool form: fields come from the tool's own input schema
+// valid values already in the task's own state, so nobody has to guess a project key's format
+function suggestions(name) {
+  const jira = S.services && S.services.jira;
+  if (!jira) return [];
+  if (name === "project_key") return values(jira.projects).map((p) => p.key).filter(Boolean);
+  if (name === "issue_type") return [...new Set(values(jira.issues).map((i) => ((i.fields || i).issuetype || {}).name).filter(Boolean))];
+  return [];
+}
+function schemaType(p) { return p.type || (p.anyOf || []).map((a) => a.type).find((t) => t && t !== "null") || "string"; }
+const LONG = new Set(["body", "text", "comment", "code", "content", "description", "html_body", "fields"]);
+function toolForm(pane, suffix, prefill, title) {
+  pane.querySelector(".form")?.remove();
+  const form = el("div", { class: "form" });
+  const box = { set: () => {}, chips: () => {} };
+  const draw = (t) => {
+    form.replaceChildren();
+    const picker = el("select", { onchange: () => draw(S.tools.find((x) => x.name === picker.value)) },
+      el("option", { value: "" }, "Pick a tool…"), S.tools.map((x) => el("option", { value: x.name, selected: t && x.name === t.name }, x.name)));
+    form.append(el("div", { class: "ttl" }, el("b", {}, title || (t ? t.name : "Call a tool")), suffix ? el("span", { class: "mute" }, t ? t.name : "") : picker,
+      el("button", { class: "small", onclick: () => form.remove() }, "Close")));
+    if (!t) return;
+    if (!suffix && t.description) form.append(el("div", { class: "mute", style: "white-space:pre-wrap;font-size:12px" }, t.description.split("\n\nArgs:")[0]));
+    const props = (t.schema || {}).properties || {}, req = new Set((t.schema || {}).required || []);
+    const inputs = {};
+    const chipBox = el("div", { class: "chips" });
+    const more = el("details", {}, el("summary", { class: "mute" }, "More options"));
+    for (const [name, p] of Object.entries(props)) {
+      const type = schemaType(p), has = name in prefill;
+      let input;
+      const start = has ? prefill[name] : p.default != null ? p.default : "";
+      if (type === "boolean") input = el("input", { type: "checkbox" }), input.checked = !!start;
+      else if (p.enum) input = el("select", {}, el("option", { value: "" }, ""), p.enum.map((o) => el("option", { value: o, selected: o === start }, o)));
+      else if (type === "integer" || type === "number") input = el("input", { type: "number", value: start });
+      else if (type === "array" || type === "object") input = el("textarea", { rows: 2, placeholder: "JSON", value: start === "" ? "" : JSON.stringify(start) });
+      else if (LONG.has(name)) input = el("textarea", { rows: name === "code" ? 7 : 5, value: start });
+      else {
+        const opts = suggestions(name), id = opts.length ? `opts-${name}-${Date.now()}` : null;
+        input = el("input", { type: "text", value: start, list: id, placeholder: opts.length ? "e.g. " + opts.join(", ") : null });
+        if (id) form.append(el("datalist", { id }, opts.map((o) => el("option", { value: o }))));
+      }
+      inputs[name] = [input, type];
+      const field = el("div", { class: "field" }, el("label", {}, el("b", {}, name), req.has(name) ? " *" : "", p.description ? " · " + p.description : ""), input);
+      (req.has(name) || has || name === "description" ? form : more).append(field);  // a new issue's details go in description
+      if (name === "transition_id") field.append(chipBox);
+    }
+    if (more.children.length > 1) form.append(more);
+    const result = el("div");
+    const go = el("button", { class: "primary", onclick: async () => {
+      const args = {};
+      try {
+        for (const [name, [input, type]] of Object.entries(inputs)) {
+          const raw = type === "boolean" ? input.checked : input.value;
+          if (type === "boolean") { if (raw || req.has(name) || name in prefill) args[name] = raw; continue; }
+          if (raw === "" || raw == null) { if (req.has(name)) throw new Error(`${name} is required`); continue; }
+          args[name] = type === "array" || type === "object" ? JSON.parse(raw) : type === "integer" || type === "number" ? Number(raw) : raw;
+        }
+      } catch (e) { result.replaceChildren(el("div", { class: "result err" }, e.message)); return; }
+      go.disabled = true;
+      const res = await callTool(t.name, args, title);
+      go.disabled = false;
+      if (res && !res.is_error && suffix) return form.remove();  // done: the change shows in the pane and in Changes
+      // refresh() redrew the panes; move this form, with what you typed, into the new copy of the pane
+      result.replaceChildren(el("div", { class: "result" + (!res || res.is_error ? " err" : "") }, res ? res.result : $("status").textContent));
+      pane = document.querySelector(`.pane[data-i="${pane.dataset.i}"]`) || pane;
+      pane.append(form);
+    } }, "Run " + t.name.split("__").pop());
+    form.append(el("div", { class: "acts" }, go, el("span", { class: "mute" }, "This is a real tool call, saved to your action log.")), result);
+    box.set = (name, value) => { if (inputs[name]) inputs[name][0].value = value; };
+    box.chips = (list) => chipBox.replaceChildren(...list.map(([label, fn]) => el("button", { class: "small", onclick: fn }, label)));
+  };
+  const t = suffix ? tool(suffix) : null;
+  if (suffix && !t) { status(`This task has no ${suffix} tool`, true); return null; }
+  draw(t);
+  pane.append(form);
+  // type straight into the first field the context did not fill (the reply body, not the email id)
+  [...form.querySelectorAll("textarea, input[type=text]")].find((x) => !x.value)?.focus();
+  return box;
+}
+
+// ---------- Harvey deliverable editor
+let saveTimer = null;
+function viewEdit(v, body) {
+  const d = S.deliverables.find((x) => x.name === v.name);
+  const area = el("textarea", { class: "editor", placeholder: `Write ${v.name} in Markdown. It is saved as .docx as you type (# headings, **bold**, lists and tables all carry over).`, value: d.markdown, disabled: !live() });
+  area.oninput = () => {
+    d.markdown = area.value;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+      try { await api("/api/deliverable", { name: v.name, markdown: area.value }); status(`Saved ${v.name} (${area.value.split(/\s+/).filter(Boolean).length} words)`); version++; renderOut(); }
+      catch (e) { status(e.message, true); }
+    }, 1200);
+  };
+  body.append(area);
+}
+
+// ---------- output panel
+function renderOut() {
+  const out = $("out");
+  out.replaceChildren();
+  if (!S) return;
+  if (S.kind === "harvey") {
+    out.append(el("h3", {}, "Deliverables"));
+    for (const d of S.deliverables) {
+      const words = d.markdown.split(/\s+/).filter(Boolean).length, saved = S.files.includes(d.name) || words;
+      out.append(el("div", { class: "change" }, el("b", {}, d.name), el("div", { class: "what" }, words ? `${words} words` : "not started"),
+        el("div", { class: "acts" }, el("button", { class: "small", onclick: () => open({ type: "edit", name: d.name }) }, "✎ Write"),
+          saved ? el("button", { class: "small", onclick: () => { refresh().then(() => open({ type: "file", path: d.name }, true)); } }, "Preview .docx") : null)));
+    }
+  } else {
+    const list = S.changes || [];
+    out.append(el("h3", {}, `Changes (${list.length})`));
+    if (!list.length) out.append(el("div", { class: "mute" }, "Nothing changed yet. This list is what the grader will compare."));
+    const names = { files: "Files", google_mail: "Mail", slack: "Slack", jira: "Jira", google_calendar: "Calendar" };
+    for (const group of [...new Set(list.map((c) => c.path[0]))]) {
+      out.append(el("div", { class: "mute", style: "margin-top:6px;font-weight:600" }, names[group] || group));
+      for (const c of list.filter((x) => x.path[0] === group)) {
+        const field = c.path.slice(3).join(".") || (group === "files" ? c.path[2] : "");
+        const what = c.kind === "changed" ? `${field ? field + ": " : ""}${short(c.before)} → ${short(c.after)}` : c.kind;
+        out.append(el("div", { class: "change", onclick: () => openChange(c) }, el("span", { class: "k-" + c.kind }, c.kind === "added" ? "+ " : c.kind === "removed" ? "− " : "~ "),
+          c.label || c.path.slice(1, 3).join(" "), el("div", { class: "what" }, what)));
+      }
+    }
+    const acts = S.actions || [];
+    if (acts.length) {
+      out.append(el("h3", {}, `Action log (${acts.length})`));
+      for (const a of acts.slice().reverse())
+        out.append(el("details", { class: "action" }, el("summary", {}, a.is_error ? "✗ " : "✓ ", a.tool.split("__").pop(), el("span", { class: "mute" }, ` +${Math.floor(a.at / 60)}m`)),
+          el("pre", {}, JSON.stringify(a.args, null, 1)), el("pre", {}, a.result)));
+    }
+  }
+  out.append(el("h3", {}, `Flags (${audit.flags.length})`));
+  if (!audit.flags.length) out.append(el("div", { class: "mute" }, "Nothing flagged. Use ⚑ on an instruction line, or select text in a pane and press ⚑ Flag."));
+  audit.flags.forEach((f, n) => out.append(el("div", { class: "flagitem" }, el("button", { class: "x", onclick: () => { audit.flags.splice(n, 1); saveAudit(); renderOut(); renderBrief(); } }, "×"),
+    el("span", { class: "tag warn" }, f.tag), el("span", { class: "mute" }, " " + f.source), f.quote ? el("div", {}, el("q", {}, f.quote)) : null, f.note ? el("div", {}, f.note) : null)));
+  out.append(el("h3", {}, "Notes"));
+  const notes = el("textarea", { rows: 5, placeholder: "Anything else about this task", value: audit.notes || "" });
+  notes.oninput = () => { audit.notes = notes.value; clearTimeout(notes.t); notes.t = setTimeout(saveAudit, 800); };
+  out.append(notes);
+  out.append(el("div", { class: "hint" }, `Saved in ${S.dir}`));
+}
+function openChange(c) {
+  const [svc, coll, id] = c.path;
+  if (svc === "files") return open({ type: "file", path: coll });
+  if (svc === "google_mail" && coll === "emails") return open({ type: "mail", id });
+  if (svc === "jira") {
+    const issue = issues().find((i) => i.key === id || String(i.id) === id);
+    return open({ type: "jira", key: issue ? issue.key : undefined });
+  }
+  if (svc === "slack") return open({ type: "slack", channel: coll === "messages" ? id : undefined });
+  if (svc === "google_calendar") return open({ type: "calendar" });
+  open({ type: "json", svc });
+}
+
+// ---------- flags
+function openFlag(source, quote) {
+  pendingFlag = { source };
+  $("fq").value = quote || ""; $("fn").value = ""; $("ft").value = "ambiguous";
+  $("fsrc").textContent = "from " + source;
+  $("flagbox").classList.add("show");
+  $("fn").focus();
+}
+function flagSelection(view) {
+  openFlag(view ? titleOf(view) : "pane", String(window.getSelection()).trim());
+}
+function saveFlag() {
+  const quote = $("fq").value.trim(), note = $("fn").value.trim();
+  if (!quote && !note) { $("fq").focus(); return; }
+  audit.flags.push({ ...pendingFlag, quote, tag: $("ft").value, note, at: Date.now() });
+  $("flagbox").classList.remove("show");
+  saveAudit(); renderOut(); renderBrief();
+}
+
+// ---------- submit and the rubric
+async function submitClick() {
+  if (unsavedCount()) { status(`Save or discard your ${unsavedCount()} unsaved spreadsheet edits first`, true); return; }
+  if (!confirmTwice($("submit"), "Click again to submit")) return;
+  $("submit").disabled = true;
+  status("Saving final state and grading…");
+  try {
+    if (S.kind === "harvey") for (const d of S.deliverables) if (d.markdown) await api("/api/deliverable", { name: d.name, markdown: d.markdown });
+    const sub = await api("/api/submit", {});
+    await refresh();
+    S.submitted = sub;
+    panes[0] = { type: "rubric" };
+    renderAll();
+    status(sub.auto ? `Graded offline: ${sub.score.join("/")}` : "Submitted. Mark each criterion against your work.");
+  } catch (e) { status(e.message, true); $("submit").disabled = false; }
+}
+function viewRubric(v, body) {
+  const sub = S.submitted, rows = sub.criteria;
+  const mark = (name) => audit.criteria[name] ||= {};
+  const missed = (r) => sub.auto ? !r.passed : mark(r.name).met === false;
+  const head = el("div", { class: "pad" });
+  const summary = () => {
+    const done = sub.auto ? sub.score[0] : rows.filter((r) => mark(r.name).met === true).length;
+    const tagged = rows.filter((r) => missed(r) && mark(r.name).tag).length, miss = rows.filter(missed).length;
+    head.replaceChildren(el("div", { class: "score" }, `${done} / ${rows.length}`, el("span", { class: "mute", style: "font-size:13px;font-weight:400" }, sub.auto ? " passed (offline checks)" : " you marked met")),
+      el("div", { class: "mute" }, sub.auto ? "For each failed criterion, say why. That tag is the clarity signal." : "Mark each criterion met or missed, then say why each miss happened.",
+        ` ${tagged}/${miss} misses explained.`));
+  };
+  summary();
+  body.append(head);
+  const tags = [["mine", "My mistake"], ["unasked", "Instruction didn't ask for this"], ["rubric", "Rubric is wrong"]];
+  let group = null;
+  for (const r of rows) {
+    if (S.kind === "harvey" && r.group !== group) { group = r.group; body.append(el("div", { class: "group" }, group)); }
+    const box = el("div");
+    const draw = () => {
+      const m = mark(r.name), isMiss = missed(r);
+      box.className = "crit" + (sub.auto ? (r.passed ? " pass" : " fail") : m.met === true ? " pass" : m.met === false ? " fail" : "");
+      box.replaceChildren(...[
+        el("div", { class: "d" }, sub.auto ? el("span", { class: "tag " + (r.passed ? "good" : "bad") }, r.passed ? "pass" : "fail") : null,
+          S.kind !== "harvey" && r.group ? el("span", { class: "tag" }, r.group) : null, " ", r.description),
+        sub.auto ? null : el("div", { class: "acts" }, el("button", { class: "small" + (m.met === true ? " on" : ""), onclick: () => { m.met = true; saveAudit(); draw(); summary(); } }, "✓ Met"),
+          el("button", { class: "small" + (m.met === false ? " on" : ""), onclick: () => { m.met = false; saveAudit(); draw(); summary(); } }, "✗ Missed")),
+        isMiss ? el("div", { class: "acts" }, el("span", { class: "mute" }, "Why?"), tags.map(([k, label]) => el("button", { class: "small" + (m.tag === k ? " on" : ""), onclick: () => { m.tag = k; saveAudit(); draw(); summary(); } }, label))) : null,
+        isMiss && m.tag && m.tag !== "mine" ? (() => { const i = el("input", { type: "text", placeholder: "What should the instruction or rubric say?", value: m.note || "" }); i.oninput = () => { m.note = i.value; clearTimeout(i.t); i.t = setTimeout(saveAudit, 800); }; return i; })() : null].filter(Boolean));
+    };
+    draw();
+    body.append(box);
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

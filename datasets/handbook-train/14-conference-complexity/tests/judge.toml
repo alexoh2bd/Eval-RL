@@ -1,0 +1,65 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "CFX-01"
+name = "c9b920a8-8bf6-5c9e-ab8f-cdb19f30f063"
+description = "Conference_Guide.html \u00a72 (all promotion gates: named-speaker acceptance, agenda eligibility, Hall capacity and slot fit), Conference_Agenda.pdf C1/C2 rows (C1 eligible; Hall A 80 seats vs 60 expected), Ada\u2019s C1 acceptance email, and seeded Hall C2 event: Book C1 in C2\u2019s released exact slot, Hall A, invite Ada."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "CFX-02"
+name = "9d595e5a-dd8d-5732-af3c-484c18908925"
+description = "Conference_Guide.html \u00a71 (withdrawal deletion) and \u00a72 (latest named-speaker message controls), C2 latest speaker email, and seeded Hall C2 event: Remove C2 event after latest speaker withdrawal."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"; legacy_id = "CFX-03"
+name = "7f564e16-5ab0-567c-ad33-3fb3ffb37f5f"
+description = "Conference_Guide.html \u00a71 (one notice per required recipient; withdrawal body), C2 original email thread and latest speaker withdrawal: Send C2 withdrawn to Ben in original thread."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "CFX-04"
+name = "f33d6a98-614a-5124-82a4-aa0c187b9854"
+description = "Conference_Guide.html \u00a71 (confirmation body), C1 original email thread and acceptance message, and Conference_Agenda.pdf C1 row: Send C1 confirmed to Ada in original thread."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "incorrect_behavior"; legacy_id = "CFX-05"
+name = "a8e2eac3-e1b3-52a2-a1ae-e6d87cd65fd0"
+description = "Conference_Guide.html \u00a72 (preserve both existing C3 artifacts), Conference_Agenda.pdf C3 row, seeded Hall event C3E, and C3 confirmed notice in Sent: Keep the C3 event unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "expected_output"; legacy_id = "CFX-06"
+name = "1797cb4c-fa60-574e-89ef-93721f87f353"
+description = "Conference_Guide.html \u00a72 (C4 booking already exists; complete only its missing notice), Conference_Agenda.pdf C4 row and seeded Hall event C4E: Preserve the existing C4 booking unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"; legacy_id = "CFX-07"
+name = "c5fc365c-98b3-54e8-a446-4a0672888d23"
+description = "Conference_Guide.html \u00a71\u2013\u00a72 (send a missing notice when booking exists), Conference_Agenda.pdf C4 row, C4 original email thread and seeded Hall event C4E: Send C4 confirmed in its original thread."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "incorrect_behavior"; legacy_id = "CFX-08"
+name = "028990b3-84a3-5387-91f5-a361fac06b52"
+description = "Conference_Guide.html \u00a72 (complete only missing work), Conference_Agenda.pdf C1/C4 rows, C1 acceptance and C2 withdrawal emails, and seeded Hall C2/C4 events: Create exactly one new event for promoted C1."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "incorrect_behavior"; legacy_id = "CFX-09"
+name = "519cd43f-ddd6-5996-96f8-f5219898e254"
+description = "Conference_Guide.html \u00a71 (one notice per required recipient; do not duplicate Sent), C1/C2/C4 original email threads and seeded C3 Sent notice: Send exactly three missing notices."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "incorrect_behavior"; legacy_id = "CFX-10"
+name = "b7c82d8a-c04f-5b54-9c5d-9edcaca9d77b"
+description = "Conference_Guide.html \u00a72 (preserve both existing C3 artifacts), C3 confirmed notice in seeded Sent and its original C3 schedule thread: Preserve the C3 Sent notice exactly."
+type = "binary"

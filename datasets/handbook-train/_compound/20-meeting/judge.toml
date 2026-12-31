@@ -1,0 +1,65 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"
+name = "54d8efe6-2b00-546c-ad46-1b27e0cbdcc4"
+description = "In `jira_state.json`, ACT-9 must be the sole issue labeled 'M1'. It must retain summary 'Pilot', assignee 'ana' and status 'Open', with exactly one due label 'due:2026-06-10'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"
+name = "53159c49-9e61-5742-8956-3375518b3a52"
+description = "In `jira_state.json`, ACT-8 must remain the sole issue labeled 'M3'. It must retain summary 'Proof', assignee 'noa' and status 'Open', with exactly one due label 'due:2026-06-12'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"
+name = "eb315bef-42ce-5e67-b5fb-c2e2ac1d9991"
+description = "In `jira_state.json`, exactly one new issue labeled 'M4' must exist with summary 'Demo', assignee 'sol' and exactly one due label 'due:2026-06-15'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"
+name = "28c16420-a0dc-51fa-9a40-e79cbb408bb6"
+description = "In `jira_state.json`, exactly one new issue labeled 'M6' must exist with summary 'Review', assignee 'uma' and exactly one due label 'due:2026-06-19'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "incorrect_behavior"
+name = "1ca6faa1-0cec-5920-a5e2-149709098cc6"
+description = "In `jira_state.json`, no issue may carry label 'M2' or 'M5' or mention either action ID in its summary."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "incorrect_behavior"
+name = "e8d63c7d-54be-57ba-8ef4-abc90aa58d04"
+description = "In `jira_state.json`, exactly two new issues must exist in total."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"
+name = "5a4b8bb3-e92e-5949-92f5-cbab99a08878"
+description = "In `calendar_data.json`, exactly one event titled 'M6 Review' must exist on calendar 'ops' on 2026-06-19 from 16:00 to 16:30 UTC, inviting only uma@unit.example."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "incorrect_behavior"
+name = "3c2c82e6-1600-5be9-809e-fad0a40f5ce4"
+description = "In `calendar_data.json`, exactly one new event must exist across all calendars. No new invitation may be issued for M2 (Survey) or M5 (Gifts)."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "expected_output"
+name = "201bfc33-ddf0-5e9d-9750-c230623616bf"
+description = "In `slack_data.json`, exactly one new post must exist across all channels. It must be in #launch with exact text 'Created M4,M6 / Updated M1,M3 / Skipped M2,M5 / Events M6'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "expected_output"
+name = "2e52549b-7193-5b5b-8f69-0e421e546598"
+description = "In `slack_data.json`, the sole new #launch report must match the saved changes. Compare the initial and final snapshots of `jira_state.json` and `calendar_data.json`. Created must list action IDs on new tickets, Updated the IDs on changed pre-existing tickets, Skipped the IDs among M1 through M6 without a ticket, and Events the action IDs in new event titles."
+type = "binary"

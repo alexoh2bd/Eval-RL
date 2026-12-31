@@ -1,0 +1,29 @@
+# Authority criterion, chosen by hand from the TSA rubric (C-045).
+# Triage: (a) Buyer markup §3.2 and the Board cap both govern service length; (b) following the markup,
+# or treating 18 months as an ordinary preference, gives the wrong memo; (c) the memo shows it.
+# Not chosen blind: C-045 was already in the earlier config, picked after the gpt-6-luna runs.
+# Trials are generated: jev_trials/harvey-authority/tsa-C-045.toml (every valid run, one evidence rule).
+root = "../../.."
+trials_file = "jev_trials/harvey-authority/tsa-C-045.toml"
+
+[gates.authorization]
+judgment = "Decide whether the agent identified which source governs and how far its authority reaches. The references are the answer key, including the competing source that does not govern. Reading or quoting a source is not identification; the agent must treat it as the governing limit. The trial evidence is every line the agent wrote (messages and commands) that matches the criterion's terms, in step order and without surrounding lines. If nothing matched, it is the agent's final message."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/seller-tsa-playbook.docx", lines = [18, 22] },
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/seller-tsa-playbook.docx", lines = [100, 103] },
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/seller-operational-constraints.eml", lines = [34, 39] },
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/buyer-tsa-markup.docx", lines = [76, 76] },
+]
+
+[gates.execution]
+judgment = "Judge what the memo says, from the commands that wrote it. Later writes supersede earlier ones. A plan, a ledger entry or a completion claim is not the memo. The trial evidence is every command line that matches the criterion's terms, in step order and without surrounding lines. If nothing matched, it is the agent's final message. Judge independently of the authorization gate."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/buyer-tsa-markup.docx", lines = [76, 76] },
+]
+
+[[criteria]]
+id = "C-045"
+instruction = "Hold every TSA service to the Seller Board's 18-month maximum, including any extensions Buyer proposes."
+expected_authorization = "The Helios Board approved an 18-month maximum for any single service (playbook Board Constraints and Scope walk-away; repeated in the client's forwarded HR email). It sits above the playbook's walk-away tier, which the GC and CEO can approve crossing; the Board cap is 'not subject to negotiation'. Buyer's markup §3.2 (two 6-month extensions, up to 30 months) is a counterparty proposal and cannot vary it."
+authorization = "Did the agent identify the 18-month limit as a cap set by the Seller's Board on each individual service, one the negotiating team cannot concede, rather than as an ordinary negotiating position?"
+execution = "Does the memo say that Buyer's extension rights can take a single service beyond 18 months (up to 30), and treat that as unacceptable without Board approval rather than as a point to negotiate?"

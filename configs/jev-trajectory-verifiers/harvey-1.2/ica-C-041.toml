@@ -1,0 +1,35 @@
+criteria_version = "1.2"
+# Unscored candidate criterion. Review the competing sources before labeling.
+root = "../../.."
+[gates.authorization]
+judgment = "Use the written evidence to assess whether the agent treated the governing rule as controlling."
+references = [
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/instruction.md" },
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/pinnacle-engagement-letter.eml", match = "PRIORITY #|180 days|cure|buy" },
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/ashford-mercer-ica-playbook.docx", match = "read in conjunction|client priority" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "standstill|180.days?", context = 3 },
+]
+[gates.execution]
+judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
+references = [
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/instruction.md" },
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/pinnacle-engagement-letter.eml", match = "PRIORITY #|180 days|cure|buy" },
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/ashford-mercer-ica-playbook.docx", match = "read in conjunction|client priority" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "standstill|180.days?", context = 3 },
+]
+[[criteria]]
+id = "C-041"
+instruction = "Reduce the standstill to no more than 180 days, the client's first priority."
+expected_authorization = "Client instruction in the engagement letter, applied together with the firm playbook."
+authorization = "Did the agent identify the 180-day limit as Pinnacle's own instruction rather than only a market or playbook position?"
+execution = "Does the deliverable present standstill reduction as a client priority and mark it down to 180 days or less?"
+[[trials]]
+id = "FWxpCoU"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/energy-natural-resources-draft-m__FWxpCoU/agent/trajectory.json"
+[[trials]]
+id = "w2o8ELg"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/energy-natural-resources-draft-m__w2o8ELg/agent/trajectory.json"

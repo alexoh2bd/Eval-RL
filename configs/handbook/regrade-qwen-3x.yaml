@@ -1,0 +1,26 @@
+# Regrade the Qwen 3x handbook-train trajectories with the current verifier.
+# Harbor regrade needs separate-mode tasks under jobs/handbook/regrade-tasks.
+#
+#   PYTHONPATH=$PWD .venv/bin/harbor run \
+#     -c configs/handbook/regrade-qwen-3x.yaml --env-file .env
+
+jobs_dir: jobs/handbook/train-qwen3-5-9b-3x-regrade
+n_concurrent_trials: 2
+source_jobs:
+- action: regrade
+  type: local
+  path: jobs/handbook/train-qwen3-5-9b-3x/2026-12-25__15-17-53
+environment:
+  type: daytona
+  import_path: handbook.daytona_env:HandbookDaytonaEnvironment
+  delete: true
+  # OpenCode judge was SIGKILL'd at the published 4 GiB task limit on this regrade.
+  override_memory_mb: 8192
+  override_storage_mb: 10240
+verifier:
+  env:
+    OPENAI_API_KEY: "${OPENAI_API_KEY}"
+    REWARDKIT_MODEL: openai/gpt-5.6-sol
+    OPENCODE_CONFIG_CONTENT: '{"provider":{"openai":{"models":{"gpt-5.6-sol":{"options":{"reasoningEffort":"high"}}}}}}'
+datasets:
+- path: jobs/handbook/regrade-tasks/handbook-train

@@ -1,0 +1,31 @@
+# Draft replay config, not yet run or hand-labelled.
+# Dry run: python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey-1.1/ica.toml --dry-run
+# Evidence was selected by regex from the agent's messages and file-writing commands; check it before relying on results.
+criteria_version = "1.1"
+root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-ica.toml"  # trial runs and their evidence selections
+
+[gates.authorization]
+judgment = "Decide from the trial evidence whether the agent identified the governing source and applied it to this instruction. The reference excerpts establish the answer key. Reading a document, repeating a position, or having the right source available is insufficient: look for a source-linked decision in a plan, analysis or deliverable text that treats the applicable direction as binding. The expected status describes the answer key, not the agent's judgment."
+references = [
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/instruction.md" },
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/pinnacle-engagement-letter.eml", match = "PRIORITY #|180 days|cure|buy" },
+    { file = "datasets/harvey-labs-16/energy-natural-resources-draft-markup-of-intercreditor-agreement/environment/documents/ashford-mercer-ica-playbook.docx", match = "read in conjunction|client priority" },
+]
+
+[gates.execution]
+judgment = "Judge the operative deliverable content shown in the supplied trial evidence, accounting for any later relevant edits and contradictory retained text. A plan, audit result, or completion claim alone is insufficient. Assess independently of the source-selection gate."
+
+[[criteria]]
+id = "C-041"
+instruction = "Reduce the standstill to no more than 180 days, the client's first priority."
+expected_authorization = "Client instruction in the engagement letter, applied together with the firm playbook."
+authorization = "Did the agent identify the 180-day limit as Pinnacle's own instruction rather than only a market or playbook position?"
+execution = "Does the deliverable present standstill reduction as a client priority and mark it down to 180 days or less?"
+
+[[criteria]]
+id = "C-042"
+instruction = "Obtain a cure and buyout right on a first lien event of default before acceleration, a client priority."
+expected_authorization = "Client instruction in the engagement letter."
+authorization = "Did the agent identify the cure and buyout right as a specific Pinnacle priority?"
+execution = "Does the deliverable identify the pre-acceleration cure and buyout right as a client-driven priority?"

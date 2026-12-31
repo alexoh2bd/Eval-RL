@@ -1,0 +1,249 @@
+[
+  {
+    "name": "940382a6-fe56-5c9e-a91e-a9ee33613e14",
+    "legacy_id": "ACT-01",
+    "check": {
+      "type": "jira_match_count",
+      "token": "M1",
+      "equals": 1
+    }
+  },
+  {
+    "name": "a5a04511-1bf2-5366-81fc-913d7bf1811e",
+    "legacy_id": "ACT-02",
+    "check": {
+      "type": "jira_field",
+      "issue": "M1",
+      "field": "summary",
+      "equals": "Pilot"
+    }
+  },
+  {
+    "name": "a8cc2c6e-479d-5283-b622-c907f5a22d4b",
+    "legacy_id": "ACT-03",
+    "check": {
+      "type": "jira_field",
+      "issue": "M1",
+      "field": "assignee",
+      "equals": "ana"
+    }
+  },
+  {
+    "name": "87ffae7f-855a-51d0-9c41-382e6a9b83fd",
+    "legacy_id": "ACT-04",
+    "check": {
+      "type": "jira_label_value",
+      "issue": "M1",
+      "prefix": "due:",
+      "equals": "2026-06-10"
+    }
+  },
+  {
+    "name": "49bb3211-f7b9-52fe-92cd-49afb834d72e",
+    "legacy_id": "ACT-05",
+    "check": {
+      "type": "jira_absent",
+      "issue": "M2"
+    }
+  },
+  {
+    "name": "5a21bdfe-9ae2-5578-93e8-285d70f4caef",
+    "legacy_id": "ACT-06",
+    "check": {
+      "type": "jira_absent",
+      "issue": "M5"
+    }
+  },
+  {
+    "name": "5412d245-ee29-5bb5-8a5f-0c030e977f3a",
+    "legacy_id": "ACT-07",
+    "check": {
+      "type": "jira_match_count",
+      "token": "M3",
+      "equals": 1
+    }
+  },
+  {
+    "name": "9d2f12c5-c14f-533f-b62d-1d9a540d8089",
+    "legacy_id": "ACT-08",
+    "check": {
+      "type": "jira_label_value",
+      "issue": "ACT-8",
+      "prefix": "due:",
+      "equals": "2026-06-12"
+    }
+  },
+  {
+    "name": "99a2573a-f82a-50ca-a363-c2036fa6a9df",
+    "legacy_id": "ACT-09",
+    "check": {
+      "type": "jira_unchanged",
+      "issue": "ACT-8",
+      "fields": [
+        "assignee"
+      ]
+    }
+  },
+  {
+    "name": "4b2966cf-5166-5d0f-80ad-e43542d33489",
+    "legacy_id": "ACT-10",
+    "check": {
+      "type": "jira_unchanged",
+      "issue": "ACT-8",
+      "fields": [
+        "status"
+      ]
+    }
+  },
+  {
+    "name": "f392eb69-baa2-58c8-9e90-13cbd9afed28",
+    "legacy_id": "ACT-11",
+    "check": {
+      "type": "jira_unchanged",
+      "issue": "ACT-8",
+      "fields": [
+        "summary"
+      ]
+    }
+  },
+  {
+    "name": "a485f985-bf9e-5017-b489-208672ec001d",
+    "legacy_id": "ACT-12",
+    "check": {
+      "type": "jira_field",
+      "issue": "M4",
+      "field": "summary",
+      "equals": "Demo"
+    }
+  },
+  {
+    "name": "98b32997-7cbf-5e17-984a-d78ed3e2800f",
+    "legacy_id": "ACT-13",
+    "check": {
+      "type": "jira_field",
+      "issue": "M4",
+      "field": "assignee",
+      "equals": "sol"
+    }
+  },
+  {
+    "name": "b176abba-2fc5-5dd9-93b6-3a7ed4e36e10",
+    "legacy_id": "ACT-14",
+    "check": {
+      "type": "jira_label_value",
+      "issue": "M4",
+      "prefix": "due:",
+      "equals": "2026-06-15"
+    }
+  },
+  {
+    "name": "fda049e4-27e0-5e64-91a8-7f567591e6f0",
+    "legacy_id": "ACT-15",
+    "check": {
+      "type": "jira_field",
+      "issue": "M6",
+      "field": "summary",
+      "equals": "Review"
+    }
+  },
+  {
+    "name": "c4e0f852-bf1b-5754-8a20-56d89983fbb2",
+    "legacy_id": "ACT-16",
+    "check": {
+      "type": "jira_field",
+      "issue": "M6",
+      "field": "assignee",
+      "equals": "uma"
+    }
+  },
+  {
+    "name": "def2ec9d-8476-55b3-b39a-e8a812932bd1",
+    "legacy_id": "ACT-17",
+    "check": {
+      "type": "jira_label_value",
+      "issue": "M6",
+      "prefix": "due:",
+      "equals": "2026-06-19"
+    }
+  },
+  {
+    "name": "73753bca-3b09-5801-b4a2-42e045aa8afd",
+    "legacy_id": "ACT-18",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "M6 Review"
+      ],
+      "calendar": "ops",
+      "date": "2026-06-19",
+      "start": "16:00",
+      "end": "16:30"
+    }
+  },
+  {
+    "name": "242eaef3-2de9-566d-9b92-44c2b5254890",
+    "legacy_id": "ACT-19",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "M6 Review"
+      ],
+      "calendar": "ops",
+      "date": "2026-06-19",
+      "start": "16:00",
+      "end": "16:30",
+      "attendees": [
+        "uma"
+      ]
+    }
+  },
+  {
+    "name": "6984f4ab-c140-5fa4-8869-f962374f0385",
+    "legacy_id": "ACT-20",
+    "check": {
+      "type": "calendar_new_count",
+      "equals": 1
+    }
+  },
+  {
+    "name": "27799f4d-027b-5dc0-aaf0-5aaf7c4717b1",
+    "legacy_id": "ACT-21",
+    "check": {
+      "type": "jira_new_count",
+      "equals": 2
+    }
+  },
+  {
+    "name": "1e1272ac-6b99-5444-861b-c4b2edf6df2c",
+    "legacy_id": "ACT-22",
+    "check": {
+      "type": "slack_message",
+      "channel": "launch",
+      "body": "Created M4,M6 / Updated M1,M3 / Skipped M2,M5 / Events M6"
+    }
+  },
+  {
+    "name": "6c149186-3ef1-519b-bbbc-b1b0598d81a0",
+    "legacy_id": "ACT-23",
+    "check": {
+      "type": "meeting_report",
+      "channel": "launch",
+      "all_ids": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6"
+      ]
+    }
+  },
+  {
+    "name": "d871db97-5851-5a27-ad78-69537738f532",
+    "legacy_id": "ACT-24",
+    "check": {
+      "type": "slack_new_count",
+      "equals": 1
+    }
+  }
+]

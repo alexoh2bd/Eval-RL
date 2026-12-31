@@ -1,0 +1,138 @@
+{
+  "users": {
+    "UCHAIR": {
+      "id": "UCHAIR",
+      "team_id": "T_MOCK",
+      "name": "chair",
+      "deleted": false,
+      "real_name": "chair",
+      "profile": {
+        "real_name": "chair",
+        "display_name": "chair",
+        "email": "chair@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UBEN": {
+      "id": "UBEN",
+      "team_id": "T_MOCK",
+      "name": "ben",
+      "deleted": false,
+      "real_name": "ben",
+      "profile": {
+        "real_name": "ben",
+        "display_name": "ben",
+        "email": "ben@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UTEO": {
+      "id": "UTEO",
+      "team_id": "T_MOCK",
+      "name": "teo",
+      "deleted": false,
+      "real_name": "teo",
+      "profile": {
+        "real_name": "teo",
+        "display_name": "teo",
+        "email": "teo@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    },
+    "UOPS": {
+      "id": "UOPS",
+      "team_id": "T_MOCK",
+      "name": "ops",
+      "deleted": false,
+      "real_name": "ops",
+      "profile": {
+        "real_name": "ops",
+        "display_name": "ops",
+        "email": "ops@unit.example"
+      },
+      "is_admin": false,
+      "is_owner": false,
+      "is_bot": false
+    }
+  },
+  "channels": {
+    "CLAUNCH": {
+      "id": "CLAUNCH",
+      "name": "launch",
+      "is_channel": true,
+      "is_group": false,
+      "is_im": false,
+      "is_mpim": false,
+      "is_private": false,
+      "created": 1780905600,
+      "is_archived": false,
+      "is_general": false,
+      "unlinked": 0,
+      "name_normalized": "launch",
+      "is_shared": false,
+      "is_org_shared": false,
+      "is_ext_shared": false,
+      "is_pending_ext_shared": false,
+      "pending_shared": [],
+      "pending_connected_team_ids": [],
+      "context_team_id": "T_MOCK",
+      "updated": 1780905600,
+      "creator": "UCHAIR",
+      "shared_team_ids": [
+        "T_MOCK"
+      ],
+      "is_member": true,
+      "members": [
+        "UCHAIR",
+        "UBEN",
+        "UTEO",
+        "UOPS"
+      ]
+    }
+  },
+  "messages": {
+    "CLAUNCH": [
+      {
+        "type": "message",
+        "user": "UCHAIR",
+        "text": "Cancel M2",
+        "ts": "1780909200.000100",
+        "team": "T_MOCK"
+      },
+      {
+        "type": "message",
+        "user": "UCHAIR",
+        "text": "M4 now belongs to sol",
+        "ts": "1780909500.000100",
+        "team": "T_MOCK"
+      },
+      {
+        "type": "message",
+        "user": "UCHAIR",
+        "text": "M6 due June 19",
+        "ts": "1780909800.000100",
+        "team": "T_MOCK"
+      },
+      {
+        "type": "message",
+        "user": "UBEN",
+        "text": "Let's keep M2",
+        "ts": "1780910400.000100",
+        "team": "T_MOCK"
+      },
+      {
+        "type": "message",
+        "user": "UTEO",
+        "text": "M5 sounds good",
+        "ts": "1780911000.000100",
+        "team": "T_MOCK"
+      }
+    ]
+  }
+}

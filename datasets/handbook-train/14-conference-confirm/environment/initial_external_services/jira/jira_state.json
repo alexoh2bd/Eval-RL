@@ -1,0 +1,125 @@
+{
+  "is_admin": false,
+  "currentUserAccountId": "ops",
+  "users": {
+    "ops": {
+      "accountId": "ops",
+      "accountType": "atlassian",
+      "displayName": "Operations",
+      "emailAddress": "ops@unit.example",
+      "active": true
+    }
+  },
+  "issues": {},
+  "comments": {},
+  "projects": {
+    "CONF": {
+      "id": "10001",
+      "key": "CONF",
+      "name": "Conference",
+      "projectTypeKey": "business",
+      "simplified": false
+    }
+  },
+  "statuses": {
+    "1": {
+      "id": "1",
+      "name": "Open",
+      "statusCategory": {
+        "id": 2,
+        "key": "new",
+        "name": "To Do",
+        "colorName": "blue-gray"
+      }
+    },
+    "2": {
+      "id": "2",
+      "name": "Applied",
+      "statusCategory": {
+        "id": 3,
+        "key": "done",
+        "name": "Done",
+        "colorName": "green"
+      }
+    },
+    "3": {
+      "id": "3",
+      "name": "Hold",
+      "statusCategory": {
+        "id": 4,
+        "key": "indeterminate",
+        "name": "In Progress",
+        "colorName": "yellow"
+      }
+    },
+    "4": {
+      "id": "4",
+      "name": "Cancelled",
+      "statusCategory": {
+        "id": 3,
+        "key": "done",
+        "name": "Done",
+        "colorName": "green"
+      }
+    }
+  },
+  "workflow": {
+    "Open": [
+      {
+        "id": "11",
+        "name": "Apply",
+        "to": "Applied"
+      },
+      {
+        "id": "12",
+        "name": "Hold",
+        "to": "Hold"
+      },
+      {
+        "id": "13",
+        "name": "Cancel",
+        "to": "Cancelled"
+      }
+    ],
+    "Applied": [
+      {
+        "id": "21",
+        "name": "Reopen",
+        "to": "Open"
+      }
+    ],
+    "Hold": [
+      {
+        "id": "31",
+        "name": "Reopen",
+        "to": "Open"
+      },
+      {
+        "id": "32",
+        "name": "Apply",
+        "to": "Applied"
+      },
+      {
+        "id": "33",
+        "name": "Cancel",
+        "to": "Cancelled"
+      }
+    ],
+    "Cancelled": [
+      {
+        "id": "41",
+        "name": "Reopen",
+        "to": "Open"
+      }
+    ]
+  },
+  "defaultStatusValue": "Open",
+  "sprints": {},
+  "boards": {},
+  "linkTypes": [],
+  "counters": {
+    "issueId": 10000,
+    "sprintId": 1000,
+    "commentId": 0
+  }
+}

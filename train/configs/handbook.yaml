@@ -1,0 +1,30 @@
+experiment:
+  name: handbook-vendors-01
+  seed: 42
+model:
+  name: Qwen/Qwen3.5-9B
+  dtype: bfloat16
+  max_context_length: 32768  # Provisional ceiling for the three feasibility traces.
+rollout:
+  tasks_per_batch: 18
+  attempts_per_task: 6
+  concurrency: 1
+  temperature: 1.0
+  top_p: 1.0
+  top_k: -1
+  max_new_tokens_per_turn: 512
+  max_turns: 80
+training:
+  algorithm: rloo
+  num_batches: 2
+  learning_rate: 0.000005
+  micro_batch_size: 1
+  optimizer_steps_per_batch: 1
+  max_grad_norm: 1.0
+  gradient_checkpointing: true
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.0
+checkpoint:
+  save_every_batch: true

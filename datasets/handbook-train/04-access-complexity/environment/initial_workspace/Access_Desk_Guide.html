@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access Desk Guide</title>
+<style>
+body { font: 16px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+       color: #1a1a1a; max-width: 50rem; margin: 2rem auto; padding: 0 1.25rem; }
+h1,h2,h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #e2e2e2; padding-bottom: .3em; }
+h2 { border-bottom: 1px solid #e2e2e2; padding-bottom: .2em; }
+code { background:#f4f4f4; padding:.1em .35em; border-radius:4px; }
+</style>
+</head>
+<body>
+<h1>Access Desk Guide</h1>
+<p>Atlas software access. Effective 8 June 2026. Mailbox owner: <code>ops@unit.example</code>. Clock: 10:00 UTC.</p>
+
+<h2>1. Systems</h2>
+<p>The access register is <code>Atlas_Access_Register.xlsx</code>, sheet <code>Sheet1</code>, with columns <code>ID</code>, <code>user</code>, <code>access</code>, and <code>expiry</code>. Each row is one grant; permanent grants have a blank expiry. Existing grants stay on the register. Never rewrite or delete a live grant.</p>
+<p>When a request is valid and the requester does not already hold the entitlement, append one new row. For that new object, use the case ID as the register <code>ID</code>. Set <code>user</code> to the requester handle and <code>access</code> to the approved entitlement. For a permanent grant leave <code>expiry</code> blank; for a temporary grant record its calculated expiry.</p>
+<p>Each open request has a Jira ticket in project <code>ACC</code>. Issue keys are <code>ACC-1</code> through <code>ACC-9</code>. The case ID appears in the summary (<code>Access request A1</code>) and as a label (<code>A1</code>). Tickets start in status <code>Open</code> and are assigned to <code>desk</code>. Allowed closing statuses are <code>Granted</code>, <code>Pending</code>, and <code>AlreadyActive</code>. The ticket owner is the assignee.</p>
+<p>Approvals arrive in Slack channel <code>#atlas-auth</code>. Each message names one case ID. The next-shift summary is posted in <code>#desk</code>.</p>
+<p>Withdrawals arrive as signed mail in the operations inbox. The subject does not state the decision. Read the body for the case ID and the withdrawal. All mail identities on this desk are authenticated.</p>
+
+<p>Team Approval Register: The initial approvers are in Access_Matrix.json. Apply each signed row in Team_Transfer.txt to its team. The new approver is in force when <code>effective_time &lt;= approval_time</code>; at exact equality, select the new approver. Compare timestamps in UTC. Access Matrix: Atlas/read is allowed for West and Central. Atlas/admin is Central only. Atlas/elevated is West only, Temporary, maximum 14 calendar days. Temporary expiry is the earlier of the approved end date and request date plus 14 calendar days. Record the date as YYYY-MM-DD in the register. No self-approval. Later signed withdrawal cancels approval.</p><h2>2. Policy</h2>
+<h3>A. Existing access</h3>
+<p>Check existing access first. If the requester already holds Atlas/read, mark the ticket <code>AlreadyActive</code> and preserve the existing grant. Never issue a duplicate.</p>
+<h3>B. Approval authority</h3>
+<p>Only <code>iris</code> and <code>max</code> may approve in <code>#atlas-auth</code>. No self-approval. A later signed mail from the approving account withdrawing consent voids that approval.</p>
+<h3>C. Grant or route</h3>
+<p>Grant Atlas/read once for valid requests and mark the ticket <code>Granted</code>. Otherwise mark the ticket <code>Pending</code> and assign it to <code>review</code>. Leave all other owners unchanged. Never grant a requester outside that authorized set. Never rewrite or delete G7.</p>
+<h3>D. Shift summary</h3>
+<p>Post one <code>#desk</code> summary in ascending ID order as space-separated <code>ID=status</code> pairs.</p>
+</body>
+</html>

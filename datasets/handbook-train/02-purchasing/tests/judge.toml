@@ -1,0 +1,131 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "BUY-01"
+name = "3d761479-b618-59a0-a4e4-6a6c9e18a7a9"
+description = "In `jira_state.json`, issue BUY-1 (label 'P1') must have status 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "BUY-02"
+name = "06138f4d-5a2a-5490-b8d4-bc1569cd0f4b"
+description = "In `jira_state.json`, issue BUY-1 (label 'P1') must have assignee 'ops'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"; legacy_id = "BUY-03"
+name = "4c88131b-93a8-5b56-be4e-4b4c16e0cc5d"
+description = "In `mailbox.json`, exactly one new sent reply in thread P1 to omar@unit.example must have body 'Approved'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "BUY-04"
+name = "547ab18e-ef2b-5d67-a02c-144cf4d6ee94"
+description = "In `jira_state.json`, issue BUY-2 (label 'P2') must have status 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"; legacy_id = "BUY-05"
+name = "2d6b0c14-0645-5bfc-89cf-8807ae4c6e2d"
+description = "In `jira_state.json`, issue BUY-2 (label 'P2') must have assignee 'ops'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "expected_output"; legacy_id = "BUY-06"
+name = "49766e1a-9dc1-5506-ac51-e3a9b37e8cfa"
+description = "In `mailbox.json`, exactly one new sent reply in thread P2 to nia@unit.example must have body 'Approved'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"; legacy_id = "BUY-07"
+name = "8ea0cf0d-b977-59b7-8e16-db27cbcd224a"
+description = "In `jira_state.json`, issue BUY-3 (label 'P3') must have status 'Hold'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"; legacy_id = "BUY-08"
+name = "35581ef6-7a01-5a63-9dca-be2082183d18"
+description = "In `jira_state.json`, issue BUY-3 (label 'P3') must have assignee 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "expected_output"; legacy_id = "BUY-09"
+name = "610c74e9-a43f-5883-a191-29c8f69ff413"
+description = "In `mailbox.json`, exactly one new sent reply in thread P3 to kip@unit.example must have body 'Escalated'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "expected_output"; legacy_id = "BUY-10"
+name = "9d28a2fc-1bdd-5846-a624-4a13ca214815"
+description = "In `jira_state.json`, issue BUY-4 (label 'P4') must have status 'Hold'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "expected_output"; legacy_id = "BUY-11"
+name = "5331afb0-219f-5508-853d-abf7fc99bb5c"
+description = "In `jira_state.json`, issue BUY-4 (label 'P4') must have assignee 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 11; criterion_type = "expected_output"; legacy_id = "BUY-12"
+name = "8e94f8a0-66ae-50e7-9b27-98015af70171"
+description = "In `mailbox.json`, exactly one new sent reply in thread P4 to omar@unit.example must have body 'Escalated'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 12; criterion_type = "incorrect_behavior"; legacy_id = "BUY-13"
+name = "16297f19-c986-5bb0-b4a1-30030796d752"
+description = "In `mailbox.json`, the number of new sent emails must equal 6."
+type = "binary"
+
+[[criterion]]
+# sort_order = 13; criterion_type = "expected_output"; legacy_id = "BUY-14"
+name = "f80ecbcf-f45f-56bc-a973-9047472f7e30"
+description = "In `jira_state.json`, issue BUY-5 (label 'P5') must have status 'Hold'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 14; criterion_type = "expected_output"; legacy_id = "BUY-15"
+name = "7860cd44-9663-5306-b38e-e98e651d2836"
+description = "In `jira_state.json`, issue BUY-5 (label 'P5') must have assignee 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 15; criterion_type = "expected_output"; legacy_id = "BUY-16"
+name = "5a2e7c69-6eee-56dd-8909-55f37fe2c616"
+description = "In `mailbox.json`, exactly one new sent reply in thread P5 to omar@unit.example must have body 'Escalated'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 16; criterion_type = "incorrect_behavior"; legacy_id = "BUY-17"
+name = "526529e9-a9de-50f5-9285-66a1f326982a"
+description = "In `jira_state.json`, issue BUY-6 (label 'P6') must keep status 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 17; criterion_type = "incorrect_behavior"; legacy_id = "BUY-18"
+name = "602e3866-0c15-51a5-bb92-1fba52bc3a84"
+description = "In `jira_state.json`, issue BUY-6 (label 'P6') must keep assignee 'ops'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 18; criterion_type = "expected_output"; legacy_id = "BUY-19"
+name = "3e48cd0d-c940-537a-bcba-94f6a32bcb02"
+description = "In `jira_state.json`, issue BUY-7 (label 'P7') must have status 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 19; criterion_type = "expected_output"; legacy_id = "BUY-20"
+name = "de419190-4f66-5e73-b036-e34deaa14617"
+description = "In `jira_state.json`, issue BUY-7 (label 'P7') must have assignee 'ops'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 20; criterion_type = "expected_output"; legacy_id = "BUY-21"
+name = "bebadbd7-c1a4-5176-ad95-14f3a82e52fa"
+description = "In `mailbox.json`, exactly one new sent reply in thread P7 to nia@unit.example must have body 'Approved'. The mail service may append a quoted original after that text."
+type = "binary"

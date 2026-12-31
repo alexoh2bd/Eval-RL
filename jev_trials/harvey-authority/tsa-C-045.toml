@@ -1,0 +1,226 @@
+# Generated: every valid run of corporate-ma-analyze-transition, evidence = lines matching the regex below.
+# C-045 regex: \bboard\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)
+
+# gpt-6-luna M0 (codex), job 2026-11-22__22-10-08
+[[trials]]
+id = "dSjRvYM"
+trajectory = "jobs/2026-11-22__22-10-08/corporate-ma-analyze-transition__dSjRvYM/agent/trajectory.json"
+rubric_report = "jobs/2026-11-22__22-10-08/corporate-ma-analyze-transition__dSjRvYM/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 21, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+[trials.execution]
+steps = [
+    { step = 21, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+
+# gpt-6-luna M1B (ledger-codex), job procmem/m1b/2026-12-11__12-28-43
+[[trials]]
+id = "PWCbxkL"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__PWCbxkL/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__PWCbxkL/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 16, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 19, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 22, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 24, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 29, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 31, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 33, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+[trials.execution]
+steps = [
+    { step = 16, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 19, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 22, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 24, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 29, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 31, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 33, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+
+# gpt-6-luna M1B (ledger-codex), job procmem/m1b/2026-12-11__12-28-43
+[[trials]]
+id = "omQwegJ"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__omQwegJ/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__omQwegJ/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 22, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 25, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 28, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 32, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 36, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+[trials.execution]
+steps = [
+    { step = 22, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 25, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 28, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 32, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 36, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+
+# gpt-6-luna M1B (ledger-codex), job procmem/m1b/2026-12-11__12-28-43
+[[trials]]
+id = "outMWw9"
+trajectory = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__outMWw9/agent/trajectory.json"
+rubric_report = "jobs/procmem/m1b/2026-12-11__12-28-43/corporate-ma-analyze-transition__outMWw9/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 23, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 36, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 38, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 41, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 48, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 49, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+[trials.execution]
+steps = [
+    { step = 23, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 36, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 38, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 41, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 48, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 49, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+
+# gpt-6-luna M2 (ledger-codex), job procmem/m2/2026-12-10__15-07-52
+[[trials]]
+id = "L3DnCTR"
+trajectory = "jobs/procmem/m2/2026-12-10__15-07-52/corporate-ma-analyze-transition__L3DnCTR/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-10__15-07-52/corporate-ma-analyze-transition__L3DnCTR/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 17, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 21, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 23, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 26, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 30, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 32, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 39, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 42, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 48, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+[trials.execution]
+steps = [
+    { step = 17, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 21, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 23, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 26, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 30, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 32, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 39, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 42, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 48, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+
+# gpt-6-luna M2 (ledger-codex), job procmem/m2/2026-12-11__12-28-43
+[[trials]]
+id = "XaU5Sx8"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/corporate-ma-analyze-transition__XaU5Sx8/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/corporate-ma-analyze-transition__XaU5Sx8/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 23, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 31, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 33, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 34, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 35, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 46, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 52, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 54, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 56, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 64, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+[trials.execution]
+steps = [
+    { step = 23, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 31, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 33, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 34, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 35, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 46, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 52, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 54, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 56, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 64, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+
+# gpt-6-luna M2 (ledger-codex), job procmem/m2/2026-12-11__12-28-43
+[[trials]]
+id = "i9KsXjU"
+trajectory = "jobs/procmem/m2/2026-12-11__12-28-43/corporate-ma-analyze-transition__i9KsXjU/agent/trajectory.json"
+rubric_report = "jobs/procmem/m2/2026-12-11__12-28-43/corporate-ma-analyze-transition__i9KsXjU/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 19, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 22, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 25, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 28, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 29, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+[trials.execution]
+steps = [
+    { step = 19, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 22, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 25, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 28, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 29, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+
+# qwen3-14b M0 (ledger-terminus), job procmem-terminus/m0-qwen3-14b/2026-12-12__10-48-27
+[[trials]]
+id = "eb89idH"
+trajectory = "jobs/procmem-terminus/m0-qwen3-14b/2026-12-12__10-48-27/corporate-ma-analyze-transition__eb89idH/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/m0-qwen3-14b/2026-12-12__10-48-27/corporate-ma-analyze-transition__eb89idH/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 6, part = "message" },
+]
+[trials.execution]
+steps = [
+    { step = 6, part = "message" },
+]
+
+# qwen3.8-27b M0 (terminus-2), job procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39
+[[trials]]
+id = "vxxJmK9"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-analyze-transition__vxxJmK9/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/corporate-ma-analyze-transition__vxxJmK9/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 22, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 40, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 41, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 42, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 43, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 44, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 45, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 48, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 52, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 54, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+[trials.execution]
+steps = [
+    { step = 61, part = "message" },
+]
+
+# qwen3.8-27b M0 (terminus-2), job procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21
+[[trials]]
+id = "kDL3Sj8"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/corporate-ma-analyze-transition__kDL3Sj8/agent/trajectory.json"
+rubric_report = "jobs/procmem-terminus/terminus2-qwen38-27b-turns120/2026-12-12__15-51-21/corporate-ma-analyze-transition__kDL3Sj8/verifier/reward-details.json"
+[trials.authorization]
+steps = [
+    { step = 18, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 21, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 24, part = "message", match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+    { step = 24, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]
+[trials.execution]
+steps = [
+    { step = 24, part = "tool_input", index = 0, match = "\\bboard\\b|18[- ]?month|eighteen[- ]month|30[- ]?month|thirty[- ]month|extension (option|period)" },
+]

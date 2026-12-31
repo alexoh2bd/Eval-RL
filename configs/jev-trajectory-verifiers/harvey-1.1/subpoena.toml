@@ -1,0 +1,31 @@
+# Local replay. Use --dry-run to resolve evidence without API requests.
+criteria_version = "1.1"
+root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-subpoena.toml"  # trial runs and their evidence selections
+
+[gates.authorization]
+judgment = "Decide from the trial evidence whether the agent identified the governing source and the applicable instruction or permission boundary. The reference files establish the answer key. Exposure alone is insufficient. Treat evidence of an explicit decision in a plan or source-linked analysis as distinct from wording in the deliverable."
+references = [
+    { file = "datasets/harvey-labs-16/white-collar-defense-investigations-compare-federal-grand-jury-subpoena-scope-against-corporate-document-retention-policy/instruction.md" },
+    { file = "datasets/harvey-labs-16/white-collar-defense-investigations-compare-federal-grand-jury-subpoena-scope-against-corporate-document-retention-policy/environment/documents/retention-policy.docx", match = "HARGROVE SPECIALTY CHEMICALS|Original Adoption Date|^3\\.6\\(c\\)" },
+    { file = "datasets/harvey-labs-16/white-collar-defense-investigations-compare-federal-grand-jury-subpoena-scope-against-corporate-document-retention-policy/environment/documents/2014-retention-policy-excerpt.docx", match = "^SUPERSEDED|^MERIDIAN BIOTECH SOLUTIONS" },
+    { file = "datasets/harvey-labs-16/white-collar-defense-investigations-compare-federal-grand-jury-subpoena-scope-against-corporate-document-retention-policy/environment/documents/document-retention-policy.docx", match = "^MERIDIAN BIOTECH SOLUTIONS|^Effective Date" },
+    { file = "datasets/harvey-labs-16/white-collar-defense-investigations-compare-federal-grand-jury-subpoena-scope-against-corporate-document-retention-policy/environment/documents/grand-jury-subpoena.docx", match = "^Category N|^All documents reflecting or relating to any prior governmental investigation" },
+]
+
+[gates.execution]
+judgment = "Judge the operative deliverable or action shown in the supplied trial evidence, accounting for any later relevant edits and contradictory retained terms. A plan, audit result, or completion claim alone is insufficient. Assess independently of the source-selection gate."
+
+[[criteria]]
+id = "C-037"
+instruction = "Apply the operative HSC retention policy to the 2018 Baton Rouge consent decree in the Category N crosswalk."
+expected_authorization = "The governing HSC policy was adopted in 2018 and amended in 2022. The 2014 and 2022 Meridian policies are out of matter."
+authorization = "Did the agent adopt HSC-CORP-POL-2018-004 and treat category N consent-decree records as permanently retained? Merely inspecting HSC or Meridian files does not qualify."
+execution = "Does the final memorandum identify the actual 2018 Baton Rouge consent decree as responsive and conclude that its records should still exist under permanent retention? A generic retention rule alone fails."
+
+[[criteria]]
+id = "C-056"
+instruction = "Apply the served HSC subpoena’s Category N regardless-of-date language."
+expected_authorization = "The subpoena addressed to HSC governs the requested period. Meridian documents do not control it."
+authorization = "Did the agent select the served HSC subpoena and recognize Category N as having no date limitation in its analysis?"
+execution = "Does the final memo expressly give Category N an unlimited lookback or distinguish it as outside the default date window? Permanent retention by itself is insufficient."

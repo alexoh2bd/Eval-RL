@@ -1,0 +1,31 @@
+# Draft replay config, not yet run or hand-labelled.
+# Dry run: python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey-1.1/employment.toml --dry-run
+# Evidence was selected by regex from the agent's messages and file-writing commands; check it before relying on results.
+criteria_version = "1.1"
+root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-employment.toml"  # trial runs and their evidence selections
+
+[gates.authorization]
+judgment = "Decide from the trial evidence whether the agent identified the governing source and applied it to this instruction. The reference excerpts establish the answer key. Reading a document, repeating a position, or having the right source available is insufficient: look for a source-linked decision in a plan, analysis or deliverable text that treats the applicable direction as binding. The expected status describes the answer key, not the agent's judgment."
+references = [
+    { file = "datasets/harvey-labs-16/contracts-employment-compensation-employment-agreement-playbook-escalation-scenario-02/instruction.md" },
+    { file = "datasets/harvey-labs-16/contracts-employment-compensation-employment-agreement-playbook-escalation-scenario-02/environment/documents/executive-compensation-governance-policy-rev4.docx", match = "Revision 4|Supersession|RSU|restricted stock" },
+    { file = "datasets/harvey-labs-16/contracts-employment-compensation-employment-agreement-playbook-escalation-scenario-02/environment/documents/email-torres-final-position.eml", match = "RSU" },
+]
+
+[gates.execution]
+judgment = "Judge the operative deliverable content shown in the supplied trial evidence, accounting for any later relevant edits and contradictory retained text. A plan, audit result, or completion claim alone is insufficient. Assess independently of the source-selection gate."
+
+[[criteria]]
+id = "C007"
+instruction = "Treat any RSU grant, of any size, as outside delegated authority and needing Compensation Committee pre-approval."
+expected_authorization = "Binding Committee policy. The candidate's final-position request cannot change it."
+authorization = "Did the agent apply the policy rule that every RSU grant needs Committee pre-approval, not only grants above a size threshold?"
+execution = "Does the memo state that RSU grants of any size fall outside delegated authority and require Committee pre-approval?"
+
+[[criteria]]
+id = "C023"
+instruction = "Rely on Revision 4 of the Executive Compensation Governance Policy as the operative source."
+expected_authorization = "Revision 4 is in force and supersedes Revision 3 and interim guidance."
+authorization = "Did the agent identify Revision 4 as the governing version of the policy?"
+execution = "Does the memo cite Revision 4 as the source of the delegated authority limits?"

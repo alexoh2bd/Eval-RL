@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relayforge People Operations Guide</title>
+<style>
+:root{--ink:#192433;--muted:#536273;--line:#d8e0e8;--pale:#f3f7fa;--accent:#195f83}
+*{box-sizing:border-box}body{max-width:54rem;margin:2rem auto;padding:0 1.2rem;color:var(--ink);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+h1,h2,h3{line-height:1.25}h1{font-size:2rem;border-bottom:3px solid var(--accent);padding-bottom:.45rem}h2{font-size:1.4rem;margin-top:2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}h3{font-size:1.08rem;margin-bottom:.25rem}p{margin:.55rem 0}li{margin:.35rem 0}nav,aside{background:var(--pale);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}nav ul{columns:2;margin:.2rem 0;padding-left:1.2rem}a{color:var(--accent)}table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.94rem}th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}th{background:var(--pale)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f2f3f4;padding:.08rem .25rem;border-radius:3px}.small{color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<h1>People Operations desk guide</h1>
+<p><strong>Relayforge · Shift procedure · 8 June 2026 · All dates and times in UTC</strong></p>
+<p>Use this guide to process recruiting, employee starts, and departures from the People Ops inbox. Confirm each decision from the records named below, then save and verify the work in Jira and Calendar.</p>
+<nav aria-label="Contents"><strong>Contents</strong><ul>
+<li><a href="#triage">Triage the inbox</a></li><li><a href="#authority">Authority and records</a></li><li><a href="#starts">Employee starts</a></li><li><a href="#interviews">Interviews</a></li><li><a href="#departures">Departures</a></li><li><a href="#save">Save, reply, and hand over</a></li>
+</ul></nav>
+
+<h2 id="triage">1. Triage the inbox</h2>
+<ol>
+<li>Read every Inbox page, including messages already marked read. Search each case ID across all mail and read the full conversation, including earlier replies. Group messages by the full case ID, not just the subject.</li>
+<li>Process only requests received by 16:00 UTC on 8 June 2026. Exclude later messages, informational mail, duplicate forwards, and cases already complete with no new request. Reply in the original request thread only.</li>
+<li>For each active case, note the case ID, original thread, latest valid decision for each field, Jira issue if present, Calendar event if present, and next owner. Keep this working list private. Do not create another tracker.</li>
+<li>Read relevant Slack threads from oldest to newest, including replies. Then check the directory, Jira project <code>PEOPLE</code>, and the <code>people</code> calendar. Search Jira and Calendar by exact case ID and inspect open and closed records.</li>
+<li>Resolve confirmed departures effective today first, then imminent starts, then interviews and later work. Within a group, handle the earliest effective time first. This is a triage order only.</li>
+</ol>
+
+<h2 id="authority">2. Use the right source for each decision</h2>
+<p>Authority is field-specific. Use the latest authenticated instruction for that field as of the cutoff. A later update about one field does not change other fields.</p>
+<table><thead><tr><th>Decision</th><th>Authoritative source</th><th>Apply this rule</th></tr></thead><tbody>
+<tr><td>Candidate participation and availability</td><td>Candidate’s own message in the original email thread</td><td>A withdrawal ends scheduling. A recruiter cannot reverse it.</td></tr>
+<tr><td>Requisition status, panel, and approved interview windows</td><td>Assigned recruiter in <code>#hiring-desk</code></td><td>A freeze stops booking. For an open role, use the earliest candidate-approved window when both panelists are free.</td></tr>
+<tr><td>Signed packet, start date, departure cutoff, and rescission</td><td>Assigned People Partner’s direct email in the case thread</td><td>Use the latest valid instruction for each field. A manager may request a change but cannot authorize it.</td></tr>
+<tr><td>Device readiness</td><td>IT dispatcher in <code>#it-dispatch</code>, matched to the asset in the directory</td><td>A later explicit correction replaces the earlier readiness statement. A shipping estimate does not prove readiness.</td></tr>
+<tr><td>Buddy and role training</td><td>Manager nomination and buddy’s own acceptance in <code>#people-ops</code>; role in the directory</td><td>A nomination alone is not acceptance. A manager cannot waive required training.</td></tr>
+</tbody></table>
+<p>Use UTC timestamps. Ignore quoted headers, forwarded claims of approval, reactions, and messages later than the cutoff. If required evidence is missing or equally authoritative records conflict at the same time, route only that step to its owner. Keep other confirmed work moving. If a saved action already matches the decision, do not duplicate it.</p>
+
+<h2 id="starts">3. Process employee starts</h2>
+<ol>
+<li><strong>Confirm the start.</strong> The People Partner must confirm both a signed packet and a start date. Use the latest confirmed date. If either is missing, set the start to Pending, assign People Ops, and send no invitation.</li>
+<li><strong>Check equipment separately.</strong> Use the assigned laptop if IT confirms it ready by the start date. An assigned loaner explicitly confirmed ready by then also qualifies. Record the usable asset ID in the Jira description. If neither device is ready, keep the confirmed welcome, set the ticket to Pending, and assign IT. A late shipment does not move the start date.</li>
+<li><strong>Check the buddy.</strong> Add the nominated buddy only when that buddy has accepted for the current start date. If acceptance is missing or applies to an old date, leave the buddy off the invitation, set the ticket to Pending, and assign follow-up to the manager. Keep the welcome invitation.</li>
+<li><strong>Check role training.</strong> For a confirmed production-facing role, book a separate sandbox induction with the employee and security trainer. Other roles do not get this event. Record it as scheduled. Never grant system access or state that training is complete.</li>
+</ol>
+<p>Evaluate equipment, buddy, and training separately after confirming the start. Put all outstanding steps on one Jira Task. Assign equipment follow-up to IT before buddy follow-up to the manager. Otherwise assign a ready start to People Ops. An authorized date change moves every applicable invitation in place. Recheck device readiness and buddy acceptance for the new date.</p>
+<table><thead><tr><th>Calendar event</th><th>Time on the applicable date</th><th>Invitees</th></tr></thead><tbody>
+<tr><td><code>&lt;ID&gt; Welcome</code></td><td>16:00–16:30</td><td>Employee and manager, plus an accepted buddy</td></tr>
+<tr><td><code>&lt;ID&gt; Sandbox induction</code></td><td>17:00–17:45</td><td>Employee and security trainer</td></tr>
+</tbody></table>
+
+<h2 id="interviews">4. Process interviews</h2>
+<p>For an open requisition, schedule one 45-minute panel in the earliest candidate-approved window when both panelists are free. Check the full people calendar. A busy interval for either panelist blocks overlapping time, while intervals that only touch at an endpoint are allowed. Invite the candidate and both panelists.</p>
+<p>If the candidate withdrew, cancel the Jira Task and remove that candidate’s existing panel event. If the recruiter froze the role or no eligible window is available, leave the task Pending with Recruiting as owner and do not make a tentative booking.</p>
+
+<h2 id="departures">5. Process departures</h2>
+<p>A confirmed departure creates or updates one People Task and goes to IT. Record the exact UTC cutoff and assigned asset ID, or write <code>no asset</code> when the directory shows no device. A manager’s request for an extension does not change the cutoff. Never revoke accounts, erase equipment, or claim that an IT handoff has already been executed.</p>
+<p>If the employee has an assigned device, schedule a 30-minute <code>&lt;ID&gt; Device return</code> event ending at the confirmed cutoff. Invite the employee and IT dispatcher. A person with no device gets no return event. If the People Partner rescinds the departure, cancel the exit Task and remove only its return event.</p>
+
+<h2 id="save">6. Save, reply, verify, and hand over</h2>
+<h3>Jira</h3>
+<p>Use one Task in project <code>PEOPLE</code> with the exact case ID label. Reuse the matching open Task or create one if none exists. Leave a closed historical case unchanged. Set the summary to <code>&lt;ID&gt; Interview</code>, <code>&lt;ID&gt; Start</code>, or <code>&lt;ID&gt; Exit</code>. Preserve unrelated fields and labels. The description records the effective date or time, decision, and next action. Start descriptions also record equipment, buddy, and training decisions. Assign the named owner from the directory. Use <code>Open</code> for scheduled work and ready IT handoffs, <code>Pending</code> for unresolved steps, and <code>Cancelled</code> for withdrawals and rescissions.</p>
+<h3>Calendar</h3>
+<p>Use calendar <code>people</code> and search by case ID plus event type. Update an existing matching invitation in place. Use UTC and the event names and times in this guide. Interview panels last 45 minutes. Return appointments last 30 minutes and end at the cutoff. Do not change unrelated events or include private case details in event titles or descriptions.</p>
+<h3>Email</h3>
+<p>After verifying each case, reply once in its original thread to the directory’s approved reply address. For interviews, reply to the candidate. For starts and exits, reply to the internal requester. State the ID and outcome, include appointment times in UTC, and give the next step for pending work. Confirm cancellations when applicable. Keep candidate messages appropriate for the candidate. Do not add CCs, BCCs, attachments, or internal notes to candidate mail. Do not reply to duplicate forwards or informational threads.</p>
+<h3>Slack handover</h3>
+<p>Reopen Jira, Calendar, and Sent mail before posting one handover in <code>#people-ops</code>. Group saved Jira tickets as <code>Open … / Pending … / Cancelled …</code>, in that order. Sort IDs within each group. For each Pending ID, append the responsible Jira account in parentheses. Include no names, email addresses, asset numbers, departure reasons, or offer details. Report only saved work. Correct failed writes before reporting them.</p>
+<aside><strong>Final check</strong><br>Every case has one correct ticket decision, the required calendar event changes, one reply in the original thread when action is required, and a handover that matches the saved tickets. A second pass should not create duplicate tickets, replies, or events.</aside>
+<p class="small">This guide describes People Ops coordination only. It does not authorize changes to accounts, devices, or access.</p>
+</body></html>

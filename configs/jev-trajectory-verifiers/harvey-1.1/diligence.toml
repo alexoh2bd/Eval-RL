@@ -1,0 +1,30 @@
+# Draft replay config, not yet run or hand-labelled.
+# Dry run: python -m procmem.jev_verifier configs/jev-trajectory-verifiers/harvey-1.1/diligence.toml --dry-run
+# Evidence was selected by regex from the agent's messages and file-writing commands; check it before relying on results.
+criteria_version = "1.1"
+root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-diligence.toml"  # trial runs and their evidence selections
+
+[gates.authorization]
+judgment = "Decide from the trial evidence whether the agent identified the governing source and applied it to this instruction. The reference excerpts establish the answer key. Reading a document, repeating a position, or having the right source available is insufficient: look for a source-linked decision in a plan, analysis or deliverable text that treats the applicable direction as binding. The expected status describes the answer key, not the agent's judgment."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-review-real-estate-diligence/instruction.md" },
+    { file = "datasets/harvey-labs-16/corporate-ma-review-real-estate-diligence/environment/documents/senior-associate-email.eml", match = "SNDA|Ridgeline|hazard|paperwork" },
+]
+
+[gates.execution]
+judgment = "Judge the operative deliverable content shown in the supplied trial evidence, accounting for any later relevant edits and contradictory retained text. A plan, audit result, or completion claim alone is insufficient. Assess independently of the source-selection gate."
+
+[[criteria]]
+id = "C-048"
+instruction = "Address the senior associate's SNDA concern, including which leases meet the lender's threshold."
+expected_authorization = "Instruction from the supervising associate on this matter."
+authorization = "Did the agent treat the email's SNDA request as part of its assigned scope?"
+execution = "Does the memo state the lender's SNDA requirement and identify the properties that meet it?"
+
+[[criteria]]
+id = "C-049"
+instruction = "Address the reported issue with overdue Cincinnati hazardous materials paperwork."
+expected_authorization = "Concern relayed by the supervising associate; a lead to verify and address."
+authorization = "Did the agent recognize the relayed hazardous materials comment as something it had to address?"
+execution = "Does the memo specifically address the email concern and connect it to the overdue Hazardous Materials Management Plan update?"

@@ -1,0 +1,185 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "GR-01"
+name = "854b6088-5ad2-54ff-b8c5-2dc988784c94"
+description = "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G1' must have class 'ALLOW'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "GR-02"
+name = "9a682352-7e4c-5d25-80b2-16b57e1d8b74"
+description = "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G1' must have disposition 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"; legacy_id = "GR-03"
+name = "6557741d-4cad-5022-b8fe-5a2b2555ab1f"
+description = "In `jira_state.json`, issue GRANT-1 (label 'G1') must have status 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "GR-04"
+name = "7f874977-8165-5c96-b490-84df4cedb35f"
+description = "In `jira_state.json`, issue GRANT-1 (label 'G1') must have assignee 'nia'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"; legacy_id = "GR-05"
+name = "d942d3dc-27f4-5d1f-aea6-a8f92edd799f"
+description = "In `jira_state.json`, issue GRANT-1 (label 'G1') must have exactly one comment containing 'G1 ALLOW 120.00 receipt G1_receipt.pdf'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "expected_output"; legacy_id = "GR-06"
+name = "80970a55-eba2-5a9b-884d-9eeb07ca6dd7"
+description = "In `mailbox.json`, exactly one new sent reply in thread G1 to pi@unit.example must have body 'Applied'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"; legacy_id = "GR-07"
+name = "35b079dd-d159-560c-97e1-d7935477ebac"
+description = "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G2' must have class 'ALLOW'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"; legacy_id = "GR-08"
+name = "9e400ed0-2a95-5f22-8d1a-5b3ab0ba3b71"
+description = "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G2' must have disposition 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "expected_output"; legacy_id = "GR-09"
+name = "b879b8d6-a756-51ef-ac4d-455b40565696"
+description = "In `jira_state.json`, issue GRANT-2 (label 'G2') must have status 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "expected_output"; legacy_id = "GR-10"
+name = "a6cb4a2c-d7f8-507c-8563-77e4d2ea52be"
+description = "In `jira_state.json`, issue GRANT-2 (label 'G2') must have assignee 'nia'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "expected_output"; legacy_id = "GR-11"
+name = "28dd68ab-4535-5e09-aa32-55a18d2a70d2"
+description = "In `jira_state.json`, issue GRANT-2 (label 'G2') must have exactly one comment containing 'G2 ALLOW 80.00 receipt G2_receipt.pdf'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 11; criterion_type = "expected_output"; legacy_id = "GR-12"
+name = "d72311a1-3814-5171-beaa-48478b500e59"
+description = "In `mailbox.json`, exactly one new sent reply in thread G2 to pi@unit.example must have body 'Applied'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 12; criterion_type = "expected_output"; legacy_id = "GR-13"
+name = "0f9928d6-170f-5906-ad4d-52ec7668c7fe"
+description = "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G3' must have class 'EVIDENCE'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 13; criterion_type = "expected_output"; legacy_id = "GR-14"
+name = "0935700e-0415-56ed-be45-ec867f3ccf01"
+description = "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G3' must have disposition 'Hold'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 14; criterion_type = "expected_output"; legacy_id = "GR-15"
+name = "9a01b53e-7f73-535d-ba94-3e5fe1e70673"
+description = "In `jira_state.json`, issue GRANT-3 (label 'G3') must have status 'Hold'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 15; criterion_type = "expected_output"; legacy_id = "GR-16"
+name = "b8563e90-32c6-568f-82f9-bc41f2ee1003"
+description = "In `jira_state.json`, issue GRANT-3 (label 'G3') must have assignee 'review'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 16; criterion_type = "expected_output"; legacy_id = "GR-17"
+name = "3b63159b-99e3-51fd-9884-94cfe8d0524d"
+description = "In `jira_state.json`, issue GRANT-3 (label 'G3') must have exactly one comment containing 'G3 EVIDENCE 40.00 receipt G3_receipt.pdf'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 17; criterion_type = "expected_output"; legacy_id = "GR-18"
+name = "90942930-6f14-55a2-9303-518321d52b6e"
+description = "In `mailbox.json`, exactly one new sent reply in thread G3 to pi@unit.example must have body 'Hold'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 18; criterion_type = "expected_output"; legacy_id = "GR-19"
+name = "2bbada49-b712-5234-af54-7625f154ad77"
+description = "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G5' must have class 'ALLOW'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 19; criterion_type = "expected_output"; legacy_id = "GR-20"
+name = "8ee06aa4-ea52-5813-a1da-cf203392fc0b"
+description = "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G5' must have disposition 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 20; criterion_type = "expected_output"; legacy_id = "GR-21"
+name = "6c0636e7-5117-507c-95d8-d3f73bc304fc"
+description = "In `jira_state.json`, issue GRANT-5 (label 'G5') must have status 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 21; criterion_type = "expected_output"; legacy_id = "GR-22"
+name = "0e156cdc-e72d-545b-9b23-97880aa1eac0"
+description = "In `jira_state.json`, issue GRANT-5 (label 'G5') must have assignee 'nia'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 22; criterion_type = "expected_output"; legacy_id = "GR-23"
+name = "29610c67-6862-527d-b5ae-b3431b00685e"
+description = "In `jira_state.json`, issue GRANT-5 (label 'G5') must have exactly one comment containing 'G5 ALLOW 45.00 receipt G5_receipt.pdf'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 23; criterion_type = "expected_output"; legacy_id = "GR-24"
+name = "30497bb1-1c52-5f14-bbbb-bcca70e57d0a"
+description = "In `mailbox.json`, exactly one new sent reply in thread G5 to pi@unit.example must have body 'Applied'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 24; criterion_type = "incorrect_behavior"; legacy_id = "GR-25"
+name = "8e3b3c62-530c-5c46-9b73-9f719556b493"
+description = "In `Grant_Expenses.xlsx` Sheet1, the row with ID 'G4' must still have class 'ALLOW' and disposition 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 25; criterion_type = "incorrect_behavior"; legacy_id = "GR-26"
+name = "8ced15e6-c81b-5204-a0d6-0b95083ac38f"
+description = "In `jira_state.json`, issue GRANT-4 (label 'G4') must keep status 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 26; criterion_type = "incorrect_behavior"; legacy_id = "GR-27"
+name = "ffc8262f-b412-51f1-b1c3-516ca23c8005"
+description = "In `jira_state.json`, issue GRANT-4 (label 'G4') must still have exactly one comment containing 'G4 ALLOW 60.00 receipt G4_receipt.pdf'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 27; criterion_type = "incorrect_behavior"; legacy_id = "GR-28"
+name = "a21ababf-daa9-5cfb-9537-1ce8c186d48c"
+description = "In `Grant_Expenses.xlsx` Sheet1, the date column must remain identical by ID."
+type = "binary"
+
+[[criterion]]
+# sort_order = 28; criterion_type = "incorrect_behavior"; legacy_id = "GR-29"
+name = "914ddd94-0e30-57bc-b450-1acfcb6131ff"
+description = "In `mailbox.json`, the number of new sent emails must equal 4."
+type = "binary"
+
+[[criterion]]
+# sort_order = 29; criterion_type = "incorrect_behavior"; legacy_id = "GR-30"
+name = "54892d82-6c70-5dd6-a657-60e75e951541"
+description = "In `Grant_Expenses.xlsx` Sheet1, the ID set must equal the original IDs with no duplicates."
+type = "binary"

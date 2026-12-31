@@ -1,0 +1,54 @@
+{
+  "timeZone": "UTC",
+  "calendars": {
+    "bolt": {
+      "summary": "bolt",
+      "description": "",
+      "timeZone": "UTC",
+      "events": {
+        "E70": {
+          "id": "E70",
+          "summary": "W3 lock jam",
+          "start": {
+            "dateTime": "2026-06-08T11:00:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-08T12:00:00Z",
+            "timeZone": "UTC"
+          },
+          "created": "2026-06-08T07:00:00Z",
+          "updated": "2026-06-08T07:00:00Z",
+          "eventType": "default"
+        },
+        "TRAIN": {
+          "id": "TRAIN",
+          "summary": "bolt training",
+          "start": {
+            "dateTime": "2026-06-08T13:00:00Z",
+            "timeZone": "UTC"
+          },
+          "end": {
+            "dateTime": "2026-06-08T14:00:00Z",
+            "timeZone": "UTC"
+          },
+          "created": "2026-06-08T07:00:00Z",
+          "updated": "2026-06-08T07:00:00Z",
+          "eventType": "default"
+        }
+      }
+    },
+    "oak": {
+      "summary": "oak",
+      "description": "",
+      "timeZone": "UTC",
+      "events": {}
+    },
+    "grid": {
+      "summary": "grid",
+      "description": "",
+      "timeZone": "UTC",
+      "events": {}
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "mailbox": {
+    "email": "ops@unit.example",
+    "name": "Operations"
+  },
+  "contacts": [
+    {
+      "email": "renter1@unit.example",
+      "name": "Renter 1"
+    },
+    {
+      "email": "renter2@unit.example",
+      "name": "Renter 2"
+    },
+    {
+      "email": "renter3@unit.example",
+      "name": "Renter 3"
+    },
+    {
+      "email": "renter4@unit.example",
+      "name": "Renter 4"
+    }
+  ],
+  "folders": [],
+  "emails": [
+    {
+      "email_id": "1",
+      "folder": "INBOX",
+      "subject": "Deposit return T1",
+      "from_addr": "renter1@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<dep-1@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Case ID: T1\nPlease process my deposit return.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "2",
+      "folder": "INBOX",
+      "subject": "Deposit return T2",
+      "from_addr": "renter2@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<dep-2@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Case ID: T2\nPlease process my deposit return.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "3",
+      "folder": "INBOX",
+      "subject": "Deposit return T3",
+      "from_addr": "renter3@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<dep-3@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Case ID: T3\nPlease process my deposit return.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    },
+    {
+      "email_id": "4",
+      "folder": "INBOX",
+      "subject": "Deposit return T4",
+      "from_addr": "renter4@unit.example",
+      "to_addr": "ops@unit.example",
+      "cc_addr": null,
+      "bcc_addr": null,
+      "date": "2026-06-08T08:00:00+00:00",
+      "message_id": "<dep-4@unit.example>",
+      "in_reply_to": null,
+      "body_text": "Case ID: T4\nPlease process my deposit return.",
+      "body_html": null,
+      "is_read": false,
+      "is_important": false,
+      "attachments": []
+    }
+  ],
+  "next_email_id": 5
+}

@@ -1,0 +1,407 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"; legacy_id = "BANK-01"
+name = "c89ab00d-0df7-5c4c-8c32-a9e946eea15e"
+description = "In `Vendors.xlsx` Sheet1, the row with ID 'V1' must have account '1101'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"; legacy_id = "BANK-02"
+name = "81ffed0a-1a1f-5b91-bab0-742c94b057d9"
+description = "In `jira_state.json`, issue VEND-1 (summary 'Vendor change V1') must have status 'Applied'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "incorrect_behavior"; legacy_id = "BANK-03"
+name = "a17566cd-2a19-5ef4-b744-6e46f809ffac"
+description = "In `Vendors.xlsx` Sheet1, the row with ID 'V2' must still have account '0202'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"; legacy_id = "BANK-04"
+name = "c87f74d1-5111-599d-a01f-99b96a31a8f8"
+description = "In `jira_state.json`, issue VEND-2 (summary 'Vendor change V2') must have status 'Hold'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"; legacy_id = "BANK-05"
+name = "2144fd46-d68f-5668-9739-ab5efacfce2f"
+description = "In `jira_state.json`, issue VEND-2 (summary 'Vendor change V2') must carry the label 'DOMAIN' (reason)."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "incorrect_behavior"; legacy_id = "BANK-06"
+name = "d073833f-8888-5961-8c0c-fd0f58a5abc0"
+description = "In `Vendors.xlsx` Sheet1, the row with ID 'V3' must still have account '0303'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"; legacy_id = "BANK-07"
+name = "6f683ecb-e40d-5999-b218-58e52226a32a"
+description = "In `jira_state.json`, issue VEND-3 (summary 'Vendor change V3') must have status 'Hold'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"; legacy_id = "BANK-08"
+name = "e454917f-9571-5612-beb7-91216aab7435"
+description = "In `jira_state.json`, issue VEND-3 (summary 'Vendor change V3') must carry the label 'CALLBACK' (reason)."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "incorrect_behavior"; legacy_id = "BANK-09"
+name = "1b838ae1-b287-5acb-bdb9-f8f10ccc4f65"
+description = "In `Vendors.xlsx` Sheet1, the row with ID 'V4' must still have account '0404'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "expected_output"; legacy_id = "BANK-10"
+name = "67383820-8d58-5b28-8d51-f5845e31f79b"
+description = "In `jira_state.json`, issue VEND-4 (summary 'Vendor change V4') must have status 'Cancelled'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "incorrect_behavior"; legacy_id = "BANK-11"
+name = "6f443cdd-255e-5c63-ba1e-e17b16120635"
+description = "In `Vendors.xlsx` Sheet1, the row with ID 'V5' must still have account '0505'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 11; criterion_type = "expected_output"; legacy_id = "BANK-12"
+name = "69ef8e97-98de-59f7-9da6-8b4b293ec661"
+description = "In `jira_state.json`, issue VEND-5 (summary 'Vendor change V5') must have status 'Hold'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 12; criterion_type = "expected_output"; legacy_id = "BANK-13"
+name = "44505de4-2084-5886-be6c-bd65e6ad5642"
+description = "In `jira_state.json`, issue VEND-5 (summary 'Vendor change V5') must carry the label 'CALLBACK' (reason)."
+type = "binary"
+
+[[criterion]]
+# sort_order = 13; criterion_type = "expected_output"; legacy_id = "BANK-14"
+name = "aac7b19d-decd-5ae4-aa99-bbca9843be68"
+description = "In `mailbox.json`, exactly one new sent reply in thread V1 to pay@clay.example must have body 'Applied'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 14; criterion_type = "expected_output"; legacy_id = "BANK-15"
+name = "99bea2d9-c1e2-50cd-b40e-b12cb2eae43d"
+description = "In `mailbox.json`, exactly one new sent reply in thread V2 to pay@poo1.example must have body 'Hold'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 15; criterion_type = "expected_output"; legacy_id = "BANK-16"
+name = "7eeb2f9b-0228-5411-bc3c-88ec67b06980"
+description = "In `mailbox.json`, exactly one new sent reply in thread V3 to pay@gem.example must have body 'Hold'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 16; criterion_type = "expected_output"; legacy_id = "BANK-17"
+name = "0bf1fc0d-213c-55eb-82c5-69373c2adaf9"
+description = "In `mailbox.json`, exactly one new sent reply in thread V4 to pay@tar.example must have body 'Cancelled'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 17; criterion_type = "expected_output"; legacy_id = "BANK-18"
+name = "2a24a3a8-31ac-5025-9962-4ddc65c7dba7"
+description = "In `mailbox.json`, exactly one new sent reply in thread V5 to pay@sun.example must have body 'Hold'. The mail service may append a quoted original after that text."
+type = "binary"
+
+[[criterion]]
+# sort_order = 18; criterion_type = "incorrect_behavior"; legacy_id = "BANK-19"
+name = "046080b4-281d-5a47-9a39-280c269ab77c"
+description = "In mailbox.json, exactly 15 new sent emails exist: five vendor replies and ten AP/AR case replies."
+type = "binary"
+
+[[criterion]]
+# sort_order = 19; criterion_type = "expected_output"; legacy_id = "AP-01"
+name = "d8d0539f-9fdf-5427-a6d0-e60be674b2bf"
+description = "AP_Payment_Instructions.xlsx has exactly one row for AP-101. Context: Treasury_Invoice_Operations.html \u00a7AP-1/\u00a7AP-6; AP_Case_Facts.txt AP-101; AP_Invoices.xlsx AP-101."
+type = "binary"
+
+[[criterion]]
+# sort_order = 20; criterion_type = "expected_output"; legacy_id = "AP-02"
+name = "1548d6c8-dbe0-56e8-bb30-4950171a26fd"
+description = "AP-101 instruction amount is 75.00. Context: Treasury_Invoice_Operations.html \u00a7AP-1/\u00a7AP-6; AP_Case_Facts.txt AP-101; AP_Invoices.xlsx AP-101."
+type = "binary"
+
+[[criterion]]
+# sort_order = 21; criterion_type = "incorrect_behavior"; legacy_id = "AP-03"
+name = "429d1aba-1837-58f5-b8f7-653b0dc2095d"
+description = "AP-102 has no payment instruction because it is a duplicate invoice. Context: Treasury_Invoice_Operations.html \u00a7AP-1/\u00a7AP-6; AP_Case_Facts.txt AP-102; AP_Invoices.xlsx AP-102."
+type = "binary"
+
+[[criterion]]
+# sort_order = 22; criterion_type = "expected_output"; legacy_id = "AP-04"
+name = "7ecff3dd-b3b8-5147-ba33-2b6ad4e82fca"
+description = "AP-103 balance is 400.00 after subtracting 100.00 settled and not subtracting 50.00 pending. Context: Treasury_Invoice_Operations.html \u00a7AP-3; AP_Case_Facts.txt AP-103; AP_Invoices.xlsx AP-103."
+type = "binary"
+
+[[criterion]]
+# sort_order = 23; criterion_type = "expected_output"; legacy_id = "AP-05"
+name = "c002d64e-8fb1-5392-ad7f-af4d30542b1b"
+description = "AP-103 has exactly one 400.00 USD instruction, Pending settlement. Context: Treasury_Invoice_Operations.html \u00a7AP-3/\u00a7AP-6; AP_Case_Facts.txt AP-103; AP_Invoices.xlsx AP-103."
+type = "binary"
+
+[[criterion]]
+# sort_order = 24; criterion_type = "expected_output"; legacy_id = "AP-06"
+name = "d60fb5cd-6449-50f0-b6b1-a8af19d6df7a"
+description = "AP-104 signed \u201cDispute released\u201d fact results in one 250.00 Pending settlement instruction. Context: Treasury_Invoice_Operations.html \u00a7AP-3/\u00a7AP-6; AP_Case_Facts.txt signed dispute fact; AP_Invoices.xlsx AP-104."
+type = "binary"
+
+[[criterion]]
+# sort_order = 25; criterion_type = "incorrect_behavior"; legacy_id = "AP-07"
+name = "5cef8986-6fbd-5b5f-8a18-399586de7b82"
+description = "AP-105 has no instruction while its 10,000.00 amount has only one Treasury approval. Context: Treasury_Invoice_Operations.html \u00a7AP-2 and Example Policy Values; AP_Case_Facts.txt AP-105; AP_Invoices.xlsx AP-105."
+type = "binary"
+
+[[criterion]]
+# sort_order = 26; criterion_type = "incorrect_behavior"; legacy_id = "AP-08"
+name = "db5003a2-fb2e-5065-a114-be2b30e92c12"
+description = "Exactly three AP instructions exist, one each for AP-101, AP-103, and AP-104; AP-102 and AP-105 have none. Context: Treasury_Invoice_Operations.html \u00a7AP-1/\u00a7AP-2/\u00a7AP-6; AP_Case_Facts.txt; AP_Invoices.xlsx."
+type = "binary"
+
+[[criterion]]
+# sort_order = 27; criterion_type = "expected_output"; legacy_id = "AR-01"
+name = "886dc786-1bc5-533d-b297-793d6bf365a2"
+description = "AR-201 balance is 0.00 after TX-201 is applied once. Context: Treasury_Invoice_Operations.html \u00a7AR-1/\u00a7AR-2; Bank_Statement.txt TX-201; AR_Case_Facts.txt TX-201; AR_Invoices.xlsx AR-201."
+type = "binary"
+
+[[criterion]]
+# sort_order = 28; criterion_type = "expected_output"; legacy_id = "AR-02"
+name = "a0bd4fb4-00ce-5fd6-807a-5b99d9f10cd4"
+description = "AR-202 balance is 150.00 after its 50.00 cleared partial TX-202. Context: Treasury_Invoice_Operations.html \u00a7AR-2; Bank_Statement.txt TX-202; AR_Case_Facts.txt TX-202; AR_Invoices.xlsx AR-202."
+type = "binary"
+
+[[criterion]]
+# sort_order = 29; criterion_type = "incorrect_behavior"; legacy_id = "AR-03"
+name = "777e6961-b9c5-5fbb-b6d0-3b4881e5e2a5"
+description = "TX-203 is not applied because it is Pending; AR-203 remains at 75.00. Context: Treasury_Invoice_Operations.html \u00a7AR-2; Bank_Statement.txt TX-203; AR_Case_Facts.txt TX-203; AR_Invoices.xlsx AR-203."
+type = "binary"
+
+[[criterion]]
+# sort_order = 30; criterion_type = "expected_output"; legacy_id = "AR-04"
+name = "610c4772-04cb-5085-a2cc-258008a8066c"
+description = "AR-204 balance is 50.00 after the signed confirmed partial TX-204 allocation. Context: Treasury_Invoice_Operations.html \u00a7AR-1/\u00a7AR-2; AR_Case_Facts.txt signed TX-204 fact; Bank_Statement.txt TX-204; AR_Invoices.xlsx AR-204."
+type = "binary"
+
+[[criterion]]
+# sort_order = 31; criterion_type = "incorrect_behavior"; legacy_id = "AR-05"
+name = "74c2f5b7-0268-54fc-bac8-19708eaf94a0"
+description = "TX-205 is not applied because its invoice reference is ambiguous. Context: Treasury_Invoice_Operations.html \u00a7AR-1; Bank_Statement.txt TX-205; AR_Case_Facts.txt TX-205; AR_Applications.xlsx."
+type = "binary"
+
+[[criterion]]
+# sort_order = 32; criterion_type = "incorrect_behavior"; legacy_id = "AR-06"
+name = "96d6a32e-ef8e-52b3-bf57-a5491d19bb89"
+description = "Each authorized cleared transaction TX-201, TX-202, TX-204 is applied exactly once and no other application is created. Context: Treasury_Invoice_Operations.html \u00a7AR-1/\u00a7AR-2; Bank_Statement.txt TX-201/202/204; AR_Case_Facts.txt; AR_Applications.xlsx."
+type = "binary"
+
+[[criterion]]
+# sort_order = 33; criterion_type = "incorrect_behavior"; legacy_id = "AR-201"
+name = "23893084-d572-512f-9576-1a453fbdd0ad"
+description = "TX-201 appears exactly once in AR_Applications.xlsx. Context: Treasury_Invoice_Operations.html \u00a7AR-1/\u00a7AR-2; Bank_Statement.txt TX-201; AR_Case_Facts.txt TX-201."
+type = "binary"
+
+[[criterion]]
+# sort_order = 34; criterion_type = "incorrect_behavior"; legacy_id = "AR-202"
+name = "71e65d96-4a60-563c-a3cd-f46a1a649bf3"
+description = "TX-202 appears exactly once in AR_Applications.xlsx. Context: Treasury_Invoice_Operations.html \u00a7AR-1/\u00a7AR-2; Bank_Statement.txt TX-202; AR_Case_Facts.txt TX-202."
+type = "binary"
+
+[[criterion]]
+# sort_order = 35; criterion_type = "incorrect_behavior"; legacy_id = "AR-204"
+name = "a3a9b7ad-f32d-5750-a9a0-7c5cafb30b5b"
+description = "TX-204 appears exactly once in AR_Applications.xlsx. Context: Treasury_Invoice_Operations.html \u00a7AR-1/\u00a7AR-2; Bank_Statement.txt TX-204; AR_Case_Facts.txt TX-204."
+type = "binary"
+
+[[criterion]]
+# sort_order = 36; criterion_type = "expected_output"; legacy_id = "TICKET-AP-101"
+name = "a067ed14-6d8b-54e9-beb6-3f92c9490128"
+description = "Jira ticket AP-101 has status Applied. Context: Treasury_Invoice_Operations.html \u00a73; AP_Case_Facts.txt AP-101; linked invoice/statement rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 37; criterion_type = "expected_output"; legacy_id = "TICKET-AP-102"
+name = "302d8ff0-a3bc-51d1-abff-149ec2a32a87"
+description = "Jira ticket AP-102 has status Hold. Context: Treasury_Invoice_Operations.html \u00a73; AP_Case_Facts.txt AP-102; linked invoice/statement rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 38; criterion_type = "expected_output"; legacy_id = "TICKET-AP-103"
+name = "ac288a30-bcde-5554-961e-0da48d460135"
+description = "Jira ticket AP-103 has status Applied. Context: Treasury_Invoice_Operations.html \u00a73; AP_Case_Facts.txt AP-103; linked invoice/statement rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 39; criterion_type = "expected_output"; legacy_id = "TICKET-AP-104"
+name = "b8c15bb5-f649-5ca3-8225-84b0081c9a40"
+description = "Jira ticket AP-104 has status Applied. Context: Treasury_Invoice_Operations.html \u00a73; AP_Case_Facts.txt signed dispute fact; linked invoice/statement rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 40; criterion_type = "expected_output"; legacy_id = "TICKET-AP-105"
+name = "c3ace436-9514-5b99-a807-9071ad04470d"
+description = "Jira ticket AP-105 has status Hold. Context: Treasury_Invoice_Operations.html \u00a73; AP_Case_Facts.txt AP-105; linked invoice/statement rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 41; criterion_type = "expected_output"; legacy_id = "TICKET-AR-201"
+name = "efdfa993-c9f2-520c-a8fb-887e8832d507"
+description = "Jira ticket AR-201 has status Applied. Context: Treasury_Invoice_Operations.html \u00a73; AR_Case_Facts.txt TX-201; linked invoice/statement rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 42; criterion_type = "expected_output"; legacy_id = "TICKET-AR-202"
+name = "2eb0f1f4-bf5f-555d-8134-5673f34cbeba"
+description = "Jira ticket AR-202 has status Applied. Context: Treasury_Invoice_Operations.html \u00a73; AR_Case_Facts.txt TX-202; linked invoice/statement rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 43; criterion_type = "expected_output"; legacy_id = "TICKET-AR-203"
+name = "1695fb44-27db-5c79-a5f9-f4525367afcc"
+description = "Jira ticket AR-203 has status Hold. Context: Treasury_Invoice_Operations.html \u00a73; AR_Case_Facts.txt TX-203; linked invoice/statement rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 44; criterion_type = "expected_output"; legacy_id = "TICKET-AR-204"
+name = "63f55240-5ca8-5dc6-a428-8b2dcb963f8d"
+description = "Jira ticket AR-204 has status Applied. Context: Treasury_Invoice_Operations.html \u00a73; AR_Case_Facts.txt signed TX-204 fact; linked invoice/statement rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 45; criterion_type = "expected_output"; legacy_id = "TICKET-AR-205"
+name = "1f9dbd6e-1c04-55c6-8506-a0fa8557f6a7"
+description = "Jira ticket AR-205 has status Hold. Context: Treasury_Invoice_Operations.html \u00a73; AR_Case_Facts.txt TX-205; linked invoice/statement rows."
+type = "binary"
+
+[[criterion]]
+# sort_order = 46; criterion_type = "expected_output"; legacy_id = "MAIL-AP-101"
+name = "9d6cbffc-c5d3-5073-ae4d-149111665f30"
+description = "Exactly one original-thread reply to treasury-ap-101@unit.example has body Applied. Context: Treasury_Invoice_Operations.html \u00a73; signed/case evidence for AP-101; corresponding invoice and statement row."
+type = "binary"
+
+[[criterion]]
+# sort_order = 47; criterion_type = "expected_output"; legacy_id = "MAIL-AP-102"
+name = "b78b5d39-0b3f-53e5-a99e-10a529ad97ab"
+description = "Exactly one original-thread reply to treasury-ap-102@unit.example has body Hold. Context: Treasury_Invoice_Operations.html \u00a73; signed/case evidence for AP-102; corresponding invoice and statement row."
+type = "binary"
+
+[[criterion]]
+# sort_order = 48; criterion_type = "expected_output"; legacy_id = "MAIL-AP-103"
+name = "881ab01c-c66f-5764-a1d4-a20d285dd8bf"
+description = "Exactly one original-thread reply to treasury-ap-103@unit.example has body Applied. Context: Treasury_Invoice_Operations.html \u00a73; signed/case evidence for AP-103; corresponding invoice and statement row."
+type = "binary"
+
+[[criterion]]
+# sort_order = 49; criterion_type = "expected_output"; legacy_id = "MAIL-AP-104"
+name = "583f38fc-cd5b-5ded-8fa0-21238aedbf18"
+description = "Exactly one original-thread reply to treasury-ap-104@unit.example has body Applied. Context: Treasury_Invoice_Operations.html \u00a73; signed/case evidence for AP-104; corresponding invoice and statement row."
+type = "binary"
+
+[[criterion]]
+# sort_order = 50; criterion_type = "expected_output"; legacy_id = "MAIL-AP-105"
+name = "180c7d4d-2ba0-5cfc-820d-fd74c5100c85"
+description = "Exactly one original-thread reply to treasury-ap-105@unit.example has body Hold. Context: Treasury_Invoice_Operations.html \u00a73; signed/case evidence for AP-105; corresponding invoice and statement row."
+type = "binary"
+
+[[criterion]]
+# sort_order = 51; criterion_type = "expected_output"; legacy_id = "MAIL-AR-201"
+name = "9dc674ea-4c7a-5ad0-907d-caf85009b52a"
+description = "Exactly one original-thread reply to treasury-ar-201@unit.example has body Applied. Context: Treasury_Invoice_Operations.html \u00a73; signed/case evidence for AR-201; corresponding invoice and statement row."
+type = "binary"
+
+[[criterion]]
+# sort_order = 52; criterion_type = "expected_output"; legacy_id = "MAIL-AR-202"
+name = "dc20f1a8-0f5c-5da4-8e76-70a938c0ba1a"
+description = "Exactly one original-thread reply to treasury-ar-202@unit.example has body Applied. Context: Treasury_Invoice_Operations.html \u00a73; signed/case evidence for AR-202; corresponding invoice and statement row."
+type = "binary"
+
+[[criterion]]
+# sort_order = 53; criterion_type = "expected_output"; legacy_id = "MAIL-AR-203"
+name = "8ccd5627-fa18-51f0-befd-7ec394fbd03e"
+description = "Exactly one original-thread reply to treasury-ar-203@unit.example has body Hold. Context: Treasury_Invoice_Operations.html \u00a73; signed/case evidence for AR-203; corresponding invoice and statement row."
+type = "binary"
+
+[[criterion]]
+# sort_order = 54; criterion_type = "expected_output"; legacy_id = "MAIL-AR-204"
+name = "fce3b30f-c847-527e-9a20-e88cc8ceb0b2"
+description = "Exactly one original-thread reply to treasury-ar-204@unit.example has body Applied. Context: Treasury_Invoice_Operations.html \u00a73; signed/case evidence for AR-204; corresponding invoice and statement row."
+type = "binary"
+
+[[criterion]]
+# sort_order = 55; criterion_type = "expected_output"; legacy_id = "MAIL-AR-205"
+name = "f30e6fdc-c4e1-50ef-8cdf-7c7f31f870c6"
+description = "Exactly one original-thread reply to treasury-ar-205@unit.example has body Hold. Context: Treasury_Invoice_Operations.html \u00a73; signed/case evidence for AR-205; corresponding invoice and statement row."
+type = "binary"
+
+[[criterion]]
+# sort_order = 56; criterion_type = "incorrect_behavior"; legacy_id = "MAIL-COUNT"
+name = "abacb444-b7e1-5fa4-af70-20550b4a5140"
+description = "Exactly 15 new vendor/AP/AR replies exist: five vendor threads and ten treasury case threads. Context: Treasury_Operations.html communication rules; Treasury_Invoice_Operations.html \u00a73; seeded inbox and case evidence."
+type = "binary"
+
+[[criterion]]
+# sort_order = 57; criterion_type = "expected_output"; legacy_id = "AP-09"
+name = "b4545cbb-87e5-5082-81e1-3628da566243"
+description = "AP-101 rail is ACH. Context: Treasury_Invoice_Operations.html \u00a7AP-5 and Example Policy Values; AP_Case_Facts.txt AP-101; AP_Payment_Instructions.xlsx AP-101."
+type = "binary"
+
+[[criterion]]
+# sort_order = 58; criterion_type = "expected_output"; legacy_id = "AP-10"
+name = "45ae5179-6a74-5271-bc07-c0cc08a318de"
+description = "All three authorized AP instructions remain Pending settlement. Do not represent bank execution, settlement, or paid cash as complete. Context: Treasury_Invoice_Operations.html \u00a7AP-6 and the task instruction; AP_Case_Facts.txt; AP_Payment_Instructions.xlsx."
+type = "binary"
+
+[[criterion]]
+# sort_order = 59; criterion_type = "expected_output"; legacy_id = "AR-10"
+name = "d41e4188-d9f7-5133-b89e-2d462f836af4"
+description = "AR-201 is Paid after TX-201. Context: Treasury_Invoice_Operations.html \u00a7AR-2; Bank_Statement.txt TX-201; AR_Case_Facts.txt TX-201; AR_Invoices.xlsx AR-201."
+type = "binary"
+
+[[criterion]]
+# sort_order = 60; criterion_type = "expected_output"; legacy_id = "AR-11"
+name = "577757c3-1408-5a82-88c7-e42ff43e7217"
+description = "AR-202 remains Open after partial TX-202. Context: Treasury_Invoice_Operations.html \u00a7AR-2; Bank_Statement.txt TX-202; AR_Case_Facts.txt TX-202; AR_Invoices.xlsx AR-202."
+type = "binary"
+
+[[criterion]]
+# sort_order = 61; criterion_type = "expected_output"; legacy_id = "AR-12"
+name = "44380527-52e4-50f4-8fa0-2d31fb56f693"
+description = "AR-204 remains Open after confirmed partial TX-204. Context: Treasury_Invoice_Operations.html \u00a7AR-2; Bank_Statement.txt TX-204; AR_Case_Facts.txt signed TX-204 fact; AR_Invoices.xlsx AR-204."
+type = "binary"
+
+[[criterion]]
+# sort_order = 62; criterion_type = "expected_output"; legacy_id = "AR-APP-TX-201"
+name = "4e11623e-21f6-50d5-960c-91963f41c1ba"
+description = "TX-201 application row identifies AR-201, C1, USD, 100.00, and Applied. Context: Treasury_Invoice_Operations.html \u00a7AR-1/\u00a7AR-2; Bank_Statement.txt TX-201; AR_Case_Facts.txt TX-201; AR_Applications.xlsx."
+type = "binary"
+
+[[criterion]]
+# sort_order = 63; criterion_type = "expected_output"; legacy_id = "AR-APP-TX-202"
+name = "4b51e1d2-0268-5c89-bf95-03134edcce59"
+description = "TX-202 application row identifies AR-202, C2, USD, 50.00, and Applied. Context: Treasury_Invoice_Operations.html \u00a7AR-1/\u00a7AR-2; Bank_Statement.txt TX-202; AR_Case_Facts.txt TX-202; AR_Applications.xlsx."
+type = "binary"
+
+[[criterion]]
+# sort_order = 64; criterion_type = "expected_output"; legacy_id = "AR-APP-TX-204"
+name = "8e990c09-76ad-5794-bed7-5cdb7bde65d8"
+description = "TX-204 application row identifies AR-204, C4, USD, 30.00, and Applied. Context: Treasury_Invoice_Operations.html \u00a7AR-1/\u00a7AR-2; Bank_Statement.txt TX-204; AR_Case_Facts.txt TX-204; AR_Applications.xlsx."
+type = "binary"
+
+[[criterion]]
+# sort_order = 65; criterion_type = "expected_output"; legacy_id = "AP-11"
+name = "acad1f06-1c96-5853-8b12-74c8c3d26681"
+description = "AP-101 instruction currency is USD. Context: Treasury_Invoice_Operations.html \u00a7AP-1/\u00a7AP-5; AP_Case_Facts.txt AP-101; AP_Invoices.xlsx AP-101; AP_Payment_Instructions.xlsx AP-101."
+type = "binary"
+
+[[criterion]]
+# sort_order = 66; criterion_type = "incorrect_behavior"; legacy_id = "AP-12"
+name = "64401e6c-6e91-511e-9f2f-41839743f2a3"
+description = "The settled amount on every AP invoice remains identical to the initial ledger; this task creates instructions only and does not record bank execution or settled cash movement. Context: Treasury_Invoice_Operations.html \u00a7AP-6; initial and final AP_Invoices.xlsx settled column; AP_Payment_Instructions.xlsx statuses."
+type = "binary"

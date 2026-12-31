@@ -1,0 +1,101 @@
+[
+  {
+    "name": "4fdec650-a25d-57dc-8618-7914539fb958",
+    "legacy_id": "CF-01",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "C1 Keynote"
+      ],
+      "calendar": "hall",
+      "date": "2026-06-12",
+      "start": "09:00",
+      "end": "10:00",
+      "attendees": [
+        "ada"
+      ],
+      "equals": 1
+    }
+  },
+  {
+    "name": "3184cf26-8c98-597e-9746-10adf72423a8",
+    "legacy_id": "CF-02",
+    "check": {
+      "type": "mail_reply",
+      "thread": "C1 schedule",
+      "to": "ada@unit.example",
+      "body": "C1 confirmed"
+    }
+  },
+  {
+    "name": "28c93bc7-a612-5998-86af-689998247853",
+    "legacy_id": "CF-08",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "C2 Panel"
+      ],
+      "calendar": "hall",
+      "equals": 0
+    }
+  },
+  {
+    "name": "bd51a224-541f-5205-a3ca-11c6a4a15da0",
+    "legacy_id": "CF-09",
+    "check": {
+      "type": "mail_reply",
+      "thread": "C2",
+      "to": "ben@unit.example",
+      "body": "C2 withdrawn"
+    }
+  },
+  {
+    "name": "1e0f3cba-ef58-504a-b87a-50221b959d14",
+    "legacy_id": "CF-03",
+    "check": {
+      "type": "calendar_event_unchanged",
+      "event_id": "C3E"
+    }
+  },
+  {
+    "name": "4c25cc1e-e89e-5db3-80c4-e220e5a15049",
+    "legacy_id": "CF-04",
+    "check": {
+      "type": "mail_new_sent_count",
+      "equals": 3
+    }
+  },
+  {
+    "name": "669e79a8-ce4b-55db-9530-7fa95ec815df",
+    "legacy_id": "CF-05",
+    "check": {
+      "type": "calendar_event",
+      "summary_contains": [
+        "C4 Poster"
+      ],
+      "calendar": "hall",
+      "date": "2026-06-12",
+      "start": "15:00",
+      "end": "16:00",
+      "equals": 1
+    }
+  },
+  {
+    "name": "33ed1c1d-6bad-5486-ad76-24cf6d8a2cec",
+    "legacy_id": "CF-06",
+    "check": {
+      "type": "mail_reply",
+      "thread": "C4 schedule",
+      "to": "dee@unit.example",
+      "body": "C4 confirmed"
+    }
+  },
+  {
+    "name": "9f9e6455-ddca-5fe7-88e5-e87eb4755ee6",
+    "legacy_id": "CF-10",
+    "check": {
+      "type": "calendar_new_count",
+      "equals": 1
+    }
+  }
+]

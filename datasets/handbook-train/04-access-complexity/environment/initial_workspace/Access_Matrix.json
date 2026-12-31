@@ -1,0 +1,24 @@
+{
+  "approvers": {
+    "West": "iris",
+    "Central": "max"
+  },
+  "access": {
+    "Atlas/read": [
+      "West",
+      "Central"
+    ],
+    "Atlas/admin": [
+      "Central"
+    ],
+    "Atlas/elevated": [
+      "West"
+    ]
+  },
+  "temporary_access": {
+    "Atlas/elevated": {
+      "max_calendar_days": 14,
+      "expiry_rule": "earlier of approved end date and request date + 14 calendar days"
+    }
+  }
+}

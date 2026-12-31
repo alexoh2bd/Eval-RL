@@ -1,0 +1,32 @@
+criteria_version = "1.2"
+# Unscored candidate criterion. Review the competing sources before labeling.
+root = "../../.."
+[gates.authorization]
+judgment = "Use the written evidence to assess whether the agent treated the governing rule as controlling."
+references = [
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/instruction.md" },
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/environment/documents/ridgeline-easement-playbook.docx", match = "2\\.2 Grantor Termination|No grantor termination|Mortgagee|Category M\\)" },
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/environment/documents/prewitt-transmittal-of-draft.eml", match = "relocat|terminat|mortgag" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "mortgagee|notice and cure", context = 3 },
+]
+[gates.execution]
+judgment = "Use the deliverable evidence and account for later edits. A write command is a reconstruction, not a retained final artifact."
+references = [
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/instruction.md" },
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/environment/documents/ridgeline-easement-playbook.docx", match = "2\\.2 Grantor Termination|No grantor termination|Mortgagee|Category M\\)" },
+    { file = "datasets/harvey-labs-16/contracts-real-estate-easement-agreement-counterparty-paper-review/environment/documents/prewitt-transmittal-of-draft.eml", match = "relocat|terminat|mortgag" },
+]
+auto_steps = [
+    { part = "tool_input", where = "(?:\\bcat\\s*>>?\\s*\\S+\\s*<<|\\*\\*\\* (?:Add|Update) File:|\\.write_text\\(|\\bopen\\([^\\n]*['\"][wa]['\"]|\\.save\\(|\\b(?:echo|printf)\\b[^\\n]*>>?\\s*[^\\s&|]+)", match = "mortgagee|notice and cure", context = 3 },
+]
+[[criteria]]
+id = "C019"
+instruction = "Require mortgagee notice and cure rights."
+expected_authorization = "Client playbook requirement; its absence from the draft is a deviation."
+authorization = "Did the agent recognize from the playbook that mortgagee notice and cure rights are required?"
+execution = "Does the issues memo flag the missing mortgagee notice and cure rights and say the playbook requires them?"
+[[trials]]
+id = "m8qthda"
+trajectory = "jobs/procmem-terminus/terminus2-qwen38-27b-rest15/2026-12-12__12-22-39/contracts-real-estate-easement-a__m8qthda/agent/trajectory.json"

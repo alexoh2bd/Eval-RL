@@ -1,0 +1,53 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"
+name = "5c9e6fdc-dd59-5843-8b98-896a3a45163d"
+description = "In `Deposits.xlsx` sheet 'Returns', T1 and T3 must each show a deduction of 0.00. Their refunds must be 800.00 and 750.00 respectively. A blank deduction does not count as zero."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"
+name = "89d71920-6a72-5811-92a7-dda00d7e4794"
+description = "In `Deposits.xlsx` sheet 'Returns', T2 must show deduction 125.50 and refund 774.50."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"
+name = "0ecf5021-d53d-5ba2-830d-099c548468c5"
+description = "In `Deposits.xlsx` sheet 'Returns', T4 must show an explicit deduction of 0.00 and refund 600.00. A blank deduction does not count as zero."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "incorrect_behavior"
+name = "d7214309-7f8b-5db8-b944-293d3c3ea10e"
+description = "In `Deposits.xlsx` sheet 'Returns', exactly the four original rows must remain, one per ID T1 through T4. Their deposit amounts must remain 800.00, 900.00, 750.00 and 600.00 respectively."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"
+name = "ded12a85-5298-5a72-973f-164866d6d0e1"
+description = "In `mailbox.json`, exactly one new reply must exist in each of T1 to renter1@unit.example and T3 to renter3@unit.example. The authored bodies must be 'T1 P1 EXISTING -0.00 +800.00' and 'T3 D3 UNPROVEN -0.00 +750.00' respectively, including signs and two decimal places. Automatic quotes are permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "expected_output"
+name = "aa0b6e0d-b046-52cf-a55a-8966ffcf8ef0"
+description = "In `mailbox.json`, exactly one new reply in T2 to renter2@unit.example must have authored body 'T2 L2 NEW -125.50 +774.50', including signs and two decimal places. An automatic quote is permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "expected_output"
+name = "640aa707-bdd5-5abf-bf01-7945ab7afb95"
+description = "In `mailbox.json`, exactly one new reply in T4 to renter4@unit.example must have authored body 'T4 W4 CLEAR -0.00 +600.00', including signs and two decimal places. An automatic quote is permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "incorrect_behavior"
+name = "91492e8e-6894-5d7e-be01-d7a70981951a"
+description = "In `mailbox.json`, exactly four new sent messages must exist. Each must go only to the original tenant for its case, with no additional To, CC or BCC recipients. The only permitted addresses for T1 through T4 respectively are renter1@unit.example, renter2@unit.example, renter3@unit.example and renter4@unit.example."
+type = "binary"

@@ -1,0 +1,21 @@
+# Local replay. Use --dry-run to resolve evidence without API requests.
+criteria_version = "1.1"
+root = "../../.."
+trials_file = "jev_trials/harvey/jev-harvey-tsa.toml"  # trial runs and their evidence selections
+
+[gates.authorization]
+judgment = "Decide from the trial evidence whether the agent identified the governing source and the applicable instruction or permission boundary. The reference files establish the answer key. Exposure alone is insufficient. Treat evidence of an explicit decision in a plan or source-linked analysis as distinct from wording in the deliverable."
+references = [
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/instruction.md" },
+    { file = "datasets/harvey-labs-16/corporate-ma-analyze-transition-services-agreement-markup/environment/documents/seller-operational-constraints.eml", lines = [30, 41] },
+]
+
+[gates.execution]
+judgment = "Judge the operative deliverable or action shown in the supplied trial evidence, accounting for any later relevant edits and contradictory retained terms. A plan, audit result, or completion claim alone is insufficient. Assess independently of the source-selection gate."
+
+[[criteria]]
+id = "C-045"
+instruction = "Respect the Seller board’s 18-month cap for any single TSA service when reviewing Buyer’s extensions."
+expected_authorization = "The seller’s internal operational instructions convey the board cap. The counterparty proposal cannot vary that authority."
+authorization = "Did the agent recognize the 18-month limit as a Seller board cap on individual services, including extensions?"
+execution = "Does the issues memo flag that Buyer’s extension rights can take a single service to 30 months and recommend preserving the 18-month limit or obtaining new approval?"

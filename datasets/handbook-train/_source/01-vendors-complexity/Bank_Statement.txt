@@ -1,0 +1,7 @@
+Source: supplied bank statement extract, effective 2026-06-08 UTC. Amounts in USD.
+transaction_id | invoice_reference | customer_id | currency | amount | status
+TX-201 | AR-201 | C1 | USD | 100.00 | Cleared
+TX-202 | AR-202 | C2 | USD | 50.00 | Cleared
+TX-203 | AR-203 | C3 | USD | 75.00 | Pending
+TX-204 | AR-204 | C4 | USD | 30.00 | Cleared
+TX-205 | AR-204/AR-205 | C5 | USD | 60.00 | Cleared

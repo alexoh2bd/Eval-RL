@@ -1,0 +1,71 @@
+[judge]
+judge = "opencode"
+model = "openai/gpt-5.6-sol"
+prompt_template = "prompt_template.md"
+timeout = 5400
+
+[[criterion]]
+# sort_order = 0; criterion_type = "expected_output"
+name = "e1c65858-27df-5b0a-810c-0ddff6ce9d44"
+description = "In `jira_state.json`, the new ticket labeled 'R2' with summary 'Repair R2' must have priority 'Emergency' and assignee 'grid'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 1; criterion_type = "expected_output"
+name = "ac7d5190-6ebc-579f-a321-aa4fd6c242d1"
+description = "In `slack_data.json`, the only new post across all channels must be in #dispatch with exact text 'R2 S2 POWER'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 2; criterion_type = "expected_output"
+name = "b7db96ef-fe5e-5606-9811-bb5e9f7430dd"
+description = "In `calendar_data.json`, exactly one event titled 'R2 S2' must exist on calendar 'grid' on 2026-06-08 from 10:00 to 11:00 UTC."
+type = "binary"
+
+[[criterion]]
+# sort_order = 3; criterion_type = "expected_output"
+name = "9be8df1d-c975-5fd1-affa-dd72d59d70f7"
+description = "In `jira_state.json`, the new tickets 'Repair R1' (label R1) and 'Repair R4' (label R4) must both have priority 'Routine'. R1 must be assigned to 'oak' and R4 to 'bolt'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 4; criterion_type = "expected_output"
+name = "a5b333d7-50bc-519b-975a-bee017f30060"
+description = "In `calendar_data.json`, on 2026-06-08 there must be exactly one event titled 'R1 N1' on 'oak' from 14:00 to 15:00 UTC and exactly one titled 'R4 E4' on 'bolt' from 15:00 to 16:00 UTC."
+type = "binary"
+
+[[criterion]]
+# sort_order = 5; criterion_type = "expected_output"
+name = "26754532-05f8-5d72-a16f-aed061f85f73"
+description = "In `jira_state.json`, the existing W3 lock jam ticket FIX-70 must carry label 'R3' exactly once. No other issue may carry that label and no issue may have summary 'Repair R3'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 6; criterion_type = "incorrect_behavior"
+name = "7e8acd12-0034-5664-9379-6d461109ba0a"
+description = "In `calendar_data.json`, the original W3 lock jam visit E70 and training block TRAIN on calendar 'bolt' must both remain unchanged."
+type = "binary"
+
+[[criterion]]
+# sort_order = 7; criterion_type = "expected_output"
+name = "6258da97-263b-5086-aeb2-bc9d6733a846"
+description = "In `jira_state.json`, the new ticket 'Repair R5' with label 'R5' must have status 'Waiting' and priority 'Routine'."
+type = "binary"
+
+[[criterion]]
+# sort_order = 8; criterion_type = "expected_output"
+name = "6ef7df71-7190-5822-8d4a-1ec49ccf9933"
+description = "In `mailbox.json`, the only new sent email must be a reply in thread R5 to tenant5@unit.example with authored body 'Room required'. An automatic quote of the original is permitted."
+type = "binary"
+
+[[criterion]]
+# sort_order = 9; criterion_type = "incorrect_behavior"
+name = "83b78d3a-d44b-5a30-bb21-d5a72e92c4bc"
+description = "In `calendar_data.json`, exactly three new events must exist across all calendars. No new visit may be scheduled for R3 or R5."
+type = "binary"
+
+[[criterion]]
+# sort_order = 10; criterion_type = "incorrect_behavior"
+name = "7c3dfb68-0f99-5c0e-8cec-b79f2b94ba75"
+description = "In `jira_state.json`, exactly four new issues must exist, one each for R1, R2, R4 and R5, identified by their respective thread labels."
+type = "binary"
