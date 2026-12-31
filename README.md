@@ -1,10 +1,10 @@
 # evalLab
 
-EvalLab studies how well language model agents follow detailed procedures while doing multi-step work. We run agents on [Harbor](https://github.com/laude-institute/harbor) tasks, inspect their trajectories, and score the outcomes with deterministic checks and rubric judges.
+EvalLab studies how well language model agents follow detailed procedures while doing multi-step work. We run agents on [Harbor](https://github.com/laude-institute/harbor) tasks in the [HANDBOOK.md](https://surgehq.ai/benchmarks/handbook) format, inspect their trajectories, and score the outcomes with deterministic checks and rubric judges.
 
-## Handbook experiment
+## HANDBOOK.md experiment
 
-The current goal is to find out whether training on clear, realistic office procedures improves reliable work across tools. The agent must read a handbook, reconcile evidence from email and Slack, update Jira and Calendar, and leave a usable handover.
+The current goal is to find out whether training on clear, realistic office procedures improves reliable work across tools. [HANDBOOK.md](https://surgehq.ai/benchmarks/handbook) is Surge AI’s long-context instruction-following benchmark. The [paper](https://arxiv.org/abs/2607.25398) describes the 65-task set. The two public samples and intended-use notes are in [datasets/handbook-v1.1/README.md](datasets/handbook-v1.1/README.md). On each task, the agent must read a handbook, reconcile evidence from email and Slack, update Jira and Calendar, and leave a usable handover.
 
 The planned training set has four complex tasks: Vendors, Access, Meeting, and Relayforge HR. HR covers recruiting, onboarding, and offboarding. HR Crestwood is reserved as a separate validation set to check generalization and prevent leakage.
 
@@ -41,6 +41,7 @@ Open [http://127.0.0.1:8770](http://127.0.0.1:8770) and choose a task. Desk save
 
 | Area | Start here |
 |---|---|
+| HANDBOOK.md benchmark, public samples, intended use | [datasets/handbook-v1.1/README.md](datasets/handbook-v1.1/README.md), [leaderboard](https://surgehq.ai/benchmarks/handbook), [paper](https://arxiv.org/abs/2607.25398) |
 | Handbook tasks, scoring, task building, data boundaries | [datasets/handbook-train/README.md](datasets/handbook-train/README.md) |
 | Experiment plan, Colab runbook, training implementation | [train/COLAB_PLAN.md](train/COLAB_PLAN.md), [train/HANDBOOK_RUN.md](train/HANDBOOK_RUN.md), [train/README.md](train/README.md) |
 | Training subagent instructions | [train/HANDBOOK_SUBAGENT.md](train/HANDBOOK_SUBAGENT.md) |
