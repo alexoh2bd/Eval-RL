@@ -2,6 +2,18 @@
 
 Agent evaluation experiments on [Harbor](https://github.com/laude-institute/harbor): Terminal-Bench, Harvey LAB legal tasks and HANDBOOK. The repo holds run configs, agent wrappers, trajectory verifiers, an HTML dashboard for reading the results, and an EvalLab CLI that imports Harbor jobs into Inspect Scout so any dataset or trajectory can be browsed and scanned.
 
+## Handbook.md experiment
+
+The goal is to train and evaluate models on realistic, multi-step office work: read an operational handbook, reconcile evidence across email and Slack, then make the right changes in Jira and Calendar and leave a concise handover. We want to learn whether training on these procedural tasks improves reliable execution when rules, authority, and case details are spread across several sources.
+
+The training plan uses three complex tasks—Vendors, Access, and Meeting—plus a new HR recruiting, onboarding, and offboarding task. HR is designed as a separate training task and is checked for leakage against the HR Crestwood validation set. The tasks use realistic inboxes, operating procedures, Slack threads, tickets, and calendars. Their checks score the saved outcomes as well as whether the agent followed the governing instructions.
+
+The local [Desk](#desk-handbook-practice-ui) is the review surface for these tasks. It lets a reviewer work directly in the seeded tools, flag unclear instructions, and compare saved state with the rubric. The training plan and runbook are in [train/COLAB_PLAN.md](train/COLAB_PLAN.md) and [train/README.md](train/README.md); the task packages and validation notes are in [datasets/handbook-train/README.md](datasets/handbook-train/README.md).
+
+![Desk handbook task workspace with instructions, source files, and a live Mail pane](docs/assets/handbook-desk.png)
+
+*The Desk workspace brings the task instructions, files, and tool-backed apps together for a manual review.*
+
 ## Setup
 
 Python 3.12 or newer.
@@ -33,6 +45,7 @@ Run tests with `.venv/bin/python -m pytest tests`. Without `tests`, pytest also 
 | `procmem/` | Procedural-memory study: the `matter` ledger CLI, the `LedgerCodex` and `LedgerTerminus` agents, and the Jev verifier. |
 | `jev_trials/` | Which saved runs each Jev config judges, and which trajectory steps it shows the judge. Labels saved from the dashboard go to `jev_trials/labels.jsonl`. |
 | `dashboard/` | Builds one self-contained HTML dashboard from jobs and verifier reports. |
+| `desk/` | Local UI to work handbook or Harvey tasks by hand (real MCP tool calls). Sessions land in `jobs/desk/`. |
 | `evallab/` | Imports Harbor jobs into a Scout transcript DB, runs scanner suites, and opens Scout View. |
 | `metrics/` | Per-trial cost, token and timing metrics, and paired arm comparisons. See [metrics/README.md](metrics/README.md). |
 | `failmodes/` | Case files and descriptions for failed trials. |
@@ -140,6 +153,26 @@ Run the integrity suite, then print violation rates with task-bootstrapped 95% C
 ```
 
 `--dataset`, `--task`, and `--arm` limit a scan to one imported slice. Hybrid scanners need `--model`. `transcripts/` and `scans/` are gitignored because they hold benchmark trajectories.
+
+## Desk (handbook practice UI)
+
+The desk dashboard lets you run a handbook or Harvey task yourself, flag unclear instructions, and compare your work with the packaged rubric. Handbook tasks run in their task Docker image. Each action is a real MCP tool call, so the saved state matches what the grader reads.
+
+Start the server from the repo root (Docker must be running for handbook tasks):
+
+```bash
+uv run python -m desk.serve
+```
+
+Open [http://127.0.0.1:8770](http://127.0.0.1:8770). Use `--port` to change the listen port. Stop with Ctrl-C so any task container is removed.
+
+Each session is saved under `jobs/desk/` in the Harbor trial layout. Grade it offline with the deterministic checker:
+
+```bash
+uv run python datasets/handbook-train/verify.py --trial jobs/desk/<session_dir>
+```
+
+For full agent evals on Daytona (build sandbox, MCP proxy, LLM judge), see [datasets/handbook-train/README.md](datasets/handbook-train/README.md) and [configs/README.md](configs/README.md).
 
 ## Dashboard
 
